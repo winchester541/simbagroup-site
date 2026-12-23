@@ -1046,6 +1046,25 @@ function setTourTime(mode){
       tour.sun.position.set(150,190,90);tour.sun.color.set(0xfff2d8);tour.sun.intensity=2.3;
       tour.hemi.intensity=0.95;
     }
+  }else if(tour.place==="jodipan"){
+    if(mode==="sunrise"){
+      /* pagi 07.00-09.00 sepi lembut sebelum gang panas */
+      tour.scene.background.set(0xf6d9a8);tour.scene.fog.color.set(0xf2e3c2);
+      tour.scene.fog.near=170;tour.scene.fog.far=820;
+      tour.sun.position.set(220,95,70);tour.sun.color.set(0xffd9a0);tour.sun.intensity=1.95;
+      tour.hemi.intensity=0.86;
+    }else if(mode==="sunset"){
+      /* senja lampu hias gang + papan PLN menyala Des 2026 */
+      tour.scene.background.set(0x2c3a55);tour.scene.fog.color.set(0x3a4a63);
+      tour.scene.fog.near=140;tour.scene.fog.far=720;
+      tour.sun.position.set(-170,62,50);tour.sun.color.set(0xff9a5c);tour.sun.intensity=0.72;
+      tour.hemi.intensity=0.56;
+    }else{
+      tour.scene.background.set(0x9fdcf5);tour.scene.fog.color.set(0xd8f2fa);
+      tour.scene.fog.near=240;tour.scene.fog.far=980;
+      tour.sun.position.set(170,180,90);tour.sun.color.set(0xfff2d8);tour.sun.intensity=2.3;
+      tour.hemi.intensity=0.95;
+    }
   }else if(tour.place==="cobanrais"){
     if(mode==="sunrise"){
       /* sunrise Kenz's Hill: langit timur hangat, lampu kota masih menyala */
@@ -2005,7 +2024,7 @@ function setTourTime(mode){
     tour.hemi.intensity=0.95;
   }
   if(tour.floodlights)tour.floodlights.forEach(function(f){
-    var lit=tour.place==="cobanrais"?(f.isPointLight?true:mode!=="day"):tour.place==="jatim3"?(f.isPointLight?true:mode==="sunset"):tour.place==="cobanrondo"?(f.isPointLight?true:mode==="sunset"):tour.place==="selecta"?(f.isPointLight?true:mode==="sunset"):tour.place==="bns"?true:tour.place==="jatim1"?(f.isPointLight?true:mode==="sunset"):tour.place==="santerra"?(f.isPointLight?true:mode==="sunset"):tour.place==="jatim2"?(f.isPointLight?true:mode==="sunset"):tour.place==="angkut"?mode!=="sunrise":tour.place==="tumpak"?mode!=="day":tour.place==="bromo"?mode==="sunrise":tour.place==="silancur"?mode!=="day":tour.place==="menjer"?mode!=="day":tour.place==="nepal"?mode==="sunrise":tour.place==="dieng"?mode==="sunrise":tour.place==="sari"?(f.isPointLight?true:mode==="sunset"):tour.place==="kalasan"?(f.isPointLight?true:mode==="sunset"):tour.place==="sambisari"?(f.isPointLight?true:mode==="sunset"):tour.place==="jogjabay"?(f.isPointLight?true:mode==="sunset"):tour.place==="tamanpintar"?(f.isPointLight?true:mode==="sunset"):tour.place==="vredeburg"?(f.isPointLight?true:mode==="sunset"):tour.place==="sonobudoyo"?(f.isPointLight?true:mode==="sunset"):tour.place==="kiskendo"?true:tour.place==="waduksermo"?mode!=="day":tour.place==="pulepayung"?mode==="sunset":tour.place==="kalibiru"?mode==="sunset":tour.place==="puncaksegoro"?mode==="sunset":tour.place==="srigethuk"?mode==="sunset":tour.place==="ngobaran"?mode==="sunset":tour.place==="siung"?mode==="sunset":tour.place==="nglambor"?mode==="sunset":tour.place==="sadranan"?mode==="sunset":tour.place==="wediombo"?mode==="sunset":tour.place==="drini"?mode==="sunset":tour.place==="indrayanti"?mode==="sunset":tour.place==="candiijo"?mode==="sunset":tour.place==="ratuboko"?mode==="sunset":tour.place==="ledok"?mode==="sunset":tour.place==="suraloka"?(f.isPointLight?true:mode==="sunset"):tour.place==="ibarbo"?mode==="sunset":tour.place==="bhumi"?mode==="sunset":tour.place==="ullen"?(f.isPointLight?true:mode==="sunset"):tour.place==="beringharjo"?true:(tour.place==="bintang"||tour.place==="alkid")?mode!=="sunrise":tour.place==="pindul"?mode==="sunset":tour.place==="timang"?mode==="sunset":tour.place==="parangtritis"?mode!=="sunrise":tour.place==="mangunan"?mode==="sunrise":(tour.place==="breksi"||tour.place==="heha"||tour.place==="obelix"||tour.place==="seaview"||tour.place==="pengger")?mode!=="sunrise":mode!=="day";
+    var lit=tour.place==="jodipan"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="cobanrais"?(f.isPointLight?true:mode!=="day"):tour.place==="jatim3"?(f.isPointLight?true:mode==="sunset"):tour.place==="cobanrondo"?(f.isPointLight?true:mode==="sunset"):tour.place==="selecta"?(f.isPointLight?true:mode==="sunset"):tour.place==="bns"?true:tour.place==="jatim1"?(f.isPointLight?true:mode==="sunset"):tour.place==="santerra"?(f.isPointLight?true:mode==="sunset"):tour.place==="jatim2"?(f.isPointLight?true:mode==="sunset"):tour.place==="angkut"?mode!=="sunrise":tour.place==="tumpak"?mode!=="day":tour.place==="bromo"?mode==="sunrise":tour.place==="silancur"?mode!=="day":tour.place==="menjer"?mode!=="day":tour.place==="nepal"?mode==="sunrise":tour.place==="dieng"?mode==="sunrise":tour.place==="sari"?(f.isPointLight?true:mode==="sunset"):tour.place==="kalasan"?(f.isPointLight?true:mode==="sunset"):tour.place==="sambisari"?(f.isPointLight?true:mode==="sunset"):tour.place==="jogjabay"?(f.isPointLight?true:mode==="sunset"):tour.place==="tamanpintar"?(f.isPointLight?true:mode==="sunset"):tour.place==="vredeburg"?(f.isPointLight?true:mode==="sunset"):tour.place==="sonobudoyo"?(f.isPointLight?true:mode==="sunset"):tour.place==="kiskendo"?true:tour.place==="waduksermo"?mode!=="day":tour.place==="pulepayung"?mode==="sunset":tour.place==="kalibiru"?mode==="sunset":tour.place==="puncaksegoro"?mode==="sunset":tour.place==="srigethuk"?mode==="sunset":tour.place==="ngobaran"?mode==="sunset":tour.place==="siung"?mode==="sunset":tour.place==="nglambor"?mode==="sunset":tour.place==="sadranan"?mode==="sunset":tour.place==="wediombo"?mode==="sunset":tour.place==="drini"?mode==="sunset":tour.place==="indrayanti"?mode==="sunset":tour.place==="candiijo"?mode==="sunset":tour.place==="ratuboko"?mode==="sunset":tour.place==="ledok"?mode==="sunset":tour.place==="suraloka"?(f.isPointLight?true:mode==="sunset"):tour.place==="ibarbo"?mode==="sunset":tour.place==="bhumi"?mode==="sunset":tour.place==="ullen"?(f.isPointLight?true:mode==="sunset"):tour.place==="beringharjo"?true:(tour.place==="bintang"||tour.place==="alkid")?mode!=="sunrise":tour.place==="pindul"?mode==="sunset":tour.place==="timang"?mode==="sunset":tour.place==="parangtritis"?mode!=="sunrise":tour.place==="mangunan"?mode==="sunrise":(tour.place==="breksi"||tour.place==="heha"||tour.place==="obelix"||tour.place==="seaview"||tour.place==="pengger")?mode!=="sunrise":mode!=="day";
     f.visible=lit;
     if(f.isSpotLight||f.isPointLight)f.intensity=lit?(f.userData.intensity||900):0;
   });
@@ -2147,6 +2166,7 @@ function loadTourPlace(placeId){
     else if(placeId==="cobanrondo")buildCobanRondoScene();
     else if(placeId==="jatim3")buildJatim3Scene();
     else if(placeId==="cobanrais")buildCobanRaisScene();
+    else if(placeId==="jodipan")buildJodipanScene();
     else buildTourScene();
     if(tour.player&&tour.player.userData){
       tour.legL=tour.player.userData.legL;tour.legR=tour.player.userData.legR;
@@ -2159,7 +2179,7 @@ function loadTourPlace(placeId){
       placeId==="merapi"?MERAPI_GRAPH:
       placeId==="breksi"?BREKSI_GRAPH:
       placeId==="heha"?HEHA_GRAPH:
-      placeId==="obelix"?OBELIX_GRAPH:placeId==="seaview"?SEAVIEW_GRAPH:placeId==="pengger"?PENGER_GRAPH:placeId==="mangunan"?MANGUNAN_GRAPH:placeId==="parangtritis"?PARANGTRITIS_GRAPH:placeId==="timang"?TIMANG_GRAPH:placeId==="jomblang"?JOMBLANG_GRAPH:placeId==="pindul"?PINDUL_GRAPH:placeId==="bintang"?BINTANG_GRAPH:placeId==="alkid"?ALKID_GRAPH:placeId==="beringharjo"?BERINGHARJO_GRAPH:placeId==="ullen"?ULLEN_GRAPH:placeId==="bhumi"?BHUMI_GRAPH:placeId==="ibarbo"?IBARBO_GRAPH:placeId==="suraloka"?SURALOKA_GRAPH:placeId==="ledok"?LEDOK_GRAPH:placeId==="ratuboko"?RATUBOKO_GRAPH:placeId==="candiijo"?CANDIIJO_GRAPH:placeId==="indrayanti"?INDRAYANTI_GRAPH:placeId==="drini"?DRINI_GRAPH:placeId==="wediombo"?WEDIOMBO_GRAPH:placeId==="sadranan"?SADRANAN_GRAPH:placeId==="nglambor"?NGLAMBOR_GRAPH:placeId==="siung"?SIUNG_GRAPH:placeId==="ngobaran"?NGOBARAN_GRAPH:placeId==="srigethuk"?SRIGETHUK_GRAPH:placeId==="puncaksegoro"?PUNCAKSEGORO_GRAPH:placeId==="kalibiru"?KALIBIRU_GRAPH:placeId==="pulepayung"?PULEPAYUNG_GRAPH:placeId==="waduksermo"?WADUKSERMO_GRAPH:placeId==="kiskendo"?KISKENDO_GRAPH:placeId==="sonobudoyo"?SONOBUDOYO_GRAPH:placeId==="vredeburg"?VREDEBURG_GRAPH:placeId==="tamanpintar"?TAMANPINTAR_GRAPH:placeId==="jogjabay"?JOGJABAY_GRAPH:placeId==="sambisari"?SAMBISARI_GRAPH:placeId==="kalasan"?KALASAN_GRAPH:placeId==="sari"?SARI_GRAPH:placeId==="hehaocean"?HEHAOCEAN_GRAPH:placeId==="dieng"?DIENG_GRAPH:placeId==="nepal"?NEPAL_GRAPH:placeId==="menjer"?MENJER_GRAPH:placeId==="silancur"?SILANCUR_GRAPH:placeId==="bromo"?BROMO_GRAPH:placeId==="tumpak"?TUMPAK_GRAPH:placeId==="angkut"?ANGKUT_GRAPH:placeId==="jatim2"?JATIM2_GRAPH:placeId==="santerra"?SANTERRA_GRAPH:placeId==="jatim1"?JATIM1_GRAPH:placeId==="bns"?BNS_GRAPH:placeId==="selecta"?SELECTA_GRAPH:placeId==="cobanrondo"?COBANRONDO_GRAPH:placeId==="jatim3"?JATIM3_GRAPH:placeId==="cobanrais"?COBANRAIS_GRAPH:BOROBUDUR_GRAPH);
+      placeId==="obelix"?OBELIX_GRAPH:placeId==="seaview"?SEAVIEW_GRAPH:placeId==="pengger"?PENGER_GRAPH:placeId==="mangunan"?MANGUNAN_GRAPH:placeId==="parangtritis"?PARANGTRITIS_GRAPH:placeId==="timang"?TIMANG_GRAPH:placeId==="jomblang"?JOMBLANG_GRAPH:placeId==="pindul"?PINDUL_GRAPH:placeId==="bintang"?BINTANG_GRAPH:placeId==="alkid"?ALKID_GRAPH:placeId==="beringharjo"?BERINGHARJO_GRAPH:placeId==="ullen"?ULLEN_GRAPH:placeId==="bhumi"?BHUMI_GRAPH:placeId==="ibarbo"?IBARBO_GRAPH:placeId==="suraloka"?SURALOKA_GRAPH:placeId==="ledok"?LEDOK_GRAPH:placeId==="ratuboko"?RATUBOKO_GRAPH:placeId==="candiijo"?CANDIIJO_GRAPH:placeId==="indrayanti"?INDRAYANTI_GRAPH:placeId==="drini"?DRINI_GRAPH:placeId==="wediombo"?WEDIOMBO_GRAPH:placeId==="sadranan"?SADRANAN_GRAPH:placeId==="nglambor"?NGLAMBOR_GRAPH:placeId==="siung"?SIUNG_GRAPH:placeId==="ngobaran"?NGOBARAN_GRAPH:placeId==="srigethuk"?SRIGETHUK_GRAPH:placeId==="puncaksegoro"?PUNCAKSEGORO_GRAPH:placeId==="kalibiru"?KALIBIRU_GRAPH:placeId==="pulepayung"?PULEPAYUNG_GRAPH:placeId==="waduksermo"?WADUKSERMO_GRAPH:placeId==="kiskendo"?KISKENDO_GRAPH:placeId==="sonobudoyo"?SONOBUDOYO_GRAPH:placeId==="vredeburg"?VREDEBURG_GRAPH:placeId==="tamanpintar"?TAMANPINTAR_GRAPH:placeId==="jogjabay"?JOGJABAY_GRAPH:placeId==="sambisari"?SAMBISARI_GRAPH:placeId==="kalasan"?KALASAN_GRAPH:placeId==="sari"?SARI_GRAPH:placeId==="hehaocean"?HEHAOCEAN_GRAPH:placeId==="dieng"?DIENG_GRAPH:placeId==="nepal"?NEPAL_GRAPH:placeId==="menjer"?MENJER_GRAPH:placeId==="silancur"?SILANCUR_GRAPH:placeId==="bromo"?BROMO_GRAPH:placeId==="tumpak"?TUMPAK_GRAPH:placeId==="angkut"?ANGKUT_GRAPH:placeId==="jatim2"?JATIM2_GRAPH:placeId==="santerra"?SANTERRA_GRAPH:placeId==="jatim1"?JATIM1_GRAPH:placeId==="bns"?BNS_GRAPH:placeId==="selecta"?SELECTA_GRAPH:placeId==="cobanrondo"?COBANRONDO_GRAPH:placeId==="jatim3"?JATIM3_GRAPH:placeId==="cobanrais"?COBANRAIS_GRAPH:placeId==="jodipan"?JODIPAN_GRAPH:BOROBUDUR_GRAPH);
     tour.beacon=makeBeacon(tour.scene);
     tour.built=true;
     cacheTourPlace();
@@ -2173,7 +2193,7 @@ function showTourLoading(title,text){
 function hideTourLoading(){
   document.getElementById("tourLoading").classList.remove("show");
 }
-var TOUR_PLACE_NAMES={borobudur:"Borobudur",prambanan:"Prambanan",keraton:"Keraton Jogja",tamansari:"Taman Sari",malioboro:"Malioboro",merapi:"Lava Tour Merapi",breksi:"Tebing Breksi",heha:"HeHa Sky View",obelix:"Obelix Hills",seaview:"Obelix Sea View",pengger:"Pinus Pengger",mangunan:"Hutan Pinus Mangunan",parangtritis:"Pantai Parangtritis",timang:"Pantai Timang",jomblang:"Goa Jomblang",pindul:"Goa Pindul & Sungai Oyo",bintang:"Bukit Bintang",alkid:"Alun-alun Kidul",beringharjo:"Pasar Beringharjo",ullen:"Museum Ullen Sentalu",bhumi:"Bhumi Merapi",ibarbo:"Ibarbo Park",suraloka:"Suraloka Interactive Zoo",ledok:"Ledok Sambi",ratuboko:"Ratu Boko",candiijo:"Candi Ijo",indrayanti:"Pantai Indrayanti",drini:"Pantai Drini",wediombo:"Pantai Wediombo",sadranan:"Pantai Sadranan",nglambor:"Pantai Nglambor",siung:"Pantai Siung",ngobaran:"Pantai Ngobaran",srigethuk:"Air Terjun Sri Gethuk",puncaksegoro:"Puncak Segoro",kalibiru:"Kalibiru",pulepayung:"Pule Payung",waduksermo:"Waduk Sermo",kiskendo:"Goa Kiskendo",sonobudoyo:"Museum Sonobudoyo",vredeburg:"Benteng Vredeburg",tamanpintar:"Taman Pintar",jogjabay:"Jogja Bay",sambisari:"Candi Sambisari",kalasan:"Candi Kalasan",sari:"Candi Sari",hehaocean:"HeHa Ocean View",dieng:"Dieng Plateau",nepal:"Nepal van Java",menjer:"Telaga Menjer",silancur:"Silancur Highland",bromo:"Bromo Tengger Semeru",tumpak:"Tumpak Sewu",angkut:"Museum Angkut",jatim2:"Jatim Park 2",santerra:"Santerra de Laponte",jatim1:"Jatim Park 1",bns:"Batu Night Spectacular",selecta:"Taman Rekreasi Selecta",cobanrondo:"Coban Rondo",jatim3:"Jatim Park 3",cobanrais:"Coban Rais"};
+var TOUR_PLACE_NAMES={borobudur:"Borobudur",prambanan:"Prambanan",keraton:"Keraton Jogja",tamansari:"Taman Sari",malioboro:"Malioboro",merapi:"Lava Tour Merapi",breksi:"Tebing Breksi",heha:"HeHa Sky View",obelix:"Obelix Hills",seaview:"Obelix Sea View",pengger:"Pinus Pengger",mangunan:"Hutan Pinus Mangunan",parangtritis:"Pantai Parangtritis",timang:"Pantai Timang",jomblang:"Goa Jomblang",pindul:"Goa Pindul & Sungai Oyo",bintang:"Bukit Bintang",alkid:"Alun-alun Kidul",beringharjo:"Pasar Beringharjo",ullen:"Museum Ullen Sentalu",bhumi:"Bhumi Merapi",ibarbo:"Ibarbo Park",suraloka:"Suraloka Interactive Zoo",ledok:"Ledok Sambi",ratuboko:"Ratu Boko",candiijo:"Candi Ijo",indrayanti:"Pantai Indrayanti",drini:"Pantai Drini",wediombo:"Pantai Wediombo",sadranan:"Pantai Sadranan",nglambor:"Pantai Nglambor",siung:"Pantai Siung",ngobaran:"Pantai Ngobaran",srigethuk:"Air Terjun Sri Gethuk",puncaksegoro:"Puncak Segoro",kalibiru:"Kalibiru",pulepayung:"Pule Payung",waduksermo:"Waduk Sermo",kiskendo:"Goa Kiskendo",sonobudoyo:"Museum Sonobudoyo",vredeburg:"Benteng Vredeburg",tamanpintar:"Taman Pintar",jogjabay:"Jogja Bay",sambisari:"Candi Sambisari",kalasan:"Candi Kalasan",sari:"Candi Sari",hehaocean:"HeHa Ocean View",dieng:"Dieng Plateau",nepal:"Nepal van Java",menjer:"Telaga Menjer",silancur:"Silancur Highland",bromo:"Bromo Tengger Semeru",tumpak:"Tumpak Sewu",angkut:"Museum Angkut",jatim2:"Jatim Park 2",santerra:"Santerra de Laponte",jatim1:"Jatim Park 1",bns:"Batu Night Spectacular",selecta:"Taman Rekreasi Selecta",cobanrondo:"Coban Rondo",jatim3:"Jatim Park 3",cobanrais:"Coban Rais",jodipan:"Kampung Warna-Warni Jodipan"};
 function startVirtualTour(placeId){
   placeId=TOUR_PLACE_NAMES[placeId]?placeId:"borobudur";
   if(tour.loading)return;
@@ -2501,6 +2521,11 @@ function enterVirtualTour(placeId){
       objective:"Turun dari bus di parkir bawah pinus Hogieland — bus berhenti di sini, ke loket hijau-putih tiket Rp10-15rb cek loket",
       intro:{fromX:92,toX:84,fromZ:88,toZ:88,yawFrom:-1.57,yawTo:-1.25,
         camX:112,camY:30,camZ:112,rotY:Math.atan2(-28,-24)}},
+    jodipan:{spots:JODIPAN_SPOTS,name:"Kampung Warna-Warni Jodipan",title:"Kampung Warna-Warni Jodipan · Malang",
+      note:"Ikuti rute dua tepi sungai terkini 2025-2026: Jl. Ir. H. Juanda Jodipan Blimbing nomor rumah konflik No.3/6/9, tiga pintu dijaga, mobil parkir pinggir jalan, tiket Warna-Warni Rp5.000 lokal Rp10.000 WNA QRIS/tunai jam terakhir dilaporkan 07.00-17.00 tetapi konflik 06.00-18.00/07.00-18.00/08.00-17.00 dan laporan Rp20.000 dewasa Okt 2026 belum terjelaskan cek papan gerbang, parkir motor ±Rp2.000 mobil ±Rp5.000 indeks, parkir bus Rp15.000-25.000 hanya panduan SEO lama BELUM terverifikasi lokasi/kapasitas/akses bus besar konfirmasi pengelola, turun tangga curam gang 1-2 orang mudah tersesat tidak step-free, bola gantung, lorong payung, pojok baca, bunga matahari, mural Majapahit, plaza cat spot viral bekas banjir Feb 2025, Jiwa Arema, cat segar PLN Peduli dan pekerjaan Des 2026 toilet-lampu hias-mural-papan menyala-gerobak UMKM-9 sambungan, lokal market bazar Jul 2026 permanensi belum terverifikasi, musala-Posyandu-naga, rel kereta huruf KWJ, tangga kerang, Jembatan Kaca Ngalam kuning emas dimensi konflik 20 vs 25 m tinggi 9,5 vs 8 m lebar 1,25 m tanpa biaya jembatan terpisah di vlog 2026, Tridi Kesatrian tiket terpisah Rp5.000 total Rp10.000 tanpa tiket gabungan, mural hiu, lampion, Eiffel mini, lukisan 3D lebih padat bermotor, kastil-topeng Malangan-bantengan-kuda-gapura, tangan berdoa-kupu-kupu-gong-balon mini, keluar Jembatan Embong Brantas panorama dua kampung, Biru Arema backdrop biru tiket/jam/rute belum diverifikasi tanpa klip. Klip Traveller Desa Okt 2026, HomeLand ID Des 2026, Doyan Healing Jul 2026 terverifikasi live. Denah skematik dua tepi Brantas, bukan GIS.",
+      objective:"Tiba di Jl. Juanda — parkir bus belum terverifikasi, ke pintu 2 tiket Rp5.000 cek papan gerbang",
+      intro:{fromX:-46,fromZ:84,toX:-38,toZ:76,yawFrom:3.14,yawTo:2.85,
+        camX:-58,camY:27,camZ:102,rotY:Math.atan2(8,-8)}},
     jatim2:{spots:JATIM2_SPOTS,name:"Jatim Park 2",title:"Jatim Park 2 · Batu",
       note:"Ikuti urutan kunjungan terkini 2025-2026: parkir resmi 150 bus/500 mobil/670 motor tarif terkini belum terverifikasi, gerbang mulut harimau, loket pricelist Des 2026 Jatim Park 2 Rp150.000 hari biasa saja tercantum (akhir pekan saja tidak tercantum), bundle +Eco Active/Drive Thru Rp175.000/Rp200.000, buka 08.30-16.30 WIB, Aquarium 3D dan VIP mulai Rp15.000, primata-Monkey Island-Lemur Kingdom 6 spesies, bawah tanah Fantastic Aquarium-Reptile-Nocturnal, savana koridor kaca zebra-gemsbok-sable, badak putih-jerapah, gajah, feeding pelikan Pasar Afrika Rp10.000 resmi, e-bike harga kini belum terverifikasi, coaster bab vlog tidak menyebut yang mana, Giant Pendulum 270 derajat 13.00-16.00 min 150 cm maks 100 kg, Fantasy-Baby Zoo-River-Waterpark, Tiger Land akhir putaran, Drive Thru anak Rp70rb dewasa Rp100rb, Museum Satwa termasuk tiket, Wanantara hanya terverifikasi Lebaran Mar 2026, Eco Active rebranding Mar 2025 penguin-capybara-rumah terbalik vlog tanpa bab. Satwa 200+ (300+ belum terverifikasi), anak <85cm gratis hanya sekunder, makanan luar dilaporkan dilarang. Klip hanya bab Petoealang Cilik 18 Des 2026; Eco hanya tautan WAFI TRIPP tanpa cap waktu. Denah skematik mengikuti urutan rute, jarak dipadatkan.",
       objective:"Turun dari bus di parkir 150 bus — tarif parkir konfirmasi di gerbang, foto di mulut harimau, lalu loket Rp150.000",
@@ -2515,6 +2540,8 @@ function enterVirtualTour(placeId){
       ?(b.dataset.tourTime==="sunrise"?"15.00 Buka · Senja Awal":b.dataset.tourTime==="sunset"?"22.00 Masuk Terakhir · Malam Larut":"19.00 Prime Time · Neon Penuh")
       :placeId==="jatim3"
       ?(b.dataset.tourTime==="sunrise"?"Pagi Mendung Batu · Dino Buka 10.00":b.dataset.tourTime==="sunset"?"Senja Glow Garden · Fun Tech s.d. 21.00":"Siang Dino Park · Sky Ride 350 m")
+      :placeId==="jodipan"
+      ?(b.dataset.tourTime==="sunrise"?"Pagi 07.00 Buka · Sepi & Lembut":b.dataset.tourTime==="sunset"?"Senja · Lampu PLN Menyala":"Siang Terik · Tangga Curam")
       :placeId==="cobanrais"
       ?(b.dataset.tourTime==="sunrise"?"Sunrise Kenz's Hill 04.00 Akhir Pekan":b.dataset.tourTime==="sunset"?"Malam City Light · Dek & Glamping":"Siang Trek Air Terjun · Tutup 15.00")
       :placeId==="cobanrondo"
@@ -2633,9 +2660,9 @@ function enterVirtualTour(placeId){
   resetExitArm();
   try{history.pushState({simbaTour:placeId},"");}catch(e){}
   document.body.classList.add("touring");
-  closeSpotCard();tourObjective();if(placeId==="mangunan"||placeId==="beringharjo"||placeId==="nglambor"||placeId==="dieng"||placeId==="nepal"||placeId==="silancur"||placeId==="bromo")tour.timeMode="sunrise";if(placeId==="hehaocean"||placeId==="sari"||placeId==="kalasan"||placeId==="sambisari"||placeId==="jogjabay"||placeId==="tamanpintar"||placeId==="vredeburg"||placeId==="sonobudoyo"||placeId==="kiskendo"||placeId==="waduksermo"||placeId==="pulepayung"||placeId==="kalibiru"||placeId==="puncaksegoro"||placeId==="srigethuk"||placeId==="ngobaran"||placeId==="siung"||placeId==="sadranan"||placeId==="wediombo"||placeId==="drini"||placeId==="indrayanti"||placeId==="parangtritis"||placeId==="timang"||placeId==="jomblang"||placeId==="pindul"||placeId==="bintang"||placeId==="alkid"||placeId==="ullen"||placeId==="bhumi"||placeId==="ibarbo"||placeId==="suraloka"||placeId==="ledok"||placeId==="menjer"||placeId==="tumpak"||placeId==="angkut"||placeId==="jatim2"||placeId==="santerra"||placeId==="jatim1"||placeId==="bns"||placeId==="selecta"||placeId==="cobanrondo"||placeId==="jatim3"||placeId==="cobanrais")tour.timeMode="day";if(placeId==="ratuboko"||placeId==="candiijo")tour.timeMode="sunset";setTourTime(tour.timeMode);
+  closeSpotCard();tourObjective();if(placeId==="mangunan"||placeId==="beringharjo"||placeId==="nglambor"||placeId==="dieng"||placeId==="nepal"||placeId==="silancur"||placeId==="bromo")tour.timeMode="sunrise";if(placeId==="hehaocean"||placeId==="sari"||placeId==="kalasan"||placeId==="sambisari"||placeId==="jogjabay"||placeId==="tamanpintar"||placeId==="vredeburg"||placeId==="sonobudoyo"||placeId==="kiskendo"||placeId==="waduksermo"||placeId==="pulepayung"||placeId==="kalibiru"||placeId==="puncaksegoro"||placeId==="srigethuk"||placeId==="ngobaran"||placeId==="siung"||placeId==="sadranan"||placeId==="wediombo"||placeId==="drini"||placeId==="indrayanti"||placeId==="parangtritis"||placeId==="timang"||placeId==="jomblang"||placeId==="pindul"||placeId==="bintang"||placeId==="alkid"||placeId==="ullen"||placeId==="bhumi"||placeId==="ibarbo"||placeId==="suraloka"||placeId==="ledok"||placeId==="menjer"||placeId==="tumpak"||placeId==="angkut"||placeId==="jatim2"||placeId==="santerra"||placeId==="jatim1"||placeId==="bns"||placeId==="selecta"||placeId==="cobanrondo"||placeId==="jatim3"||placeId==="cobanrais"||placeId==="jodipan")tour.timeMode="day";if(placeId==="ratuboko"||placeId==="candiijo")tour.timeMode="sunset";setTourTime(tour.timeMode);
   document.getElementById("tourObjectiveText").textContent=cfg.objective;
-  toast(placeId==="cobanrais"?"Virtual Tour Coban Rais — bus parkir bawah pinus, loket Rp10-15rb cek loket tutup 15.00, Kenz's Hill sunrise di bekas BFG, trek sungai 2-2,5 km ke pita air terjun!":placeId==="jatim3"?"Virtual Tour Jatim Park 3 — Dino Park dulu tutup 19.00, gerbang sauropoda, Jelajah 5 Zaman, Sky Ride baru 350 m, Ice Age, Legend Stars, Glow Garden senja, Fun Tech s.d. 21.00, harga cek jtp.id!":placeId==="cobanrondo"?"Virtual Tour Coban Rondo — loket teal reguler Rp25rb terusan Rp35/40rb, labirin tanaman, camping pinus, air terjun 84 m, jangan di bawah jatuhan!":placeId==="selecta"?"Virtual Tour Taman Rekreasi Selecta — reguler Rp50rb termasuk kolam, taman bunga & DinoRanch, Sky Bike di atas bunga, Bianglala merak, bus parkir anggarkan Rp50rb belum terverifikasi!":placeId==="bns"?"Virtual Tour Batu Night Spectacular — loket Rp45/65rb buka 15.00-23.00, topeng karnaval, wahana satuan Rp15rb, Lampion Garden dan Stunt Show gratis, Gokart Rp60rb!":placeId==="jatim1"?"Virtual Tour Jatim Park 1 — parkir bus luas, fasad ungu rusa emas-gong, loket Rp110.000, kepala Bagong, Kampung Nusantara, 5 coaster, Sky Swinger, Waterboom dan Mega Science baru!":placeId==="santerra"?"Virtual Tour Santerra de Laponte — bus parkir di dalam Rp40rb, loket Rp30/35rb terusan 21 wahana Rp70/85rb, Amsterdam, taman bunga, Bianglala 45 m dan Dino World!":placeId==="jatim2"?"Virtual Tour Jatim Park 2 — parkir 150 bus, mulut harimau, loket Rp150.000, aquarium bawah tanah, savana kaca, feeding pelikan Rp10.000, Tiger Land dan Museum Satwa!":placeId==="angkut"?"Virtual Tour Museum Angkut — Pasar Apung depan, loket Rp110.000, Main Hall, Pecinan, Gangster Town, Eropa, Buckingham, Hollywood dan parade 16.30!":placeId==="tumpak"?"Virtual Tour Tumpak Sewu — turun dari bus Parikesit, loket Rp20.000, panorama tirai 120 m, tangga terpisah baru, dasar amfiteater, Goa Tetes dan Kapas Biru!":placeId==="bromo"?"Virtual Tour Bromo — gateway Cemoro Lawang, sunrise Penanjakan, jeep ke lautan pasir, kawah dari 1 km, savana dan jembatan kaca Seruni!":placeId==="silancur"?"Virtual Tour Silancur Highland — turun dari minibus, loket mosaik Rp10/15rb, naik tangga turf ke taman bunga, jembatan kaca, dan sunrise Sumbing!":placeId==="menjer"?"Virtual Tour Telaga Menjer — bus besar transit di Kalianget, micro-bus ke gerbang PLTA, empat gerbang empat harga, perahu Rp20.000!":placeId==="nepal"?"Virtual Tour Nepal van Java — bus besar di parkir bawah, ojek naik gang warna-warni Dusun Butuh, sunrise di atas lautan awan!":placeId==="dieng"?"Virtual Tour Dieng Plateau — bus besar di Wonosobo, minibus ke Sembungan, subuh naik Sikunir 2.263 mdpl!":placeId==="hehaocean"?"Virtual Tour HeHa Ocean View — turun dari bus medium, HTM Rp30/35rb + retribusi Rp8rb, 11 spot foto gratis tepi tebing Samudra Hindia!":placeId==="sari"?"Virtual Tour Candi Sari, loket resmi Rp9.750, masuk tiga ruang vihara 778 M, perancah belakang, 9 stupa dan kelelawar!":placeId==="kalasan"?"Virtual Tour Candi Kalasan — loket Rp5rb, candi Tara 778 M ber-perancah, cella tertutup, putari 52 stupanya!":placeId==="sambisari"?"Virtual Tour Candi Sambisari — turun dari bus di rim, loket Rp9.750, turun tangga 6,5 m ke perwara dan lingga-yoni!":placeId==="jogjabay"?"Virtual Tour Jogja Bay — turun dari bus, shuttle ke pintu warna-warni, kejar jam rotasi Brando sampai Volcano!":placeId==="tamanpintar"?"Virtual Tour Taman Pintar — drop bus di Sriwedani, masuk Koridor Air, loket Oval-Kotak Rp14-24rb, seberang Jembatan Sains!":placeId==="vredeburg"?"Virtual Tour Benteng Vredeburg — mulai di Titik Nol, bus besar parkir di luar, seberangi jagang, 55 minirama, fountain malam!":placeId==="sonobudoyo"?"Virtual Tour Museum Sonobudoyo — mulai di Titik Nol, bus besar parkir di luar, loket Rp10rb, pemandu gratis, naik Hasta Brata 6 lantai!":placeId==="kiskendo"?"Virtual Tour Goa Kiskendo — turun dari kendaraan kecil, tiket Rp10rb di warung, wajah baru kepala bertaring, masuk goa licin bawa senter & masker!":placeId==="waduksermo"?"Virtual Tour Waduk Sermo — turun di parkir jalan utama, loket Rp10rb, jangan lewat puncak bendungan, perahu pelampung wajib!":placeId==="pulepayung"?"Virtual Tour Pule Payung — turun dari kendaraan kecil, loket Rp20rb, tanya spot termasuk/ekstra, Keranjang Sultan ke Café Angkasa!":placeId==="kalibiru"?"Virtual Tour Kalibiru — turun di parkir sepi, warung tutup, ke loket Rp10rb lalu naik ke Gardu Pandang 1!":placeId==="puncaksegoro"?"Virtual Tour Puncak Segoro — turun dari Elf shuttle di parkir bawah, naik ke loket pilih Cliff Bar atau Hinggil!":placeId==="srigethuk"?"Virtual Tour Air Terjun Sri Gethuk — turun dari bus disambut pemandu, ke loket dan gethek Oyo!":placeId==="ngobaran"?"Virtual Tour Pantai Ngobaran — turun dari bus di terminal atas, ke pelataran Pura Segara Wukir!":placeId==="siung"?"Virtual Tour Pantai Siung — turun di parkir dekat warung, jelajahi teluk karang dan trek Pengilon!":placeId==="nglambor"?"Virtual Tour Pantai Nglambor — turun dari bus di parkir atas, ojek turun ke laguna snorkeling!":placeId==="sadranan"?"Virtual Tour Pantai Sadranan — turun dari bus di parkir barat, ke laguna kano dan snorkeling!":placeId==="wediombo"?"Virtual Tour Pantai Wediombo — turun dari bus di parkir atas, tangga ke teluk barat dan laguna zamrud!":placeId==="drini"?"Virtual Tour Pantai Drini — turun dari bus di kantong parkir utara, ke laguna timur dan jembatan pulau!":placeId==="indrayanti"?"Virtual Tour Pantai Indrayanti — turun dari bus di parkir utara, masuk lewat resto ke pasir putih!":placeId==="candiijo"?"Virtual Tour Candi Ijo — golden 16.30 di Teras XI, naik 11 terasnya!":placeId==="ratuboko"?"Virtual Tour Ratu Boko — senja di gerbang 5 pintu, jelajahi bukit istananya!":placeId==="ledok"?"Virtual Tour Ledok Sambi — turun di parkir bibir atas, jelajahi lembahnya!":placeId==="suraloka"?"Virtual Tour Suraloka Zoo — turun dari bus di parkir seberang jalan, jelajahi bebas!":placeId==="ibarbo"?"Virtual Tour Ibarbo Park — turun dari bus di apron raksasa, jelajahi bebas!":placeId==="bhumi"?"Virtual Tour Bhumi Merapi — turun dari bus di parkir bawah, jelajahi bebas!":placeId==="ullen"?"Virtual Tour Museum Ullen Sentalu — drop-off Kaliurang, jelajahi bebas!":placeId==="beringharjo"?"Virtual Tour Pasar Beringharjo — turun di Halte Malioboro 3, jelajahi bebas!":placeId==="alkid"?"Virtual Tour Alun-alun Kidul — tiba naik bentor, jelajahi bebas!":"Virtual Tour "+tour.placeName+" — turun dari bus, jelajahi bebas!");
+  toast(placeId==="jodipan"?"Virtual Tour Kampung Warna-Warni Jodipan — tiga pintu Juanda tiket Rp5rb cek papan, gang payung, plaza Jiwa Arema, jembatan kaca kuning, Tridi tiket lagi Rp5rb, Biru Arema backdrop!":placeId==="cobanrais"?"Virtual Tour Coban Rais — bus parkir bawah pinus, loket Rp10-15rb cek loket tutup 15.00, Kenz's Hill sunrise di bekas BFG, trek sungai 2-2,5 km ke pita air terjun!":placeId==="jatim3"?"Virtual Tour Jatim Park 3 — Dino Park dulu tutup 19.00, gerbang sauropoda, Jelajah 5 Zaman, Sky Ride baru 350 m, Ice Age, Legend Stars, Glow Garden senja, Fun Tech s.d. 21.00, harga cek jtp.id!":placeId==="cobanrondo"?"Virtual Tour Coban Rondo — loket teal reguler Rp25rb terusan Rp35/40rb, labirin tanaman, camping pinus, air terjun 84 m, jangan di bawah jatuhan!":placeId==="selecta"?"Virtual Tour Taman Rekreasi Selecta — reguler Rp50rb termasuk kolam, taman bunga & DinoRanch, Sky Bike di atas bunga, Bianglala merak, bus parkir anggarkan Rp50rb belum terverifikasi!":placeId==="bns"?"Virtual Tour Batu Night Spectacular — loket Rp45/65rb buka 15.00-23.00, topeng karnaval, wahana satuan Rp15rb, Lampion Garden dan Stunt Show gratis, Gokart Rp60rb!":placeId==="jatim1"?"Virtual Tour Jatim Park 1 — parkir bus luas, fasad ungu rusa emas-gong, loket Rp110.000, kepala Bagong, Kampung Nusantara, 5 coaster, Sky Swinger, Waterboom dan Mega Science baru!":placeId==="santerra"?"Virtual Tour Santerra de Laponte — bus parkir di dalam Rp40rb, loket Rp30/35rb terusan 21 wahana Rp70/85rb, Amsterdam, taman bunga, Bianglala 45 m dan Dino World!":placeId==="jatim2"?"Virtual Tour Jatim Park 2 — parkir 150 bus, mulut harimau, loket Rp150.000, aquarium bawah tanah, savana kaca, feeding pelikan Rp10.000, Tiger Land dan Museum Satwa!":placeId==="angkut"?"Virtual Tour Museum Angkut — Pasar Apung depan, loket Rp110.000, Main Hall, Pecinan, Gangster Town, Eropa, Buckingham, Hollywood dan parade 16.30!":placeId==="tumpak"?"Virtual Tour Tumpak Sewu — turun dari bus Parikesit, loket Rp20.000, panorama tirai 120 m, tangga terpisah baru, dasar amfiteater, Goa Tetes dan Kapas Biru!":placeId==="bromo"?"Virtual Tour Bromo — gateway Cemoro Lawang, sunrise Penanjakan, jeep ke lautan pasir, kawah dari 1 km, savana dan jembatan kaca Seruni!":placeId==="silancur"?"Virtual Tour Silancur Highland — turun dari minibus, loket mosaik Rp10/15rb, naik tangga turf ke taman bunga, jembatan kaca, dan sunrise Sumbing!":placeId==="menjer"?"Virtual Tour Telaga Menjer — bus besar transit di Kalianget, micro-bus ke gerbang PLTA, empat gerbang empat harga, perahu Rp20.000!":placeId==="nepal"?"Virtual Tour Nepal van Java — bus besar di parkir bawah, ojek naik gang warna-warni Dusun Butuh, sunrise di atas lautan awan!":placeId==="dieng"?"Virtual Tour Dieng Plateau — bus besar di Wonosobo, minibus ke Sembungan, subuh naik Sikunir 2.263 mdpl!":placeId==="hehaocean"?"Virtual Tour HeHa Ocean View — turun dari bus medium, HTM Rp30/35rb + retribusi Rp8rb, 11 spot foto gratis tepi tebing Samudra Hindia!":placeId==="sari"?"Virtual Tour Candi Sari, loket resmi Rp9.750, masuk tiga ruang vihara 778 M, perancah belakang, 9 stupa dan kelelawar!":placeId==="kalasan"?"Virtual Tour Candi Kalasan — loket Rp5rb, candi Tara 778 M ber-perancah, cella tertutup, putari 52 stupanya!":placeId==="sambisari"?"Virtual Tour Candi Sambisari — turun dari bus di rim, loket Rp9.750, turun tangga 6,5 m ke perwara dan lingga-yoni!":placeId==="jogjabay"?"Virtual Tour Jogja Bay — turun dari bus, shuttle ke pintu warna-warni, kejar jam rotasi Brando sampai Volcano!":placeId==="tamanpintar"?"Virtual Tour Taman Pintar — drop bus di Sriwedani, masuk Koridor Air, loket Oval-Kotak Rp14-24rb, seberang Jembatan Sains!":placeId==="vredeburg"?"Virtual Tour Benteng Vredeburg — mulai di Titik Nol, bus besar parkir di luar, seberangi jagang, 55 minirama, fountain malam!":placeId==="sonobudoyo"?"Virtual Tour Museum Sonobudoyo — mulai di Titik Nol, bus besar parkir di luar, loket Rp10rb, pemandu gratis, naik Hasta Brata 6 lantai!":placeId==="kiskendo"?"Virtual Tour Goa Kiskendo — turun dari kendaraan kecil, tiket Rp10rb di warung, wajah baru kepala bertaring, masuk goa licin bawa senter & masker!":placeId==="waduksermo"?"Virtual Tour Waduk Sermo — turun di parkir jalan utama, loket Rp10rb, jangan lewat puncak bendungan, perahu pelampung wajib!":placeId==="pulepayung"?"Virtual Tour Pule Payung — turun dari kendaraan kecil, loket Rp20rb, tanya spot termasuk/ekstra, Keranjang Sultan ke Café Angkasa!":placeId==="kalibiru"?"Virtual Tour Kalibiru — turun di parkir sepi, warung tutup, ke loket Rp10rb lalu naik ke Gardu Pandang 1!":placeId==="puncaksegoro"?"Virtual Tour Puncak Segoro — turun dari Elf shuttle di parkir bawah, naik ke loket pilih Cliff Bar atau Hinggil!":placeId==="srigethuk"?"Virtual Tour Air Terjun Sri Gethuk — turun dari bus disambut pemandu, ke loket dan gethek Oyo!":placeId==="ngobaran"?"Virtual Tour Pantai Ngobaran — turun dari bus di terminal atas, ke pelataran Pura Segara Wukir!":placeId==="siung"?"Virtual Tour Pantai Siung — turun di parkir dekat warung, jelajahi teluk karang dan trek Pengilon!":placeId==="nglambor"?"Virtual Tour Pantai Nglambor — turun dari bus di parkir atas, ojek turun ke laguna snorkeling!":placeId==="sadranan"?"Virtual Tour Pantai Sadranan — turun dari bus di parkir barat, ke laguna kano dan snorkeling!":placeId==="wediombo"?"Virtual Tour Pantai Wediombo — turun dari bus di parkir atas, tangga ke teluk barat dan laguna zamrud!":placeId==="drini"?"Virtual Tour Pantai Drini — turun dari bus di kantong parkir utara, ke laguna timur dan jembatan pulau!":placeId==="indrayanti"?"Virtual Tour Pantai Indrayanti — turun dari bus di parkir utara, masuk lewat resto ke pasir putih!":placeId==="candiijo"?"Virtual Tour Candi Ijo — golden 16.30 di Teras XI, naik 11 terasnya!":placeId==="ratuboko"?"Virtual Tour Ratu Boko — senja di gerbang 5 pintu, jelajahi bukit istananya!":placeId==="ledok"?"Virtual Tour Ledok Sambi — turun di parkir bibir atas, jelajahi lembahnya!":placeId==="suraloka"?"Virtual Tour Suraloka Zoo — turun dari bus di parkir seberang jalan, jelajahi bebas!":placeId==="ibarbo"?"Virtual Tour Ibarbo Park — turun dari bus di apron raksasa, jelajahi bebas!":placeId==="bhumi"?"Virtual Tour Bhumi Merapi — turun dari bus di parkir bawah, jelajahi bebas!":placeId==="ullen"?"Virtual Tour Museum Ullen Sentalu — drop-off Kaliurang, jelajahi bebas!":placeId==="beringharjo"?"Virtual Tour Pasar Beringharjo — turun di Halte Malioboro 3, jelajahi bebas!":placeId==="alkid"?"Virtual Tour Alun-alun Kidul — tiba naik bentor, jelajahi bebas!":"Virtual Tour "+tour.placeName+" — turun dari bus, jelajahi bebas!");
 }
 var exitArmed=false,exitArmTimer=null;
 function resetExitArm(){
@@ -2950,6 +2977,20 @@ function updateTour(dt,t){
         crx2.flame.userData.inner.scale.set(2-fs2,1+Math.cos(t*8.2)*0.2,2-fs2);}
     if(crx2.streamFlow)crx2.streamFlow.forEach(function(r,i){
       r.position.x=r.userData.x+((t*3+i*4)%14)-7;});
+  }
+  if(tour.extras&&tour.place==="jodipan"&&!REDUCED){
+    var jx2=tour.extras;
+    if(jx2.train){
+      var tx2=-170+((t*13)%430);
+      jx2.train.position.x=tx2;
+    }
+    if(jx2.riverFlow)jx2.riverFlow.forEach(function(r,i){
+      r.position.x=-108+((r.userData.x+108+t*4.2+i*1.7)%216);});
+    if(jx2.roadCars)jx2.roadCars.forEach(function(c){
+      var cz2=-92+((c.userData.off+t*11)%184);
+      c.position.set(c.userData.lane,7.5,cz2*c.userData.dir);
+      c.rotation.y=c.userData.dir>0?Math.PI/2:-Math.PI/2;});
+    if(jx2.balloon)jx2.balloon.position.y=jx2.balloonY+Math.sin(t*0.9)*0.35;
   }
   if(tour.extras&&tour.place==="selecta"&&!REDUCED){
     var sx=tour.extras;
@@ -4038,6 +4079,7 @@ function tourGround(x,z){
   if(tour.place==="cobanrondo")return cobanRondoGround(x,z);
   if(tour.place==="jatim3")return jatim3Ground(x,z);
   if(tour.place==="cobanrais")return cobanRaisGround(x,z);
+  if(tour.place==="jodipan")return jodipanGround(x,z);
   if(tour.place==="siung")return siungGround(x,z);
   if(tour.place==="nglambor")return nglamborGround(x,z);
   return borobudurGround(x,z);
@@ -4102,6 +4144,7 @@ function tourBlocked(x,z,curH){
   if(tour.place==="cobanrondo")return cobanRondoBlocked(x,z,curH);
   if(tour.place==="jatim3")return jatim3Blocked(x,z,curH);
   if(tour.place==="cobanrais")return cobanRaisBlocked(x,z,curH);
+  if(tour.place==="jodipan")return jodipanBlocked(x,z,curH);
   if(tour.place==="siung")return siungBlocked(x,z,curH);
   if(tour.place==="nglambor")return nglamborBlocked(x,z,curH);
   return borobudurBlocked(x,z,curH);
@@ -4217,6 +4260,7 @@ function drawTourMap(){
   if(tour.place==="cobanrondo")return drawCobanRondoMap();
   if(tour.place==="jatim3")return drawJatim3Map();
   if(tour.place==="cobanrais")return drawCobanRaisMap();
+  if(tour.place==="jodipan")return drawJodipanMap();
   if(tour.place==="siung")return drawSiungMap();
   if(tour.place==="nglambor")return drawNglamborMap();
   return drawBorobudurMap();
@@ -5720,6 +5764,7 @@ function mapBounds(){
   if(tour.place==="cobanrondo")return{x0:-118,x1:118,z0:-100,z1:104};
   if(tour.place==="jatim3")return{x0:-118,x1:118,z0:-100,z1:104};
   if(tour.place==="cobanrais")return{x0:-118,x1:118,z0:-100,z1:104};
+  if(tour.place==="jodipan")return{x0:-118,x1:118,z0:-100,z1:104};
   if(tour.place==="siung")return{x0:-112,x1:128,z0:-96,z1:96};
   if(tour.place==="nglambor")return{x0:-104,x1:104,z0:-88,z1:92};
   return{x0:-78,x1:148,z0:-72,z1:78};
@@ -6091,7 +6136,7 @@ function graphRoute(graph,fromId,toId){
 function startAutoPath(spot){
   closeBigMap();
   tour.intro=0;
-  var graph=tour.place==="prambanan"?PRAMBANAN_GRAPH:tour.place==="keraton"?KERATON_GRAPH:tour.place==="tamansari"?TAMANSARI_GRAPH:tour.place==="malioboro"?MALIOBORO_GRAPH:tour.place==="merapi"?MERAPI_GRAPH:tour.place==="breksi"?BREKSI_GRAPH:tour.place==="heha"?HEHA_GRAPH:tour.place==="obelix"?OBELIX_GRAPH:tour.place==="seaview"?SEAVIEW_GRAPH:tour.place==="pengger"?PENGER_GRAPH:tour.place==="mangunan"?MANGUNAN_GRAPH:tour.place==="parangtritis"?PARANGTRITIS_GRAPH:tour.place==="timang"?TIMANG_GRAPH:tour.place==="jomblang"?JOMBLANG_GRAPH:tour.place==="pindul"?PINDUL_GRAPH:tour.place==="bintang"?BINTANG_GRAPH:tour.place==="alkid"?ALKID_GRAPH:tour.place==="beringharjo"?BERINGHARJO_GRAPH:tour.place==="ullen"?ULLEN_GRAPH:tour.place==="bhumi"?BHUMI_GRAPH:tour.place==="ibarbo"?IBARBO_GRAPH:tour.place==="suraloka"?SURALOKA_GRAPH:tour.place==="ledok"?LEDOK_GRAPH:tour.place==="ratuboko"?RATUBOKO_GRAPH:tour.place==="candiijo"?CANDIIJO_GRAPH:tour.place==="indrayanti"?INDRAYANTI_GRAPH:tour.place==="drini"?DRINI_GRAPH:tour.place==="wediombo"?WEDIOMBO_GRAPH:tour.place==="sadranan"?SADRANAN_GRAPH:tour.place==="nglambor"?NGLAMBOR_GRAPH:tour.place==="siung"?SIUNG_GRAPH:tour.place==="ngobaran"?NGOBARAN_GRAPH:tour.place==="srigethuk"?SRIGETHUK_GRAPH:tour.place==="puncaksegoro"?PUNCAKSEGORO_GRAPH:tour.place==="kalibiru"?KALIBIRU_GRAPH:tour.place==="pulepayung"?PULEPAYUNG_GRAPH:tour.place==="waduksermo"?WADUKSERMO_GRAPH:tour.place==="kiskendo"?KISKENDO_GRAPH:tour.place==="sonobudoyo"?SONOBUDOYO_GRAPH:tour.place==="vredeburg"?VREDEBURG_GRAPH:tour.place==="tamanpintar"?TAMANPINTAR_GRAPH:tour.place==="jogjabay"?JOGJABAY_GRAPH:tour.place==="sambisari"?SAMBISARI_GRAPH:tour.place==="kalasan"?KALASAN_GRAPH:tour.place==="sari"?SARI_GRAPH:tour.place==="hehaocean"?HEHAOCEAN_GRAPH:tour.place==="dieng"?DIENG_GRAPH:tour.place==="nepal"?NEPAL_GRAPH:tour.place==="menjer"?MENJER_GRAPH:tour.place==="silancur"?SILANCUR_GRAPH:tour.place==="bromo"?BROMO_GRAPH:tour.place==="tumpak"?TUMPAK_GRAPH:tour.place==="angkut"?ANGKUT_GRAPH:tour.place==="jatim2"?JATIM2_GRAPH:tour.place==="santerra"?SANTERRA_GRAPH:tour.place==="jatim1"?JATIM1_GRAPH:tour.place==="bns"?BNS_GRAPH:tour.place==="selecta"?SELECTA_GRAPH:tour.place==="cobanrondo"?COBANRONDO_GRAPH:tour.place==="jatim3"?JATIM3_GRAPH:tour.place==="cobanrais"?COBANRAIS_GRAPH:BOROBUDUR_GRAPH;
+  var graph=tour.place==="prambanan"?PRAMBANAN_GRAPH:tour.place==="keraton"?KERATON_GRAPH:tour.place==="tamansari"?TAMANSARI_GRAPH:tour.place==="malioboro"?MALIOBORO_GRAPH:tour.place==="merapi"?MERAPI_GRAPH:tour.place==="breksi"?BREKSI_GRAPH:tour.place==="heha"?HEHA_GRAPH:tour.place==="obelix"?OBELIX_GRAPH:tour.place==="seaview"?SEAVIEW_GRAPH:tour.place==="pengger"?PENGER_GRAPH:tour.place==="mangunan"?MANGUNAN_GRAPH:tour.place==="parangtritis"?PARANGTRITIS_GRAPH:tour.place==="timang"?TIMANG_GRAPH:tour.place==="jomblang"?JOMBLANG_GRAPH:tour.place==="pindul"?PINDUL_GRAPH:tour.place==="bintang"?BINTANG_GRAPH:tour.place==="alkid"?ALKID_GRAPH:tour.place==="beringharjo"?BERINGHARJO_GRAPH:tour.place==="ullen"?ULLEN_GRAPH:tour.place==="bhumi"?BHUMI_GRAPH:tour.place==="ibarbo"?IBARBO_GRAPH:tour.place==="suraloka"?SURALOKA_GRAPH:tour.place==="ledok"?LEDOK_GRAPH:tour.place==="ratuboko"?RATUBOKO_GRAPH:tour.place==="candiijo"?CANDIIJO_GRAPH:tour.place==="indrayanti"?INDRAYANTI_GRAPH:tour.place==="drini"?DRINI_GRAPH:tour.place==="wediombo"?WEDIOMBO_GRAPH:tour.place==="sadranan"?SADRANAN_GRAPH:tour.place==="nglambor"?NGLAMBOR_GRAPH:tour.place==="siung"?SIUNG_GRAPH:tour.place==="ngobaran"?NGOBARAN_GRAPH:tour.place==="srigethuk"?SRIGETHUK_GRAPH:tour.place==="puncaksegoro"?PUNCAKSEGORO_GRAPH:tour.place==="kalibiru"?KALIBIRU_GRAPH:tour.place==="pulepayung"?PULEPAYUNG_GRAPH:tour.place==="waduksermo"?WADUKSERMO_GRAPH:tour.place==="kiskendo"?KISKENDO_GRAPH:tour.place==="sonobudoyo"?SONOBUDOYO_GRAPH:tour.place==="vredeburg"?VREDEBURG_GRAPH:tour.place==="tamanpintar"?TAMANPINTAR_GRAPH:tour.place==="jogjabay"?JOGJABAY_GRAPH:tour.place==="sambisari"?SAMBISARI_GRAPH:tour.place==="kalasan"?KALASAN_GRAPH:tour.place==="sari"?SARI_GRAPH:tour.place==="hehaocean"?HEHAOCEAN_GRAPH:tour.place==="dieng"?DIENG_GRAPH:tour.place==="nepal"?NEPAL_GRAPH:tour.place==="menjer"?MENJER_GRAPH:tour.place==="silancur"?SILANCUR_GRAPH:tour.place==="bromo"?BROMO_GRAPH:tour.place==="tumpak"?TUMPAK_GRAPH:tour.place==="angkut"?ANGKUT_GRAPH:tour.place==="jatim2"?JATIM2_GRAPH:tour.place==="santerra"?SANTERRA_GRAPH:tour.place==="jatim1"?JATIM1_GRAPH:tour.place==="bns"?BNS_GRAPH:tour.place==="selecta"?SELECTA_GRAPH:tour.place==="cobanrondo"?COBANRONDO_GRAPH:tour.place==="jatim3"?JATIM3_GRAPH:tour.place==="cobanrais"?COBANRAIS_GRAPH:tour.place==="jodipan"?JODIPAN_GRAPH:BOROBUDUR_GRAPH;
   var fromId=nearestGraphNode(graph,tour.pos.x,tour.pos.z);
   var toId=nearestGraphNode(graph,spot.x,spot.z,spot.floorY!=null?spot.floorY:0);
   var ids=graphRoute(graph,fromId,toId);
@@ -6237,6 +6282,7 @@ function drawBigMap(){
   else if(tour.place==="cobanrondo")drawCobanRondoDenah(g,cv.width,cv.height,true,mapView.scale);
   else if(tour.place==="jatim3")drawJatim3Denah(g,cv.width,cv.height,true,mapView.scale);
   else if(tour.place==="cobanrais")drawCobanRaisDenah(g,cv.width,cv.height,true,mapView.scale);
+  else if(tour.place==="jodipan")drawJodipanDenah(g,cv.width,cv.height,true,mapView.scale);
   else if(tour.place==="siung")drawSiungDenah(g,cv.width,cv.height,true,mapView.scale);
   else drawBorobudurDenah(g,cv.width,cv.height,true,mapView.scale);
   g.setTransform(1,0,0,1,0,0);
@@ -26157,6 +26203,31 @@ var SPOT_MEDIA={
     rBridge:{id:"IxPbx5J8GgU",start:860,end:880,label:"jembatan 4 14:20",date:"Loyal Trip Adventure, 17 Mei 2026, menit 14:20 (terverifikasi live)"},
     rDark:{id:"gMfuPIF8TNg",start:1347,end:1367,label:"ruas gelap seperti goa 22:27",date:"Brayden Matthew, Jun 2026, menit 22:27 (terverifikasi live)"},
     rFall:{id:"gMfuPIF8TNg",start:1808,end:1828,label:"air terjun Coban Rais 30:08",date:"Brayden Matthew, Jun 2026, menit 30:08 (terverifikasi live)"}
+  },
+  jodipan:{
+    jArrival:{id:"3qTLsL7s8bE",start:100,end:120,label:"transkrip parkir mobil pinggir Jl. Juanda 01:40",date:"Traveller Desa, 27 Okt 2026, transkrip 01:40 (terverifikasi live)"},
+    jGate2:{id:"3qTLsL7s8bE",start:151,end:171,label:"transkrip tiket masuk Rp5.000 02:31",date:"Traveller Desa, 27 Okt 2026, transkrip 02:31 (terverifikasi live)"},
+    jDescent:{id:"NzPUeH5pPlw",start:125,end:145,label:"transkrip jalan curam turunan 02:05",date:"Doyan Healing, 6 Jul 2026, transkrip 02:05 (terverifikasi live)"},
+    jBalls:{id:"3qTLsL7s8bE",start:208,end:228,label:"transkrip bola-bola menggantung 03:28",date:"Traveller Desa, 27 Okt 2026, transkrip 03:28 (terverifikasi live)"},
+    jPayung:{id:"3qTLsL7s8bE",start:257,end:277,label:"transkrip payung gantung 04:17",date:"Traveller Desa, 27 Okt 2026, transkrip 04:17 (terverifikasi live)"},
+    jBaca:{id:"3qTLsL7s8bE",start:283,end:303,label:"transkrip pojok baca buku 04:43",date:"Traveller Desa, 27 Okt 2026, transkrip 04:43 (terverifikasi live)"},
+    jSunflower:{id:"3qTLsL7s8bE",start:324,end:344,label:"transkrip bunga matahari 05:24",date:"Traveller Desa, 27 Okt 2026, transkrip 05:24 (terverifikasi live)"},
+    jMajapahit:{id:"3qTLsL7s8bE",start:548,end:568,label:"transkrip mural History of Majapahit 09:08",date:"Traveller Desa, 27 Okt 2026, transkrip 09:08 (terverifikasi live)"},
+    jPlaza:{id:"3qTLsL7s8bE",start:608,end:628,label:"transkrip spot foto viral 10:08",date:"Traveller Desa, 27 Okt 2026, transkrip 10:08 (terverifikasi live)"},
+    jJiwa:{id:"NzPUeH5pPlw",start:508,end:528,label:"transkrip tulisan Jiwa Arema 08:28",date:"Doyan Healing, 6 Jul 2026, transkrip 08:28 (terverifikasi live)"},
+    jPLN:{id:"3qTLsL7s8bE",start:678,end:698,label:"transkrip cat baru PLN Peduli 11:18",date:"Traveller Desa, 27 Okt 2026, transkrip 11:18 (terverifikasi live)"},
+    jMarket:{id:"NzPUeH5pPlw",start:367,end:387,label:"transkrip market kuliner khas Malang 06:07",date:"Doyan Healing, 6 Jul 2026, transkrip 06:07 (terverifikasi live)"},
+    jMusala:{id:"tT_QktJnFy4",start:1782,end:1802,label:"transkrip masjid/musala 29:42",date:"HomeLand ID, syuting 3 Des 2026, transkrip 29:42 (terverifikasi live)"},
+    jTrain:{id:"3qTLsL7s8bE",start:764,end:784,label:"transkrip jalur kereta dan tulisan KWJ 12:44",date:"Traveller Desa, 27 Okt 2026, transkrip 12:44 (terverifikasi live)"},
+    jStairs:{id:"3qTLsL7s8bE",start:710,end:730,label:"transkrip kerang spot foto sebelum jembatan 11:50",date:"Traveller Desa, 27 Okt 2026, transkrip 11:50 (terverifikasi live)"},
+    jGlass:{id:"3qTLsL7s8bE",start:780,end:800,label:"transkrip kaca di tengah jembatan 13:00",date:"Traveller Desa, 27 Okt 2026, transkrip 13:00 (terverifikasi live)"},
+    jTridiTicket:{id:"3qTLsL7s8bE",start:918,end:938,label:"transkrip tiket Tridi terpisah 15:18",date:"Traveller Desa, 27 Okt 2026, transkrip 15:18 (terverifikasi live)"},
+    jLampion:{id:"3qTLsL7s8bE",start:1070,end:1090,label:"transkrip lampion di atas Tridi 17:50",date:"Traveller Desa, 27 Okt 2026, transkrip 17:50 (terverifikasi live)"},
+    jTridi3D:{id:"3qTLsL7s8bE",start:1098,end:1118,label:"transkrip lukisan 3D foto 18:18",date:"Traveller Desa, 27 Okt 2026, transkrip 18:18 (terverifikasi live)"},
+    jTopeng:{id:"3qTLsL7s8bE",start:1161,end:1181,label:"transkrip topeng Malangan dan bantengan 19:21",date:"Traveller Desa, 27 Okt 2026, transkrip 19:21 (terverifikasi live)"},
+    jHands:{id:"3qTLsL7s8bE",start:1299,end:1319,label:"transkrip tangan berdoa spot 21:39",date:"Traveller Desa, 27 Okt 2026, transkrip 21:39 (terverifikasi live)"},
+    jExit:{id:"3qTLsL7s8bE",start:1356,end:1376,label:"transkrip keluar pintu Kampung 3D 22:36",date:"Traveller Desa, 27 Okt 2026, transkrip 22:36 (terverifikasi live)"},
+    jEmbong:{id:"3qTLsL7s8bE",start:1439,end:1459,label:"transkrip panorama dari Jembatan Brantas 23:59",date:"Traveller Desa, 27 Okt 2026, transkrip 23:59 (terverifikasi live)"}
   }
 };
 function spotMediaHtml(spot){
@@ -48513,6 +48584,817 @@ function drawCobanRaisDenah(g,W,H,big,zoom){
   m.label("DENAH SKEMATIK urutan vlog 2025-2026 — trek dipadatkan, bukan koordinat survei",0,-94,8,"#063b4d");
   COBANRAIS_GRAPH.lines.forEach(function(line){
     m.path(line.map(function(id){return COBANRAIS_GRAPH.nodes[id];}),"#ff5a3c",3);
+  });
+  drawMapSpots(m,big);
+}
+
+/* ===== Kampung Warna-Warni Jodipan + Kampung Tridi + Biru Arema =====
+   Riset 23 Des 2026: vlog Traveller Desa 27 Okt 2026, HomeLand ID syuting
+   3 Des 2026, Doyan Healing 6 Jul 2026, Anindya Trip 7 Jun 2026,
+   Salman Exploring 12 Feb 2025 (baseline pra-cat-ulang/banjir), laporan
+   PLN Peduli 9-11 Des 2026 dan cat ulang Pemkot 5 Jun 2025 (indeks).
+   Denah skematik dua tepi Brantas, bukan GIS/koordinat survei. */
+var JODIPAN_SPOTS=[
+ {id:"jArrival",x:-38,z:76,npc:1,kicker:"Kedatangan · Jl. Ir. H. Juanda, Jodipan",title:"Tiga Pintu Masuk, Parkir Pinggir Jalan",
+  body:"Rombongan tiba di Jl. Ir. H. Juanda, Jodipan, Blimbing, Kota Malang: dari Jembatan Embong Brantas belok kiri masuk Juanda, mobil parkir di pinggir jalan di samping pintu masuk. Kampung Warna-Warni punya tiga pintu masuk dan masing-masing dijaga petugas; pintu 1, 2, dan 3 tembus ke gang-gang yang sama. Nomor alamat konflik antar-sumber (No.3, No.6, No.9, RT07-09/RW02), jadi pakai nama jalan dan nomor pintu, bukan nomor rumah. Dari Stasiun Malang Kota Baru rutenya Jl. Trunojoyo, Jl. Gatot Subroto, kiri sesudah Jembatan Embong Brantas ke Juanda.",
+  facts:["3 pintu masuk, masing-masing dijaga","Mobil parkir pinggir Jl. Juanda","Alamat: nomor rumah konflik, pakai nama pintu"],
+  warn:"Parkir BUS BELUM terverifikasi: angka Rp15.000-25.000 hanya dari panduan SEO lama, tanpa lokasi lot, kapasitas, atau kepastian bus besar bisa masuk muka Juanda/Gatot Subroto. Jangan janjikan drop-off/parkir bus sebelum konfirmasi pengelola. Parkir motor ±Rp2.000 dan mobil ±Rp5.000 hanya indeks panduan Des 2026. Jarak jalan dari stasiun diklaim 500 m-1 km, 5-15 menit, sumber tidak sepakat; Trans Jatim Koridor 1 turun Halte Stasiun Kota Baru lalu jalan ±1 km (indeks Des 2026), kode angkot lama belum terverifikasi masih beroperasi.",
+  src:"Sumber: Traveller Desa 27 Okt 2026 menit 0:40-1:54 tiga pintu dan parkir pinggir jalan; HomeLand ID syuting 3 Des 2026 menit 2:33-2:50 tiga pintu dijaga (terverifikasi live); parkir bus, jarak stasiun, Trans Jatim dari indeks."},
+ {id:"jGate2",x:-24,z:66,npc:1,kicker:"Loket Pintu 2 · QRIS atau Tunai",title:"Tiket Warna-Warni Rp5.000, Cek Papan di Gerbang",
+  body:"Di pintu masuk bayar tiket Kampung Warna-Warni Rp5.000 per orang untuk wisatawan lokal, Rp10.000 untuk wisatawan mancanegara menurut kutipan pengelola Des 2026, bisa QRIS atau tunai. Jam yang paling baru dilaporkan 07.00-17.00 tiap hari, dan pagi 07.00-09.00 adalah waktu paling sepi dan lembut untuk foto sebelum gang panas. Ini kampung yang ditinggali warga, bukan taman tema: jaga suara, minta izin sebelum memotret warga dan jemuran, dan bawa uang kecil.",
+  facts:["Tiket lokal Rp5.000, WNA Rp10.000 (pengelola Des 2026)","QRIS atau tunai di pintu","Jam terakhir dilaporkan 07.00-17.00 tiap hari"],
+  warn:"Harga dan jam di gerbang BELUM terverifikasi live 23 Des 2026 dan sumber konflik: panduan lain menyebut 06.00-18.00, 07.00-18.00, atau 08.00-17.00; satu laporan pengunjung Okt 2026 membayar Rp20.000 dewasa dan Rp10.000 anak tunai, panduan Des 2026 memperingatkan rentang Rp5.000-20.000. Mungkin bundel, harga WNA, hari libur, atau salah catat. Cek papan harga di gerbang hari kunjungan. Jam tutup 17.00 tampaknya lunak: vlog 3 Des 2026 masih menyeberang pukul 17.06-17.30, jangan jadikan itu jaminan masuk sore.",
+  src:"Sumber: Traveller Desa menit 2:31 tiket Rp5.000; Doyan Healing 6 Jul 2026 menit 1:46-1:54; HomeLand ID menit 2:39 dan 3:24-3:38 QRIS/tunai serta deskripsi 07.00-17.00 (terverifikasi live); harga WNA dan konflik Rp20.000 dari indeks."},
+ {id:"jDescent",x:-24,z:50,kicker:"Turunan Curam · Labirin Gang",title:"Turun Tangga Curam, Siap-Siap Tersesat Sedikit",
+  body:"Dari pintu jalanan kampung langsung turun curam ke tepi sungai: gang sempit selebar 1-2 orang, tangga cat warna-warni, kabel di atas kepala, motor warga parkir di gang, dan papan peta kampung yang tetap membuat kreator bingung posisi. Tersesat dan mentok gang buntu adalah bagian asli kunjungan di sini, bukan kegagalan rute. Rute tur ini mengikuti urutan vlog 2026, tetapi di lokasi rombongan bebas menyusuri gang dan kembali ke titik sungai.",
+  facts:["Gang 1-2 orang, tangga curam","Papan peta ada, tetap mudah bingung","Tidak ramah kursi roda, tidak step-free"],
+  warn:"Aksesibilitas jujur: tangga curam, gang sempit, dan nanti lantai kaca jembatan membuat rute ini tidak step-free. Anak kecil perlu digandeng di tangga dan jembatan, lansia perlu pendamping dan waktu ekstra. Kreator berulang kali mentok dan tersesat pada Jul-Okt 2026, jadi tetapkan titik kumpul di plaza sungai.",
+  src:"Sumber: Doyan Healing menit 2:05 turunan curam, 3:18 tidak ada peta menurut kreator, 4:57-5:16 papan peta; Salman Exploring 12 Feb 2025 menit 3:12 (terverifikasi live)."},
+ {id:"jBalls",x:-32,z:40,kicker:"Gang Warna-Warni · Dekorasi Gantung",title:"Bola-Bola Warna-Warni Menggantung di Gang",
+  body:"Di gang tengah Warna-Warni bola-bola berwarna digantung melintang di atas lorong, di antara dinding rumah jenuh warna: hijau lime, toska, biru langit, kobalt, magenta, salmon, oranye, kuning, dan ungu, bercampur seng berkarat, pastel pudar, dan beton belum dicat, terutama di baris atas. Campuran segar dan pudar itulah wajah asli 2026, bukan pelangi bersih seragam. Rumah-rumah ini ditinggali, jadi dekorasi gang berdampingan dengan warung, jemuran, dan aktivitas warga.",
+  facts:["Bola gantung melintang gang","Warna jenuh campur seng karat dan pastel pudar","Kampung ditinggali, bukan set foto kosong"],
+  src:"Sumber: Traveller Desa menit 3:28 bola-bola menggantung; palet warna dari frame Doyan Healing 0:01 dan Salman Exploring 0:05 (terverifikasi live, perkiraan builder bukan ukur warna)."},
+ {id:"jPayung",x:-42,z:32,kicker:"Lorong Payung · Spot Foto Gang",title:"Lorong Payung Pelangi di Atas Gang Berubin",
+  body:"Lorong payung adalah gang berubin dengan payung-payung pelangi dan jaring digantung di atasnya, dinding oranye dan biru di dua sisi. Pada sore 3 Des 2026 kreator melewati gapura lalu payung-payung ini sebelum gang menembus lagi ke jalan besar, membuktikan tiga pintu saling terhubung lewat gang. Datang pagi untuk foto lorong kosong, siang payung memberi sedikit naungan di tengah panas gang.",
+  facts:["Payung pelangi + jaring di atas gang","Dinding oranye-biru","Gang tembus antar-pintu"],
+  src:"Sumber: Traveller Desa menit 4:17 dan 6:06 payung gantung; HomeLand ID menit 5:45-5:59 gapura dan payung (terverifikasi live); warna dinding dari thumbnail indeks."},
+ {id:"jBaca",x:-52,z:40,kicker:"Pojok Baca · Ruang Informasi",title:"Pojok Baca dan Ruang Informasi Warga",
+  body:"Di gang atas ada pojok baca atau perpustakaan kecil dan ruang informasi kampung, fasilitas warga yang juga jadi penanda arah bagi pengunjung yang tersesat. Vlog Jul 2026 menemukan perpustakaan dan tempat informasi ini tidak jauh dari lorong payung, lalu gang berujung dan harus putar balik. Ini pengingat bahwa Warna-Warni adalah lingkungan RT yang hidup dengan Posyandu dan musala, bukan hanya latar foto.",
+  facts:["Pojok baca/perpustakaan gang","Ruang informasi penanda arah","Fasilitas warga, bukan wahana"],
+  src:"Sumber: Traveller Desa menit 4:43 pojok baca dan 8:39 ruang informasi; Doyan Healing menit 12:37-12:47 perpustakaan dan informasi (terverifikasi live)."},
+ {id:"jSunflower",x:-60,z:26,kicker:"Sudut Bunga Matahari · Warung Warga",title:"Bunga Matahari, Kain di Atas Gang, Warung",
+  body:"Sudut bunga matahari, kain dibentangkan di atas jalan gang, toko dan warung warga menjual makanan dan minuman untuk pengunjung yang kepanasan menaiki tangga. Aktivitas warga berlangsung di sela wisata: orang memasak, berjualan, dan lewat dengan motor di gang yang sama dengan rombongan foto. Beli dari warung warga adalah cara paling langsung uang tiket kecil itu berputar di kampung, di luar harga yang tidak tercatat di riset.",
+  facts:["Sudut bunga matahari","Kain peneduh di atas gang","Warung dan toko warga di gang"],
+  warn:"Harga menu warung tidak ditemukan di riset ini, jangan kutip angka makanan atau minuman. Tanya harga sebelum pesan seperti biasa.",
+  src:"Sumber: Traveller Desa menit 5:24 bunga matahari dan 7:45 kain di atas jalan; Doyan Healing menit 14:16 toko; HomeLand ID menit 13:54 makanan (terverifikasi live)."},
+ {id:"jMajapahit",x:-46,z:15,kicker:"Mural Sejarah · Tepi Brantas",title:"Mural History of Majapahit di Atas Sungai",
+  body:"Mural History of Majapahit Kingdom membentang di dinding tepi sungai, dengan Sungai Brantas di bawah dan Jembatan Embong Brantas Jalan Gatot Subroto di atas, Kampung Tridi terlihat di seberang. Spot foto di bawah jembatan jalan ini berujung buntu, jadi foto lalu putar balik ke plaza. Sungai di sini cokelat keruh berbatu dengan tepi lumpur dan rumput, bukan toska seperti thumbnail yang diedit.",
+  facts:["Mural Majapahit dinding sungai","Brantas cokelat berbatu di bawah","Spot bawah jembatan jalan itu buntu"],
+  src:"Sumber: Traveller Desa menit 6:33-6:43 spot buntu bawah Jembatan Embong Brantas dan 9:08-9:20 mural Majapahit; Doyan Healing menit 3:53 (terverifikasi live)."},
+ {id:"jPlaza",x:-30,z:10,kicker:"Plaza Sungai · Spot Viral",title:"Lantai Cat Warna-Warni dan Bekas Banjir Brantas",
+  body:"Plaza tepi sungai berlantai cat pola organik dan geometris salmon-pink, lime, biru langit, merah, dan kuning, dinding penahan ungu bertekstur dan batu imitasi kuning, adalah spot foto viral dengan latar Jembatan Embong Brantas. Cat di beberapa titik memudar dan sebagian dicat ulang pada 2025, sesudah pengecatan ulang 5 Jun 2025 menyambut Porprov IX. Warga memancing di sungai, dan tanda air pasang masih ditunjuk kreator pada Des 2026.",
+  facts:["Lantai plaza pola warna organik","Spot viral latar Jembatan Embong Brantas","Cat ulang 5 Jun 2025 untuk Porprov IX"],
+  warn:"Lapisan banjir itu nyata: pada Feb 2025 banjir Brantas mencapai dinding kuning dan lapangan beberapa hari sebelum vlog Salman Exploring, cat saat itu pudar. Jangan turun ke batu sungai saat air naik, dan jangan janjikan plaza kering di musim hujan. Klaim pengelola soal cat atap Rp70-80 juta dua kali setahun dan 90 persen wisatawan mancanegara belum terverifikasi.",
+  src:"Sumber: Traveller Desa menit 9:42-10:36 lantai cat, spot viral, cat pudar dan cat ulang 2025; HomeLand ID menit 0:02-0:09 plaza dan 18:04-18:26 mancing serta tanda air; Salman Exploring menit 4:35-5:24 dan 8:27-9:22 banjir (terverifikasi live); cat ulang Porprov dari indeks Pemkot Malang."},
+ {id:"jJiwa",x:-14,z:11,kicker:"Ikon Foto · Jiwa Arema",title:"Tulisan Kampung Warna-Warni Jiwa Arema",
+  body:"Tulisan Kampung Warna-Warni Jiwa Arema adalah spot ikonik yang dicari semua vlog, dengan sungai dan kampung seberang sebagai latar. Arema adalah identitas Malang, dan kampung biru di seberang jalan pun bernama Kampung Biru Arema. Foto rombongan paling rapi di sini pagi hari sebelum plaza ramai dan matahari tepat di atas kepala.",
+  facts:["Spot ikonik Jiwa Arema","Latar sungai dan Tridi","Terbaik pagi sebelum ramai"],
+  src:"Sumber: Doyan Healing menit 8:28 tulisan Jiwa Arema; Traveller Desa menit 24:30 (terverifikasi live)."},
+ {id:"jPLN",x:8,z:12,kicker:"Baru Des 2026 · PLN Peduli",title:"Cat Segar PLN, Lampu Gang, Toilet Renovasi",
+  body:"Perubahan terbaru 2026 terlihat di sini: cat segar bertuliskan PLN Peduli Beautiful Malang yang tampak jelas lebih baru dari dinding sebelahnya pada Okt 2026, lalu pekerjaan PLN Peduli dilaporkan 9-11 Des 2026 berjalan sekitar tiga bulan: toilet direnovasi, lampu hias gang jadi spot foto baru, mural konsep PLN, papan nama Kampung Warna-Warni menyala, tambahan daya lampu umum, gerobak dan kompor UMKM, serta 9 sambungan listrik baru. Mode Senja di tur ini menyalakan lampu dan papan nama itu.",
+  facts:["Cat PLN Peduli terlihat segar Okt 2026","Des 2026: toilet, lampu hias, mural, papan menyala","Gerobak UMKM dan 9 sambungan listrik baru"],
+  warn:"Bentuk dan posisi persis lampu hias serta papan menyala Des 2026 belum terverifikasi, model senja ini perkiraan suasana, bukan replika fixture. Pekerjaan dilaporkan dari indeks berita 9-11 Des 2026, bukan diverifikasi live di gerbang.",
+  src:"Sumber: Traveller Desa menit 11:18-11:24 cat baru PLN Peduli (terverifikasi live); rincian pekerjaan PLN Peduli Des 2026 dari indeks mediakompeten dan viv."},
+ {id:"jMarket",x:-6,z:24,kicker:"Lokal Market · Kuliner Warga",title:"Bazar Kuliner Lokal Market di Gang",
+  body:"Pada Jul 2026 gang dekat plaza ramai oleh lokal market, bazar kuliner khas Malang dengan lapak warga di sepanjang jalur, dan kreator menyebutnya event bazar kuliner. Suasananya pasar kampung yang hidup, bukan food court permanen ber-AC. Kalau bazar sedang jalan saat rombongan datang, ini tempat jajan dan oleh-oleh paling meriah di Warna-Warni.",
+  facts:["Bazar kuliner khas Malang Jul 2026","Lapak warga di gang","Suasana pasar kampung"],
+  warn:"Permanensi lokal market BELUM terverifikasi: terdokumentasi sebagai event pada Jul 2026, belum terbukti buka tiap hari di Des 2026. Jangan janjikan bazar ke rombongan sebelum cek jadwal pengelola, dan harga kuliner tidak tercatat di riset.",
+  src:"Sumber: Doyan Healing menit 5:30, 6:07, 7:34, dan 9:38 lokal market dan bazar kuliner (terverifikasi live)."},
+ {id:"jMusala",x:18,z:20,kicker:"Kampung Hidup · Musala dan Posyandu",title:"Musala Atap Hijau, Posyandu, dan Naga",
+  body:"Di sisi timur Warna-Warni ada musala beratap hijau bertingkat, Posyandu warga, dan ornamen naga yang ditunjuk kreator sejak awal vlog Des 2026, tidak jauh dari jalur naik jembatan kaca. Fasilitas ini melayani warga 130 KK menurut laporan Des 2026, angka dari indeks yang belum diverifikasi hitung. Pengunjung yang mau salat atau istirahat bertanya sopan ke warga, karena ini fasilitas lingkungan, bukan musholla mal.",
+  facts:["Musala atap hijau bertingkat","Posyandu warga","Ornamen naga dekat jalur jembatan"],
+  warn:"Jumlah 130 KK dari laporan indeks Des 2026, belum terverifikasi. Toilet warga ada di gang dan direnovasi Des 2026, tetapi tarif toilet tidak tercatat di riset, jangan kutip angka.",
+  src:"Sumber: HomeLand ID menit 0:31 naga, 25:53 Posyandu, 27:54 naga, 29:42 musala; Traveller Desa menit 8:14 kamar mandi warga (terverifikasi live); 130 KK dari indeks."},
+ {id:"jTrain",x:26,z:36,kicker:"Koridor Kereta · Huruf KWJ",title:"Kereta Lewat dan Huruf KWJ di Atas Atap",
+  body:"Koridor rel kereta berjalan di samping dan di atas tepi Warna-Warni, dengan huruf KWJ Kampung Warna-Warni Jodipan di atap menghadap jembatan kaca. Kereta lewat adalah momen yang ditunggu semua vlog: dari jembatan kaca terlihat jalur kereta, huruf KWJ, dan kereta melintas di bawah kampung warna-warni. Keluarga pada Jun 2026 berhenti khusus untuk momen kereta ini, jadi sisihkan waktu tunggu, jadwal lewatnya tidak tercatat di riset.",
+  facts:["Rel di samping dan di atas tepi kampung","Huruf KWJ di atap","Momen kereta lewat dari jembatan kaca"],
+  warn:"Jadwal kereta lewat tidak diverifikasi di riset ini, jangan janjikan jam kereta tertentu ke rombongan. Tetap di jalur pengunjung, jangan naik ke koridor rel.",
+  src:"Sumber: Traveller Desa menit 11:00 jalur kereta, 12:44 huruf KWJ, 13:43 kereta lewat; Anindya Trip 7 Jun 2026 menit 4:34-4:51 momen kereta; HomeLand ID menit 5:19 dan 15:33 (terverifikasi live)."},
+ {id:"jStairs",x:0,z:27,kicker:"Naik Jembatan Kaca · Properti Foto",title:"Tangga Curam, Kerang, dan Singo Sebelum Jembatan",
+  body:"Sebelum tangga jembatan ada properti foto kerang dan Singo, yang namanya tidak jelas di transkrip otomatis, lalu tangga curam naik ke Jembatan Kaca Ngalam. Kreator Jul 2026 mengingatkan anak-anak hati-hati di tangga ini. Dari tangga mulai terlihat dua kampung berhadapan di dua tepi Brantas dan jembatan jalan di ujung timur.",
+  facts:["Properti kerang sebelum tangga","Tangga curam ke jembatan kaca","Anak digandeng di tangga"],
+  warn:"Nama properti kedua sesudah kerang tidak jelas di transkrip, disebut Singo dengan tanda tanya di riset, jangan jadikan nama resmi spot.",
+  src:"Sumber: Traveller Desa menit 11:50 kerang dan Singo tidak jelas, 11:59 naik jembatan; Doyan Healing menit 9:57-10:07 tangga curam dan anak hati-hati (terverifikasi live)."},
+ {id:"jGlass",x:0,z:0,y:11.4,kicker:"Ikon · Jembatan Kaca Ngalam",title:"Jembatan Kaca Kuning Emas di Atas Brantas",
+  body:"Jembatan Kaca Ngalam menghubungkan Warna-Warni di tepi selatan dengan Kampung Tridi di tepi utara: balok dan rangka baja kuning emas dengan potongan heksagonal, kabel stay diagonal, railing stainless, panel kaca samping berlogo sponsor MIX ONE, METALIQUA, dan Decofresh, tepi dek kuning, dan strip kaca transparan di tengah yang membuat pengunjung takut menginjaknya. Dari tengah terlihat dua kampung warna-warni, sungai berbatu di bawah, rel dan huruf KWJ, serta Jembatan Embong Brantas. Jembatan ini diresmikan 2017 menurut kreator dan berita Pemkot.",
+  facts:["Baja kuning emas, potongan heksagonal","Kaca transparan hanya strip tengah","Menghubungkan Warna-Warni dan Tridi"],
+  warn:"Dimensi KONFLIK: Pemkot Malang 2017 menyebut panjang 20 m, lebar 1,25 m, tinggi 9,5 m, kapasitas 50 orang; panduan kebanyakan menyebut ±25 m dan tinggi ±8 m. Model ini 20-25 m kali 1,25 m, dek ±8-9,5 m, label belum terverifikasi. Klaim lama 50 orang dan 250 kg tidak konsisten secara fisik, hanya lore papan nama, bukan spesifikasi keselamatan. Biaya jembatan terpisah tidak ada di vlog 2026, klaim lama Rp2.000 belum terverifikasi dan mungkin usang, jangan tagih terpisah tanpa cek gerbang.",
+  src:"Sumber: Traveller Desa menit 11:59-13:16 dan 8:51 jembatan 2017; Doyan Healing menit 9:57-11:20 dan frame 0:01 rangka kuning serta logo sponsor; HomeLand ID menit 31:07-33:15 takut injak kaca (terverifikasi live); dimensi Pemkot dari indeks malangkota.go.id.",
+  action:"timeSunset",actionLabel:"Lihat Lampu PLN Senja",action2:"jeepTo:jArrival",action2Label:"Kembali ke Pintu Juanda"},
+ {id:"jTridiTicket",x:0,z:-24,npc:1,kicker:"Kampung Tridi · Kesatrian, Tiket Terpisah",title:"Mural Hiu dan Tiket Tridi Rp5.000 Lagi",
+  body:"Turun dari jembatan kaca langsung disambut mural hiu Kampung Tridi di Kesatrian, tepi utara Brantas, dan di sini bayar tiket lagi Rp5.000 karena ini kampung lain dengan pengelola sendiri. Total lokal dua kampung Rp10.000, tidak ada tiket terusan gabungan yang ditemukan. Siapkan uang kecil dua kali, jangan kaget di tengah jembatan.",
+  facts:["Mural hiu sambutan Tridi","Tiket Tridi terpisah Rp5.000","Total dua kampung Rp10.000 lokal"],
+  warn:"Tidak ditemukan tiket gabungan Warna-Warni plus Tridi, jangan janjikan satu tiket untuk dua kampung. Vlog Jul 2026 tidak menyebut tiket kedua, itu celah transkrip, bukan bukti termasuk; dua vlog lain membayar terpisah di kamera.",
+  src:"Sumber: Traveller Desa menit 15:10 mural hiu dan 15:18-16:40 tiket terpisah; HomeLand ID menit 2:04-2:18 dan 32:37 bayar lagi Rp5.000 (terverifikasi live)."},
+ {id:"jLampion",x:-16,z:-32,kicker:"Tridi · Lampion dan Menara Eiffel",title:"Lampion Gantung dan Miniatur Menara Eiffel",
+  body:"Gang Tridi digantungi lampion di atas kepala, ada miniatur menara Eiffel, lukisan 3D untuk foto, dan toilet di sisi kiri jalur. Tridi terasa lebih padat dan lebih banyak motor di gang dibanding Warna-Warni yang lebih rapi dan mencolok, perbandingan langsung kreator Okt 2026. Dindingnya juga lebih banyak seng berkarat dan cat pudar di baris atas.",
+  facts:["Lampion di atas gang Tridi","Miniatur Eiffel dan lukisan 3D","Lebih padat, lebih banyak motor"],
+  src:"Sumber: Traveller Desa menit 17:50 lampion, 17:59 toilet, 18:03 menara Eiffel, 18:18 lukisan 3D, 18:44 perbandingan padat; Doyan Healing menit 16:44-17:14 (terverifikasi live)."},
+ {id:"jTridi3D",x:-32,z:-40,kicker:"Tridi · Lukisan 3D",title:"Rumah Lukisan 3D dan Warung Kanan-Kiri",
+  body:"Inti Kampung Tridi atau Kampung 3D adalah rumah-rumah berlukisan tiga dimensi yang jadi latar foto dari sudut tertentu, diselingi warung kanan-kiri gang. Nama Tridi adalah plesetan 3D, dan kampung ini di Kelurahan Kesatrian, Jalan Temenggungan Ledok menurut jurnal, berhadapan dengan Jodipan di seberang sungai. Foto 3D paling pas dari titik yang ditandai warga, tanya sebelum menggeser properti.",
+  facts:["Lukisan 3D di dinding rumah","Warung kanan-kiri gang","Tridi di Kesatrian, Jl. Temenggungan Ledok"],
+  src:"Sumber: Traveller Desa menit 18:18 lukisan 3D dan 20:01 warung; Doyan Healing menit 16:48 rumah lukisan 3D (terverifikasi live); alamat Kesatrian dari indeks jurnal."},
+ {id:"jTopeng",x:-48,z:-32,kicker:"Tridi · Budaya Malangan",title:"Kastil, Topeng Malangan, Bantengan, dan Kuda",
+  body:"Klaster budaya Tridi berisi kastil kecil, topeng Malangan dan bantengan, tulisan 3D fisik yang terbaca dari atas jalan, patung kuda, dan gapura Kampung 3D. Topeng Malangan dan bantengan adalah kesenian khas Malang, jadi klaster ini bukan sekadar dekorasi acak. Rute vlog melewati semuanya berurutan sebelum keluar ke jalan raya.",
+  facts:["Kastil dan gapura Kampung 3D","Topeng Malangan dan bantengan","Tulisan 3D fisik, patung kuda"],
+  src:"Sumber: Traveller Desa menit 19:13 kastil, 19:21 topeng dan bantengan, 19:39 tulisan 3D, 20:38 kuda, 20:48 gapura (terverifikasi live)."},
+ {id:"jHands",x:-60,z:-46,kicker:"Tridi · Spot Foto Akhir",title:"Tangan Berdoa, Balon Udara Mini, Kupu-Kupu, Gong",
+  body:"Spot foto akhir Tridi berderet: tangan berdoa, kupu-kupu 3D, gong, dan balon udara mini untuk foto seolah terbang di atas kampung. Kreator Jul 2026 menemukan balon mini, tangan berdoa, dan gong berurutan sebelum keluar tembus jalan raya. Sesudah ini gang naik ke pintu keluar Tridi dan panorama jembatan jalan menutup kunjungan.",
+  facts:["Tangan berdoa dan kupu-kupu 3D","Balon udara mini spot foto","Gong di ujung rute Tridi"],
+  src:"Sumber: Traveller Desa menit 21:39 tangan berdoa, 22:02 kupu-kupu, 22:08 gong; Doyan Healing menit 17:34 balon mini, 17:52 tangan berdoa, 18:22 gong (terverifikasi live)."},
+ {id:"jExit",x:34,z:-54,kicker:"Keluar Tridi · Ke Jalan Raya",title:"Keluar Pintu Tridi Menuju Jembatan Embong Brantas",
+  body:"Rute keluar Tridi naik ke pintu kampung lalu tembus jalan raya, menyeberang Jembatan Embong Brantas Jalan Gatot Subroto. Keluarga Jun 2026 juga keluar lewat Tridi ke jembatan jalan, dan kreator Jul 2026 berjalan kembali ke parkiran dari sini. Di jalan raya ini lalu lintas kota Malang asli, seberang di penyeberangan dan jangan berhenti foto di tengah jalan.",
+  facts:["Keluar Tridi tembus jalan raya","Lanjut ke Jembatan Embong Brantas","Hati-hati lalu lintas Gatot Subroto"],
+  src:"Sumber: Traveller Desa menit 22:36 keluar pintu Tridi; Anindya Trip menit 7:44-8:09 keluar via Tridi; Doyan Healing menit 18:35-19:02 keluar dan kembali parkiran (terverifikasi live)."},
+ {id:"jEmbong",x:78,z:0,y:10.6,npc:1,kicker:"Panorama Penutup · Jembatan Embong Brantas",title:"Dua Kampung dari Jembatan Jalan Gatot Subroto",
+  body:"Dari Jembatan Embong Brantas panorama penutupnya lengkap: sungai Brantas di bawah, Kampung Warna-Warni di satu sisi, Kampung Tridi di sisi lain, jembatan kaca kuning di tengah kejauhan, dan tulisan Jiwa Arema terlihat lagi. Anggaran jujur per orang lokal: Warna-Warni Rp5.000, Tridi Rp5.000, total Rp10.000, parkir motor ±Rp2.000 atau mobil ±Rp5.000 dari indeks, jajan warung tanya harga, dan parkir bus belum terverifikasi jangan dijanjikan. Datang 07.00-09.00 untuk sepi, atau sore untuk lampu PLN dengan risiko jam tutup lunak 17.00.",
+  facts:["Panorama dua kampung dari jembatan jalan","Total tiket lokal Rp10.000 dua kampung","Pagi sepi, sore lampu PLN"],
+  warn:"Semua harga di spot ini membawa caveat spot gerbang: papan harga live belum terverifikasi, laporan Rp20.000 Okt 2026 belum terjelaskan, parkir bus dan angkot belum terverifikasi. Cek papan di gerbang dan konfirmasi pengelola untuk rombongan bus.",
+  src:"Sumber: Traveller Desa menit 22:36-24:14 dan 23:59 panorama dua kampung; HomeLand ID menit 0:58-1:13 Gatot Subroto dan dua kampung (terverifikasi live)."},
+ {id:"jBiru",x:78,z:-62,y:10.6,kicker:"Backdrop · Kampung Biru Arema",title:"Kampung Biru Arema di Seberang Gatot Subroto",
+  body:"Di seberang Jalan Gatot Subroto dan Jembatan Embong Brantas ke utara terbentang Kampung Biru Arema, kampung bertema biru dan biru tua di dinding dan atap, pasangan monokrom dari Warna-Warni dan Tridi. Di tur ini Biru Arema jadi backdrop biru dari jalan raya, bukan rute masuk, karena riset ini tidak memverifikasi tiket, jam, atau rute gangnya. Tiga kampung tematik dalam satu panorama adalah alasan kawasan Jodipan kuat untuk rombongan foto.",
+  facts:["Dominan biru dan biru tua","Di utara seberang Gatot Subroto","Backdrop panorama, bukan rute masuk tur ini"],
+  warn:"Tiket, jam, dan rute masuk Kampung Biru Arema TIDAK diverifikasi dalam riset ini, dan klip segmen terverifikasi untuk spot ini belum ada. Jangan janjikan masuk Biru Arema dalam paket sebelum riset dan cek pengelola terpisah.",
+  src:"Sumber: indeks halaman kelurahan Pemkot Malang Kampung Biru Arema dan jurnal Pendapa 2022 soal posisi tiga kampung; klip spot ini belum ada segmen terverifikasi."}
+];
+function jodipanGround(x,z){
+  if(Math.abs(x)<1.7&&z>-19&&z<19)return 6.4+2.2*(1-Math.pow(z/19,2));
+  if(Math.abs(x)<2.3&&z>=19&&z<=31)return 6.4-(z-19)/12*2.45;
+  if(Math.abs(x)<2.3&&z<=-19&&z>=-31)return 6.4-(-19-z)/12*2.45;
+  if(x>71&&x<85)return 7.5;
+  if(x>=85&&z<-38)return 7.5;
+  var az=Math.abs(z);
+  if(az<6)return -0.7;
+  if(az<14)return 2.2;
+  if(az>=62)return 7.5;
+  return 2.2+(az-14)/48*5.3;
+}
+function jodipanBlocked(x,z,curH){
+  if(x<-104||x>104||z<-91||z>91)return true;
+  if(Math.abs(z)<6.6&&Math.abs(x)>=2.1&&!(x>70&&x<86))return true;
+  if(Math.abs(jodipanGround(x,z)-curH)>2.45)return true;
+  for(var i=0;i<tour.colliders.length;i++){
+    var c=tour.colliders[i];
+    if(Math.abs(x-c.x)<c.hw+0.45&&Math.abs(z-c.z)<c.hd+0.45)return true;
+  }
+  return false;
+}
+function drawJodipanMap(){
+  var cv=document.getElementById("tourMap");
+  drawJodipanDenah(cv.getContext("2d"),cv.width,cv.height,false,1);
+}
+var JODIPAN_GRAPH={
+ nodes:{jArrival:[-38,76,7.5],jGate2:[-24,66,7.5],jDescent:[-24,50,6.2],
+  jBalls:[-32,40,5.1],jPayung:[-42,32,4.2],jBaca:[-52,40,5.1],
+  jSunflower:[-60,26,3.5],jMajapahit:[-46,15,2.3],jPlaza:[-30,10,2.2],
+  jJiwa:[-14,11,2.2],jPLN:[8,12,2.2],jMarket:[-6,24,3.3],
+  jMusala:[18,20,2.9],jTrain:[26,36,4.6],jStairs:[0,27,4.8],
+  jGlass:[0,0,8.6],jTridiTicket:[0,-24,3.3],jLampion:[-16,-32,4.2],
+  jTridi3D:[-32,-40,5.1],jTopeng:[-48,-32,4.2],jHands:[-60,-46,5.7],
+  jExit:[34,-54,6.6],jEmbong:[78,0,7.5],jBiru:[78,-62,7.5],
+  wSouth:[30,76,7.5],wSE:[78,76,7.5],wNE:[78,-54,7.5],
+  wTridiEast:[18,-40,5.1],wWest:[-78,10,2.2],wWestN:[-78,-20,2.9]},
+ lines:[["jArrival","jGate2","jDescent","jBalls","jPayung","jSunflower","jMajapahit","jPlaza","jJiwa","jPLN","jMusala","jTrain"],
+  ["jPayung","jBaca"],["jBaca","jDescent"],["jJiwa","jMarket","jStairs","jGlass","jTridiTicket","jLampion","jTridi3D","jTopeng","jHands"],
+  ["jPLN","jStairs"],["jMusala","jStairs"],["jTridiTicket","wTridiEast","jExit","wNE","jBiru"],
+  ["jBiru","jEmbong","wSE","wSouth","jArrival"],["jEmbong","wNE"],
+  ["jPlaza","wWest","wWestN","jHands"],["jSunflower","wWest"],["jExit","jEmbong"]]
+};
+function buildJodipanScene(){
+  var sc=new THREE.Scene();
+  sc.background=new THREE.Color(0x9fdcf5);
+  sc.fog=new THREE.Fog(0xd8f2fa,240,980);
+  tour.scene=sc;
+  tour.camera=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,0.1,2000);
+  tour.hemi=new THREE.HemisphereLight(0xcfefff,0x5a4a3a,0.95);sc.add(tour.hemi);
+  tour.sun=new THREE.DirectionalLight(0xfff2d8,2.3);
+  tour.sun.position.set(170,180,90);tour.sun.castShadow=true;
+  tour.sun.shadow.mapSize.set(innerWidth<760?1024:2048,innerWidth<760?1024:2048);
+  tour.sun.shadow.camera.left=-190;tour.sun.shadow.camera.right=190;
+  tour.sun.shadow.camera.top=175;tour.sun.shadow.camera.bottom=-175;
+  tour.sun.shadow.camera.far=1100;tour.sun.shadow.bias=-0.0007;
+  sc.add(tour.sun);
+  tour.floodlights=[];tour.clouds=[];
+  var WHITE=0xffffff,BLACK=0x22222c,ASPHALT=0x333338,TEAK=0x6b4a2f,
+      GOLD=0xf2b705,GOLD2=0xd99a06,RED=0xc73e3a,ZINC=0x9aa0a3,
+      RUST=0x9a5a3a,CONCRETE=0xb8b0a4,MUD=0x6e5a44,RIVER=0x7a6248,
+      ROCK=0x7d7a72,GRASS=0x5da24e,LEAF=0x2e7d46,TEAL=0x1fa8a0;
+  var PALETTE=[0x7ac74f,0x1fa8a0,0x3fa7d6,0x2456c8,0xe75480,0xf49c7a,
+    0xf28c28,0xf2c230,0x7b4fa6,0xd93a2b,0x12b5a5,0xec4899];
+  var FADED=[0xc9b8a3,0xa8bfb2,0xb5c4d6,0xd6b8c4,0xc4c9b8,0xb8b0a4];
+  var BLUES=[0x2456c8,0x1d4e9e,0x3fa7d6,0x173a7a,0x2b6cb0];
+  var seedJ=20261231;
+  function jrnd(){seedJ=(seedJ*16807)%2147483647;return (seedJ-1)/2147483646;}
+  function gy(x,z){return jodipanGround(x,z);}
+  function point(x,y,z,inten,dist){
+    var pl=new THREE.PointLight(0xffd9a0,0,dist||52,1.6);
+    pl.position.set(x,y,z);pl.userData.intensity=inten||380;pl.visible=false;
+    sc.add(pl);tour.floodlights.push(pl);return pl;
+  }
+  function signPost(lines,w,h,x,z,ry,bg,fg,accent){
+    var y=gy(x,z);
+    tCyl(sc,0.09,0.11,3.4,TEAK,x-Math.cos(ry||0)*w*0.32,y+1.7,z+Math.sin(ry||0)*w*0.32,6);
+    tCyl(sc,0.09,0.11,3.4,TEAK,x+Math.cos(ry||0)*w*0.32,y+1.7,z-Math.sin(ry||0)*w*0.32,6);
+    placeSign(sc,lines,w,h,x,y+3.7,z,ry||0,bg,fg,accent);
+  }
+  function beam(x1,y1,z1,x2,y2,z2,r,c){
+    var a=new THREE.Vector3(x1,y1,z1),b=new THREE.Vector3(x2,y2,z2);
+    var len=a.distanceTo(b);
+    var m=tCyl(sc,r,r,len,c,(x1+x2)/2,(y1+y2)/2,(z1+z2)/2,6);
+    m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),
+      b.clone().sub(a).normalize());
+    m.castShadow=false;return m;
+  }
+  function laneSeg(x1,z1,x2,z2,w,c){
+    var len=Math.hypot(x2-x1,z2-z1),steps=Math.max(1,Math.floor(len/5));
+    for(var i=0;i<steps;i++){
+      var t=(i+0.5)/steps,x=x1+(x2-x1)*t,z=z1+(z2-z1)*t;
+      var m=tBox(sc,len/steps+0.35,0.16,w,c,x,gy(x,z)+0.09,z);
+      m.rotation.y=-Math.atan2(z2-z1,x2-x1);m.castShadow=false;
+    }
+  }
+  function distToLanes(x,z){
+    var best=1e9;
+    JODIPAN_GRAPH.lines.forEach(function(line){
+      for(var i=0;i<line.length-1;i++){
+        var a=JODIPAN_GRAPH.nodes[line[i]],b=JODIPAN_GRAPH.nodes[line[i+1]];
+        var dx=b[0]-a[0],dz=b[1]-a[1],L2=dx*dx+dz*dz||1;
+        var t=Math.max(0,Math.min(1,((x-a[0])*dx+(z-a[1])*dz)/L2));
+        var d=Math.hypot(x-(a[0]+dx*t),z-(a[1]+dz*t));
+        if(d<best)best=d;
+      }
+    });
+    return best;
+  }
+  function house(x,z,ry,opts){
+    opts=opts||{};
+    var w=opts.w||(5.4+jrnd()*2.2),d=opts.d||(5+jrnd()*1.8),
+        h=opts.h||(3.4+jrnd()*2.8);
+    var faded=jrnd()<(opts.fadedP!=null?opts.fadedP:0.22);
+    var col=opts.color||(faded?FADED[Math.floor(jrnd()*FADED.length)]
+      :PALETTE[Math.floor(jrnd()*PALETTE.length)]);
+    var y=gy(x,z);
+    var g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=ry||0;sc.add(g);
+    var body=tBox(g,w,h,d,col,0,h/2,0);body.castShadow=false;
+    var zinc=jrnd()<(opts.zincP!=null?opts.zincP:0.3);
+    var roof=tCone(g,w*0.74,1.7,zinc?(jrnd()<0.5?ZINC:RUST):RED,0,h+0.85,0,4);
+    roof.rotation.y=Math.PI/4;roof.scale.z=d/w;roof.castShadow=false;
+    var win=tBox(g,w*0.62,0.85,0.12,0x1c2b3a,0,h*0.62,d/2+0.04);
+    win.castShadow=false;
+    var door=tBox(g,0.95,1.9,0.12,TEAK,w*0.24,0.95,d/2+0.04);
+    door.castShadow=false;
+    if(jrnd()<0.4){
+      var awn=tBox(g,w*0.7,0.1,1.3,PALETTE[Math.floor(jrnd()*PALETTE.length)],
+        0,2.35,d/2+0.65);awn.rotation.x=0.28;awn.castShadow=false;
+    }
+    if(!opts.noCollider)
+      tour.colliders.push({x:x,z:z,hw:w/2+0.15,hd:d/2+0.15});
+    return g;
+  }
+  function motor(x,z,ry,color){
+    var g=new THREE.Group();g.position.set(x,gy(x,z),z);g.rotation.y=ry||0;sc.add(g);
+    tBox(g,1.7,0.42,0.5,color,0,0.72,0).castShadow=false;
+    tBox(g,0.8,0.16,0.44,BLACK,-0.25,1.0,0).castShadow=false;
+    [-0.72,0.72].forEach(function(qx){
+      var wh=tCyl(g,0.34,0.34,0.14,BLACK,qx,0.34,0,10);
+      wh.rotation.x=Math.PI/2;wh.castShadow=false;});
+    return g;
+  }
+  function car(x,z,ry,color){
+    var g=new THREE.Group();g.position.set(x,gy(x,z),z);g.rotation.y=ry||0;sc.add(g);
+    tBox(g,3.8,0.75,1.9,color,0,0.72,0);
+    tBox(g,1.9,0.65,1.7,0x1c2b3a,-0.1,1.35,0).castShadow=false;
+    [[-1.25,-0.9],[-1.25,0.9],[1.25,-0.9],[1.25,0.9]].forEach(function(q){
+      var wh=tCyl(g,0.34,0.34,0.24,BLACK,q[0],0.34,q[1],10);
+      wh.rotation.x=Math.PI/2;});
+    return g;
+  }
+  function stall(x,z,ry,color,label){
+    var g=new THREE.Group();g.position.set(x,gy(x,z),z);g.rotation.y=ry||0;sc.add(g);
+    tBox(g,4.4,2.3,2.5,0xf7f3e8,0,1.15,0).castShadow=false;
+    var roof=tCone(g,3.4,1.25,color,0,2.95,0,4);
+    roof.rotation.y=Math.PI/4;roof.scale.z=0.62;roof.castShadow=false;
+    tBox(g,4.0,0.85,0.14,0x8a5a3a,0,1.0,1.3).castShadow=false;
+    for(var i=0;i<6;i++)
+      tSph(g,0.2,PALETTE[i%PALETTE.length],-1.6+i*0.64,1.6,1.4).castShadow=false;
+    if(label)placeSign(g,[label],4.2,0.8,0,2.45,1.36,0,"#0a6b3c","#ffffff","#ffc531");
+    tour.colliders.push({x:x,z:z,hw:2.4,hd:1.55});
+    return g;
+  }
+  function tree(x,z,s){
+    s=s||1;var y=gy(x,z);
+    tCyl(sc,0.16*s,0.25*s,2.3*s,TEAK,x,y+1.15*s,z,7).castShadow=false;
+    var c1=tSph(sc,1.8*s,LEAF,x,y+3.6*s,z);c1.scale.y=0.82;c1.castShadow=false;
+    var c2=tSph(sc,1.15*s,0x35b567,x+0.95*s,y+2.9*s,z+0.35*s);
+    c2.scale.y=0.8;c2.castShadow=false;
+  }
+  function lampPost(x,z){
+    var y=gy(x,z);
+    tCyl(sc,0.07,0.09,3.6,0x2f3a42,x,y+1.8,z,6).castShadow=false;
+    var bulb=tSph(sc,0.3,0xffe9a8,x,y+3.75,z);bulb.castShadow=false;
+    point(x,y+3.9,z,300,42);
+  }
+  /* tanah teras dua tepi, sungai, jalan raya timur */
+  var base=tAdd(sc,new THREE.PlaneGeometry(1100,900),tMat(0x7a8a5a,1),0,-1.2,0);
+  base.rotation.x=-Math.PI/2;base.castShadow=false;base.receiveShadow=true;
+  for(var band=0;band<26;band++){
+    var bz=88-band*7.1;
+    var bc=Math.abs(bz)<7?MUD:(Math.abs(bz)<15?0xcbb9a0:(band%2?0x9aa578:0x8f9a6e));
+    var bm=tBox(sc,232,0.55,7.4,bc,0,gy(0,bz)-0.22,bz);
+    bm.castShadow=false;
+  }
+  var river=tBox(sc,232,0.3,12.4,RIVER,0,-0.55,0);river.castShadow=false;
+  var riverFlow=[];
+  for(var rf=0;rf<26;rf++){
+    var rfx=-105+rf*8.4,rfl=tBox(sc,4.6,0.12,0.9,0x9a8266,rfx,-0.34,(jrnd()-0.5)*8);
+    rfl.castShadow=false;rfl.userData.x=rfx;riverFlow.push(rfl);
+  }
+  for(var rk=0;rk<70;rk++){
+    var rx=-108+jrnd()*216,rz=(jrnd()-0.5)*11;
+    if(Math.abs(rx)<4||(rx>68&&rx<88))continue;
+    var rock=tSph(sc,0.5+jrnd()*1.1,jrnd()<0.4?0x8a7a66:ROCK,rx,-0.45,rz);
+    rock.scale.y=0.55;rock.castShadow=false;
+  }
+  /* dinding penahan ungu + batu imitasi kuning tepi plaza */
+  [-1,1].forEach(function(side){
+    for(var wx=-96;wx<=64;wx+=8){
+      var wall=tBox(sc,8.1,2.6,0.9,side<0?0x7b4fa6:0x6a4394,wx,1.0,side*6.9);
+      wall.castShadow=false;
+      var fr=tSph(sc,1.15,0xf2c230,wx+3.4,0.35,side*6.2);
+      fr.scale.y=0.6;fr.castShadow=false;
+    }
+  });
+  /* plaza lantai cat pola organik dua tepi */
+  [-1,1].forEach(function(side){
+    for(var px=-92;px<=62;px+=6.5){
+      for(var pz=0;pz<2;pz++){
+        var disc=tCyl(sc,2.5+jrnd()*1.2,2.5+jrnd()*1.2,0.14,
+          PALETTE[Math.floor(jrnd()*PALETTE.length)],
+          px+(jrnd()-0.5)*2,2.28,side*(9.2+pz*3.6),14);
+        disc.castShadow=false;
+      }
+    }
+  });
+  /* gang paving mengikuti graf rute */
+  JODIPAN_GRAPH.lines.forEach(function(line){
+    for(var i=0;i<line.length-1;i++){
+      var a=JODIPAN_GRAPH.nodes[line[i]],b=JODIPAN_GRAPH.nodes[line[i+1]];
+      if(Math.abs(a[1])<7&&Math.abs(b[1])<7)continue;
+      laneSeg(a[0],a[1],b[0],b[1],3.4,0xd8cfc0);
+    }
+  });
+  /* jalan Juanda selatan, Temenggungan utara, Gatot Subroto timur */
+  laneSeg(-104,76,104,76,11,ASPHALT);
+  laneSeg(-104,-70,104,-70,10,ASPHALT);
+  laneSeg(78,-92,78,92,12,ASPHALT);
+  for(var dz=-88;dz<=88;dz+=8){
+    var dash=tBox(sc,0.35,0.1,3.6,WHITE,78,7.62,dz);dash.castShadow=false;
+  }
+  /* jembatan jalan Embong Brantas: dek, railing, pilar */
+  var deck=tBox(sc,13,0.8,26,0x8f979e,78,7.15,0);deck.castShadow=false;
+  [71.8,84.2].forEach(function(rx2){
+    var rail=tBox(sc,0.35,1.05,26,0xd7dde2,rx2,8.05,0);rail.castShadow=false;
+  });
+  [-8,8].forEach(function(pz2){
+    tBox(sc,10,7.6,2.2,CONCRETE,78,3.4,pz2).castShadow=false;
+  });
+  signPost(["JEMBATAN EMBONG BRANTAS · JL. GATOT SUBROTO",
+    "Warna-Warni satu sisi · Tridi sisi lain"],36,5.4,66,14,Math.PI/2,
+    "#063b4d","#ffffff","#ffc531");
+  /* rumah padat dua tepi, gang bebas rumah */
+  [1,-1].forEach(function(side){
+    [19,27,35,43,51,58].forEach(function(rz){
+      for(var hx=-97;hx<=63;hx+=8.6){
+        var jx=hx+(jrnd()-0.5)*2.4,jz=side*(rz+(jrnd()-0.5)*2.2);
+        if(side>0&&jz>42&&jz<50)continue;
+        if(distToLanes(jx,jz)<5.2)continue;
+        house(jx,jz,side>0?Math.PI:0,side<0?{fadedP:0.38,zincP:0.45}:{});
+      }
+    });
+  });
+  /* Biru Arema backdrop timur laut */
+  for(var bz2=-86;bz2<=-44;bz2+=8.6){
+    for(var bx=92;bx<=104;bx+=8.6){
+      house(bx+(jrnd()-0.5)*2,bz2+(jrnd()-0.5)*2,-Math.PI/2,
+        {color:BLUES[Math.floor(jrnd()*BLUES.length)],fadedP:0,zincP:0.15});
+    }
+  }
+  signPost(["KAMPUNG BIRU AREMA","biru di seberang Gatot Subroto · backdrop"],
+    30,5,88,-62,-Math.PI/2,"#173a7a","#ffffff","#3fa7d6");
+  /* awan */
+  for(var ci=0;ci<8;ci++){
+    var cl=new THREE.Group();
+    cl.position.set(-220+jrnd()*440,66+jrnd()*34,-180+jrnd()*300);sc.add(cl);
+    for(var cj=0;cj<4;cj++){
+      var cs=tSph(cl,5+jrnd()*5,WHITE,cj*6-9,jrnd()*2,jrnd()*4);
+      cs.scale.y=0.45;cs.castShadow=false;
+    }
+    tour.clouds.push(cl);
+  }
+  /* ---- kedatangan Juanda: gerbang, parkir pinggir jalan ---- */
+  (function(){
+    [-58,-24,14].forEach(function(gx,gi){
+      var gyv=gy(gx,68);
+      tBox(sc,0.7,5.6,0.7,PALETTE[gi*3],gx-3.4,gyv+2.8,68).castShadow=false;
+      tBox(sc,0.7,5.6,0.7,PALETTE[gi*3+1],gx+3.4,gyv+2.8,68).castShadow=false;
+      placeSign(sc,["PINTU "+(gi+1)+" · KAMPUNG WARNA-WARNI",
+        "tiket lokal Rp5.000 · cek papan gerbang"],15,3.2,gx,gyv+6.2,68,0,
+        "#063b4d","#ffffff","#ffc531");
+      stall(gx+6.4,66,Math.PI,PALETTE[gi*2],"LOKET");
+      motor(gx-6.2,72,0.3,PALETTE[gi+2]);
+      motor(gx-7.6,72,-0.2,PALETTE[gi+5]);
+    });
+    car(-44,80,0,0x2456c8);car(-12,80,0,0xe75480);car(22,80,0,0xf2c230);
+    car(48,72,Math.PI,0x1fa8a0);
+    signPost(["JL. IR. H. JUANDA · JODIPAN BLIMBING",
+      "parkir bus belum terverifikasi · konfirmasi pengelola"],36,5.4,-38,84,0,
+      "#063b4d","#ffffff","#ff5a3c");
+    signPost(["PAPAN PETA KAMPUNG","tetap mudah tersesat · titik kumpul plaza sungai"],
+      26,4.6,-18,46,0.4,"#0a6b3c","#ffffff","#ffc531");
+    point(-24,gy(-24,66)+9,66,380,58);
+  })();
+  /* ---- bola gantung + lorong payung + kain + jemuran + kabel ---- */
+  (function(){
+    for(var s=0;s<3;s++){
+      for(var f=0;f<9;f++){
+        var bx=-38+f*1.7,by=gy(-32,40)+5.4-Math.sin(f/8*Math.PI)*0.8;
+        var ball=tSph(sc,0.42,PALETTE[(f+s)%PALETTE.length],bx,by,36+s*4);
+        ball.castShadow=false;
+      }
+    }
+    for(var u=0;u<16;u++){
+      var ux=-50+(u%4)*5.2,uz=27+Math.floor(u/4)*3.4;
+      var umb=tCone(sc,1.85,0.75,PALETTE[u%PALETTE.length],ux,gy(ux,uz)+4.6,uz,10);
+      umb.castShadow=false;
+      tCyl(sc,0.045,0.045,1.5,TEAK,ux,gy(ux,uz)+3.8,uz,5).castShadow=false;
+    }
+    signPost(["LORONG PAYUNG"],14,2.6,-42,24,0,"#e75480","#ffffff","#ffc531");
+    for(var ci2=0;ci2<5;ci2++){
+      var cloth=tBox(sc,3.6,0.08,2.6,PALETTE[ci2*2],-64+ci2*3.2,
+        gy(-60,26)+4.4,24+ci2*1.4);
+      cloth.rotation.z=0.08;cloth.castShadow=false;
+    }
+    for(var la=0;la<14;la++){
+      var lx=-88+jrnd()*140,lz=(jrnd()<0.5?1:-1)*(20+jrnd()*34);
+      if(distToLanes(lx,lz)>7)continue;
+      beam(lx,gy(lx,lz)+4.6,lz,lx+5,gy(lx,lz)+4.9,lz+1,0.03,0x2f3a42);
+      for(var lw=0;lw<4;lw++){
+        var gar=tBox(sc,0.85,1.05,0.06,PALETTE[Math.floor(jrnd()*PALETTE.length)],
+          lx+0.8+lw*1.15,gy(lx,lz)+4.05,lz+0.2+lw*0.2);
+        gar.castShadow=false;
+      }
+    }
+    for(var cb=0;cb<10;cb++){
+      var cx=-80+cb*15,cz=(cb%2?1:-1)*30;
+      beam(cx,gy(cx,cz)+7.5,cz,cx+15,gy(cx+15,cz)+7.2,cz,0.035,0x22222c);
+    }
+  })();
+  /* ---- pojok baca, bunga matahari, warung ---- */
+  (function(){
+    house(-56,44,Math.PI,{color:0x3fa7d6,w:7.5,d:5.5,h:4.2});
+    placeSign(sc,["POJOK BACA","ruang informasi kampung"],11,2.8,-56,
+      gy(-56,44)+5.4,41.1,Math.PI,"#0a6b3c","#ffffff","#ffc531");
+    for(var sf=0;sf<12;sf++){
+      var sx=-66+jrnd()*12,sz=21+jrnd()*7;
+      tCyl(sc,0.05,0.06,1.7,LEAF,sx,gy(sx,sz)+0.85,sz,5).castShadow=false;
+      var head=tCyl(sc,0.42,0.42,0.14,0xf2c230,sx,gy(sx,sz)+1.85,sz,12);
+      head.rotation.x=Math.PI/2.4;head.castShadow=false;
+      var ctr=tSph(sc,0.2,0x6b4a2f,sx,gy(sx,sz)+1.9,sz+0.14);
+      ctr.castShadow=false;
+    }
+    stall(-54,20,Math.PI*0.85,0xf28c28,"WARUNG WARGA");
+    stall(14,26,Math.PI,0xe75480,"WARUNG");
+    stall(-10,18,Math.PI,0x1fa8a0,"KOPI · ES");
+  })();
+  /* ---- mural Majapahit, Jiwa Arema, PLN, market ---- */
+  (function(){
+    var mural=tBox(sc,26,6.5,0.5,0x8a5a34,-46,gy(-46,15)+3.4,18.6);
+    mural.castShadow=false;
+    placeSign(sc,["HISTORY OF MAJAPAHIT KINGDOM","mural tepi Brantas"],
+      24,4.6,-46,gy(-46,15)+3.6,18.25,Math.PI,"#5a3a22","#ffd76a","#f2c230");
+    for(var tp=0;tp<5;tp++){
+      var temple=tCone(sc,1.5-tp*0.18,1.1,0xd9c9a8,-54+tp*4,gy(-46,15)+1.2,17.9,4);
+      temple.rotation.y=Math.PI/4;temple.castShadow=false;
+    }
+    placeSign(sc,["KAMPUNG WARNA-WARNI","JIWA AREMA"],20,5,-14,
+      gy(-14,11)+4.6,15.4,Math.PI,"#063b4d","#ffffff","#ff5a3c");
+    tBox(sc,0.6,5.4,0.6,TEAK,-21,gy(-14,11)+2.7,15.4).castShadow=false;
+    tBox(sc,0.6,5.4,0.6,TEAK,-7,gy(-14,11)+2.7,15.4).castShadow=false;
+    placeSign(sc,["PLN PEDULI","BEAUTIFUL MALANG"],17,4.2,8,
+      gy(8,12)+5.2,16.2,Math.PI,"#0a4d8c","#ffffff","#ffc531");
+    house(16,15,Math.PI,{color:0xffffff,w:6.5,d:5,h:4});
+    placeSign(sc,["TOILET","renovasi Des 2026"],8,2.2,16,gy(16,15)+4.9,12.3,
+      Math.PI,"#0a6b3c","#ffffff","#ffc531");
+    lampPost(-2,14);lampPost(18,13);lampPost(-20,13);lampPost(2,30);
+    point(8,gy(8,12)+9,12,420,62);
+    [-14,-6,2].forEach(function(mx,mi){
+      stall(mx,29,Math.PI,PALETTE[mi*3+1],mi===1?"LOKAL MARKET":"KULINER");
+    });
+    signPost(["LOKAL MARKET · BAZAR KULINER","event Jul 2026 · permanensi cek pengelola"],
+      28,4.8,-6,20,0,"#c2410c","#ffffff","#ffc531");
+    for(var cart=0;cart<3;cart++){
+      var cg=new THREE.Group();
+      cg.position.set(20+cart*4.4,gy(20,16),16);sc.add(cg);
+      tBox(cg,2.6,1.5,1.5,PALETTE[cart*3],0,1.05,0).castShadow=false;
+      var croof=tCone(cg,2.1,0.9,WHITE,0,2.25,0,4);
+      croof.rotation.y=Math.PI/4;croof.scale.z=0.6;croof.castShadow=false;
+      [-0.9,0.9].forEach(function(wx2){
+        var wh=tCyl(cg,0.42,0.42,0.16,BLACK,wx2,0.42,0.8,10);
+        wh.rotation.x=Math.PI/2;wh.castShadow=false;});
+    }
+    placeSign(sc,["GEROBAK UMKM PLN"],13,2.2,24,gy(24,16)+3.6,14.6,Math.PI,
+      "#0a4d8c","#ffffff","#ffc531");
+  })();
+  /* ---- musala, Posyandu, naga ---- */
+  (function(){
+    var mu=new THREE.Group();mu.position.set(28,gy(28,24),24);sc.add(mu);
+    tBox(mu,9,4.4,6,WHITE,0,2.2,0).castShadow=false;
+    [7.4,5.4,3.4].forEach(function(rw,ri){
+      var tier=tCone(mu,rw*0.72,1.5,ri%2?0x0a6b3c:0x12b76a,0,5.1+ri*1.35,0,4);
+      tier.rotation.y=Math.PI/4;tier.scale.z=0.68;tier.castShadow=false;
+    });
+    placeSign(mu,["MUSALA"],7,1.4,0,3.6,3.1,0,"#0a6b3c","#ffffff","#ffc531");
+    tour.colliders.push({x:28,z:24,hw:4.9,hd:3.4});
+    house(12,30,Math.PI,{color:0x7ac74f,w:7,d:5,h:3.8});
+    placeSign(sc,["POSYANDU"],9,2,12,gy(12,30)+4.6,27.4,Math.PI,
+      "#0a6b3c","#ffffff","#ffc531");
+    for(var dg=0;dg<9;dg++){
+      var seg=tSph(sc,0.85-dg*0.05,0x12b76a,20+dg*1.25,
+        gy(24,14)+1.1+Math.sin(dg*0.9)*0.55,14.5);
+      seg.castShadow=false;
+      var fin=tCone(sc,0.34,0.8,0xf2c230,20+dg*1.25,
+        gy(24,14)+2.0+Math.sin(dg*0.9)*0.55,14.5,6);
+      fin.castShadow=false;
+    }
+    var dhead=tBox(sc,1.7,1.15,1.15,0x0a6b3c,18.6,gy(24,14)+1.7,14.5);
+    dhead.castShadow=false;
+    tSph(sc,0.17,0xff5a3c,18.1,gy(24,14)+2.0,15.15).castShadow=false;
+    tSph(sc,0.17,WHITE,18.1,gy(24,14)+2.0,13.85).castShadow=false;
+    placeSign(sc,["NAGA"],7,1.8,24,gy(24,14)+3.9,13.2,Math.PI,
+      "#0a6b3c","#ffffff","#ffc531");
+  })();
+  /* ---- koridor kereta + KWJ + kereta animasi ---- */
+  var train=new THREE.Group();sc.add(train);
+  (function(){
+    var bed=tBox(sc,220,0.7,4.6,0x6e6258,0,9.6,46);bed.castShadow=false;
+    [-1.1,1.1].forEach(function(off){
+      var rail=tBox(sc,220,0.22,0.3,0xb8c0c6,0,10.05,46+off);
+      rail.castShadow=false;
+    });
+    for(var sl=-104;sl<=104;sl+=4){
+      var sleeper=tBox(sc,1.1,0.16,3.6,TEAK,sl,9.92,46);
+      sleeper.castShadow=false;
+    }
+    for(var pl2=-96;pl2<=64;pl2+=16){
+      if(distToLanes(pl2,46)<4)continue;
+      tBox(sc,1.4,9.6-gy(pl2,46),1.4,CONCRETE,pl2,(9.6+gy(pl2,46))/2,46)
+        .castShadow=false;
+    }
+    placeSign(sc,["K W J","KAMPUNG WARNA-WARNI JODIPAN"],30,6.4,26,
+      gy(26,54)+8.6,54,Math.PI,"#063b4d","#ffc531","#ff5a3c");
+    house(14,56,Math.PI,{color:0xe75480,w:8,d:6,h:5,noCollider:true});
+    house(38,56,Math.PI,{color:0x3fa7d6,w:8,d:6,h:5,noCollider:true});
+    for(var tc=0;tc<4;tc++){
+      var coach=new THREE.Group();coach.position.x=tc*13.4;train.add(coach);
+      tBox(coach,12.6,3.1,3.1,tc===0?0xd93a2b:0xe8edf0,0,2.15,0);
+      tBox(coach,12.2,1.0,3.18,0x1c2b3a,0,2.75,0).castShadow=false;
+      tBox(coach,12.7,0.55,3.15,0x2456c8,0,1.05,0).castShadow=false;
+      tBox(coach,12.8,0.4,3.2,0x9aa0a3,0,3.9,0).castShadow=false;
+      [[-4.6,-1.2],[-4.6,1.2],[4.6,-1.2],[4.6,1.2]].forEach(function(q){
+        var wh=tCyl(coach,0.55,0.55,0.3,BLACK,q[0],0.55,q[1],12);
+        wh.rotation.x=Math.PI/2;});
+    }
+    train.position.set(-150,10.15,46);
+  })();
+  /* ---- jembatan kaca kuning emas ---- */
+  (function(){
+    function deckY(z){return 6.4+2.2*(1-Math.pow(z/19,2));}
+    for(var s=0;s<19;s++){
+      var z1=-19+s*2,z2=z1+2,zm=(z1+z2)/2;
+      var seg=tBox(sc,2.6,0.35,2.15,GOLD,0,deckY(zm)-0.18,zm);
+      seg.rotation.x=Math.atan2(deckY(z1)-deckY(z2),2);seg.castShadow=false;
+      var glass=tBox(sc,1.05,0.1,2.05,
+        new THREE.MeshStandardMaterial({color:0xbfefff,roughness:0.15,
+          metalness:0,transparent:true,opacity:0.55}),0,deckY(zm)+0.03,zm);
+      glass.rotation.x=seg.rotation.x;glass.castShadow=false;
+      [-1.45,1.45].forEach(function(off){
+        var truss=tBox(sc,0.32,1.5,2.1,GOLD2,off,deckY(zm)+0.75,zm);
+        truss.rotation.x=seg.rotation.x;truss.castShadow=false;
+        var hex=tCyl(sc,0.42,0.42,0.4,0x063b4d,off,deckY(zm)+0.75,zm,6);
+        hex.rotation.z=Math.PI/2;hex.castShadow=false;
+        var rail=tBox(sc,0.14,0.14,2.1,0xd7dde2,off,deckY(zm)+1.62,zm);
+        rail.rotation.x=seg.rotation.x;rail.castShadow=false;
+      });
+    }
+    [-16,-8,0,8,16].forEach(function(cz){
+      beam(-1.45,deckY(cz)+1.6,cz,-7,1.2,cz*1.25,0.045,0x8f979e);
+      beam(1.45,deckY(cz)+1.6,cz,7,1.2,cz*1.25,0.045,0x8f979e);
+    });
+    [-19,19].forEach(function(ez){
+      tBox(sc,4.6,6.4,2.4,0x1fa8a0,0,3.2,ez).castShadow=false;
+      tBox(sc,4.6,1.1,2.4,0xf2c230,0,6.0,ez).castShadow=false;
+    });
+    placeSign(sc,["MIX ONE"],7,1.7,-2.6,deckY(6)+1.0,6,-Math.PI/2,
+      "#2456c8","#ffffff","#ffc531");
+    placeSign(sc,["METALIQUA"],7,1.7,2.6,deckY(-4)+1.0,-4,Math.PI/2,
+      "#0a6b3c","#ffffff","#ffc531");
+    placeSign(sc,["DECOFRESH"],7,1.7,-2.6,deckY(-11)+1.0,-11,-Math.PI/2,
+      "#e75480","#ffffff","#ffc531");
+    signPost(["JEMBATAN KACA NGALAM","panjang 20 vs 25 m · tinggi 8 vs 9,5 m · cek papan"],
+      30,5,7,24,0.5,"#8a6408","#ffffff","#ffc531");
+    /* tangga dua sisi + properti kerang */
+    [1,-1].forEach(function(side){
+      for(var st=0;st<10;st++){
+        var sz=side*(20+st*1.15);
+        var step=tBox(sc,3.6,0.32,1.25,st%2?0xf2c230:0xe75480,0,
+          gy(0,sz)+0.16,sz);
+        step.castShadow=false;
+      }
+      beam(-1.9,gy(0,side*20)+1.1,side*20,-1.9,gy(0,side*31)+1.1,side*31,
+        0.06,0xd7dde2);
+      beam(1.9,gy(0,side*20)+1.1,side*20,1.9,gy(0,side*31)+1.1,side*31,
+        0.06,0xd7dde2);
+    });
+    var shell=tSph(sc,1.5,0xf49c7a,5.5,gy(5.5,28)+1.2,28);
+    shell.scale.set(1,1.25,0.55);shell.castShadow=false;
+    for(var rib=0;rib<5;rib++){
+      var rb=tBox(sc,0.16,2.3,0.2,0xe75480,4.6+rib*0.45,gy(5.5,28)+1.25,28.75);
+      rb.rotation.z=-0.5+rib*0.25;rb.castShadow=false;
+    }
+    placeSign(sc,["KERANG · SINGO?"],11,2.2,5.5,gy(5.5,28)+3.6,27,0,
+      "#e75480","#ffffff","#ffc531");
+    point(0,deckY(0)+6,0,420,64);
+  })();
+  /* ---- Tridi: hiu, loket, lampion, Eiffel, 3D, budaya, spot akhir ---- */
+  var balloon=new THREE.Group();sc.add(balloon);
+  (function(){
+    var sharkWall=tBox(sc,18,6.2,0.5,0x3fa7d6,0,gy(0,-28)+3.3,-28.6);
+    sharkWall.castShadow=false;
+    var shark=tSph(sc,2.6,0x5a7a8c,0,gy(0,-28)+3.4,-28.2);
+    shark.scale.set(1.9,0.62,0.4);shark.castShadow=false;
+    var fin=tCone(sc,0.9,1.7,0x46687c,-0.5,gy(0,-28)+5.3,-28.2,4);
+    fin.castShadow=false;
+    var jaw=tCone(sc,1.15,2.4,WHITE,4.9,gy(0,-28)+3.3,-28.2,10);
+    jaw.rotation.z=-Math.PI/2;jaw.castShadow=false;
+    placeSign(sc,["KAMPUNG TRIDI · KESATRIAN","tiket terpisah Rp5.000 · total dua kampung Rp10.000"],
+      26,4.8,0,gy(0,-28)+7.6,-28.4,0,"#063b4d","#ffffff","#ffc531");
+    stall(7,-24,0,0x2456c8,"LOKET TRIDI");
+    for(var s=0;s<3;s++){
+      for(var f=0;f<8;f++){
+        var lx=-24+f*2.1,ly=gy(-16,-32)+5.0-Math.sin(f/7*Math.PI)*0.7;
+        var lamp=tSph(sc,0.46,PALETTE[(f+s*2)%PALETTE.length],lx,ly,-36+s*4);
+        lamp.scale.y=1.2;lamp.castShadow=false;
+      }
+    }
+    var eiffel=new THREE.Group();
+    eiffel.position.set(-22,gy(-22,-38),-38);sc.add(eiffel);
+    [[-1.7,-1.7],[1.7,-1.7],[-1.7,1.7],[1.7,1.7]].forEach(function(q){
+      var leg=tCyl(eiffel,0.13,0.2,7.6,0x5a4a3a,q[0]*0.55,3.8,q[1]*0.55,6);
+      leg.rotation.z=q[0]>0?0.2:-0.2;leg.rotation.x=q[1]>0?-0.2:0.2;
+      leg.castShadow=false;
+    });
+    tBox(eiffel,3.4,0.35,3.4,0x5a4a3a,0,3.4,0).castShadow=false;
+    tBox(eiffel,2.0,0.3,2.0,0x5a4a3a,0,6.2,0).castShadow=false;
+    tCone(eiffel,0.85,2.6,0x5a4a3a,0,8.6,0,4).castShadow=false;
+    placeSign(sc,["MENARA EIFFEL MINI"],13,2.2,-22,gy(-22,-38)+10.6,-38,0,
+      "#5a4a3a","#ffffff","#ffc531");
+    tour.colliders.push({x:-22,z:-38,hw:2.4,hd:2.4});
+    stall(-26,-46,0.4,0xf28c28,"WARUNG TRIDI");
+    stall(-40,-46,-0.4,0xe75480,"KOPI TRIDI");
+    for(var mm=0;mm<9;mm++){
+      var mx2=-70+jrnd()*90,mz2=-(24+jrnd()*34);
+      if(distToLanes(mx2,mz2)<3.4)continue;
+      motor(mx2,mz2,jrnd()*3,PALETTE[mm%PALETTE.length]);
+    }
+    /* kastil, topeng, bantengan, kuda, gapura */
+    var castle=new THREE.Group();
+    castle.position.set(-54,gy(-54,-26),-26);sc.add(castle);
+    tBox(castle,9,6.5,3,0xb8a8d6,0,3.25,0).castShadow=false;
+    [-4.2,4.2].forEach(function(tx){
+      tCyl(castle,1.5,1.7,9,0x9a86c4,tx,4.5,0,10).castShadow=false;
+      tCone(castle,1.9,2.6,0xe75480,tx,10.3,0,10).castShadow=false;
+    });
+    for(var cr=0;cr<6;cr++)
+      tBox(castle,1.0,1.1,0.5,0x9a86c4,-3.8+cr*1.55,7.0,1.4).castShadow=false;
+    placeSign(castle,["KASTIL TRIDI"],9,1.9,0,5.2,1.65,0,"#7b4fa6","#ffffff","#ffc531");
+    tour.colliders.push({x:-54,z:-26,hw:5.6,hd:2.2});
+    [-44,-40.5,-37].forEach(function(mx3,mi){
+      var mask=tCyl(sc,1.35,1.35,0.35,PALETTE[mi*3+1],mx3,gy(mx3,-28)+3.2,-28,16);
+      mask.rotation.x=Math.PI/2;mask.castShadow=false;
+      tSph(sc,0.2,WHITE,mx3-0.45,gy(mx3,-28)+3.55,-27.75).castShadow=false;
+      tSph(sc,0.2,WHITE,mx3+0.45,gy(mx3,-28)+3.55,-27.75).castShadow=false;
+      tCone(sc,0.42,1.0,0xf2c230,mx3,gy(mx3,-28)+5.0,-28,6).castShadow=false;
+    });
+    placeSign(sc,["TOPENG MALANGAN"],14,2.3,-40.5,gy(-40,-28)+6.4,-28,0,
+      "#c2410c","#ffffff","#ffc531");
+    var bull=new THREE.Group();
+    bull.position.set(-34,gy(-34,-26),-26);bull.rotation.y=0.5;sc.add(bull);
+    tBox(bull,4.6,2.0,1.9,BLACK,0,1.9,0).castShadow=false;
+    tBox(bull,1.7,1.5,1.5,0xd93a2b,2.9,2.2,0).castShadow=false;
+    [-0.85,0.85].forEach(function(off){
+      var horn=tCone(bull,0.28,1.7,WHITE,2.9,3.6,off,7);
+      horn.rotation.x=off>0?0.7:-0.7;horn.castShadow=false;
+    });
+    [[-1.7,-0.7],[-1.7,0.7],[1.7,-0.7],[1.7,0.7]].forEach(function(q){
+      tCyl(bull,0.22,0.26,1.5,BLACK,q[0],0.75,q[1],7).castShadow=false;});
+    placeSign(sc,["BANTENGAN"],11,2,-34,gy(-34,-26)+5.2,-24.6,0,
+      "#22222c","#ffffff","#ff5a3c");
+    var horse=new THREE.Group();
+    horse.position.set(-62,gy(-62,-36),-36);horse.rotation.y=-0.6;sc.add(horse);
+    tBox(horse,3.6,1.5,1.3,WHITE,0,2.0,0).castShadow=false;
+    var neck=tBox(horse,1.5,1.9,0.95,WHITE,2.0,3.0,0);
+    neck.rotation.z=-0.5;neck.castShadow=false;
+    tBox(horse,1.5,0.8,0.8,0xf49c7a,2.9,3.8,0).castShadow=false;
+    [[-1.4,-0.45],[-1.4,0.45],[1.4,-0.45],[1.4,0.45]].forEach(function(q){
+      tCyl(horse,0.18,0.22,1.7,WHITE,q[0],0.85,q[1],7).castShadow=false;});
+    placeSign(sc,["KUDA TRIDI"],10,1.9,-62,gy(-62,-36)+5.6,-36,0,
+      "#7b4fa6","#ffffff","#ffc531");
+    tBox(sc,0.8,6.4,0.8,0xe75480,-68,gy(-68,-44)+3.2,-44).castShadow=false;
+    tBox(sc,0.8,6.4,0.8,0x3fa7d6,-56,gy(-56,-44)+3.2,-44).castShadow=false;
+    placeSign(sc,["GAPURA KAMPUNG 3D"],17,3,-62,gy(-62,-44)+7.2,-44,0,
+      "#7b4fa6","#ffffff","#ffc531");
+    /* tangan berdoa, kupu-kupu, gong, balon mini */
+    [-1,1].forEach(function(side){
+      var hand=tCone(sc,1.15,4.6,0xf2b98a,-64+side*1.05,gy(-64,-50)+2.6,-50,10);
+      hand.rotation.z=side*-0.16;hand.scale.z=0.55;hand.castShadow=false;
+    });
+    placeSign(sc,["TANGAN BERDOA"],13,2.1,-64,gy(-64,-50)+6.2,-50,0,
+      "#0a6b3c","#ffffff","#ffc531");
+    [-1,1].forEach(function(side){
+      var wing=tSph(sc,1.55,side<0?0xec4899:0x3fa7d6,-54+side*1.5,
+        gy(-54,-50)+3.4,-50);
+      wing.scale.set(1,1.25,0.18);wing.rotation.z=side*0.5;wing.castShadow=false;
+    });
+    tCyl(sc,0.28,0.34,2.6,BLACK,-54,gy(-54,-50)+3.2,-50,8).castShadow=false;
+    placeSign(sc,["KUPU-KUPU 3D"],12,2,-54,gy(-54,-50)+6.0,-50,0,
+      "#7b4fa6","#ffffff","#ffc531");
+    var gong=tCyl(sc,1.9,1.9,0.35,0xd99a06,-46,gy(-46,-50)+2.7,-50,20);
+    gong.rotation.x=Math.PI/2;gong.castShadow=false;
+    tSph(sc,0.55,0xf2c230,-46,gy(-46,-50)+2.7,-49.75).castShadow=false;
+    tBox(sc,0.45,4.8,0.45,TEAK,-48.4,gy(-46,-50)+2.4,-50).castShadow=false;
+    tBox(sc,0.45,4.8,0.45,TEAK,-43.6,gy(-46,-50)+2.4,-50).castShadow=false;
+    placeSign(sc,["GONG"],8,1.8,-46,gy(-46,-50)+5.8,-50,0,
+      "#8a6408","#ffffff","#ffc531");
+    balloon.position.set(-58,gy(-58,-54),-54);
+    var env=tSph(balloon,2.5,0xe75480,0,6.4,0);
+    env.scale.y=1.18;env.castShadow=false;
+    [0xf2c230,0x3fa7d6,0x7ac74f].forEach(function(col,ci3){
+      var stripe=tSph(balloon,2.52,col,0,6.4,0);
+      stripe.scale.set(0.42+ci3*0.24,1.19,1.01);stripe.castShadow=false;
+    });
+    tBox(balloon,1.7,1.25,1.7,0x8a5a3a,0,2.5,0).castShadow=false;
+    [[-0.75,-0.75],[0.75,-0.75],[-0.75,0.75],[0.75,0.75]].forEach(function(q){
+      var rope=tCyl(balloon,0.035,0.035,2.2,TEAK,q[0]*0.8,4.1,q[1]*0.8,5);
+      rope.castShadow=false;
+    });
+    placeSign(sc,["BALON UDARA MINI"],14,2.2,-58,gy(-58,-54)+10.4,-54,0,
+      "#e75480","#ffffff","#ffc531");
+    lampPost(-16,-28);lampPost(-48,-40);lampPost(20,-46);
+    point(-32,gy(-32,-40)+9,-40,380,58);
+  })();
+  /* pohon, lampu gang PLN, motor Warna-Warni */
+  [[-84,22],[-72,54],[40,20],[54,34],[-84,-24],[44,-30],[58,-58],[-70,72]]
+    .forEach(function(q){tree(q[0],q[1],1.05);});
+  lampPost(-36,34);lampPost(-52,30);lampPost(-14,20);lampPost(30,28);
+  for(var wm=0;wm<6;wm++){
+    var wmx=-76+jrnd()*120,wmz=22+jrnd()*34;
+    if(distToLanes(wmx,wmz)<3.2)continue;
+    motor(wmx,wmz,jrnd()*3,PALETTE[wm%PALETTE.length]);
+  }
+  /* mobil animasi jembatan jalan */
+  var roadCars=[];
+  for(var rc=0;rc<5;rc++){
+    var rcar=car(rc%2?81.5:74.5,-70+rc*32,rc%2?0:Math.PI,
+      PALETTE[rc*2%PALETTE.length]);
+    rcar.userData={lane:rc%2?81.5:74.5,dir:rc%2?-1:1,off:rc*37};
+    roadCars.push(rcar);
+  }
+  /* NPC ambient hidup */
+  addAmbient(sc,{type:"queue",x:-27,z:62,ry:Math.PI,shirt:0x38bdf8,pants:0x334155,hat:0xffffff,say:"Tiket lima ribu, QRIS bisa"});
+  addAmbient(sc,{type:"queue",x:-25.4,z:62,ry:Math.PI,shirt:0xf472b6,pants:0x5b3a1e,say:""});
+  addAmbient(sc,{type:"guide",x:-21,z:62,ry:0,shirt:0xffc531,pants:0x1d4e6b,say:"Tiga pintu, semua tembus gang"});
+  addAmbient(sc,{type:"selfie",x:-30,z:8,ry:Math.PI,shirt:0xff5a3c,pants:0x1d4e6b,hat:0xffffff,say:"Spot viral!"});
+  addAmbient(sc,{type:"pose",x:-14,z:8.6,ry:Math.PI,shirt:0xf59e0b,pants:0x334155,say:"Jiwa Arema!"});
+  addAmbient(sc,{type:"pose",x:-12.4,z:8.6,ry:Math.PI,shirt:0x38bdf8,pants:0x1d4e6b,scale:0.72,say:""});
+  addAmbient(sc,{type:"walk",path:[[-24,58],[-30,38],[-42,30]],shirt:0x0e7c8c,pants:0x334155,speed:1.7,say:"Awas tangga curam"});
+  addAmbient(sc,{type:"walk",path:[[-46,12],[-14,9],[8,10]],shirt:0xdb2777,pants:0x5b3a1e,speed:1.5,say:"Sungainya cokelat ya"});
+  addAmbient(sc,{type:"sit",x:-8,z:21,ry:Math.PI,shirt:0x84cc16,pants:0x334155,say:"Jajan dulu"});
+  addAmbient(sc,{type:"photo",x:3.4,z:22,ry:Math.PI,shirt:0x7c3aed,pants:0x1d4e6b,say:"Kereta lewat belum?"});
+  addAmbient(sc,{type:"guide",x:3.6,z:-21,ry:0,shirt:0x2456c8,pants:0x334155,say:"Tridi tiket lagi lima ribu"});
+  addAmbient(sc,{type:"selfie",x:-32,z:-36,ry:0,shirt:0xec4899,pants:0x1d4e6b,say:"Foto 3D di sini"});
+  addAmbient(sc,{type:"walk",path:[[-16,-28],[-32,-38],[-48,-34]],shirt:0xf28c28,pants:0x334155,speed:1.6,say:"Gang Tridi lebih padat"});
+  addAmbient(sc,{type:"pose",x:-58,z:-50,ry:0,shirt:0x12b5a5,pants:0x5b3a1e,say:"Balon mini!"});
+  addAmbient(sc,{type:"walk",path:[[74,40],[74,-40]],shirt:0xe75480,pants:0x1d4e6b,speed:1.8,say:"Panorama dua kampung"});
+  tour.player=makePerson(0xff5a3c,0x1d4e6b,0xffc531);
+  sc.add(tour.player);
+  tour.extras={train:train,riverFlow:riverFlow,roadCars:roadCars,
+    balloon:balloon,balloonY:gy(-58,-54)};
+}
+function drawJodipanDenah(g,W,H,big,zoom){
+  var m=mapHelper(g,W,H,zoom);
+  g.fillStyle="#f3ead8";g.fillRect(0,0,W,H);
+  m.rect(0,0,232,13,"#a98a68");m.label("SUNGAI BRANTAS COKELAT BERBATU",-40,0,8,"#5a4632");
+  m.rect(-16,36,170,52,"#fbcfe8");m.label("WARNA-WARNI JODIPAN · 3 PINTU JUANDA · TIKET Rp5rb",-30,52,8,"#9d174d");
+  m.rect(-16,-36,170,52,"#bfdbfe");m.label("KAMPUNG TRIDI KESATRIAN · TIKET TERPISAH Rp5rb",-30,-52,8,"#1e40af");
+  m.rect(0,10,150,9,"#fde68a");m.label("PLAZA CAT · JIWA AREMA · PLN PEDULI",-24,10,8,"#92400e");
+  m.rect(0,-10,150,9,"#bae6fd");m.label("PLAZA TRIDI · MURAL HIU",-24,-10,8,"#075985");
+  m.rect(78,0,13,190,"#9aa3a8");m.label("GATOT SUBROTO · JEMBATAN EMBONG BRANTAS",78,30,8,"#063b4d");
+  m.rect(97,-64,26,48,"#93c5fd");m.label("BIRU AREMA backdrop",97,-64,8,"#173a7a");
+  m.rect(0,46,220,5,"#d6c7b2");m.label("REL KERETA · HURUF KWJ",34,46,8,"#5a4632");
+  m.rect(0,0,5,40,"#fde68a");m.label("JEMBATAN KACA KUNING 20-25 m?",10,0,8,"#92400e");
+  m.label("DENAH SKEMATIK dua tepi sungai dari vlog 2026 — bukan GIS, gang dipadatkan",0,-88,8,"#063b4d");
+  JODIPAN_GRAPH.lines.forEach(function(line){
+    m.path(line.map(function(id){return JODIPAN_GRAPH.nodes[id];}),"#ff5a3c",3);
   });
   drawMapSpots(m,big);
 }
