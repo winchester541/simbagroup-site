@@ -119,14 +119,30 @@ var REGIONS={
      {name:"Tumpak Sewu",type:"waterfall",desc:"Tirai ±120 m di Pronojiwo Lumajang: loket Rp20rb, tangga terpisah baru Des 2026, Goa Tetes, Kapas Biru."}]},
  bali:{name:"Bali",area:"Pulau Dewata",x:19,z:13.5,modes:["open","private"],
    grad:"linear-gradient(135deg,#059669,#f59e0b)",
-   main:{name:"Ulun Danu Beratan",type:"ulundanu",desc:"Pura di tepi danau Bedugul yang ikonik."},
+   main:{name:"Ulun Danu Beratan",type:"ulundanu",desc:"Meru 11 tingkat di pulau kecil Danau Beratan, Bedugul — tampak mengapung saat air danau naik."},
    subs:[
-     {name:"Tanah Lot",type:"tanahlot",desc:"Pura di atas batu karang di tengah laut."},
-     {name:"Uluwatu",type:"uluwatu",desc:"Pura di tepi tebing, tari kecak saat matahari terbenam."},
-     {name:"GWK",type:"gwk",desc:"Patung Garuda Wisnu Kencana yang megah."},
+     {name:"Tanah Lot",type:"tanahlot",desc:"Pura meru hitam di atas batu karang lepas pantai, ombak memecah di kakinya."},
+     {name:"Uluwatu",type:"uluwatu",desc:"Pura kecil di ujung tebing kapur ±70 m, tari kecak saat matahari terbenam."},
+     {name:"GWK",type:"gwk",desc:"Wisnu menunggang Garuda 121 m di Ungasan, tengah Semenanjung Bukit."},
      {name:"Pantai Melasti",type:"beach",desc:"Pantai pasir putih di balik tebing kapur Ungasan."},
      {name:"Pantai Pandawa",type:"beach2",desc:"Pantai di balik tebing dengan patung Pandawa."},
-     {name:"Jimbaran",type:"jimbaran",desc:"Makan malam seafood di tepi pantai."}]},
+     {name:"Jimbaran",type:"jimbaran",desc:"Teluk melengkung, makan malam seafood di meja-meja tepi pantai."},
+     {name:"Kuta",type:"kuta",desc:"Pantai pasir keemasan panjang menghadap matahari terbenam, ombak ramah pemula belajar surfing."},
+     {name:"Nusa Dua",type:"nusadua",desc:"Kawasan resor, laguna karang tenang berpasir putih dan semburan Waterblow."},
+     {name:"Sanur",type:"sanur",desc:"Pantai matahari terbit yang tenang, jukung warna-warni dan dermaga fast boat ke Penida."},
+     {name:"Denpasar & Bajra Sandhi",type:"bajrasandhi",desc:"Monumen Bajra Sandhi 45 m berbentuk genta di tengah kolam Renon, jantung kota Denpasar."},
+     {name:"Ubud Monkey Forest",type:"monkeyforest",desc:"Hutan suci banyan raksasa, pura berlumut dan ratusan monyet ekor panjang di pedalaman Ubud."},
+     {name:"Tegalalang",type:"tegalalang",desc:"Terasering subak hijau zamrud menuruni lembah curam di utara Ubud."},
+     {name:"Tirta Empul",type:"tirtaempul",desc:"Pura mata air suci sejak 962 M, kolam melukat dengan deretan pancuran batu."},
+     {name:"Besakih",type:"besakih",desc:"Pura Ibu di lereng barat daya Gunung Agung, enam teras menanjak penuh meru hitam."},
+     {name:"Kintamani & Batur",type:"kintamani",desc:"Kaldera raksasa: kerucut Batur, danau sabit dan ladang lava hitam dari tepi Kintamani."},
+     {name:"Lempuyang",type:"lempuyang",desc:"Gapura candi bentar putih membingkai Gunung Agung di timur Bali."},
+     {name:"Amed",type:"amed",desc:"Teluk pasir hitam dan armada jukung di pantai timur laut, berlatar Agung."},
+     {name:"Lovina",type:"lovina",desc:"Pantai pasir hitam tenang di utara, lumba-lumba dan jukung saat matahari terbit."},
+     {name:"Jatiluwih",type:"jatiluwih",desc:"Terasering subak UNESCO seluas ±600 ha di lereng Batukaru."},
+     {name:"Sekumpul",type:"sekumpul",desc:"Gugusan air terjun ±80 m di lembah hutan Bali utara."},
+     {name:"Menjangan & Gilimanuk",type:"menjangan",desc:"Ujung barat Bali yang kering: Taman Nasional Bali Barat, pulau Menjangan dan pelabuhan feri Gilimanuk."},
+     {name:"Nusa Penida",type:"penida",desc:"Pulau kapur kering di tenggara Bali: tebing Kelingking berbentuk T-Rex, Broken Beach dan Angel's Billabong."}]},
  bajo:{name:"Labuan Bajo",pin:"Labuan Bajo",area:"Flores · Taman Nasional Komodo",x:28,z:10,modes:["open","private"],
    grad:"linear-gradient(135deg,#0f766e,#f59e0b)",
    main:{name:"Pulau Padar",type:"padar",desc:"Titik pandang tiga teluk yang mendunia."},
@@ -154,15 +170,15 @@ var REGIONS={
      {name:"Krakatau",type:"crater",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."}]},
  jakarta:{name:"Jakarta",area:"Ibu Kota \u00b7 Kepulauan Seribu",x:-29,z:4,modes:["open", "private"],
    grad:"linear-gradient(135deg,#334155,#f59e0b)",
-   main:{name:"Kota Tua",type:"braga",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+   main:{name:"Kota Tua",type:"kotatua",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
    subs:[
-     {name:"Monas",type:"viewpoint",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
-     {name:"TMII",type:"museum",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
-     {name:"Ancol & Dufan",type:"ferris",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
-     {name:"Masjid Istiqlal",type:"ampel",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
-     {name:"Pulau Pari",type:"island",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
-     {name:"Pulau Tidung",type:"island",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
-     {name:"Pulau Harapan",type:"island",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."}]},
+     {name:"Monas",type:"monas",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"TMII",type:"tmii",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Ancol & Dufan",type:"dufan",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Masjid Istiqlal",type:"istiqlal",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Pulau Pari",type:"pulaupari",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Pulau Tidung",type:"pulautidung",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Pulau Harapan",type:"pulaulharapan",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."}]},
  bogor:{name:"Bogor\u2013Puncak",pin:"Bogor",area:"Bogor \u00b7 Puncak \u00b7 Sukabumi",x:-27.5,z:11,modes:["open", "private"],
    grad:"linear-gradient(135deg,#059669,#84cc16)",
    main:{name:"Taman Safari Bogor",type:"flower",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
@@ -446,7 +462,7 @@ var state={menu:"open",mode:"open",expanded:null,at:null,booking:null,people:2};
    avatar, camera travel, pins). Tours, data, panels and the render loop sit outside and are untouched.
    v2 adds: plan data fixes applied at runtime, merged meshes (fewer draw calls), chibi traveller avatar,
    and the Jogja sample: real regency outline, all 47 places pinned, detailed landmarks with 3 detail levels. */
-var SF={version:"3.5-surabaya-models",stats:{}};
+var SF={version:"3.6-jakarta-models",stats:{}};
 /* --- plan decisions 3-6: data fixes, applied here so the data block outside stays byte-identical --- */
 (function sfDataPatch(){
   var SOON="Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip.";
@@ -470,6 +486,15 @@ var SF={version:"3.5-surabaya-models",stats:{}};
     lamonganvac:[["Sunan Drajat & Sendang Duwur","drajat"],["Tugu Bandeng Lele","bandenglele"],
       ["Masjid Agung Tuban","tubanmosque"],["Sunan Bonang","sunanbonang"],
       ["Klenteng Kwan Sing Bio","kwansingbio"]],
+    jakarta:[["Katedral Jakarta","katedral"],["Museum Gajah","museumgajah"],
+      ["Bundaran HI","bundaranhi"],["GBK Senayan","gbk"],
+      ["Glodok Vihara Dharma Bhakti","glodok"],["Sunda Kelapa","sundakelapa"],
+      ["Jakarta International Stadium","jis"],["Pelabuhan Tanjung Priok","tanjungpriok"],
+      ["Ragunan","ragunan"],["Setu Babakan","setubabakan"],
+      ["Tebet Eco Park","tebet"],["Blok M & MRT","blokm"],
+      ["Velodrome Rawamangun","velodrome"],["Halim Perdanakusuma","halim"],
+      ["Pulau Bidadari","pulaubidadari"],["Pulau Pramuka","pulaupramuka"],
+      ["Pantjoran PIK","pantjoran"]],
     pacitan:[["Telaga Ngebel","lake"]],pasuruan:[["Makam Setono Gedong","tomb"]],
     solo:[["Masjid Raya Sheikh Zayed","zayed"],["Pasar Gede","pasargede"],
       ["Kampung Batik Laweyan","laweyan"],["Taman Balekambang","tamanbalekambang"],
@@ -1918,6 +1943,7 @@ regionCam=function(id){var a=sfRG(id);if(!a)return sfRegionCamOrig(id);var r=REG
   if(id==="jogja")return ph?{pos:new THREE.Vector3(r.x+0.5*s,54*s,r.z+42*s),look:new THREE.Vector3(r.x+0.5*s,0,r.z+10.5*s)}:{pos:new THREE.Vector3(r.x+6*s,31*s,r.z+30*s),look:new THREE.Vector3(r.x+5.5*s,0,r.z+1.5*s)};
   if(id==="solo")return ph?{pos:new THREE.Vector3(r.x+0.5*s,30*s,r.z+22.5*s),look:new THREE.Vector3(r.x+0.5*s,0,r.z+2.6*s)}:{pos:new THREE.Vector3(r.x+3.4*s,16.5*s,r.z+16*s),look:new THREE.Vector3(r.x+3.2*s,0,r.z+0.4*s)};
   if(id==="surabayavac")return ph?{pos:new THREE.Vector3(r.x+1.1,36*s,r.z+26*s),look:new THREE.Vector3(r.x+1.1,0,r.z+3.4)}:{pos:new THREE.Vector3(r.x+4.5*s,20*s,r.z+20*s),look:new THREE.Vector3(r.x+1.3,0,r.z+2.8)};
+  if(id==="jakarta")return ph?{pos:new THREE.Vector3(r.x+1.2,42*s,r.z+27*s),look:new THREE.Vector3(r.x+1.2,0,r.z+1.4)}:{pos:new THREE.Vector3(r.x+3.4*s,21*s,r.z+21*s),look:new THREE.Vector3(r.x+2.6*s,0,r.z+1.2)};
   if(id==="lamonganvac")return ph?{pos:new THREE.Vector3(r.x+0.5,33*s,r.z+24*s),look:new THREE.Vector3(r.x+0.5,0,r.z+1.2)}:{pos:new THREE.Vector3(r.x+4*s,18.5*s,r.z+18*s),look:new THREE.Vector3(r.x+0.8,0,r.z+0.2)};
   return ph?{pos:new THREE.Vector3(r.x+0.5*s,37*s,r.z+28*s),look:new THREE.Vector3(r.x+0.5*s,0,r.z+5.2*s)}:{pos:new THREE.Vector3(r.x+4*s,19.5*s,r.z+18.5*s),look:new THREE.Vector3(r.x+3.6*s,0,r.z+0.6*s)};};
 var sfPointCamOrig=pointCam;
