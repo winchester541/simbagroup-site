@@ -213,33 +213,33 @@ var REGIONS={
      {name:"Eling Bening",type:"lake",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."}]},
  solo:{name:"Solo\u2013Klaten",pin:"Solo",area:"Surakarta \u00b7 Klaten \u00b7 Karanganyar",x:0.5,z:5.5,modes:["open", "private"],
    grad:"linear-gradient(135deg,#92400e,#db2777)",
-   main:{name:"Keraton Solo",type:"keraton",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+   main:{name:"Keraton Solo",type:"keratonsolo",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
    subs:[
-     {name:"Pura Mangkunegaran",type:"keraton",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
-     {name:"De Tjolomadoe",type:"museum",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
-     {name:"Candi Sukuh",type:"temple",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
-     {name:"Candi Cetho",type:"temple",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
-     {name:"Grojogan Sewu",type:"waterfall",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
-     {name:"Umbul Ponggok",type:"lake2",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
-     {name:"Candi Plaosan",type:"temple",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
-     {name:"Candi Sewu",type:"temple",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."}]},
+     {name:"Pura Mangkunegaran",type:"mangkunegaran",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"De Tjolomadoe",type:"tjolomadoe",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Candi Sukuh",type:"sukuh",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Candi Cetho",type:"cetho",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Grojogan Sewu",type:"grojogansewu",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Umbul Ponggok",type:"ponggok",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Candi Plaosan",type:"plaosan",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Candi Sewu",type:"sewu",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."}]},
  lamonganvac:{name:"Lamongan\u2013Tuban",pin:"Lamongan",area:"Lamongan \u00b7 Tuban",x:8.5,z:8,modes:["open", "private"],
    grad:"linear-gradient(135deg,#0284c7,#84cc16)",
-   main:{name:"Wisata Bahari Lamongan",type:"ferris",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+   main:{name:"Wisata Bahari Lamongan",type:"wbl",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
    subs:[
-     {name:"Maharani Zoo",type:"flower",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
-     {name:"Goa Akbar",type:"cave",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
-     {name:"Air Terjun Nglirip",type:"waterfall",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."}]},
+     {name:"Maharani Zoo",type:"maharani",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Goa Akbar",type:"goaakbar",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Air Terjun Nglirip",type:"nglirip",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."}]},
  surabayavac:{name:"Surabaya\u2013Madura",pin:"Surabaya",area:"Surabaya \u00b7 Madura \u00b7 Bawean",x:14.5,z:11,modes:["open", "private"],
    grad:"linear-gradient(135deg,#065f46,#f59e0b)",
-   main:{name:"Tugu Pahlawan",type:"viewpoint",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+   main:{name:"Tugu Pahlawan",type:"tugupahlawan",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
    subs:[
-     {name:"House of Sampoerna",type:"museum",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
-     {name:"Kebun Binatang Surabaya",type:"flower",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
-     {name:"Surabaya North Quay",type:"braga",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
-     {name:"Bukit Jaddih",type:"viewpoint",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
-     {name:"Gili Labak",type:"island",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
-     {name:"Pulau Bawean",type:"island",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."}]},
+     {name:"House of Sampoerna",type:"sampoerna",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Kebun Binatang Surabaya",type:"kbs",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Surabaya North Quay",type:"northquay",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Bukit Jaddih",type:"bukitjaddih",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Gili Labak",type:"gililabak",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Pulau Bawean",type:"bawean",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."}]},
  blitar:{name:"Blitar\u2013Kediri",pin:"Blitar",area:"Blitar \u00b7 Kediri",x:6,z:16,modes:["open", "private"],
    grad:"linear-gradient(135deg,#7c2d12,#f59e0b)",
    main:{name:"Makam Bung Karno",type:"tomb",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
@@ -446,7 +446,7 @@ var state={menu:"open",mode:"open",expanded:null,at:null,booking:null,people:2};
    avatar, camera travel, pins). Tours, data, panels and the render loop sit outside and are untouched.
    v2 adds: plan data fixes applied at runtime, merged meshes (fewer draw calls), chibi traveller avatar,
    and the Jogja sample: real regency outline, all 47 places pinned, detailed landmarks with 3 detail levels. */
-var SF={version:"3.3-malang-models",stats:{}};
+var SF={version:"3.5-surabaya-models",stats:{}};
 /* --- plan decisions 3-6: data fixes, applied here so the data block outside stays byte-identical --- */
 (function sfDataPatch(){
   var SOON="Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip.";
@@ -460,8 +460,21 @@ var SF={version:"3.3-malang-models",stats:{}};
     bogor:[["Situs Gunung Padang","viewpoint"]],cirebonvac:[["Waduk Darma","lake"]],
     tegal:[["Museum Batik Pekalongan","museum"],["Pantai Ujungnegoro","beach"]],
     semarang:[["Masjid Agung Jawa Tengah","demakmosque"],["Museum Kereta Api Ambarawa","museum"],["Rawa Pening","lake"]],
-    surabayavac:[["Monumen Kapal Selam","museum"],["Jembatan Suramadu","viewpoint"],["Api Tak Kunjung Padam","crater"]],
-    pacitan:[["Telaga Ngebel","lake"]],pasuruan:[["Makam Setono Gedong","tomb"]]};
+    surabayavac:[["Monumen Kapal Selam","monkasel"],["Jembatan Suramadu","suramadu"],
+      ["Api Tak Kunjung Padam","apitakpadam"],["Sunan Ampel","ampelmasjid"],
+      ["Kenjeran Kwan Im","kenjeran"],["Patung Sura-Baya","sbyicon"],
+      ["Jembatan Merah","jembatanmerah"],["Masjid Al-Akbar","alakbar"],
+      ["Karapan Sapi","karapansapi"],["Mercusuar Sembilangan","sembilangan"],
+      ["Masjid Agung Sumenep","sumenepmosque"],["Pantai Lombang","lombang"],
+      ["Pantai Camplong","camplong"],["Sunan Giri","sunangiri"]],
+    lamonganvac:[["Sunan Drajat & Sendang Duwur","drajat"],["Tugu Bandeng Lele","bandenglele"],
+      ["Masjid Agung Tuban","tubanmosque"],["Sunan Bonang","sunanbonang"],
+      ["Klenteng Kwan Sing Bio","kwansingbio"]],
+    pacitan:[["Telaga Ngebel","lake"]],pasuruan:[["Makam Setono Gedong","tomb"]],
+    solo:[["Masjid Raya Sheikh Zayed","zayed"],["Pasar Gede","pasargede"],
+      ["Kampung Batik Laweyan","laweyan"],["Taman Balekambang","tamanbalekambang"],
+      ["Kebun Teh Kemuning","kemuning"],["Air Terjun Jumog","jumog"],
+      ["Candi Prambanan","prambanan"],["Rawa Jombor","rawajombor"]]};
   Object.keys(ADD).forEach(function(id){var r=REGIONS[id];if(!r)return;
     ADD[id].forEach(function(a){function nz(x){return String(x).toLowerCase().replace(/[^a-z0-9]/g,"");}var n=nz(a[0]);if(nz(r.main.name)===n||r.subs.some(function(s){var k=nz(s.name);return k===n||(k.length>=6&&n.indexOf(k)===0)||(n.length>=6&&k.indexOf(n)===0);}))return;r.subs.push({name:a[0],type:a[1],soon:1,desc:SOON});});});
 })();
@@ -1903,6 +1916,9 @@ startTravel=function(toPos,lookAtPos,cam,label,onArrive){
 var sfRegionCamOrig=regionCam;
 regionCam=function(id){var a=sfRG(id);if(!a)return sfRegionCamOrig(id);var r=REGIONS[id],ph=innerWidth<760,s=id==="jogja"?1:Math.max(0.55,Math.max(a.box.hx,a.box.hz)/15.4);
   if(id==="jogja")return ph?{pos:new THREE.Vector3(r.x+0.5*s,54*s,r.z+42*s),look:new THREE.Vector3(r.x+0.5*s,0,r.z+10.5*s)}:{pos:new THREE.Vector3(r.x+6*s,31*s,r.z+30*s),look:new THREE.Vector3(r.x+5.5*s,0,r.z+1.5*s)};
+  if(id==="solo")return ph?{pos:new THREE.Vector3(r.x+0.5*s,30*s,r.z+22.5*s),look:new THREE.Vector3(r.x+0.5*s,0,r.z+2.6*s)}:{pos:new THREE.Vector3(r.x+3.4*s,16.5*s,r.z+16*s),look:new THREE.Vector3(r.x+3.2*s,0,r.z+0.4*s)};
+  if(id==="surabayavac")return ph?{pos:new THREE.Vector3(r.x+1.1,36*s,r.z+26*s),look:new THREE.Vector3(r.x+1.1,0,r.z+3.4)}:{pos:new THREE.Vector3(r.x+4.5*s,20*s,r.z+20*s),look:new THREE.Vector3(r.x+1.3,0,r.z+2.8)};
+  if(id==="lamonganvac")return ph?{pos:new THREE.Vector3(r.x+0.5,33*s,r.z+24*s),look:new THREE.Vector3(r.x+0.5,0,r.z+1.2)}:{pos:new THREE.Vector3(r.x+4*s,18.5*s,r.z+18*s),look:new THREE.Vector3(r.x+0.8,0,r.z+0.2)};
   return ph?{pos:new THREE.Vector3(r.x+0.5*s,37*s,r.z+28*s),look:new THREE.Vector3(r.x+0.5*s,0,r.z+5.2*s)}:{pos:new THREE.Vector3(r.x+4*s,19.5*s,r.z+18.5*s),look:new THREE.Vector3(r.x+3.6*s,0,r.z+0.6*s)};};
 var sfPointCamOrig=pointCam;
 pointCam=function(x,z){var id=state.expanded,a=id?sfRG(id):null;if(!a||!a.inside(x,z))return sfPointCamOrig(x,z);var ph=innerWidth<760,k=1;
