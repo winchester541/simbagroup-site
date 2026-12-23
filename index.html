@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:,">
 <title>Simba Trip — Open Trip, Private Trip &amp; Ziarah Indonesia</title>
@@ -17,6 +17,11 @@
   button,input,select{font:inherit}
   button{min-height:40px;cursor:pointer}
   #scene{position:fixed;inset:0;touch-action:none}
+  /* Fariz: halaman tidak boleh pinch-zoom; hanya kamera peta 3D yang zoom.
+     Panel/slider tetap bisa scroll (pan), pinch tidak men-zoom UI. */
+  html,body{touch-action:pan-x pan-y}
+  #panel,nav,header,#tourCard,#tourQuest,#tourMapList,#tourBigMap{touch-action:pan-x pan-y}
+  button,a,input,select,.pin,.tour-spot{touch-action:manipulation}
   #scene canvas{display:block}
   .sun{position:fixed;top:-90px;right:-70px;width:320px;height:320px;border-radius:50%;
     background:radial-gradient(circle,#fff7cf 0%,#ffe98a 42%,rgba(255,233,138,0) 70%);pointer-events:none;z-index:1}
@@ -413,6 +418,10 @@
 /* Open fast: paint the light page first, then load Three.js + app (all tours).
    Front design/content unchanged; this only changes load order. */
 (function(){
+  ["gesturestart","gesturechange","gestureend"].forEach(function(ev){
+    document.addEventListener(ev,function(e){e.preventDefault();},{passive:false});
+  });
+  document.addEventListener("dblclick",function(e){e.preventDefault();},{passive:false});
   function load(src,next){
     var el=document.createElement("script");
     el.src=src; el.onload=next;
