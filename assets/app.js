@@ -158,16 +158,17 @@ var REGIONS={
      {name:"Teluk Kabui",type:"kabui",desc:"Batu Pensil dan labirin pulau karst."},
      {name:"Friwen Wall",type:"coral",desc:"Dinding karang untuk snorkeling."},
      {name:"Kali Biru",type:"river",desc:"Sungai jernih kebiruan di tengah hutan."}]},
- banten:{name:"Banten",area:"Anyer \u00b7 Carita \u00b7 Ujung Kulon",x:-34,z:8,modes:["open", "private"],
+ banten:{name:"Banten",area:"Anyer \u00b7 Carita \u00b7 Ujung Kulon \u00b7 Sawarna",x:-34,z:8,modes:["open", "private"],
    grad:"linear-gradient(135deg,#0284c7,#2dd4bf)",
-   main:{name:"Pantai Anyer",type:"beach",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+   main:{name:"Pantai Anyer",type:"anyer",soon:1,desc:"Mercusuar Cikoneng putih (1885, dibangun lagi sesudah tsunami Krakatau 1883) titik nol Jalan Raya Pos, menghadap Selat Sunda dengan Krakatau di cakrawala; di selatannya Karang Bolong, batu raksasa berlubang di atas pasir vulkanik abu-cokelat."},
    subs:[
-     {name:"Pantai Carita",type:"beach2",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
-     {name:"Tanjung Lesung",type:"beach",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
-     {name:"Pantai Sawarna",type:"beach2",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
-     {name:"Ujung Kulon",type:"pengger",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
-     {name:"Baduy",type:"pengger",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
-     {name:"Krakatau",type:"crater",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."}]},
+     {name:"Pantai Carita",type:"carita",soon:1,desc:"Kota pantai barat di selatan Anyer, titik berangkat perahu ke Krakatau & Ujung Kulon; ikonnya di pedalaman: Curug Putri \u2014 Little Green Canyon Banten, sungai zamrud sempit di antara dinding batu cokelat berlapis, air terjun kecil \u00b13 m ke kolam."},
+     {name:"Tanjung Lesung",type:"tanjunglesung",soon:1,desc:"Semenanjung berbentuk lesung menjorok ke Selat Sunda, garis pantai pasir putih \u00b115 km terputih di Banten: resor cottage, beach club, dermaga layar, golf dan laguna tenang di dalam lengkungnya."},
+     {name:"Pantai Sawarna",type:"sawarna",soon:1,desc:"Pantai selatan Samudra Hindia di Bayah, Lebak: dua batu karang Tanjung Layar berbentuk layar (tinggi \u00b110\u201320 m, sumber berbeda) di ombak gelap, tebing koral berundak, Goa Lalay dan break surfing Ciantir."},
+     {name:"Ujung Kulon",type:"ujungkulon",soon:1,desc:"Ujung barat daya Jawa, situs UNESCO dan hutan hujan dataran rendah terbesar tersisa di Jawa, rumah terakhir badak Jawa liar: hutan rapat tanpa jalan masuk, Pulau Peucang dan pos ranger hanya bisa dicapai perahu."},
+     {name:"Baduy",type:"baduy",soon:1,desc:"Urang Kanekes di perbukitan Kendeng, Leuwidamar, Lebak: rumah panggung bambu beratap kiray tanpa paku mengikuti kontur, deretan leuit lumbung padi bertiang tinggi dengan cakram anti-tikus, jembatan bambu; Baduy Dalam berbaju putih, Baduy Luar hitam."},
+     {name:"Krakatau",type:"krakatau",soon:1,desc:"Kepulauan kaldera di tengah Selat Sunda antara Jawa dan Sumatra: tiga busur pulau hijau Rakata, Sertung dan Panjang mengelilingi kerucut gelap Anak Krakatau yang muncul 1927\u201328 di dalam kaldera 1883."},
+     {name:"Banten Lama & Serang",type:"bantenlama",soon:1,desc:"Banten Lama \u00b110 km utara Serang di pantai utara: Masjid Agung beratap tumpang lima tingkat genting merah dengan menara oktagonal 24 m mirip mercusuar, reruntuhan Keraton Surosowan & Kaibon, dan Benteng Speelwijk persegi (1682)."}]},
  jakarta:{name:"Jakarta",area:"Ibu Kota \u00b7 Kepulauan Seribu",x:-29,z:4,modes:["open", "private"],
    grad:"linear-gradient(135deg,#334155,#f59e0b)",
    main:{name:"Kota Tua",type:"kotatua",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
@@ -462,7 +463,7 @@ var state={menu:"open",mode:"open",expanded:null,at:null,booking:null,people:2};
    avatar, camera travel, pins). Tours, data, panels and the render loop sit outside and are untouched.
    v2 adds: plan data fixes applied at runtime, merged meshes (fewer draw calls), chibi traveller avatar,
    and the Jogja sample: real regency outline, all 47 places pinned, detailed landmarks with 3 detail levels. */
-var SF={version:"3.6-jakarta-models",stats:{}};
+var SF={version:"3.7-banten-models",stats:{}};
 /* --- plan decisions 3-6: data fixes, applied here so the data block outside stays byte-identical --- */
 (function sfDataPatch(){
   var SOON="Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip.";
@@ -1945,6 +1946,7 @@ regionCam=function(id){var a=sfRG(id);if(!a)return sfRegionCamOrig(id);var r=REG
   if(id==="surabayavac")return ph?{pos:new THREE.Vector3(r.x+1.1,36*s,r.z+26*s),look:new THREE.Vector3(r.x+1.1,0,r.z+3.4)}:{pos:new THREE.Vector3(r.x+4.5*s,20*s,r.z+20*s),look:new THREE.Vector3(r.x+1.3,0,r.z+2.8)};
   if(id==="jakarta")return ph?{pos:new THREE.Vector3(r.x+1.2,42*s,r.z+27*s),look:new THREE.Vector3(r.x+1.2,0,r.z+1.4)}:{pos:new THREE.Vector3(r.x+3.4*s,21*s,r.z+21*s),look:new THREE.Vector3(r.x+2.6*s,0,r.z+1.2)};
   if(id==="lamonganvac")return ph?{pos:new THREE.Vector3(r.x+0.5,33*s,r.z+24*s),look:new THREE.Vector3(r.x+0.5,0,r.z+1.2)}:{pos:new THREE.Vector3(r.x+4*s,18.5*s,r.z+18*s),look:new THREE.Vector3(r.x+0.8,0,r.z+0.2)};
+  if(id==="banten")return ph?{pos:new THREE.Vector3(r.x+0.3,41*s,r.z+26.5*s),look:new THREE.Vector3(r.x+0.3,0,r.z+2.4)}:{pos:new THREE.Vector3(r.x+3.2*s,20*s,r.z+19.5*s),look:new THREE.Vector3(r.x+0.6,0,r.z+1.8)};
   return ph?{pos:new THREE.Vector3(r.x+0.5*s,37*s,r.z+28*s),look:new THREE.Vector3(r.x+0.5*s,0,r.z+5.2*s)}:{pos:new THREE.Vector3(r.x+4*s,19.5*s,r.z+18.5*s),look:new THREE.Vector3(r.x+3.6*s,0,r.z+0.6*s)};};
 var sfPointCamOrig=pointCam;
 pointCam=function(x,z){var id=state.expanded,a=id?sfRG(id):null;if(!a||!a.inside(x,z))return sfPointCamOrig(x,z);var ph=innerWidth<760,k=1;

@@ -75,7 +75,10 @@ window.SimbaFrontRegions=function(ctx){
       "Pulau Tidung":"pulautidung","Pulau Harapan":"pulaulharapan",
       "Pantjoran PIK":"pantjoran",
       "Kebun Teh Kemuning":"kemuning","Air Terjun Jumog":"jumog",
-      "Candi Prambanan":"prambanan","Rawa Jombor":"rawajombor"};
+      "Candi Prambanan":"prambanan","Rawa Jombor":"rawajombor",
+      "Pantai Anyer":"anyer","Pantai Carita":"carita","Tanjung Lesung":"tanjunglesung",
+      "Pantai Sawarna":"sawarna","Ujung Kulon":"ujungkulon","Baduy":"baduy",
+      "Krakatau":"krakatau","Banten Lama & Serang":"bantenlama"};
     var types=[R.main.type].concat(R.subs.map(function(s){return s.type;}))
       .map(function(t,i){return NAME_TYPE[names[i]]||t;});
     var soonOf=[false].concat(R.subs.map(function(s){return !!s.soon;}));
@@ -95,7 +98,8 @@ window.SimbaFrontRegions=function(ctx){
     if(id==="surabayavac"){FR=1.6;FRM=2.05;} /* panorama: many heroes, still popped */
     if(id==="lamonganvac"){FR=1.85;FRM=2.3;}
     if(id==="jakarta"){FR=1.5;FRM=2.0;}
-    if(id==="bali"){FR=1.42;FRM=1.85;} /* 23 heroes on one island, Agung terrain tallest */ /* dense centre cluster, Monas tallest */ /* shallow board: still popped, fits depth */
+    if(id==="bali"){FR=1.42;FRM=1.85;}
+    if(id==="banten"){FR=1.95;FRM=2.45;} /* 8 heroes, lighthouse tallest */ /* 23 heroes on one island, Agung terrain tallest */ /* dense centre cluster, Monas tallest */ /* shallow board: still popped, fits depth */
     function footR(i){return i===0?FRM:FR;} /* every destination full-size recognizable model, soon or not */
     var place=[],islets=[],missing=[];names.forEach(function(nm,i){var c=coordOf(nm),p;if(c)p=loc(c);else{missing.push(nm);p=[cx+(rnd()-0.5)*4,cz+(rnd()-0.5)*4];}place.push(p);});
     if(id==="malang"){/* Batu cluster sits within ~4 km true scale: popped models are
@@ -218,6 +222,17 @@ window.SimbaFrontRegions=function(ctx){
         "Sekumpul":[1.95,-6.25],"Menjangan & Gilimanuk":[-10.55,-6.75],
         "Nusa Penida":[8.65,6.45]};
       names.forEach(function(nm,i){if(BA[nm])place[i]=BA[nm].slice();});}
+    if(id==="banten"){/* research 2026-12-24 cartogram: C around the land,
+        north up. Old Banten NE north coast, Anyer NW point, Krakatau
+        offshore W in the strait, Carita>Lesung stepping SW (longitude
+        decreases), Ujung Kulon SW tip, Baduy inland centre-S, Sawarna
+        far SE on the Indian-Ocean bottom edge. */
+      var BN={"Pantai Anyer":[1.5,-1.15],"Pantai Carita":[-0.2,1.65],
+        "Tanjung Lesung":[-2.45,3.85],"Pantai Sawarna":[5.45,8.75],
+        "Ujung Kulon":[-5.55,6.85],"Baduy":[3.55,4.55],
+        "Krakatau":[-4.35,-0.65],"Krakatau (tutup sementara)":[-4.35,-0.65],
+        "Banten Lama & Serang":[4.45,-1.55]};
+      names.forEach(function(nm,i){if(BN[nm])place[i]=BN[nm].slice();});}
     /* places at sea or on islands too small for the outline get an islet of their own */
     place.forEach(function(p,i){if(!onLand(p[0],p[1]))islets.push({x:p[0],z:p[1],r:footR(i)*1.25+0.25,i:i});});
     function inside(x,z){if(onLand(x,z))return true;for(var i=0;i<islets.length;i++){var q=islets[i];if((x-q.x)*(x-q.x)+(z-q.z)*(z-q.z)<q.r*q.r)return true;}return false;}
@@ -235,7 +250,8 @@ window.SimbaFrontRegions=function(ctx){
     o.subObjs.push({holder:mainHolder,dx:place[0][0],dz:place[0][1],delay:300,type:R.main.type,scale:1,built:true,sfMain:true});
     var HX=FW*K/2+1.4,HZ=FH*K/2+1.4;
     if(id==="surabayavac"){HX=12.8;HZ=10.2;}
-    if(id==="bali"){HX=13.4;HZ=11.2;} /* whole island + Penida + Bukit lobe */ /* panorama cartogram wider than outline frame */
+    if(id==="bali"){HX=13.4;HZ=11.2;}
+    if(id==="banten"){HX=10.2;HZ=11.8;} /* strait+Sumatra ghost W, Sawarna S */ /* whole island + Penida + Bukit lobe */ /* panorama cartogram wider than outline frame */
 
     function model(type,lod,i){var m=KIT&&KIT.has(type)?KIT.build(type,lod,i*7+3):null;
       if(!m){m=buildLandmark(type);var bb=new THREE.Box3().setFromObject(m),sz=bb.getSize(new THREE.Vector3());m.userData.r=Math.max(sz.x,sz.z)/2||1;m.userData.h=sz.y;m.userData.tris=0;m.userData.old=true;}
@@ -257,7 +273,7 @@ window.SimbaFrontRegions=function(ctx){
        lake = big blue water at that named place, farm = field patches, city = urban. */
     var TERRAIN={semarang:{coast:"N",hills:"S",lake:"Rawa Pening",farm:1,city:1},
       jakarta:{coast:"N",city:1},bogor:{hills:"S",farm:1},bandung:{farm:1,city:1},
-      banten:{coast:"W",farm:1},solo:{farm:1},surabayavac:{coast:"N",city:1,farm:1},
+      banten:{farm:1},solo:{farm:1},surabayavac:{coast:"N",city:1,farm:1},
       malang:{coast:"S",farm:1},bromo:{},dieng:{farm:1},
       bali:{farm:1},lombok:{coast:"S",hills:"N"},makassar:{coast:"W",city:1},
       manado:{coast:"N",city:1,hills:"S"},medan:{city:1,hills:"W",farm:1},
@@ -1410,6 +1426,98 @@ window.SimbaFrontRegions=function(ctx){
           pole.position.set(px2,TOP+0.57,pz2);pole.rotation.z=0.28;bg.add(pole);
           bx2(pj%2?0xffc531:0xff5a3c,0.34,0.07,0.05,px2+0.3,TOP+1.1,pz2);}
       }
+      if(id==="banten"){/* city 11 system, research 2026-12-24: C around the
+          land. Java Sea flat pale N, Sunda Strait deep W with Sumatra ghost
+          NW + Merak ferry wake, Indian Ocean darkest S with surf foam.
+          North rice plain, Kendeng hills centre/E (Baduy inside), SW
+          rainforest unbroken to Ujung Kulon, coast road Anyer>Carita>
+          Lesung>Sumur, inland road Serang>Pandeglang>Baduy>Sawarna,
+          dashed boat routes to Krakatau offshore. */
+        var P0=function(nm){var i=names.indexOf(nm);return i>=0?place[i]:[(minX+maxX)/2,(minZ+maxZ)/2];};
+        var any=P0("Pantai Anyer"),car=P0("Pantai Carita"),les=P0("Tanjung Lesung"),
+            saw=P0("Pantai Sawarna"),uju=P0("Ujung Kulon"),bad=P0("Baduy"),
+            kra=P0("Krakatau (tutup sementara)"),old=P0("Banten Lama & Serang");
+        if(kra[0]===(minX+maxX)/2)kra=P0("Krakatau");
+        function bx2(c,w2,h2,d2,x,y,z,ry){var m=new THREE.Mesh(new THREE.BoxGeometry(w2,h2,d2),cm(c));
+          m.position.set(x,y,z);m.rotation.y=ry||0;m.receiveShadow=true;bg.add(m);return m;}
+        function seg2(c,w2,a,b,y){var dx=b[0]-a[0],dz=b[1]-a[1],L=Math.hypot(dx,dz);
+          return bx2(c,L,0.05,w2,(a[0]+b[0])/2,y,(a[1]+b[1])/2,-Math.atan2(dz,dx));}
+        function blob2(c,rx,ry,rz,x,y,z){var m=new THREE.Mesh(
+          new THREE.SphereGeometry(1,LOWFX?12:20,LOWFX?8:12,0,Math.PI*2,0,Math.PI/2),cm(c));
+          m.scale.set(rx,ry,rz);m.position.set(x,y,z);m.receiveShadow=true;bg.add(m);return m;}
+        /* three visibly different seas */
+        flatBox(34,26,0x17b6c9,-0.5,TOP-0.6,2.5);
+        flatBox(34,7.5,0x7fd4e0,-0.5,TOP-0.54,-6.2);   /* Java Sea pale milky N */
+        flatBox(9,26,0x1288b8,-9.6,TOP-0.56,2.5);      /* Sunda Strait deep W */
+        flatBox(34,6.5,0x0e6ea8,-0.5,TOP-0.62,12.6);   /* Indian Ocean darkest S */
+        /* Sumatra ghost hills NW across the strait (Lampung outline) */
+        blob2(0x9db8ad,3.4,0.9,2.4,-4.6,TOP-0.25,-6.4);
+        blob2(0x8fae9e,2.8,0.75,2.0,-1.8,TOP-0.25,-7.6);
+        blob2(0xa9c4b2,2.2,0.6,1.6,-6.6,TOP-0.25,-4.2);
+        /* Merak ferry + wake across strait to Sumatra */
+        var ferry=new THREE.Group();ferry.position.set(-2.5,TOP-0.42,-3.1);ferry.rotation.y=0.75;
+        var fh=new THREE.Mesh(new THREE.BoxGeometry(1.5,0.32,0.5),cm(0xffffff));ferry.add(fh);
+        var fc=new THREE.Mesh(new THREE.BoxGeometry(0.9,0.3,0.42),cm(0x0e7c8c));
+        fc.position.y=0.3;ferry.add(fc);bg.add(ferry);
+        for(var fw=0;fw<6;fw++)bx2(0xe9fbff,0.42,0.04,0.13,
+          -1.7-fw*0.52,TOP-0.44,-2.55-fw*0.34,0.75);
+        /* north coast: calm Java Sea edge, mangrove/rice plain, no surf */
+        seg2(0xd9e6c8,0.6,[0.2,-2.35],[6.8,-2.1],TOP+0.01);
+        for(var rp=0;rp<8;rp++)bx2(rp%2?0xb9e36a:0x9fd65a,0.95,0.05,0.7,
+          1.2+rp*0.85,TOP+0.03,-1.35+(rp%2)*0.75);
+        /* west coast sand ribbon stepping SW, longitude decreasing */
+        var westCoast=[[any[0]-1.9,any[1]-0.4],[car[0]-1.9,car[1]-0.2],
+          [les[0]-1.7,les[1]+0.3],[-4.6,5.9],[uju[0]+0.4,uju[1]-1.9]];
+        for(var wc=0;wc<westCoast.length-1;wc++)
+          seg2(0xf6dc9f,0.55,westCoast[wc],westCoast[wc+1],TOP+0.01);
+        /* south coast karst cliff edge + Indian-Ocean surf foam */
+        var southCoast=[[uju[0]+1.2,uju[1]+2.0],[-2.2,9.9],[1.4,10.15],
+          [saw[0]-0.6,saw[1]+1.9],[7.4,9.6]];
+        for(var sc3=0;sc3<southCoast.length-1;sc3++){
+          seg2(0xc7b79a,0.6,southCoast[sc3],southCoast[sc3+1],TOP+0.02);
+          seg2(0xffffff,0.2,[southCoast[sc3][0],southCoast[sc3][1]+0.6],
+            [southCoast[sc3+1][0],southCoast[sc3+1][1]+0.6],TOP-0.44);
+          seg2(0xe9fbff,0.13,[southCoast[sc3][0],southCoast[sc3][1]+1.15],
+            [southCoast[sc3+1][0],southCoast[sc3+1][1]+1.15],TOP-0.46);}
+        /* Kendeng/Halimun hill ridges centre-east, Baduy sits in them */
+        blob2(0x4f8f46,3.2,0.95,2.5,bad[0]-0.4,TOP-0.2,bad[1]-1.6);
+        blob2(0x5aa64d,2.7,0.8,2.1,bad[0]+2.2,TOP-0.2,bad[1]+0.6);
+        blob2(0x66b552,2.4,0.7,1.9,1.1,TOP-0.2,3.1);
+        blob2(0x4f8f46,2.6,0.85,2.0,5.9,TOP-0.2,6.9);   /* Halimun SE */
+        blob2(0x5aa64d,2.2,0.65,1.7,-0.6,TOP-0.2,6.3);
+        /* SW unbroken dark rainforest to Ujung Kulon tip */
+        blob2(0x2e7d46,3.0,0.8,2.4,uju[0]+1.5,TOP-0.18,uju[1]-0.6);
+        blob2(0x357f47,2.5,0.7,2.0,-3.4,TOP-0.18,6.6);
+        var anchors=[any,car,les,saw,uju,bad,kra,old];
+        for(var cn=0;cn<(LOWFX?36:72);cn++){
+          var cx4=-6.6+rnd()*5.6,cz4=4.6+rnd()*4.6;
+          if(anchors.some(function(q){return Math.hypot(cx4-q[0],cz4-q[1])<2.3;}))continue;
+          var cone=new THREE.Mesh(new THREE.ConeGeometry(0.3,0.85,LOWFX?6:8),
+            cm(cn%3?0x2f8f4e:0x357f47));
+          cone.position.set(cx4,TOP+0.4,cz4);bg.add(cone);}
+        /* coast road ribbon + inland road, tan */
+        function road(pts){for(var i=0;i<pts.length-1;i++){
+          seg2(0xe8d9b0,0.34,pts[i],pts[i+1],TOP+0.04);
+          seg2(0xffffff,0.06,pts[i],pts[i+1],TOP+0.07);}}
+        road([old,any,[0.7,0.1],car,[-1.5,2.7],les,[-3.9,5.5],[-4.7,6.4]]);
+        road([old,[3.9,0.6],[2.2,2.4],[1.0,3.6],bad,[4.9,6.6],saw]);
+        road([old,[6.6,-1.2],[8.6,-0.9]]); /* east ghost cut-edge toward Jakarta */
+        bx2(0xdfe8d8,2.6,0.1,3.4,8.3,TOP-0.08,0.4); /* faded cut-edge landmass */
+        /* dashed boat routes Anyer/Carita -> Krakatau */
+        [[any,kra],[car,kra]].forEach(function(pair){
+          for(var bt2=0;bt2<8;bt2++){var tt2=bt2/7;
+            bx2(0xffffff,0.36,0.04,0.13,
+              pair[0][0]+(pair[1][0]-pair[0][0])*tt2,TOP-0.42,
+              pair[0][1]+(pair[1][1]-pair[0][1])*tt2+Math.sin(tt2*3.1)*0.3,0.5);}});
+        /* Serang/Cilegon low town carpet north, anchors clear */
+        var blockC2=[0xfff3e0,0xffe0b2,0xf3e5cf,0xe8dcc4];
+        for(var bi3=0;bi3<(LOWFX?24:48);bi3++){
+          var bx4=0.6+rnd()*5.6,bz4=-1.9+rnd()*2.2;
+          if(anchors.some(function(q){return Math.hypot(bx4-q[0],bz4-q[1])<2.1;}))continue;
+          var bh2=0.2+rnd()*rnd()*0.55;
+          bx2(blockC2[bi3%4],0.4,bh2,0.36,bx4,TOP+bh2/2,bz4,Math.round(rnd()*2)*Math.PI/2);
+          bx2(0xb5532f,0.45,0.07,0.41,bx4,TOP+bh2+0.035,bz4);}
+      }
       w.add(sfBake(bg,{cast:false}));
       /* hills + farm patches + city roads, sampled on land away from places */
       var keep=place.map(function(p,i){return[p[0],p[1],footR(i)*1.25];});
@@ -1443,7 +1551,8 @@ window.SimbaFrontRegions=function(ctx){
           if(id==="dieng"&&fx>0.4&&fx<4.8&&fz>-0.9&&fz<3.9)continue;
           if(id==="solo"&&(Math.abs(fx-4.35)<0.8&&fz>-2.4||Math.hypot(fx+9.7,fz+3.05)<2.7||fx>9.0))continue;
           if(id==="surabayavac"&&(fz<0.6||fx>0.2&&fz>5.6))continue;
-          if(id==="bali"&&(fz>6.0||fx<-6.0||fz<-5.2))continue; /* no paddies on Bukit/west/north coast */
+          if(id==="bali"&&(fz>6.0||fx<-6.0||fz<-5.2))continue;
+          if(id==="banten"&&(fz<-1.6||fx<-2.6&&fz>4.2||fz>9.2))continue; /* no paddies on Bukit/west/north coast */
           var fu=unitAt(fx,fz);if(!fu||/^Kota /.test(fu.name))continue;
           if(TP.hills==="S"&&fz>minZ+Ht*0.78)continue;
           fields.push([fx,fz,rnd()]);}
@@ -1479,7 +1588,7 @@ window.SimbaFrontRegions=function(ctx){
       w.add(sfBake(bg,{cast:false}));buildTerrain(w);
       var ob=new THREE.Object3D(),blocks=[],keep=place.map(function(p,i){return[p[0],p[1],footR(i)*1.1];}),trees=[],N=Math.round((LOWFX?0.5:1)*Math.min(700,landA*1.6));
       for(var i=0;i<N*6&&trees.length<N;i++){var x=-FW*K/2+rnd()*FW*K,z=-FH*K/2+rnd()*FH*K;if(!onLand(x,z)||!onLand(x+0.45,z)||!onLand(x-0.45,z)||!onLand(x,z+0.45)||!onLand(x,z-0.45))continue;
-        if(keep.some(function(q){return(x-q[0])*(x-q[0])+(z-q[1])*(z-q[1])<q[2]*q[2];}))continue;if(id==="malang"&&Math.hypot(x-place[4][0],z-place[4][1])<3.5)continue;if(id==="dieng"&&x>0.4&&x<4.8&&z>-0.9&&z<3.9)continue;if(id==="bromo"&&(Math.pow((x-0.1)/5.6,2)+Math.pow((z+2.3)/4.5,2)<1||Math.hypot(x+1.5,z-1.75)<3.2))continue;if(id==="solo"&&(Math.abs(x-4.35)<0.75&&z>-2.4||Math.hypot(x+9.7,z+3.05)<2.6||x>9.6))continue;if(id==="surabayavac"&&(z<0.6||x>0.2&&z>5.6))continue;if(id==="lamonganvac"&&z<-3.9)continue;if(id==="jakarta"&&(z<1.9||Math.abs(x-3.55)<0.8&&z>5.4&&z<10.8))continue;var uu=null;for(var ui=0;ui<units.length&&!uu;ui++)if(units[ui].rings.some(function(r){return pip([x,z],r);}))uu=units[ui];
+        if(keep.some(function(q){return(x-q[0])*(x-q[0])+(z-q[1])*(z-q[1])<q[2]*q[2];}))continue;if(id==="malang"&&Math.hypot(x-place[4][0],z-place[4][1])<3.5)continue;if(id==="dieng"&&x>0.4&&x<4.8&&z>-0.9&&z<3.9)continue;if(id==="bromo"&&(Math.pow((x-0.1)/5.6,2)+Math.pow((z+2.3)/4.5,2)<1||Math.hypot(x+1.5,z-1.75)<3.2))continue;if(id==="solo"&&(Math.abs(x-4.35)<0.75&&z>-2.4||Math.hypot(x+9.7,z+3.05)<2.6||x>9.6))continue;if(id==="surabayavac"&&(z<0.6||x>0.2&&z>5.6))continue;if(id==="lamonganvac"&&z<-3.9)continue;if(id==="jakarta"&&(z<1.9||Math.abs(x-3.55)<0.8&&z>5.4&&z<10.8))continue;if(id==="banten"&&(z<-2.0&&x>0.2))continue;var uu=null;for(var ui=0;ui<units.length&&!uu;ui++)if(units[ui].rings.some(function(r){return pip([x,z],r);}))uu=units[ui];
         var yT=uu&&uu.core?TOP:TOP-0.18;if(uu&&/^Kota /.test(uu.name)){blocks.push([x,z,yT,rnd()]);if(rnd()<0.75)blocks.push([x+0.34,z+0.3,yT,rnd()]);continue;}if(TP.farm&&rnd()<0.45)continue;trees.push([x,z,0.36+rnd()*0.3,rnd(),yT]);}
       /* city units get low town blocks instead of forest */
       if(blocks.length){var bgeo=new THREE.BoxGeometry(0.34,1,0.3);bgeo.translate(0,0.5,0);var roofG=new THREE.ConeGeometry(0.19,0.12,4);roofG.rotateY(Math.PI/4);roofG.translate(0,1.08,0);
