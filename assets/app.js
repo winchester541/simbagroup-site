@@ -1,0 +1,2303 @@
+window.addEventListener("error",function(e){
+  var el=document.getElementById("err");
+  el.style.display="block"; el.textContent="Ada yang tersendat: "+(e.message||"unknown error");
+});
+var REDUCED=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+function rp(n){return "Rp "+n.toLocaleString("id-ID");}
+
+/* ================= DATA: paket asli biro wisata (harga referensi) ================= */
+/* main = landmark utama wilayah; subs = sub-destinasi yang muncul saat wilayah dibuka */
+var REGIONS={
+ jogja:{name:"Jogja",area:"DI Yogyakarta & Magelang",x:-4,z:9.5,modes:["open","private"],
+   grad:"linear-gradient(135deg,#b45309,#f59e0b)",
+   shape:[[-4.6,-2.2],[-2.4,-3.4],[0.6,-3.8],[3.4,-3.2],[5.0,-1.4],[4.4,1.2],[2.6,2.6],[0.2,3.4],[-2.6,3.0],[-4.8,1.2]],
+   main:{name:"Borobudur",type:"borobudur",desc:"Candi Buddha terbesar di dunia, diselimuti kabut pagi di Magelang."},
+   subs:[
+     {name:"Prambanan",type:"prambanan",desc:"Menara candi Hindu menjulang, sendratari Ramayana saat senja."},
+     {name:"Keraton Jogja",type:"keraton",desc:"Istana Kesultanan Yogyakarta, jantung budaya Jawa."},
+     {name:"Taman Sari",type:"tamansari",desc:"Bekas taman air keraton dengan lorong dan kolam pemandian."},
+     {name:"Malioboro",type:"malioboro",desc:"Jalan legendaris untuk jalan santai, kuliner, dan oleh-oleh."},
+     {name:"Lava Tour Merapi",type:"merapi",desc:"Naik jeep menyusuri jalur lava Gunung Merapi."},
+     {name:"Tebing Breksi",type:"breksi",desc:"Tebing bekas tambang berukir dengan panorama kota Jogja."},
+     {name:"HeHa Sky View",type:"heha",desc:"Taman langit berteras di Patuk: balon, Sky Glass, Zona Aksi & lampu kota."},
+     {name:"Obelix Hills",type:"obelix",desc:"Bukit batu purba Prambanan: gapura pelangi, Casa Mexicana, beanbag & sunset."},
+     {name:"Obelix Sea View",type:"seaview",desc:"Tebing karst Giricahyo: amphitheatre mosaik, infinity pool & sunset Samudra Hindia."},
+     {name:"Pinus Pengger",type:"pengger",desc:"Hutan pinus Dlingo: tangan raksasa Panca Wara, spot jempol & lampu kota Jogja."},
+     {name:"Hutan Pinus Mangunan",type:"mangunan",desc:"Hutan pinus Dlingo: boardwalk menurun, gejog lesung, kabut pagi & amphitheatre bangku lengkung."},
+     {name:"Pantai Parangtritis",type:"beach",desc:"Pasir hitam & senja Bantul: tiket terusan Depok, gumuk pasir, seafood & Bukit Paralayang."},
+     {name:"Pantai Timang",type:"beach2",desc:"Tebing Gunungkidul: jeep jalur berbatu, gondola kuning 1997, jembatan tali & lobster Pak Sis."},
+     {name:"Goa Jomblang",type:"cave",desc:"Luweng Semanu: turun tali manual 60 m ke hutan purba, lorong lumpur & cahaya surga Grubug."},
+     {name:"Goa Pindul",type:"cave",desc:"Karangmojo: cave tubing 350 m zona terang–gelap, Soko Guru, cahaya surga & river tubing Sungai Oyo."},
+     {name:"Bukit Bintang",type:"viewpoint",desc:"Strip pinggir jalan Hargodumilah: bangku beton, jagung bakar, teras warung & karpet lampu kota Jogja."},
+     {name:"Alun-alun Kidul",type:"alkid",desc:"Lapangan selatan Keraton: masangin beringin kembar, odong-odong neon & angkringan lesehan malam."},
+     {name:"Pasar Beringharjo",type:"beringharjo",desc:"Pasar batik Malioboro: fasad menara kembar putih tulang, los batik, jamu-rempah, bakpia & es dawet."},
+     {name:"Museum Ullen Sentalu",type:"ullen",desc:"Labirin taman Kaliurang: Guwa Sela Giri bawah tanah, Kampung Kambang, Esther Huis & Beukenhof."},
+     {name:"Bhumi Merapi",type:"bhumi",desc:"Agrowisata Kaliurang: mini zoo & feeding, Hobbit, Langlang Buana, Santorini mini biru-putih & gondola Venesia."},
+     {name:"Ibarbo Park",type:"ibarbo",desc:"Taman wahana Sleman Jl. Magelang KM 14: aviary ±2 ha, Funtown donat pink, Carnival Land bebek, Splash & parade malam."},
+     {name:"Suraloka Interactive Zoo",type:"suraloka",desc:"Mini-zoo Kaliurang Jl. Boyong 97: Nocturnal-Aquatic-Reptile indoor, feeding alpaca, aviary, kandang bertumpuk 3 lantai & otter show."},
+     {name:"Ledok Sambi",type:"ledok",desc:"Lembah sungai Kaliurang KM 19,2: donasi sukarela, tangga curam, piknik tikar Kali Kuning, flying fox, outbound & camping."},
+     {name:"Ratu Boko",type:"ratuboko",desc:"Bukit istana Prambanan: gerbang 3 & 5 pintu, Pembakaran, paseban, pendopo, 35 kolam kaputren, goa & sunset Andrawina."},
+     {name:"Candi Ijo",type:"candiijo",desc:"Candi tertinggi Sleman di Sambirejo: 11 teras naik ke timur, candi utama hadap barat, 3 perwara & panorama sawah-runway Adisutjipto."},
+     {name:"Pantai Indrayanti",type:"indrayanti",desc:"Teluk pasir putih Gunungkidul: TPR Rp15rb 23 pantai, resto gazebo kanopi putih, Bukit Karang & senja."},
+     {name:"Pantai Drini",type:"drini",desc:"Banjarejo Tanjungsari: pulau karang hijau + jembatan putih, laguna timur kano, barat nelayan & rip current, Drini Park, On The Rock & Tomorrow Beach."},
+     {name:"Pantai Wediombo",type:"wediombo",desc:"Jepitu Girisubo: teluk sabit barat rindang, TPR Rp8rb juga Jungwok, surfing berpemandu, laguna zamrud 600 m & senja."},
+     {name:"Pantai Sadranan",type:"sadranan",desc:"Pulegundes Sidoharjo Tepus: teluk kecil 200 m, TPR Rp15rb 23 pantai QRIS, parkir bus barat, laguna kano-snorkeling & batu karang berhutan."},
+     {name:"Pantai Nglambor",type:"nglambor",desc:"Purwodadi Tepus: TPR kawasan Siung-Nglambor-Jogan, parkir atas sempit, ojek turun, laguna snorkeling-kano Rp50rb & batu kura-kura Kalong-Kuntul."},
+     {name:"Pantai Siung",type:"siung",desc:"Purwodadi Tepus: TPR kawasan Rp5rb tunai, teluk karang raksasa, panjat tebing, camping & trek Bukit Pengilon-Banyu Tibo."},
+     {name:"Pantai Ngobaran",type:"ngobaran",desc:"Kanigoro Saptosari: TPR kawasan Rp8-10rb, bus dikawal ke terminal atas, pelataran Pura Segara Wukir, Prasasti naga-Wisnu, karang alga hijau & Masjid Aolia."},
+     {name:"Air Terjun Sri Gethuk",type:"waterfall",desc:"Bleberan Playen Gunungkidul: tiket Rp15rb termasuk Goa Rancang Kencono, gethek drum Sungai Oyo Rp10rb, air terjun 3 tingkat & kolam travertine."},
+     {name:"Puncak Segoro",type:"viewpoint",desc:"Wiloso Girikarto Panggang Gunungkidul: bus besar tidak bisa masuk (shuttle Elf), Cliff Bar Rp55rb turun tangga curam, Segoro Hinggil Rp80rb naik inclinator, voucher Rp25rb, villa & senja tebing."},
+     {name:"Kalibiru",type:"pengger",desc:"Kulon Progo Menoreh: kini sepi sebagian tutup, tiket Rp10rb + parkir Rp2rb Des 2026, bus besar tidak bisa naik, warung tutup, spot terkunci/berantai, Gardu Pandang 1, Sermo surut & dek sofa."},
+     {name:"Pule Payung",type:"pengger",desc:"Soropati Hargotirto Kokap Kulon Progo: tiket Rp20rb, spot termasuk/ekstra konflik, bus besar tanpa parkir, Keranjang Sultan, Café Angkasa robusta, Wolu-Lollipop-Jembatan Surga, wahana harness & Sermo surut."},
+     {name:"Waduk Sermo",type:"lake",desc:"Kokap Kulon Progo Menoreh: tiket Rp10rb, perahu Rp10rb min 5 pelampung wajib, camping Bukit Semar Rp15rb, puncak bendungan ditutup, air surut Nov 2026 makam Nggudang terbuka, mi ayam-bakso Pak Giyanto."},
+     {name:"Goa Kiskendo",type:"cave",desc:"Jatimulyo Girimulyo Kulon Progo Menoreh 700 mdpl: tiket Rp10rb + parkir motor Rp2rb, bus besar belum terverifikasi, wajah baru dua kepala bertaring & prajurit kera, legenda Subali-Sugriwa, goa licin guano kelelawar sungai bawah tanah, Sumitro terpisah Rp350rb, dawet sambal geblek."},
+     {name:"Museum Sonobudoyo",type:"museum",desc:"Pangurakan No.6 utara Alun-Alun: tiket Rp10rb Selasa-Minggu 08.00-21.00 Senin tutup, bus besar uji coba larangan Senopati, pendopo gamelan, Thomas Karsten, Hasta Brata 6 lantai, Saraswati temporer."},
+     {name:"Benteng Vredeburg",type:"museum",desc:"Margo Mulyo No.6 Titik Nol: tiket resmi Rp15-25rb buka malam Senin tutup, bus di Ngabean/Menara Kopi, 4 diorama 55 minirama, bastion Jayawisesa-Jayaprayitna, fountain Tirta Abirawa Jum-Min malam."},
+     {name:"Taman Pintar",type:"ferris",desc:"Senopati 1-3: Oval-Kotak Rp14-24rb 08.30-16.00 Senin konflik, bus drop Sriwedani parkir Ngabean/Menara Kopi, Koridor Air, Planetarium, Fosil, Dino Adventure."},
+     {name:"Jogja Bay",type:"lake2",desc:"Maguwoharjo Sleman: Colorful Adventure 2026, 09.00-16.00, high season Rp85rb, 14 wahana rotasi, South Beach, Brando, Ziggy, Museum Air, parkir ±30 bus."},
+     {name:"Candi Sambisari",type:"temple",desc:"Purwomartani Kalasan Sleman: candi Siwa 6,5 m di bawah tanah, tiket resmi Rp9.750 dibulatkan Rp10rb, dinding putih 50x48 m, 3 perwara reruntuhan barat, utama andesit gelap hadap barat, lingga-yoni bercerat naga."},
+     {name:"Candi Kalasan",type:"temple",desc:"Kalibening Tirtomartani Sleman sisi selatan Jl. Solo: Tarabhavana Tara 778 M Rakai Panangkaran, tiket resmi Rp5rb/asing Rp10rb, jam konsensus 08-17, konservasi perancah + pita kuning, tangga belum terpasang cella dilarang dimasuki, 52 stupa, bajralepa putih-emas tinggal jejak di andesit gelap, barisan artefak & tenda pekerja di tengah permukiman."},
+     {name:"Candi Sari",type:"temple",desc:"Bendan Tirtomartani Kalasan Sleman utara Jl. Solo: vihara 778 M tiga ruang dua lantai kayu hilang, tiket resmi Rp9.750 vs klaim Rp12rb, jam tutup 15/17 konflik, bus belum terverifikasi, ruang masih dimasuki, perancah belakang, 9 stupa, vajralepa putih-kuning, kelelawar."},
+     {name:"HeHa Ocean View",type:"seaview",desc:"Bolang Girikarto Panggang: tebing Samudra Hindia bukan Sky View Patuk, HTM Rp30/35rb + retribusi Rp8rb, 11 spot foto gratis sejak Apr 2026, amphitheater, Cliff Lounge, glamping & kabin."}]},
+ dieng:{name:"Dieng",area:"Wonosobo & Banjarnegara",x:-10.5,z:5.4,modes:["open"],
+   grad:"linear-gradient(135deg,#0e7c8c,#f59e0b)",
+   main:{name:"Bukit Sikunir",type:"sikunir",desc:"Sembungan 2.263 mdpl: bus besar berhenti di Wonosobo lanjut minibus, tiket ±Rp15rb jam konflik, naik tangga 20-45 menit subuh, sunrise Sindoro-Sumbing di atas lautan awan bisa tertutup kabut."},
+   subs:[
+     {name:"Telaga Warna",type:"lake",desc:"Telaga kawah ±40 ha Dieng Wetan berubah toska-hijau-kuning karena belerang, tiket ±Rp22/27rb angka lama basi, dek bundar dan jalur tepi 1,5 km, kembarannya Pengilon si cermin gelap."},
+     {name:"Batu Pandang Ratapan Angin",type:"viewpoint",desc:"Dua boulder andesit ±2.100 mdpl di atas Dieng Plateau Theatre: telaga kembar Warna-Pengilon dan Prau dalam satu bingkai, tiket ±Rp15rb combo Telaga/Theatre belum jelas."},
+     {name:"Candi Arjuna",type:"temple",desc:"Dieng Kulon Banjarnegara: 5 candi abad ke-7 s.d. ke-9 tertua di Jawa, Semar di depan Arjuna, kain jarik dipinjamkan, terusan Sikidang Rp30/35rb, panggung ruwatan DCF."},
+     {name:"Kawah Sikidang",type:"crater",desc:"Lapangan lumpur-uap aktif Dieng Kulon: boardwalk Jembatan Kahyangan >1 km, kawah utama berpindah seperti kidang, masker dianjurkan, satu tiket dengan Arjuna."},
+     {name:"Nepal van Java",type:"nepal",desc:"Dusun Butuh Kaliangkrik Magelang di lereng Sumbing: rumah warna-warni bertumpuk, teras daun bawang toska, tiket Rp10rb, ojek keliling Rp35rb, bus besar parkir di bawah, sunrise lautan awan sebelum kabut 09.00."},
+     {name:"Telaga Menjer",type:"lake2",desc:"Maron Garung Wonosobo ±70 ha 1.300 mdpl: bus besar transit Kalianget lanjut micro-bus, pintu utama Rp5rb, Pandangan Pertama Rp10rb, Kahyangan Rp15rb, perahu bersama Rp20rb, camping tepi utara."},
+     {name:"Silancur Highland",type:"viewpoint",desc:"Dadapan Mangli Kaliangkrik Magelang ±1.300 mdpl lereng Sumbing: minibus saja bus besar sulit, tiket Rp10/15rb, taman bunga berteras, jembatan kaca, kafe berlevel, cottage marun, glamping silinder, sunrise 05.00-07.00."}]},
+ bandung:{name:"Bandung–Lembang",pin:"Bandung",area:"Ciwidey · Lembang · Pangalengan",x:-17.5,z:9.5,modes:["open","private"],
+   grad:"linear-gradient(135deg,#059669,#84cc16)",
+   main:{name:"Kawah Putih Ciwidey",type:"kawahputih",desc:"Danau kawah putih kehijauan, sunrise-nya terkenal."},
+   subs:[
+     {name:"Tangkuban Parahu",type:"crater",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Farmhouse Lembang",type:"flower",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Great Asia Africa",type:"flower",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Orchid Forest Cikole",type:"pengger",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Floating Market Lembang",type:"lake2",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Dusun Bambu",type:"pengger",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Saung Angklung Udjo",type:"museum",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Trans Studio Bandung",type:"ferris",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Pangalengan",type:"tea",desc:"Hamparan kebun teh dan udara sejuk pegunungan."},
+     {name:"Jalan Braga",type:"braga",desc:"Kawasan heritage Bandung, kafe dan bangunan kolonial."}]},
+ karimunjawa:{name:"Karimunjawa",area:"Kepulauan di utara Jepara",x:0.5,z:-3,modes:["open"],
+   grad:"linear-gradient(135deg,#0284c7,#2dd4bf)",
+   main:{name:"Pantai & Snorkeling",type:"snorkel",desc:"Air jernih, terumbu karang, dan dokumentasi drone."},
+   subs:[
+     {name:"Penangkaran Hiu",type:"shark",desc:"Berenang dan berfoto bersama hiu jinak."},
+     {name:"Pulau-Pulau Kecil",type:"island",desc:"Island hopping naik kapal dari Jepara (Express Bahari)."}]},
+ malang:{name:"Malang–Batu",pin:"Malang",area:"Malang Raya, Jawa Timur",x:3.5,z:11.5,modes:["open","private"],
+   grad:"linear-gradient(135deg,#7c3aed,#db2777)",
+   main:{name:"Museum Angkut",type:"museum",desc:"Batu: Pasar Apung depan, tiket Rp110rb flat Des 2026 buka 12.00-20.00, Main Hall, Pecinan, Gangster Town, Eropa, Buckingham, Hollywood, parade 16.30."},
+   subs:[
+     {name:"Jatim Park 2",type:"ferris",desc:"Batu: mulut harimau, loket Rp150rb weekday bundle Eco/Drive Rp175-200rb buka 08.30-16.30, aquarium bawah tanah, savana kaca, feeding pelikan, Tiger Land, Museum Satwa."},
+     {name:"Santerra de Laponte",type:"flower",desc:"Pujon, Kab. Malang: kubah pintu masuk, loket reguler Rp30/35rb terusan 21 wahana Rp70/85rb buka 08.00-17.00, Little Amsterdam, taman bunga, Bianglala 45 m, Dino World."},
+     {name:"Petik Apel",type:"apple",desc:"Memetik apel langsung di kebun Batu."},
+     {name:"Bromo (dari Malang)",type:"bromoSmall",desc:"Sunrise Bromo naik jeep via Tumpang/Jemplang, kawah kini dilihat dari minimal 1 km."},
+     {name:"Jatim Park 1",type:"ferris",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Jatim Park 3",type:"ferris",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Selecta",type:"flower",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Coban Rondo",type:"waterfall",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Coban Rais",type:"waterfall",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Kampung Jodipan",type:"braga",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Pantai Balekambang",type:"beach",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Taman Safari Prigen",type:"flower",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Madakaripura",type:"waterfall",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."}]},
+ bromo:{name:"Bromo–Tumpak Sewu",pin:"Bromo",area:"Probolinggo & Lumajang",x:11.5,z:7.5,modes:["open"],
+   grad:"linear-gradient(135deg,#334155,#f97316)",
+   main:{name:"Gunung Bromo",type:"bromo",desc:"Sunrise Penanjakan, lautan pasir abu-hitam, Pura Poten, kawah dari minimal 1 km (Level II), savana dan jembatan kaca Seruni."},
+   subs:[
+     {name:"Penanjakan",type:"viewpoint",desc:"Sunrise 2.770 mdpl menghadap Bromo, Batok dan Semeru, 5-10°C sebelum subuh."},
+     {name:"Pasir Berbisik",type:"sandsea",desc:"Dataran abu berdesis angin, terkenal sebagai lokasi film."},
+     {name:"Savana Lembah Watangan",type:"savanna",desc:"Ex-Bukit Teletubbies: hijau musim hujan, emas musim kemarau, di selatan kaldera."},
+     {name:"Tumpak Sewu",type:"waterfall",desc:"Tirai ±120 m di Pronojiwo Lumajang: loket Rp20rb, tangga terpisah baru Des 2026, Goa Tetes, Kapas Biru."}]},
+ bali:{name:"Bali",area:"Pulau Dewata",x:19,z:13.5,modes:["open","private"],
+   grad:"linear-gradient(135deg,#059669,#f59e0b)",
+   main:{name:"Ulun Danu Beratan",type:"ulundanu",desc:"Pura di tepi danau Bedugul yang ikonik."},
+   subs:[
+     {name:"Tanah Lot",type:"tanahlot",desc:"Pura di atas batu karang di tengah laut."},
+     {name:"Uluwatu",type:"uluwatu",desc:"Pura di tepi tebing, tari kecak saat matahari terbenam."},
+     {name:"GWK",type:"gwk",desc:"Patung Garuda Wisnu Kencana yang megah."},
+     {name:"Pantai Melasti",type:"beach",desc:"Pantai pasir putih di balik tebing kapur Ungasan."},
+     {name:"Pantai Pandawa",type:"beach2",desc:"Pantai di balik tebing dengan patung Pandawa."},
+     {name:"Jimbaran",type:"jimbaran",desc:"Makan malam seafood di tepi pantai."}]},
+ bajo:{name:"Labuan Bajo",pin:"Labuan Bajo",area:"Flores · Taman Nasional Komodo",x:28,z:10,modes:["open","private"],
+   grad:"linear-gradient(135deg,#0f766e,#f59e0b)",
+   main:{name:"Pulau Padar",type:"padar",desc:"Titik pandang tiga teluk yang mendunia."},
+   subs:[
+     {name:"Pulau Komodo",type:"komodo",desc:"Bertemu komodo langsung di habitat aslinya."},
+     {name:"Pink Beach",type:"pinkbeach",desc:"Pantai berpasir merah muda, snorkeling di sini."},
+     {name:"Pulau Kanawa",type:"island",desc:"Pulau kecil untuk snorkeling dan bersantai."}]},
+ rajaampat:{name:"Raja Ampat",area:"Papua Barat Daya",x:39,z:-9,modes:["open","private"],
+   grad:"linear-gradient(135deg,#0369a1,#2dd4bf)",
+   main:{name:"Piaynemo",type:"piaynemo",desc:"Laguna pulau karst paling ikonik di Raja Ampat."},
+   subs:[
+     {name:"Telaga Bintang",type:"lagoon",desc:"Laguna berbentuk bintang di antara karst."},
+     {name:"Teluk Kabui",type:"kabui",desc:"Batu Pensil dan labirin pulau karst."},
+     {name:"Friwen Wall",type:"coral",desc:"Dinding karang untuk snorkeling."},
+     {name:"Kali Biru",type:"river",desc:"Sungai jernih kebiruan di tengah hutan."}]},
+ banten:{name:"Banten",area:"Anyer \u00b7 Carita \u00b7 Ujung Kulon",x:-34,z:8,modes:["open", "private"],
+   grad:"linear-gradient(135deg,#0284c7,#2dd4bf)",
+   main:{name:"Pantai Anyer",type:"beach",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+   subs:[
+     {name:"Pantai Carita",type:"beach2",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Tanjung Lesung",type:"beach",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Pantai Sawarna",type:"beach2",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Ujung Kulon",type:"pengger",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Baduy",type:"pengger",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Krakatau",type:"crater",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."}]},
+ jakarta:{name:"Jakarta",area:"Ibu Kota \u00b7 Kepulauan Seribu",x:-29,z:4,modes:["open", "private"],
+   grad:"linear-gradient(135deg,#334155,#f59e0b)",
+   main:{name:"Kota Tua",type:"braga",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+   subs:[
+     {name:"Monas",type:"viewpoint",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"TMII",type:"museum",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Ancol & Dufan",type:"ferris",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Masjid Istiqlal",type:"ampel",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Pulau Pari",type:"island",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Pulau Tidung",type:"island",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Pulau Harapan",type:"island",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."}]},
+ bogor:{name:"Bogor\u2013Puncak",pin:"Bogor",area:"Bogor \u00b7 Puncak \u00b7 Sukabumi",x:-27.5,z:11,modes:["open", "private"],
+   grad:"linear-gradient(135deg,#059669,#84cc16)",
+   main:{name:"Taman Safari Bogor",type:"flower",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+   subs:[
+     {name:"Kebun Raya Bogor",type:"pengger",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Cimory Dairyland",type:"flower",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Situ Gunung",type:"lake",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Geopark Ciletuh",type:"viewpoint",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."}]},
+ garut:{name:"Garut\u2013Pangandaran",pin:"Garut",area:"Garut \u00b7 Pangandaran \u00b7 Tasikmalaya",x:-21,z:15,modes:["open", "private"],
+   grad:"linear-gradient(135deg,#0e7c8c,#84cc16)",
+   main:{name:"Pantai Pangandaran",type:"beach",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+   subs:[
+     {name:"Gunung Papandayan",type:"crater",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Darajat Pass",type:"lake2",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Green Canyon",type:"river",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Citumang",type:"river",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Kampung Naga",type:"pengger",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."}]},
+ cirebonvac:{name:"Cirebon\u2013Kuningan",pin:"Cirebon",area:"Cirebon \u00b7 Kuningan \u00b7 Majalengka",x:-20,z:3,modes:["open", "private"],
+   grad:"linear-gradient(135deg,#b45309,#db2777)",
+   main:{name:"Keraton Kasepuhan",type:"keraton",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+   subs:[
+     {name:"Goa Sunyaragi",type:"cave",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Batik Trusmi",type:"braga",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Telaga Biru Cicerem",type:"lake",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Terasering Panyaweuyan",type:"tea",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."}]},
+ tegal:{name:"Tegal\u2013Brebes",pin:"Tegal",area:"Tegal \u00b7 Brebes \u00b7 Slawi",x:-15,z:1.5,modes:["open", "private"],
+   grad:"linear-gradient(135deg,#0369a1,#f59e0b)",
+   main:{name:"Guci",type:"waterfall",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+   subs:[
+     {name:"Pantai Alam Indah",type:"beach",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Mangrove Pandansari",type:"pengger",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."}]},
+ purwokerto:{name:"Purwokerto\u2013Kebumen",pin:"Purwokerto",area:"Banyumas \u00b7 Kebumen",x:-13,z:13,modes:["open", "private"],
+   grad:"linear-gradient(135deg,#15803d,#f59e0b)",
+   main:{name:"Baturraden",type:"waterfall",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+   subs:[
+     {name:"Goa Jatijajar",type:"cave",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Pantai Menganti",type:"beach",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Benteng Van Der Wijck",type:"museum",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."}]},
+ semarang:{name:"Semarang\u2013Ambarawa",pin:"Semarang",area:"Semarang \u00b7 Ambarawa \u00b7 Bandungan",x:-8,z:0,modes:["open", "private"],
+   grad:"linear-gradient(135deg,#7c3aed,#f59e0b)",
+   main:{name:"Lawang Sewu",type:"museum",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+   subs:[
+     {name:"Kota Lama Semarang",type:"braga",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Sam Poo Kong",type:"temple",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Dusun Semilir",type:"flower",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Saloka Theme Park",type:"ferris",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Candi Gedong Songo",type:"temple",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Eling Bening",type:"lake",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."}]},
+ solo:{name:"Solo\u2013Klaten",pin:"Solo",area:"Surakarta \u00b7 Klaten \u00b7 Karanganyar",x:0.5,z:5.5,modes:["open", "private"],
+   grad:"linear-gradient(135deg,#92400e,#db2777)",
+   main:{name:"Keraton Solo",type:"keraton",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+   subs:[
+     {name:"Pura Mangkunegaran",type:"keraton",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"De Tjolomadoe",type:"museum",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Candi Sukuh",type:"temple",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Candi Cetho",type:"temple",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Grojogan Sewu",type:"waterfall",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Umbul Ponggok",type:"lake2",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Candi Plaosan",type:"temple",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Candi Sewu",type:"temple",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."}]},
+ lamonganvac:{name:"Lamongan\u2013Tuban",pin:"Lamongan",area:"Lamongan \u00b7 Tuban",x:8.5,z:8,modes:["open", "private"],
+   grad:"linear-gradient(135deg,#0284c7,#84cc16)",
+   main:{name:"Wisata Bahari Lamongan",type:"ferris",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+   subs:[
+     {name:"Maharani Zoo",type:"flower",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Goa Akbar",type:"cave",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Air Terjun Nglirip",type:"waterfall",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."}]},
+ surabayavac:{name:"Surabaya\u2013Madura",pin:"Surabaya",area:"Surabaya \u00b7 Madura \u00b7 Bawean",x:14.5,z:11,modes:["open", "private"],
+   grad:"linear-gradient(135deg,#065f46,#f59e0b)",
+   main:{name:"Tugu Pahlawan",type:"viewpoint",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+   subs:[
+     {name:"House of Sampoerna",type:"museum",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Kebun Binatang Surabaya",type:"flower",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Surabaya North Quay",type:"braga",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Bukit Jaddih",type:"viewpoint",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Gili Labak",type:"island",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Pulau Bawean",type:"island",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."}]},
+ blitar:{name:"Blitar\u2013Kediri",pin:"Blitar",area:"Blitar \u00b7 Kediri",x:6,z:16,modes:["open", "private"],
+   grad:"linear-gradient(135deg,#7c2d12,#f59e0b)",
+   main:{name:"Makam Bung Karno",type:"tomb",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+   subs:[
+     {name:"Kampung Coklat",type:"flower",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Candi Penataran",type:"temple",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Gunung Kelud",type:"crater",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Simpang Lima Gumul",type:"viewpoint",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."}]},
+ pacitan:{name:"Pacitan",area:"Pacitan, Jawa Timur",x:-1,z:15.5,modes:["open", "private"],
+   grad:"linear-gradient(135deg,#0369a1,#2dd4bf)",
+   main:{name:"Pantai Klayar",type:"beach",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+   subs:[
+     {name:"Goa Gong",type:"cave",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Pantai Watu Karung",type:"beach2",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Sungai Maron",type:"river",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."}]},
+ banyuwangi:{name:"Banyuwangi\u2013Jember",pin:"Banyuwangi",area:"Banyuwangi \u00b7 Jember",x:15.5,z:17,modes:["open", "private"],
+   grad:"linear-gradient(135deg,#0f766e,#84cc16)",
+   main:{name:"Kawah Ijen",type:"crater",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+   subs:[
+     {name:"Baluran",type:"savanna",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"De Djawatan",type:"pengger",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Pulau Merah",type:"beach",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Alas Purwo",type:"pengger",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Pantai Papuma",type:"beach2",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Meru Betiri",type:"pengger",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."}]},
+ /* ---- ZIARAH ---- */
+ cirebon:{name:"Cirebon",area:"Jawa Barat",x:-18.5,z:5,modes:["ziarah"],
+   grad:"linear-gradient(135deg,#0a6b3c,#12b76a)",
+   main:{name:"Sunan Gunung Jati",type:"tomb",desc:"Makam Syarif Hidayatullah, penyebar Islam di Jawa Barat."},subs:[]},
+ demak:{name:"Demak",area:"Jawa Tengah",x:-1.5,z:4.2,modes:["ziarah"],
+   grad:"linear-gradient(135deg,#0a6b3c,#f59e0b)",
+   main:{name:"Sunan Kalijaga",type:"tomb",desc:"Makam Sunan Kalijaga di Kadilangu, Demak."},
+   subs:[{name:"Masjid Agung Demak",type:"demakmosque",desc:"Masjid tertua di Jawa, peninggalan Kesultanan Demak."}]},
+ kudus:{name:"Kudus",area:"Jawa Tengah",x:1.8,z:3.4,modes:["ziarah"],
+   grad:"linear-gradient(135deg,#92400e,#12b76a)",
+   main:{name:"Sunan Kudus",type:"kudustower",desc:"Menara Kudus yang ikonik, makam Sunan Kudus."},
+   subs:[{name:"Sunan Muria",type:"muria",desc:"Makam Sunan Muria di lereng Gunung Muria."}]},
+ tuban:{name:"Tuban",area:"Jawa Timur",x:6.2,z:3.6,modes:["ziarah"],
+   grad:"linear-gradient(135deg,#0a6b3c,#0e7c8c)",
+   main:{name:"Sunan Bonang",type:"tomb",desc:"Makam Sunan Bonang di Tuban, guru para wali."},subs:[]},
+ lamongan:{name:"Lamongan",area:"Jawa Timur",x:9,z:3.8,modes:["ziarah"],
+   grad:"linear-gradient(135deg,#0e7c8c,#12b76a)",
+   main:{name:"Sunan Drajat",type:"tomb",desc:"Makam Sunan Drajat di Paciran, Lamongan."},subs:[]},
+ gresik:{name:"Gresik",area:"Jawa Timur",x:11.8,z:4.2,modes:["ziarah"],
+   grad:"linear-gradient(135deg,#0a6b3c,#84cc16)",
+   main:{name:"Sunan Gresik",type:"tomb",desc:"Makam Maulana Malik Ibrahim, wali pertama."},
+   subs:[{name:"Sunan Giri",type:"giri",desc:"Makam Sunan Giri di perbukitan Gresik."}]},
+ surabaya:{name:"Surabaya",area:"Jawa Timur",x:13.8,z:6.2,modes:["ziarah"],
+   grad:"linear-gradient(135deg,#065f46,#f59e0b)",
+   main:{name:"Sunan Ampel",type:"ampel",desc:"Makam Sunan Ampel dan Masjid Ampel, Surabaya."},subs:[]},
+ bangkalan:{name:"Bangkalan",area:"Madura, Jawa Timur",x:16.2,z:2.8,modes:["ziarah"],
+   grad:"linear-gradient(135deg,#0a6b3c,#db2777)",
+   main:{name:"Syaikhona Kholil",type:"tomb",desc:"Makam Syaikhona Kholil Bangkalan, guru para kiai Nusantara."},subs:[]},
+ jombang:{name:"Jombang",area:"Jawa Timur",x:9.5,z:10.5,modes:["ziarah"],
+   grad:"linear-gradient(135deg,#0a6b3c,#f59e0b)",
+   main:{name:"Gus Dur Tebuireng",type:"tomb",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+   subs:[]},
+ bantenz:{name:"Banten",pin:"Banten Ziarah",area:"Kesultanan Banten",x:-34,z:3,modes:["ziarah"],
+   grad:"linear-gradient(135deg,#0a6b3c,#0e7c8c)",
+   main:{name:"Sultan Hasanuddin",type:"tomb",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+   subs:[
+     {name:"Sultan Ageng Tirtayasa",type:"tomb",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Syekh Nawawi al-Bantani",type:"tomb",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."}]},
+ pamijahan:{name:"Pamijahan & Jabar",pin:"Pamijahan",area:"Tasikmalaya \u00b7 Karawang \u00b7 Garut",x:-23,z:12.5,modes:["ziarah"],
+   grad:"linear-gradient(135deg,#065f46,#84cc16)",
+   main:{name:"Syekh Abdul Muhyi Pamijahan",type:"tomb",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+   subs:[
+     {name:"Syekh Quro Karawang",type:"tomb",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Godog Garut",type:"tomb",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."}]},
+ jatengz:{name:"Jawa Tengah",pin:"Jateng Ziarah",area:"Klaten \u00b7 Grobogan \u00b7 Pati \u00b7 Pekalongan",x:-6,z:4,modes:["ziarah"],
+   grad:"linear-gradient(135deg,#0a6b3c,#db2777)",
+   main:{name:"Sunan Bayat",type:"tomb",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+   subs:[
+     {name:"Ki Ageng Selo",type:"tomb",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Syekh Jangkung",type:"tomb",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Habib Luthfi Pekalongan",type:"tomb",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."}]},
+ jogjaz:{name:"Jogja Imogiri",pin:"Imogiri",area:"Imogiri \u00b7 Kotagede, Yogyakarta",x:-4,z:14.5,modes:["ziarah"],
+   grad:"linear-gradient(135deg,#92400e,#12b76a)",
+   main:{name:"Makam Raja Imogiri",type:"tomb",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+   subs:[
+     {name:"Kotagede Panembahan Senopati",type:"tomb",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Makam Diponegoro",type:"tomb",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."}]},
+ pasuruan:{name:"Pasuruan",area:"Pasuruan \u00b7 Jombang-Kediri \u00b7 Trowulan",x:12.5,z:12,modes:["ziarah"],
+   grad:"linear-gradient(135deg,#0a6b3c,#7c3aed)",
+   main:{name:"KH Abdul Hamid Pasuruan",type:"tomb",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+   subs:[
+     {name:"Sirkuit Jombang\u2013Kediri",type:"tomb",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Troloyo Trowulan",type:"tomb",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."}]},
+ madura:{name:"Madura",area:"Sumenep \u00b7 Pamekasan",x:18.5,z:3.5,modes:["ziarah"],
+   grad:"linear-gradient(135deg,#0a6b3c,#f59e0b)",
+   main:{name:"Asta Tinggi Sumenep",type:"tomb",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+   subs:[
+     {name:"Batu Ampar Pamekasan",type:"tomb",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."}]},
+ pesantren:{name:"Pesantren Religi",pin:"Pesantren",area:"Kediri \u00b7 Pasuruan \u00b7 Jombang \u00b7 Tuban \u00b7 Ponorogo",x:4,z:8.5,modes:["ziarah"],
+   grad:"linear-gradient(135deg,#065f46,#f59e0b)",
+   main:{name:"Pesantren Lirboyo",type:"tomb",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+   subs:[
+     {name:"Pesantren Sidogiri",type:"tomb",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Pesantren Tebuireng",type:"tomb",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Pesantren Langitan",type:"tomb",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Pondok Modern Gontor",type:"tomb",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Pesantren Ploso",type:"tomb",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."}]}
+};
+var ORDER=Object.keys(REGIONS);
+function regionCount(id){return 1+REGIONS[id].subs.length;}
+function modeRegions(mode){return ORDER.filter(function(id){return mode==="all"||REGIONS[id].modes.indexOf(mode)>=0;});}
+
+/* Paket referensi dari biro wisata yang sudah berjalan — harga mulai/rentang, bukan harga final Simba */
+var PACKAGES=[
+ {mode:"open",region:"jogja",title:"Open Trip Jogja 3D2N",days:"3H2M",price:975000,priceLabel:"Rp 975rb – 1,64jt",itin:"Keraton · Taman Sari · Prambanan · Malioboro · Borobudur · Merapi · Tebing Breksi"},
+ {mode:"open",region:"dieng",title:"Open Trip Dieng 3D2N",days:"3H2M",price:790000,priceLabel:"mulai Rp 790rb",itin:"Sunrise Sikunir · Telaga Warna · Candi Arjuna · Kawah Sikidang"},
+ {mode:"open",region:"dieng",title:"Magelang–Dieng 3D2N",days:"3H2M",price:995000,priceLabel:"Rp 995rb",itin:"Silancur · Nepal van Java · Telaga Menjer · Sikunir"},
+ {mode:"open",region:"bromo",title:"Bromo–Tumpak Sewu 4D3N",days:"4H3M",price:1175000,priceLabel:"mulai Rp 1,175jt",itin:"Sunrise Bromo naik jeep · Penanjakan · Pasir Berbisik · Savana · Tumpak Sewu · petik apel Malang"},
+ {mode:"open",region:"karimunjawa",title:"Karimunjawa 3D2N / 4D3N",days:"3H2M–4H3M",price:1450000,priceLabel:"Rp 1,45jt (start Jepara) · 4H3M Rp 2,185jt (start Jabodetabek)",itin:"Kapal Express Bahari · snorkeling · dokumentasi drone · penangkaran hiu"},
+ {mode:"open",region:"bali",title:"Open Trip Bali 5D4N",days:"5H4M",price:2185000,priceLabel:"Rp 2,185jt · grup 3H2M Rp 1,2–1,5jt",itin:"Tanah Lot · GWK · Melasti · Uluwatu · Pandawa · Jimbaran · Ulun Danu"},
+ {mode:"open",region:"bandung",title:"Kawah Putih Ciwidey Sunrise",days:"1 hari",price:395000,priceLabel:"Rp 395rb",itin:"Sunrise Kawah Putih Ciwidey, berangkat dini hari"},
+ {mode:"open",region:"malang",title:"Malang–Batu–Bromo 3D2N",days:"3H2M",price:1950000,priceLabel:"Rp 1,95–3,3jt",itin:"Santerra · Jatim Park 2 · sunrise Bromo · Museum Angkut · petik apel"},
+ {mode:"open",region:"bajo",title:"Open Trip Labuan Bajo 3D2N",days:"3H2M",price:4350000,priceLabel:"Rp 4,35jt (low season)",itin:"Pulau Padar · Komodo · Pink Beach · snorkeling Kanawa"},
+ {mode:"open",region:"rajaampat",title:"Open Trip Raja Ampat 3D2N",days:"3H2M",price:5100000,priceLabel:"mulai Rp 5,1jt",itin:"Piaynemo · Telaga Bintang · Teluk Kabui · Friwen · Kali Biru"},
+ {mode:"private",region:"jogja",title:"Private Trip Jogja 3D2N",days:"3H2M",price:910000,priceLabel:"mulai Rp 910rb/orang",itin:"Borobudur · Prambanan · Tebing Breksi · destinasi bebas custom"},
+ {mode:"private",region:"bandung",title:"Private Trip Bandung Sehari",days:"1 hari",price:600000,priceLabel:"Rp 600rb/orang",itin:"Pilih rute: Lembang · Ciwidey · Pangalengan · Braga heritage"},
+ {mode:"private",region:"bali",title:"Private Trip Bali 3D2N",days:"3H2M",price:1500000,priceLabel:"Rp 1,5–3,05jt",itin:"Pandawa · Uluwatu · Jimbaran · Ulun Danu · Tanah Lot, rute fleksibel"},
+ {mode:"private",region:"malang",title:"Private Malang–Bromo 2D1N",days:"2H1M",price:1090000,priceLabel:"Rp 1,09–1,92jt",itin:"Jatim Park / Museum Angkut · petik apel · jeep sunrise Bromo"},
+ {mode:"private",region:"bajo",title:"Private Boat Labuan Bajo",days:"custom",price:4350000,priceLabel:"charter phinisi/speedboat, harga menyesuaikan",itin:"Padar · Komodo · Pink Beach · Kanawa, kapal khusus grupmu"},
+ {mode:"private",region:"rajaampat",title:"Private Boat Raja Ampat",days:"custom",price:5100000,priceLabel:"charter kapal, harga menyesuaikan",itin:"Piaynemo · Telaga Bintang · Teluk Kabui · Friwen · Kali Biru"},
+ {mode:"ziarah",region:"surabaya",title:"Ziarah Wali 5 Jatim",days:"1 malam",price:300000,priceLabel:"Rp 300rb (min. 10 orang)",itin:"KH Hamid Pasuruan · Sunan Bonang · Sunan Drajat · Sunan Gresik · Sunan Giri · Sunan Ampel"},
+ {mode:"ziarah",region:"bangkalan",title:"Wali 5 Elite + Syaikhona Kholil",days:"2H2M",price:650000,priceLabel:"Rp 650rb",itin:"Wali 5 Jatim + Syaikhona Kholil Bangkalan · hotel · makan 6x"},
+ {mode:"ziarah",region:"gresik",title:"Ziarah Wali 9 Lengkap",days:"4H3M",price:1450000,priceLabel:"mulai Rp 1,45jt",itin:"Gunung Jati · Kalijaga · Kudus · Muria · Drajat · Bonang · Giri · Gresik · Ampel, didampingi tour leader & ustadz"},
+ {mode:"ziarah",region:"kudus",title:"Ziarah Wali Jawa Tengah",days:"custom",price:450000,priceLabel:"harga menyesuaikan rombongan",itin:"Sunan Muria · Sunan Kudus · Sunan Kalijaga · Masjid Raya Sheikh Zayed Solo · Malioboro"}
+];
+var AGENTS=[
+ {name:"Rina",city:"Jakarta Selatan",km:"2,4 km",quota:"18/25 kursi",color:"#ff5a3c"},
+ {name:"Budi",city:"Bekasi",km:"6,1 km",quota:"11/20 kursi",color:"#0e7c8c"},
+ {name:"Sari",city:"Surabaya",km:"3,0 km",quota:"21/25 kursi",color:"#f59e0b"},
+ {name:"Andi",city:"Yogyakarta",km:"1,8 km",quota:"9/20 kursi",color:"#7c3aed"},
+ {name:"Maya",city:"Semarang",km:"4,2 km",quota:"15/25 kursi",color:"#059669"}
+];
+var MENUS=[
+ {id:"open",label:"Open Trip"},{id:"private",label:"Private Trip"},{id:"ziarah",label:"Ziarah"},
+ {id:"destinations",label:"Destinasi"},{id:"agents",label:"Agen"}
+];
+var state={menu:"open",mode:"open",expanded:null,at:null,booking:null,people:2};
+
+/* ==== SIMBA FRONT 3D v2 BEGIN ==== */
+/* Front v2 (2026-12-23). Everything between BEGIN and END is the front page 3D (scene, islands, regions,
+   avatar, camera travel, pins). Tours, data, panels and the render loop sit outside and are untouched.
+   v2 adds: plan data fixes applied at runtime, merged meshes (fewer draw calls), chibi traveller avatar,
+   and the Jogja sample: real regency outline, all 47 places pinned, detailed landmarks with 3 detail levels. */
+var SF={version:"3.0-all",stats:{}};
+/* --- plan decisions 3-6: data fixes, applied here so the data block outside stays byte-identical --- */
+(function sfDataPatch(){
+  var SOON="Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip.";
+  function eachSub(fn){Object.keys(REGIONS).forEach(function(id){REGIONS[id].subs.forEach(function(s){fn(s,id);});});}
+  eachSub(function(s){
+    if(s.name==="Krakatau"){s.name="Krakatau (tutup sementara)";s.desc="Ditutup untuk pengunjung: status Siaga (level III), radius 5 km. "+s.desc;}
+    if(s.name==="Makam Diponegoro"){s.name="Museum Sasana Wiratama (Tegalrejo)";s.type="museum";}
+    if(s.name==="Habib Luthfi Pekalongan"){s.name="Kanzus Sholawat Pekalongan";}
+  });
+  var ADD={jogja:[["Candi Kalasan","temple"],["Candi Sari","temple"],["HeHa Ocean View","viewpoint"]],
+    bogor:[["Situs Gunung Padang","viewpoint"]],cirebonvac:[["Waduk Darma","lake"]],
+    tegal:[["Museum Batik Pekalongan","museum"],["Pantai Ujungnegoro","beach"]],
+    semarang:[["Masjid Agung Jawa Tengah","demakmosque"],["Museum Kereta Api Ambarawa","museum"],["Rawa Pening","lake"]],
+    surabayavac:[["Monumen Kapal Selam","museum"],["Jembatan Suramadu","viewpoint"],["Api Tak Kunjung Padam","crater"]],
+    pacitan:[["Telaga Ngebel","lake"]],pasuruan:[["Makam Setono Gedong","tomb"]]};
+  Object.keys(ADD).forEach(function(id){var r=REGIONS[id];if(!r)return;
+    ADD[id].forEach(function(a){function nz(x){return String(x).toLowerCase().replace(/[^a-z0-9]/g,"");}var n=nz(a[0]);if(nz(r.main.name)===n||r.subs.some(function(s){var k=nz(s.name);return k===n||(k.length>=6&&n.indexOf(k)===0)||(n.length>=6&&k.indexOf(n)===0);}))return;r.subs.push({name:a[0],type:a[1],soon:1,desc:SOON});});});
+})();
+/* --- merge a group of meshes into a few vertex-coloured meshes (one per material kind) --- */
+function sfMatKey(m){return [m.transparent?1:0,(m.opacity||1).toFixed(2),m.metalness||0,m.emissive?m.emissive.getHex():0,m.side||0,m.roughness==null?0.85:m.roughness.toFixed(2)].join("|");}
+function sfBake(group,opts){
+  opts=opts||{};group.updateMatrixWorld(true);
+  var inv=new THREE.Matrix4().copy(group.matrixWorld).invert(),buckets={},keep=[];
+  group.traverse(function(o){
+    if(!o.isMesh)return;
+    if(o.isInstancedMesh||o.userData.sfKeep){keep.push(o);return;}
+    var src=o.geometry,g=src.index?src.toNonIndexed():src.clone();
+    g.applyMatrix4(new THREE.Matrix4().multiplyMatrices(inv,o.matrixWorld));
+    var mm0=Array.isArray(o.material)?o.material[0]:o.material,vc=mm0.vertexColors&&g.attributes.color?g.attributes.color.array.slice():null;
+    Object.keys(g.attributes).forEach(function(k){if(k!=="position"&&k!=="normal")g.deleteAttribute(k);});
+    if(!g.attributes.normal)g.computeVertexNormals();
+    g.morphAttributes={};
+    var mm=Array.isArray(o.material)?o.material[0]:o.material,c=mm.color||new THREE.Color(1,1,1),n=g.attributes.position.count,a=new Float32Array(n*3);
+    for(var i=0;i<n;i++){a[i*3]=c.r*(vc?vc[i*3]:1);a[i*3+1]=c.g*(vc?vc[i*3+1]:1);a[i*3+2]=c.b*(vc?vc[i*3+2]:1);}
+    g.setAttribute("color",new THREE.BufferAttribute(a,3));
+    var key=sfMatKey(mm);(buckets[key]=buckets[key]||{m:mm,geos:[],cast:false}).geos.push(g);
+    if(o.castShadow)buckets[key].cast=true;
+  });
+  var out=new THREE.Group();out.position.copy(group.position);out.quaternion.copy(group.quaternion);out.scale.copy(group.scale);
+  Object.keys(buckets).forEach(function(k){
+    var b=buckets[k],geo=THREE.BufferGeometryUtils.mergeGeometries(b.geos,false);
+    b.geos.forEach(function(g){g.dispose();});
+    var m=new THREE.MeshStandardMaterial({vertexColors:true,roughness:b.m.roughness==null?0.85:b.m.roughness,metalness:b.m.metalness||0,
+      transparent:!!b.m.transparent,opacity:b.m.opacity==null?1:b.m.opacity,side:b.m.side||THREE.FrontSide,flatShading:!!opts.flat});
+    if(b.m.emissive&&b.m.emissive.getHex()){m.emissive=b.m.emissive.clone();m.emissiveIntensity=b.m.emissiveIntensity;}
+    if(b.m.transparent)m.depthWrite=b.m.depthWrite!==false;
+    var mesh=new THREE.Mesh(geo,m);mesh.castShadow=opts.cast==null?b.cast:opts.cast;mesh.receiveShadow=true;out.add(mesh);
+  });
+  keep.forEach(function(o){var w=new THREE.Matrix4().multiplyMatrices(inv,o.matrixWorld);o.parent.remove(o);
+    w.decompose(o.position,o.quaternion,o.scale);if(opts.cast!=null)o.castShadow=opts.cast;out.add(o);});
+  return out;
+}
+/* --- turn instanced meshes into plain merged meshes (same triangles, one draw call after sfBake) --- */
+function sfFlatten(group){var list=[];group.traverse(function(o){if(o.isInstancedMesh)list.push(o);});
+  list.forEach(function(im){if(!im.count||!im.parent)return;var src=im.geometry.index?im.geometry.toNonIndexed():im.geometry,M=new THREE.Matrix4(),c=new THREE.Color(),
+      base=im.material.color||new THREE.Color(1,1,1),vc=im.material.vertexColors&&src.attributes.color?src.attributes.color:null,geos=[];
+    for(var i=0;i<im.count;i++){im.getMatrixAt(i,M);var g=new THREE.BufferGeometry();g.setAttribute("position",src.attributes.position.clone());
+      if(src.attributes.normal)g.setAttribute("normal",src.attributes.normal.clone());g.applyMatrix4(M);
+      if(im.instanceColor)im.getColorAt(i,c);else c.setRGB(1,1,1);var n=g.attributes.position.count,a=new Float32Array(n*3);
+      for(var k=0;k<n;k++){a[k*3]=base.r*c.r*(vc?vc.getX(k):1);a[k*3+1]=base.g*c.g*(vc?vc.getY(k):1);a[k*3+2]=base.b*c.b*(vc?vc.getZ(k):1);}
+      g.setAttribute("color",new THREE.BufferAttribute(a,3));if(!g.attributes.normal)g.computeVertexNormals();geos.push(g);}
+    var mesh=new THREE.Mesh(THREE.BufferGeometryUtils.mergeGeometries(geos,false),new THREE.MeshStandardMaterial({vertexColors:true,roughness:im.material.roughness==null?0.85:im.material.roughness}));
+    geos.forEach(function(g){g.dispose();});mesh.position.copy(im.position);mesh.quaternion.copy(im.quaternion);mesh.scale.copy(im.scale);mesh.castShadow=im.castShadow;mesh.receiveShadow=true;
+    im.parent.add(mesh);im.parent.remove(im);});
+  return group;}
+/* ================= SCENE ================= */
+var container=document.getElementById("scene");
+var scene=new THREE.Scene();
+scene.fog=new THREE.Fog(0xcdeffd,140,280);
+var camera=new THREE.PerspectiveCamera(46,innerWidth/innerHeight,0.1,500);
+var LOWFX=innerWidth<760;
+var renderer=new THREE.WebGLRenderer({antialias:!LOWFX,alpha:true,powerPreference:LOWFX?"low-power":"high-performance"});
+renderer.setPixelRatio(1);
+renderer.setSize(innerWidth,innerHeight);
+renderer.shadowMap.enabled=true;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true; renderer.shadowMap.type=THREE.PCFShadowMap;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.12;
+container.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xeaf7ff,0x3aa58c,0.95));
+var sun=new THREE.DirectionalLight(0xfff2d8,2.1);
+sun.position.set(38,54,28); sun.castShadow=true;
+sun.shadow.mapSize.set(1024,1024);
+sun.shadow.camera.left=-66; sun.shadow.camera.right=66;
+sun.shadow.camera.top=52; sun.shadow.camera.bottom=-52;
+sun.shadow.camera.far=170; sun.shadow.bias=-0.0006;
+scene.add(sun);
+var fill=new THREE.DirectionalLight(0xbfe9ff,0.5); fill.position.set(-40,24,-30); scene.add(fill);
+
+var _matCache={};
+function mat(c,rough){var k=c+"|"+(rough==null?0.85:rough);if(!_matCache[k])_matCache[k]=new THREE.MeshStandardMaterial({color:c,roughness:rough==null?0.85:rough,metalness:0});return _matCache[k];}
+function add(parent,geo,material,x,y,z,ry){
+  var m=new THREE.Mesh(geo,material); m.position.set(x||0,y||0,z||0);
+  if(ry)m.rotation.y=ry; m.castShadow=true; m.receiveShadow=true; parent.add(m); return m;
+}
+function box(p,w,h,d,c,x,y,z,ry){return add(p,new THREE.BoxGeometry(w,h,d),mat(c),x,y,z,ry);}
+function cyl(p,rt,rb,h,c,x,y,z,seg){return add(p,new THREE.CylinderGeometry(rt,rb,h,seg||14),mat(c),x,y,z);}
+function cone(p,r,h,c,x,y,z,seg){return add(p,new THREE.ConeGeometry(r,h,seg||10),mat(c),x,y,z);}
+function sph(p,r,c,x,y,z){return add(p,new THREE.SphereGeometry(r,LOWFX?10:14,LOWFX?7:10),mat(c),x,y,z);}
+var M={sand:mat(0xf6dc9f),grass:mat(0x3fbf72),grassD:mat(0x2da35e),leaf:mat(0x1f9d63),
+ trunk:mat(0x8a5a34),stone:mat(0x8d8378),stoneD:mat(0x6f665b),white:mat(0xffffff,0.6),
+ gold:new THREE.MeshStandardMaterial({color:0xffc531,roughness:0.3,metalness:0.55,emissive:0x8a5c00,emissiveIntensity:0.25}),
+ coral:mat(0xff5a3c,0.6),lava:mat(0x3b332c)};
+
+var sea=new THREE.Mesh(new THREE.CircleGeometry(190,LOWFX?40:64),
+  new THREE.MeshStandardMaterial({color:0x17b6c9,roughness:0.35,metalness:0.05}));
+sea.rotation.x=-Math.PI/2; sea.position.y=-0.55; sea.receiveShadow=true; scene.add(sea);
+var seaDeep=new THREE.Mesh(new THREE.RingGeometry(78,190,LOWFX?40:64),
+  new THREE.MeshBasicMaterial({color:0x0e93b8,transparent:true,opacity:0.35,depthWrite:false}));
+seaDeep.rotation.x=-Math.PI/2; seaDeep.position.y=-0.5; scene.add(seaDeep);
+
+function island(x,z,sx,sz,ry,h){
+  var g=new THREE.Group(); g.position.set(x,0,z); if(ry)g.rotation.y=ry;
+  var rim=add(g,new THREE.SphereGeometry(1,LOWFX?18:28,LOWFX?12:16),M.sand,0,-0.35,0); rim.scale.set(sx*1.13,(h||1)*0.75,sz*1.13);
+  var top=add(g,new THREE.SphereGeometry(1,LOWFX?18:28,LOWFX?12:16),M.grass,0,-0.1,0); top.scale.set(sx,h||1,sz);
+  scene.add(g); return g;
+}
+SF.staticStart=scene.children.length;
+island(-36,-8,12,4.2,0.72,1.15);       /* Sumatra */
+island(-6,7.5,31,5.4,0.02,1.0);        /* Jawa */
+island(-10,-19,11,8.5,0.2,1.2);        /* Kalimantan */
+island(20,-15,4.2,6.5,0.5,1.05);       /* Sulawesi */
+island(26,-11,5.5,2.6,-0.5,0.95);
+island(48,-6,10,5.2,-0.25,1.25);       /* Papua */
+island(19,13.5,3.6,2.6,0.15,0.9);      /* Bali */
+island(24.5,14.5,3,2.1,0,0.85);        /* Lombok (latar) */
+island(30,10,6.5,2.1,-0.12,0.9);       /* Flores */
+island(39,-9,4.8,3.8,0.3,0.7);         /* Raja Ampat */
+island(0.5,-3,3.4,2.8,0.2,0.7);     /* Karimunjawa */
+island(16.5,2.4,3.6,1.7,0.25,0.8);     /* Madura */
+
+var seed=11;
+function rnd(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646;}
+function tree(parent,x,z,s){
+  var g=new THREE.Group(); g.position.set(x,0.55,z); g.scale.setScalar(s||1);
+  add(g,new THREE.CylinderGeometry(0.07,0.1,0.7,6),M.trunk,0,0.35,0);
+  add(g,new THREE.SphereGeometry(0.42,10,8),rnd()>0.5?M.leaf:M.grassD,0,0.95,0);
+  add(g,new THREE.SphereGeometry(0.3,10,8),M.leaf,0.28,0.78,0.12);
+  parent.add(g);
+}
+function scatter(cx,cz,rx,rz,n,y){
+  if(LOWFX)n=Math.ceil(n/2);
+  for(var i=0;i<n;i++){
+    var a=rnd()*Math.PI*2,r=Math.sqrt(rnd())*0.92;
+    var holder=new THREE.Group();
+    holder.position.set(cx+Math.cos(a)*rx*r,y||0.4,cz+Math.sin(a)*rz*r);
+    scene.add(holder); tree(holder,0,0,0.8+rnd()*0.9);
+  }
+}
+scatter(-36,-8,10,3.2,24,0.5); scatter(-6,7.5,28,4.2,44,0.45);
+scatter(-10,-19,9.5,7,28,0.55); scatter(48,-6,8.5,4,22,0.55);
+scatter(21,-14,4,5,12,0.5); scatter(30,10,5.5,1.6,10,0.45);
+[[-15,-22,2.6],[-5,-16,2.1],[-11,-13,1.7],[-40,-12,2.2],[-31,-4,1.8],[45,-9,2.4],[52,-4,2.0],[19,-18,1.9]].forEach(function(h){
+  add(scene,new THREE.ConeGeometry(h[2]*0.85,h[2],9),M.grassD,h[0],h[2]/2+0.3,h[1]);
+});
+SF.staticEnd=scene.children.length;
+var clouds=[];
+function cloud(x,y,z,s){
+  var g=new THREE.Group(); g.position.set(x,y,z); g.scale.setScalar(s);
+  var cm=new THREE.MeshStandardMaterial({color:0xffffff,roughness:1,transparent:true,opacity:0.92});
+  [[0,0,0,1.6],[1.5,-0.15,0.2,1.15],[-1.5,-0.2,0,1.05],[0.6,0.35,-0.3,1.0]].forEach(function(p){
+    var m=new THREE.Mesh(new THREE.SphereGeometry(p[3],LOWFX?10:14,LOWFX?7:10),cm);
+    m.position.set(p[0],p[1],p[2]); m.scale.y=0.55; g.add(m);
+  });
+  scene.add(g); clouds.push(g);
+}
+cloud(-40,25,-40,1.4); cloud(-6,28,-46,1.8); cloud(28,26,-42,1.3);
+cloud(54,29,-34,1.6); cloud(-58,27,-8,1.2); cloud(62,25,4,1.3);
+var boats=[];
+function boat(x,z,ry,color){
+  var g=new THREE.Group(); g.position.set(x,-0.25,z); g.rotation.y=ry;
+  box(g,2.4,0.5,0.85,color,0,0.25,0);
+  cyl(g,0.05,0.05,2.1,0x8a5a34,0,1.4,0,6);
+  var sh=new THREE.Shape(); sh.moveTo(0,0); sh.lineTo(0,1.7); sh.lineTo(1.15,0.15); sh.closePath();
+  var sail=new THREE.Mesh(new THREE.ShapeGeometry(sh),
+    new THREE.MeshStandardMaterial({color:0xffffff,side:THREE.DoubleSide,roughness:0.8}));
+  sail.position.set(0.06,0.55,0); sail.castShadow=true; g.add(sail);
+  scene.add(g); boats.push({g:g,phase:rnd()*6,baseY:-0.25});
+}
+boat(-24,-4,0.7,0xff5a3c); boat(10,-4,-0.5,0x0e7c8c); boat(34,2,0.9,0xf59e0b); boat(-4,-9,0.2,0xdb2777);
+
+/* ---------- pembangun landmark per tipe ---------- */
+function palm(g,x,z,s){
+  var p=new THREE.Group(); p.position.set(x,0,z); p.scale.setScalar(s||1); g.add(p);
+  var tr=cyl(p,0.07,0.11,1.9,0x8a5a34,0,0.95,0,6); tr.rotation.z=0.16;
+  for(var k=0;k<6;k++){
+    var a=k/6*Math.PI*2;
+    var leaf=cone(p,0.16,1.25,0x1f9d63,Math.cos(a)*0.45+0.3,2.0,Math.sin(a)*0.45,5);
+    leaf.rotation.z=1.15; leaf.rotation.y=a;
+  }
+}
+function joglo(g,w,cRoof,cWall){
+  box(g,w,1.1,w*0.8,cWall||0xf3e5cf,0,0.55,0);
+  var r1=cone(g,w*0.78,0.85,cRoof||0x7c2d12,0,1.5,0,4); r1.rotation.y=Math.PI/4; r1.scale.z=0.8;
+  var r2=cone(g,w*0.42,0.7,cRoof||0x7c2d12,0,2.15,0,4); r2.rotation.y=Math.PI/4; r2.scale.z=0.8;
+  box(g,0.5,0.85,0.08,0x5b3a1e,0,0.45,w*0.41);
+}
+function mosque(g,cDome,big){
+  var s=big?1.25:1;
+  box(g,2.2*s,1.3*s,2.2*s,0xffffff,0,0.65*s,0);
+  var dome=sph(g,0.95*s,cDome||0x0a6b3c,0,1.55*s,0); dome.scale.y=0.95;
+  cone(g,0.16*s,0.7*s,0xffc531,0,2.75*s,0,8);
+  [[-1.45,-1.45],[1.45,-1.45],[-1.45,1.45],[1.45,1.45]].forEach(function(p){
+    cyl(g,0.13*s,0.17*s,2.5*s,0xffffff,p[0]*s,1.25*s,p[1]*s,8);
+    cone(g,0.3*s,0.7*s,cDome||0x0a6b3c,p[0]*s,2.85*s,p[1]*s,8);
+  });
+  box(g,0.62*s,1.0*s,0.1,0x0e7c8c,0,0.5*s,1.12*s);
+}
+function buildLandmark(type){
+  var g=new THREE.Group();
+  if(type==="borobudur"){
+    for(var i=0;i<5;i++){var s=4.6-i*0.72; box(g,s,0.52,s,i%2?0x6f665b:0x8d8378,0,0.28+i*0.52,0);}
+    for(var r=0;r<2;r++){
+      var ring=3.1-r*1.05,n=10-r*2;
+      for(var j=0;j<n;j++){
+        var a=j/n*Math.PI*2+r*0.3,sx=Math.cos(a)*ring*0.62,sz=Math.sin(a)*ring*0.62,sy=2.35+r*0.52;
+        sph(g,0.3,0x6f665b,sx,sy,sz); cone(g,0.13,0.42,0x6f665b,sx,sy+0.42,sz,6);
+      }
+    }
+    sph(g,0.72,0x8d8378,0,3.15,0); cone(g,0.2,0.85,0x6f665b,0,4.05,0,8);
+  }
+  else if(type==="prambanan"){
+    var spire=function(x,z,h,rr){
+      var c=cyl(g,rr*0.32,rr,h,0x8d8378,x,h/2,z,4); c.rotation.y=Math.PI/4;
+      var t=cone(g,rr*0.42,h*0.34,0x6f665b,x,h+h*0.16,z,4); t.rotation.y=Math.PI/4;
+      box(g,rr*1.7,0.5,rr*1.7,0x6f665b,x,0.25,z);
+    };
+    spire(0,-0.4,4.6,1.05); spire(-1.7,0.5,3.4,0.82); spire(1.7,0.5,3.4,0.82);
+    spire(-0.95,1.6,2.0,0.55); spire(0.95,1.6,2.0,0.55);
+  }
+  else if(type==="keraton"){ joglo(g,3.2,0x5b3a1e,0xf7ead2); box(g,4.4,0.35,3.4,0xd9c9a8,0,0.18,0.4);
+    cyl(g,0.09,0.09,2.6,0x8a5a34,-2,1.3,1.6,6); cyl(g,0.09,0.09,2.6,0x8a5a34,2,1.3,1.6,6); }
+  else if(type==="tamansari"){
+    box(g,3.6,1.5,0.5,0xe8dcc4,0,0.75,-1.2);
+    var arch=cyl(g,0.55,0.55,0.56,0xc9a86a,0,1.15,-1.2,14); arch.rotation.x=Math.PI/2;
+    var pool=cyl(g,1.7,1.7,0.3,0x1d9fd1,0,0.18,0.7,24); pool.scale.z=0.62;
+    box(g,0.9,0.5,0.9,0xe8dcc4,0,0.45,0.7); cone(g,0.62,0.6,0xb45309,0,1.0,0.7,4);
+  }
+  else if(type==="malioboro"){
+    var cols=[0xff5a3c,0xf59e0b,0x0e7c8c,0xdb2777,0x7c3aed];
+    for(var i=0;i<5;i++){var h=1.2+((i*37)%10)/7;
+      box(g,0.95,h,1.1,cols[i],-2+i, h/2,-0.7);
+      box(g,1.05,0.16,1.2,0x5b3a1e,-2+i,h+0.08,-0.7);}
+    box(g,5.4,0.14,1.5,0x9ca3af,0,0.08,0.9);
+    cyl(g,0.06,0.06,1.7,0x334155,-1.6,0.85,0.9,6); sph(g,0.17,0xffc531,-1.6,1.8,0.9);
+    cyl(g,0.06,0.06,1.7,0x334155,1.6,0.85,0.9,6); sph(g,0.17,0xffc531,1.6,1.8,0.9);
+  }
+  else if(type==="merapi"||type==="bromoSmall"){
+    cyl(g,0.85,2.5,3.0,0x8a7a68,0,1.5,0,18);
+    cyl(g,0.86,0.86,0.26,0x3b332c,0,3.02,0,18);
+    var gl=cyl(g,0.5,0.5,0.12,0xff7a2f,0,3.16,0,14);
+    gl.material=new THREE.MeshStandardMaterial({color:0xff7a2f,emissive:0xff5a1f,emissiveIntensity:0.9,roughness:0.5});
+    for(var i=0;i<3;i++){var pf=sph(g,0.36+i*0.14,0xffffff,0.22*i,3.6+i*0.5,-0.1*i);
+      pf.material=new THREE.MeshStandardMaterial({color:0xffffff,transparent:true,opacity:0.78-i*0.15,roughness:1}); pf.castShadow=false;}
+    box(g,0.95,0.5,0.6,0xff5a3c,1.9,0.42,1.5,0.5); box(g,0.7,0.42,0.55,0x334155,1.9,0.85,1.5,0.5);
+  }
+  else if(type==="breksi"){
+    for(var i=0;i<4;i++) box(g,3.6-i*0.55,0.62,1.1,0xc9a86a,0,0.32+i*0.6,-0.6+i*0.28);
+    box(g,1.1,1.5,0.4,0xb45309,0,1.1,0.9); cone(g,0.75,0.7,0x7c2d12,0,2.15,0.9,4);
+  }
+  else if(type==="obelix"){
+    cone(g,2.6,2.0,0x8a8074,0,0.8,-0.5,12);
+    box(g,3.6,0.5,1.9,0x6b6257,0,1.85,0.2);
+    box(g,1.2,1.0,0.9,0x1d4ed8,-1.4,2.5,0.4);box(g,0.9,0.8,0.9,0xec4899,-0.3,2.4,0.4);
+    cone(g,0.95,0.8,0x1464c8,1.5,2.7,0.2,10);
+    var os=sph(g,0.42,0xffa03c,2.1,3.4,-0.9);
+    os.material=new THREE.MeshStandardMaterial({color:0xffa03c,emissive:0xff7a1f,emissiveIntensity:0.85,roughness:0.4});
+  }
+  else if(type==="seaview"){
+    cone(g,2.7,2.1,0x7d8a6a,0,0.85,-0.6,12);
+    box(g,3.7,0.45,1.8,0xd8d2c2,0,1.95,0.1);
+    var svPool=cyl(g,0.85,0.85,0.22,0x1d9fd1,-1.15,2.28,0.35,18);svPool.scale.z=0.72;
+    box(g,1.15,1.05,0.95,0x23272e,1.25,2.7,-0.15);
+    box(g,2.5,0.3,1.15,0x1464c8,0,0.28,1.75);
+    box(g,2.5,0.14,0.4,0xffffff,0,0.5,1.45);
+    var svSun=sph(g,0.42,0xffa03c,-2.0,3.35,0.9);
+    svSun.material=new THREE.MeshStandardMaterial({color:0xffa03c,emissive:0xff7a1f,emissiveIntensity:0.85,roughness:0.4});
+  }
+  else if(type==="heha"){
+    cone(g,2.5,2.2,0x2da35e,0,0.9,-0.5,12);
+    box(g,3.4,0.22,1.7,0xd9c9a8,0,2.15,0.3);
+    box(g,3.4,0.5,0.14,0xffffff,0,2.5,1.1);
+    var hs=sph(g,0.42,0xffc531,1.7,3.2,-0.9);
+    hs.material=new THREE.MeshStandardMaterial({color:0xffc531,emissive:0xff9a00,emissiveIntensity:0.8,roughness:0.4});
+    box(g,1.3,0.9,0.9,0xffffff,-1.5,1.5,0.7); cone(g,0.95,0.6,0xb45309,-1.5,2.25,0.7,4);
+  }
+  else if(type==="pengger"){
+    for(var i=0;i<5;i++){var px=-1.9+i*0.95,pz=(i%2)*0.9-0.4;
+      cyl(g,0.09,0.13,1.5,0x6b4a2c,px,0.75,pz,6);
+      cone(g,0.62,1.9,0x1e7d46,px,2.2,pz,8);}
+    box(g,2.6,0.16,1.3,0xd9c9a8,0,0.35,1.3);
+  }
+  else if(type==="mangunan"){
+    for(var mi2=0;mi2<5;mi2++){var mpx=-1.9+mi2*0.95,mpz=(mi2%2)*0.9-1.1;
+      cyl(g,0.08,0.12,1.9,0x5a4030,mpx,0.95,mpz,6);
+      cone(g,0.55,1.7,0x2e5d33,mpx,2.55,mpz,8);}
+    for(var mr=0;mr<3;mr++)for(var ms=-2;ms<=2;ms++){if(!ms)continue;
+      var mang=ms*0.42,mrad=1.1+mr*0.55;
+      var mbench=box(g,0.28,0.16,0.85,0x7a5a3e,Math.cos(mang)*mrad-0.4,0.3+mr*0.28,Math.sin(mang)*mrad+0.9);
+      mbench.rotation.y=-mang;}
+    box(g,2.4,0.5,0.24,0xf2c200,0,0.55,-1.75);
+  }
+  else if(type==="beringharjo"){
+    box(g,4.8,1.9,1.1,0xede6d6,0,0.95,-0.9);
+    [-1.85,1.85].forEach(function(x){
+      box(g,1.05,3.1,1.25,0xf3ecdc,x,1.55,-0.9);
+      var pr=cone(g,0.85,0.8,0x7c2d12,x,3.5,-0.9,4);pr.rotation.y=Math.PI/4;});
+    box(g,2.2,0.5,0.14,0x1d4ed8,0,1.85,-0.28);
+    box(g,1.15,1.25,0.14,0x274b5c,0,0.62,-0.28);
+    [[-1.5,0x7c4a21],[-0.5,0xdb2777],[0.5,0x0e7c8c],[1.5,0xf59e0b]].forEach(function(q){
+      box(g,0.85,1.05,0.55,q[1],q[0],0.55,0.85);});
+    box(g,4.9,0.16,1.5,0x9ca3af,0,0.1,1.55);
+    cyl(g,0.06,0.06,1.6,0x1e4d2b,-2.1,0.8,1.55,6);sph(g,0.17,0xffc531,-2.1,1.72,1.55);
+    cyl(g,0.06,0.06,1.6,0x1e4d2b,2.1,0.8,1.55,6);sph(g,0.17,0xffc531,2.1,1.72,1.55);
+  }
+  else if(type==="alkid"){
+    box(g,4.6,0.22,4.2,0xcbb98f,0,0.12,0.25);
+    box(g,4.9,0.14,0.5,0x2e2e33,0,0.1,2.45);box(g,4.9,0.14,0.5,0x2e2e33,0,0.1,-1.95);
+    [-0.85,0.85].forEach(function(x){
+      cyl(g,0.13,0.2,1.25,0x5a4632,x,0.72,0.25,7);
+      var bc=sph(g,0.95,0x1e4d2b,x,1.85,0.25);bc.scale.y=0.78;});
+    box(g,3.4,0.85,0.8,0xf5f1e6,0,0.55,-1.85);
+    var ar=cone(g,1.55,0.95,0x7a3e22,0,1.45,-1.85,4);ar.rotation.y=Math.PI/4;ar.scale.set(1.5,1,0.6);
+    [[-1.9,2.45,0xff2e9a],[0.2,2.45,0x00e5ff],[2.0,0.4,0xffb300],[-2.0,-0.6,0x7cff2e]].forEach(function(q){
+      var nb=box(g,0.85,0.5,0.55,q[2],q[0],0.42,q[1]);
+      nb.material=new THREE.MeshStandardMaterial({color:q[2],emissive:q[2],emissiveIntensity:0.55,roughness:0.4});});
+  }
+  else if(type==="ullen"){
+    box(g,5.0,0.22,4.4,0x2c5530,0,0.11,0.2);
+    box(g,2.2,1.15,1.5,0xe3d9c6,-1.15,0.8,-0.75);
+    var ur=cone(g,1.65,0.85,0x3b332c,-1.15,1.8,-0.75,4);ur.rotation.y=Math.PI/4;ur.scale.set(1,1,0.7);
+    box(g,1.7,0.95,1.25,0xefe6d4,1.35,0.7,-0.95);
+    var ur2=cone(g,1.3,0.7,0x3b332c,1.35,1.52,-0.95,4);ur2.rotation.y=Math.PI/4;ur2.scale.set(1,1,0.72);
+    box(g,1.9,0.5,1.15,0x4e4a45,-1.5,0.45,1.15);
+    var pond=cyl(g,0.85,0.9,0.16,0x3f5a52,0.55,0.3,1.2,18);pond.scale.z=0.75;
+    box(g,0.95,0.55,0.7,0xe3d9c6,0.55,0.62,1.2);
+    [[-2.15,0.15],[2.15,0.5],[1.9,-1.75],[-0.1,-1.8]].forEach(function(q){
+      cyl(g,0.07,0.1,1.15,0x5a4636,q[0],0.75,q[1],6);
+      var uc=sph(g,0.62,0x274e2b,q[0],1.65,q[1]);uc.scale.y=0.9;});
+    box(g,0.34,1.7,0.14,0xc8c8c2,2.25,1.05,1.55);
+    box(g,0.55,0.18,0.18,0xd97a2b,2.25,0.28,1.55);
+  }
+  else if(type==="bhumi"){
+    box(g,5.2,0.22,4.6,0x406e38,0,0.11,0.2);
+    box(g,1.9,1.25,1.5,0xf5f1e6,-1.35,0.85,-0.85);
+    var bd=sph(g,0.72,0x1d4ed8,-1.35,1.72,-0.85);bd.scale.y=0.72;
+    box(g,0.62,0.95,0.14,0x1d4ed8,-1.35,0.68,-0.06);
+    box(g,1.5,1.05,1.3,0x1d4ed8,0.55,0.75,-1.0);
+    box(g,0.55,0.85,0.14,0xf5f1e6,0.55,0.62,-0.3);
+    var bb=sph(g,0.42,0xd946ef,1.55,1.25,-0.75);bb.scale.y=0.8;
+    box(g,2.5,0.16,0.85,0x2aa7c9,0.65,0.3,1.25);
+    box(g,1.35,0.3,0.42,0x1f2937,0.65,0.52,1.25);
+    box(g,1.15,0.62,0.62,0x8a5a34,-1.75,0.62,1.15);
+    cyl(g,0.16,0.2,0.75,0x8a5a34,-1.15,0.95,1.15,7);
+    [[-2.3,-0.2],[2.25,0.35],[2.0,-1.8]].forEach(function(q){
+      cyl(g,0.07,0.1,1.1,0x5a4636,q[0],0.72,q[1],6);
+      var bc2=sph(g,0.6,0x2e5d33,q[0],1.6,q[1]);bc2.scale.y=0.9;});
+  }
+  else if(type==="ibarbo"){
+    box(g,5.4,0.22,4.8,0x4a7d3a,0,0.11,0.2);
+    var idonut=add(g,new THREE.TorusGeometry(0.85,0.42,10,22),mat(0xec4899,0.55),-1.15,1.55,-0.7);
+    box(g,0.22,1.15,0.22,0x7c1d3a,-1.15,0.65,-0.7);
+    box(g,1.7,0.95,1.25,0xbfdbfe,1.25,0.7,-0.95);
+    var idome=sph(g,0.62,0xd9a514,1.25,1.45,-0.95);idome.scale.y=0.72;
+    var iduck=sph(g,0.52,0xfacc15,1.55,0.62,0.95);iduck.scale.set(1.25,0.9,0.9);
+    sph(g,0.34,0xfacc15,2.15,1.08,0.95);
+    box(g,0.4,0.14,0.32,0xf97316,2.52,1.02,0.95);
+    box(g,2.3,0.18,1.15,0x38bdf8,-1.35,0.3,1.3);
+    var isl=box(g,0.5,0.14,1.7,0xef4444,-2.15,0.85,1.3);isl.rotation.z=0.55;
+    [[-2.35,-1.7],[2.4,-1.9],[0.1,1.9]].forEach(function(q){
+      cyl(g,0.07,0.1,1.05,0x5a4636,q[0],0.68,q[1],6);
+      var ic=sph(g,0.55,0x2e5d33,q[0],1.55,q[1]);ic.scale.y=0.9;});
+  }
+  else if(type==="suraloka"){
+    box(g,5.4,0.22,4.8,0x4a7d3a,0,0.11,0.2);
+    box(g,0.28,1.9,0.28,0x6b3f22,-1.9,1.05,-1.2);
+    box(g,0.28,1.9,0.28,0x6b3f22,1.9,1.05,-1.2);
+    box(g,4.4,0.5,0.24,0x6b3f22,0,2.15,-1.2);
+    var slogo=sph(g,0.42,0xf2b705,0,2.75,-1.2);slogo.scale.set(1.3,0.8,0.4);
+    box(g,1.7,1.15,1.3,0x17130f,-1.5,0.75,0.9);
+    box(g,1.7,1.15,1.3,0x0b5fa5,0.35,0.75,0.9);
+    box(g,1.5,1.7,1.2,0x7a6a52,2.05,1.05,0.75);
+    var salp=sph(g,0.42,0xf2ead8,-0.55,0.62,1.95);salp.scale.set(1.3,0.9,0.85);
+    cyl(g,0.09,0.11,0.85,0xf2ead8,-0.05,1.25,1.95,7);
+    sph(g,0.2,0xf7f4ec,0.05,1.78,1.95);
+    [[-2.35,0.2],[2.4,-0.4]].forEach(function(q){
+      cyl(g,0.07,0.1,1.05,0x5a4636,q[0],0.68,q[1],6);
+      var sc2=sph(g,0.55,0x2e7d32,q[0],1.55,q[1]);sc2.scale.y=0.9;});
+  }
+  else if(type==="ledok"){
+    box(g,5.6,0.5,1.6,0x4e9b47,0,0.85,-1.7);
+    box(g,5.6,0.5,1.6,0x4e9b47,0,0.85,1.9);
+    box(g,5.6,0.22,2.2,0x4f7d72,0,0.28,0.1);
+    var lb=sph(g,0.42,0x4a4a48,-1.2,0.5,0.1);lb.scale.y=0.7;
+    var lb2=sph(g,0.3,0x6b6b66,0.9,0.45,-0.2);lb2.scale.y=0.7;
+    box(g,1.5,0.65,0.9,0xf5ead2,-1.6,1.35,-1.7);
+    var lr=cone(g,1.05,0.55,0x9a4a2e,-1.6,1.95,-1.7,4);lr.rotation.y=Math.PI/4;lr.scale.z=0.7;
+    var lt=cone(g,0.62,0.85,0xcbb98a,1.7,1.5,1.9,4);lt.rotation.y=Math.PI/4;
+    var lt2=cone(g,0.5,0.7,0x7a7d4a,0.55,1.42,2.05,4);lt2.rotation.y=Math.PI/4;
+    box(g,0.14,1.7,0.14,0x5a3a20,-2.3,1.9,-1.9);
+    box(g,0.14,1.1,0.14,0x5a3a20,2.3,1.6,1.7);
+    var lc=box(g,4.9,0.045,0.045,0x334155,0,2.55,-0.1);lc.rotation.z=-0.13;lc.rotation.y=0.72;
+    var lf=sph(g,0.2,0xdb2777,0.1,2.15,0.05);lf.scale.y=1.25;
+    [[-2.45,0.9],[2.45,-0.9],[1.2,-2.15]].forEach(function(q){
+      cyl(g,0.06,0.08,1.0,0x5a4636,q[0],1.15,q[1],6);
+      var lcc=sph(g,0.5,0x2e7d32,q[0],1.95,q[1]);lcc.scale.y=0.9;});
+  }
+  else if(type==="ratuboko"){
+    var rh=box(g,5.6,0.9,4.6,0x5da854,0,0.45,0.1);
+    box(g,5.6,0.22,1.5,0xb59a6e,0,0.11,2.6);
+    [[-1.5,0.62],[-0.75,0.95],[0.75,0.95],[1.5,0.62]].forEach(function(q){
+      box(g,0.34,1.9*q[1]+0.7,0.34,0x3f3d3a,q[0]-0.4,0.9+0.95*q[1],-0.5);});
+    box(g,0.36,0.3,0.36,0x2b2118,-0.4,2.85,-0.5);
+    box(g,1.5,0.5,1.5,0x55524c,1.35,1.15,-1.15);
+    box(g,0.9,0.35,0.9,0xe3d7bd,1.35,1.55,-1.15);
+    var rp1=cyl(g,0.42,0.42,0.22,0x2f4a3a,1.55,1.0,0.95,14);
+    var rp2=cyl(g,0.34,0.34,0.22,0x2f4a3a,0.75,1.0,1.35,14);
+    var rsun=sph(g,0.42,0xffb347,-2.45,2.5,-0.5);
+    rsun.material=new THREE.MeshBasicMaterial({color:0xffb347});
+    [[-2.2,1.3],[2.35,-1.7]].forEach(function(q){
+      cyl(g,0.06,0.09,0.95,0x5a4636,q[0],1.35,q[1],6);
+      var rc=sph(g,0.52,0x2e5d33,q[0],2.15,q[1]);rc.scale.y=0.9;});
+  }
+  else if(type==="candiijo"){
+    box(g,5.8,0.5,4.4,0x6f8f3e,0,0.25,0.2);
+    box(g,4.6,0.5,3.8,0x86b84a,0.5,0.75,0.1);
+    box(g,3.4,0.5,3.2,0xa9a05e,1.0,1.25,0);
+    var cm=cyl(g,0.32,0.85,2.5,0x4a423a,1.55,2.7,-0.2,4);cm.rotation.y=Math.PI/4;
+    cone(g,0.34,0.8,0x3a332c,1.55,4.3,-0.2,4).rotation.y=Math.PI/4;
+    [[0.35,-1.15],[0.35,0.75]].forEach(function(q){
+      var cp=cyl(g,0.2,0.5,1.35,0x5d5145,q[0],2.15,q[1],4);cp.rotation.y=Math.PI/4;});
+    var csun=sph(g,0.42,0xffb347,-2.35,3.1,-0.6);
+    csun.material=new THREE.MeshBasicMaterial({color:0xffb347});
+    box(g,1.7,0.08,0.5,0x9fd8a8,-1.9,0.55,1.35);
+  }
+  else if(type==="indrayanti"){
+    box(g,5.8,0.22,2.0,0x0b6e8c,0,0.12,1.55);
+    box(g,5.8,0.24,1.7,0xe8d7b0,0,0.14,0.15);
+    var ih1=cone(g,1.25,1.9,0x4e7a3a,-2.45,0.95,-0.35,10);ih1.scale.z=1.25;
+    var ih2=cone(g,1.25,1.9,0x4e7a3a,2.45,0.95,-0.35,10);ih2.scale.z=1.25;
+    box(g,0.95,0.42,0.14,0xf2b705,2.45,1.35,0.42);
+    box(g,0.95,0.3,0.14,0xd63a2f,2.45,0.98,0.42);
+    [-1.35,-0.45,0.45,1.35].forEach(function(x){
+      box(g,0.8,0.5,0.7,0xf4f1e8,x,0.48,-0.95);
+      var ic=cone(g,0.58,0.42,0xb65a32,x,0.95,-0.95,4);ic.rotation.y=Math.PI/4;});
+    [[-1.1,0xd63a2f],[0.1,0x2563a8],[1.15,0xf2b705]].forEach(function(q){
+      cone(g,0.42,0.34,q[1],q[0],0.72,0.55,9);
+      cyl(g,0.035,0.035,0.62,0x5a3a26,q[0],0.4,0.55,5);});
+    var isun=sph(g,0.4,0xffb347,-2.5,2.35,0.9);
+    isun.material=new THREE.MeshBasicMaterial({color:0xffb347});
+  }
+  else if(type==="drini"){
+    box(g,5.8,0.22,2.1,0x14507a,0,0.12,1.6);
+    box(g,2.6,0.24,1.9,0x3e8e8a,1.6,0.16,1.45);
+    box(g,5.8,0.24,1.6,0xe6d2a4,0,0.14,0.05);
+    var disl=cone(g,1.05,1.9,0x2f6b33,0,1.05,1.85,12);disl.scale.z=0.85;
+    box(g,0.34,0.14,1.9,0xf2f2ed,0,0.62,0.75);
+    [[-1.7,0xd63a2f],[-0.7,0x2563a8],[1.15,0xf2b705],[2.05,0xdb2777]].forEach(function(q){
+      cone(g,0.42,0.34,q[1],q[0],0.72,0.25,9);
+      cyl(g,0.035,0.035,0.62,0x5a3a26,q[0],0.4,0.25,5);});
+    box(g,0.85,0.28,0.4,0xf472b6,1.75,0.42,1.65,0.4);
+    box(g,0.85,0.28,0.4,0xf2b705,2.35,0.42,1.15,-0.3);
+    var dhill=cone(g,1.5,1.7,0x4e7a3a,0.4,0.85,-1.55,12);dhill.scale.z=0.8;
+    cyl(g,0.5,0.5,0.12,0x38bdf8,0.4,1.72,-1.55,14);
+    box(g,1.1,0.55,0.7,0xe8dcc4,2.45,1.05,-0.75);
+    cone(g,0.72,0.5,0x8a6a42,2.45,1.55,-0.75,4).rotation.y=Math.PI/4;
+  }
+  else if(type==="wediombo"){
+    box(g,2.0,0.22,4.4,0x0b6fa4,-1.9,0.12,0);
+    box(g,1.5,0.24,4.4,0x17a8b8,-0.7,0.15,0);
+    box(g,1.9,0.24,4.4,0xe8dcc0,0.75,0.14,0);
+    box(g,1.1,0.26,4.4,0x2e6b2e,2.2,0.16,0);
+    var wh1=cone(g,0.95,1.5,0x4a423c,-0.5,0.75,-1.95,10);wh1.scale.z=0.8;
+    var wh2=cone(g,0.95,1.4,0x6b5d4f,-0.4,0.7,1.95,10);wh2.scale.z=0.8;
+    cyl(g,0.62,0.62,0.16,0x19b99a,0.9,0.3,1.75,16);
+    [[0.1,-1.0,0x1f8a7a],[0.5,-0.2,0xc0392b],[0.1,0.6,0x1f8a7a]].forEach(function(q){
+      cone(g,0.42,0.34,q[2],q[0],0.72,q[1],9);
+      cyl(g,0.035,0.035,0.62,0x5a3a26,q[0],0.4,q[1],5);});
+    box(g,0.85,0.5,0.9,0xf6e7c8,2.15,0.5,-0.9);
+    cone(g,0.72,0.5,0x8a6a42,2.15,1.0,-0.9,4).rotation.y=Math.PI/4;
+    var wsun=sph(g,0.4,0xffb347,-2.6,2.2,0);
+    wsun.material=new THREE.MeshBasicMaterial({color:0xffb347});
+  }
+  else if(type==="sadranan"){
+    box(g,4.6,0.22,1.5,0x14708f,0,0.12,1.75);
+    box(g,4.6,0.24,1.2,0x4fbfb2,0,0.15,0.75);
+    box(g,4.6,0.26,1.3,0xe7d2a4,0,0.17,-0.45);
+    box(g,4.6,0.28,1.1,0x3f6b34,0,0.19,-1.6);
+    var sh1=cone(g,0.85,1.5,0x6a6055,-2.2,0.75,0.4,10);sh1.scale.z=0.8;
+    var sh2=cone(g,0.85,1.4,0x3f6b34,2.2,0.7,0.4,10);sh2.scale.z=0.8;
+    var isl=cone(g,0.95,1.6,0x3f6b34,0.9,0.8,1.85,11);isl.scale.z=0.75;
+    [[-1.2,0xd63a2f],[-0.35,0xf2b705],[0.5,0x2e9bd6]].forEach(function(q){
+      cone(g,0.42,0.34,q[1],q[0],0.72,-0.45,9);
+      cyl(g,0.035,0.035,0.62,0x5a3a26,q[0],0.4,-0.45,5);});
+    box(g,1.1,0.32,0.45,0xf0be2e,-0.7,0.35,1.15,0.3);
+    box(g,1.1,0.32,0.45,0xe85d9e,0.15,0.35,1.35,-0.25);
+    box(g,1.7,0.5,0.8,0x7a5a38,-1.5,0.5,-1.55);
+    cone(g,0.95,0.55,0x9a7b4f,-1.5,1.0,-1.55,4).rotation.y=Math.PI/4;
+  }
+  else if(type==="nglambor"){
+    box(g,4.6,0.22,1.4,0x0b5e7a,0,0.12,1.85);
+    box(g,4.6,0.24,1.3,0x1fbfae,0,0.15,0.7);
+    box(g,4.6,0.26,1.1,0xead9b0,0,0.17,-0.5);
+    box(g,4.6,0.3,1.2,0x3f6b34,0,0.2,-1.65);
+    [[-1.5,1.9],[1.4,2.0]].forEach(function(q){
+      var isl2=cone(g,0.85,1.15,0x4a423c,q[0],0.55,q[1],11);isl2.scale.z=0.75;
+      var cap=cone(g,0.6,0.8,0x3f8f3a,q[0],1.05,q[1],11);cap.scale.z=0.75;});
+    box(g,0.09,0.09,2.6,0x222222,1.15,1.25,0.55).rotation.x=0.5;
+    box(g,1.15,0.3,0.45,0x14b8a6,-0.5,0.35,1.0,0.3);
+    box(g,0.9,0.45,0.7,0xf6e7c8,-1.6,0.55,-1.55);
+    cone(g,0.72,0.5,0xb65a32,-1.6,1.05,-1.55,4).rotation.y=Math.PI/4;
+    box(g,0.55,0.85,0.14,0x14532d,0.6,0.75,-0.9);
+    box(g,0.16,0.85,0.16,0xf2b705,0.25,0.75,-0.9);
+    box(g,0.16,0.85,0.16,0x111827,0.95,0.75,-0.9);
+  }
+  else if(type==="siung"){
+    box(g,4.6,0.22,1.4,0x0b5e7a,0,0.12,1.85);
+    box(g,4.6,0.24,1.2,0x1fbfae,0,0.15,0.75);
+    box(g,4.6,0.26,1.1,0xead9b0,0,0.17,-0.4);
+    box(g,4.6,0.3,1.3,0x3f8f3a,0,0.2,-1.6);
+    [[-1.8,0.9],[1.8,0.9]].forEach(function(q){
+      var k=cone(g,0.85,2.1,0x8a6f4d,q[0],1.05,q[1],8);k.scale.z=0.75;
+      var cap=sph(g,0.55,0x3f6b34,q[0],2.05,q[1]);cap.scale.y=0.45;});
+    box(g,0.08,1.5,0.08,0xd63a2f,-1.35,1.0,0.75);
+    cone(g,0.62,0.45,0xf2b705,0,0.55,-0.35,10);
+    box(g,0.95,0.42,0.7,0xf6e7c8,-1.5,0.5,-1.6);
+    cone(g,0.72,0.5,0xb65a32,-1.5,0.95,-1.6,4).rotation.y=Math.PI/4;
+    cone(g,0.55,0.85,0xff8a3c,1.45,0.62,-1.45,4).rotation.y=Math.PI/4;
+  }
+  else if(type==="ngobaran"){
+    box(g,4.6,0.22,1.3,0x0e4d6b,0,0.12,1.9);
+    box(g,4.6,0.24,1.1,0x5fae2e,0,0.15,0.85);
+    box(g,4.6,0.26,0.9,0xf2e6cc,0,0.17,-0.05);
+    box(g,4.6,0.3,1.6,0xcbb59a,0,0.2,-1.25);
+    [[1.15,-1.15],[1.85,-1.15]].forEach(function(q){
+      var tw=cone(g,0.42,1.7,0xc94f38,q[0],1.05,q[1],4);tw.rotation.y=Math.PI/4;});
+    box(g,0.7,0.5,0.5,0x1e1a17,1.5,0.45,-1.15);
+    var dr=cone(g,0.4,1.3,0x8a8378,-1.6,0.85,-0.9,6);dr.rotation.z=0.5;
+    box(g,0.95,0.42,0.7,0xf6e7c8,-0.4,0.5,-1.55);
+    cone(g,0.6,0.5,0x2e9bd6,-0.4,0.95,-1.55,8);
+    sph(g,0.34,0x3f6b34,0.35,0.75,-1.6);
+  }
+  else if(type==="sikunir"){
+    cone(g,2.7,2.6,0x2da35e,0,1.3,0,12); cone(g,1.7,1.9,0x3fbf72,1.5,0.95,0.9,10);
+    var sunBall=sph(g,0.55,0xffc531,-1.7,3.1,-0.8);
+    sunBall.material=new THREE.MeshStandardMaterial({color:0xffc531,emissive:0xff9a00,emissiveIntensity:0.85,roughness:0.4});
+    box(g,1.5,0.16,0.16,0x8a5a34,0,2.75,0.4);
+  }
+  else if(type==="lake"||type==="lake2"){
+    var lk=cyl(g,2.2,2.35,0.34,type==="lake"?0x2dd4bf:0x1d9fd1,0,0.2,0,26); lk.scale.z=0.72;
+    cone(g,1.5,1.9,0x2da35e,-2.2,0.95,-1.1,9); cone(g,1.25,1.6,0x1f9d63,2.3,0.8,-1.0,9);
+    cone(g,0.9,1.2,0x3fbf72,0.4,0.6,-1.7,9);
+  }
+  else if(type==="temple"){
+    var tw=function(x,z,h,rr){var c=cyl(g,rr*0.4,rr,h,0x8d8378,x,h/2,z,4);c.rotation.y=Math.PI/4;
+      var t=cone(g,rr*0.5,h*0.32,0x6f665b,x,h+h*0.15,z,4);t.rotation.y=Math.PI/4;};
+    tw(0,0,2.6,0.85); tw(-1.4,0.5,1.9,0.62); tw(1.4,0.5,1.9,0.62);
+    box(g,4.2,0.24,3,0x9fd8a8,0,0.12,0.2);
+  }
+  else if(type==="crater"){
+    cyl(g,1.7,2.6,1.15,0xd9c9a8,0,0.58,0,20);
+    var pool2=cyl(g,1.45,1.45,0.18,0xe7f5c8,0,1.18,0,20);
+    pool2.material=new THREE.MeshStandardMaterial({color:0xd9f99d,emissive:0xa3b86b,emissiveIntensity:0.35,roughness:0.4});
+    for(var i=0;i<3;i++){var st=sph(g,0.34+i*0.12,0xffffff,-0.4+i*0.45,1.75+i*0.42,0);
+      st.material=new THREE.MeshStandardMaterial({color:0xffffff,transparent:true,opacity:0.8-i*0.16,roughness:1}); st.castShadow=false;}
+  }
+  else if(type==="nepal"){
+    for(var r2=0;r2<4;r2++)for(var c2=0;c2<4-r2;c2++){
+      var hx=-1.7+c2*1.05+r2*0.5,hz=1.2-r2*0.85,hy=0.35+r2*0.62;
+      box(g,0.82,0.66,0.72,[0xff5a3c,0xf59e0b,0x38bdf8,0x34d399,0xf472b6][(r2+c2)%5],hx,hy,hz);
+      var rf=cone(g,0.6,0.42,0x7c2d12,hx,hy+0.53,hz,4); rf.rotation.y=Math.PI/4;
+    }
+    cone(g,2.4,2.4,0x2da35e,0.6,1.0,-2.2,10);
+  }
+  else if(type==="kawahputih"){
+    cyl(g,1.9,3.0,1.7,0xe8e2d4,0,0.85,0,22);
+    var kw=cyl(g,1.62,1.62,0.2,0xa7f3d0,0,1.72,0,22);
+    kw.material=new THREE.MeshStandardMaterial({color:0x99f6e4,emissive:0x5eead4,emissiveIntensity:0.3,roughness:0.3});
+    cone(g,0.9,1.6,0x1f9d63,-2.5,0.8,1.0,8); cone(g,0.75,1.35,0x2da35e,2.6,0.68,0.9,8);
+    var sb=sph(g,0.45,0xffc531,2.0,3.1,-1.2);
+    sb.material=new THREE.MeshStandardMaterial({color:0xffc531,emissive:0xff9a00,emissiveIntensity:0.8,roughness:0.4});
+  }
+  else if(type==="lembang"){
+    cone(g,1.9,2.4,0x5b8c5a,-1.1,1.2,-0.9,14); cyl(g,0.55,0.55,0.2,0x8d8378,-1.1,2.42,-0.9,14);
+    box(g,1.5,1.0,1.2,0xffffff,1.5,0.5,0.5); var fr=cone(g,1.15,0.8,0xb45309,1.5,1.4,0.5,4); fr.rotation.y=Math.PI/4;
+    for(var i=0;i<5;i++){var fl=sph(g,0.17,[0xf472b6,0xffc531,0xff5a3c,0xa78bfa,0xffffff][i],-0.4+i*0.55,0.32,1.6);}
+  }
+  else if(type==="tea"){
+    for(var i=0;i<4;i++){var hill=sph(g,1.9-i*0.28,0x2da35e,0,0.1,-1.5+i*0.95); hill.scale.set(1.5,0.42,0.62);}
+    for(var j=0;j<6;j++) sph(g,0.2,0x1f9d63,-2+j*0.8,0.62,1.5);
+  }
+  else if(type==="braga"){
+    var bc=[0xf3e5cf,0xe8dcc4,0xf7ead2,0xe5d3b3];
+    for(var i=0;i<4;i++){var bh=1.7+((i*53)%10)/8;
+      box(g,1.05,bh,1.2,bc[i],-1.8+i*1.2,bh/2,-0.6);
+      box(g,1.15,0.18,1.3,0x7c2d12,-1.8+i*1.2,bh+0.09,-0.6);
+      box(g,0.6,0.8,0.08,0x0e7c8c,-1.8+i*1.2,0.42,0.02);}
+    box(g,5.2,0.14,1.4,0x9ca3af,0,0.08,1.0);
+  }
+  else if(type==="snorkel"||type==="coral"){
+    var w=cyl(g,2.5,2.65,0.3,0x22d3ee,0,0.16,0,26); w.scale.z=0.75;
+    var isl=sph(g,1.15,0xf6dc9f,-1.5,0.22,-0.7); isl.scale.set(1.25,0.42,0.85);
+    palm(g,-1.7,-0.8,0.95); palm(g,-1.1,-0.4,0.7);
+    [[0.7,0.7,0xff5a3c],[1.35,0.25,0xf472b6],[0.2,1.15,0xf59e0b],[1.7,0.95,0xa78bfa]].forEach(function(p){
+      cone(g,0.3,0.62,p[2],p[0],0.42,p[1],7); sph(g,0.2,p[2],p[0]+0.26,0.34,p[1]+0.14);});
+    var ring=add(g,new THREE.TorusGeometry(0.34,0.13,8,18),mat(0xff5a3c,0.55),0.95,0.42,-0.75);
+    ring.rotation.x=Math.PI/2.4;
+  }
+  else if(type==="shark"){
+    var sp=cyl(g,2.1,2.25,0.42,0x1d9fd1,0,0.22,0,24); sp.scale.z=0.74;
+    var fin=cone(g,0.42,0.95,0x64748b,0.2,0.72,0,4); fin.scale.z=0.28; fin.rotation.z=-0.25;
+    var fin2=cone(g,0.3,0.7,0x64748b,-1.15,0.6,0.5,4); fin2.scale.z=0.28;
+    box(g,4.6,0.18,0.7,0x8a5a34,0,0.5,1.55);
+  }
+  else if(type==="island"){
+    var is2=sph(g,1.9,0xf6dc9f,0,0.1,0); is2.scale.set(1.3,0.45,0.9);
+    var gr=sph(g,1.55,0x3fbf72,0,0.34,0); gr.scale.set(1.25,0.45,0.85);
+    palm(g,-0.7,-0.3,1.05); palm(g,0.75,0.25,0.85); palm(g,0.1,-0.75,0.7);
+    box(g,1.5,0.36,0.55,0x0e7c8c,1.9,0.3,1.25,0.6);
+  }
+  else if(type==="museum"){
+    box(g,3.6,1.7,2.0,0xf3e5cf,0,0.85,-0.7);
+    box(g,3.9,0.3,2.3,0x7c3aed,0,1.85,-0.7);
+    box(g,1.5,0.62,0.75,0xff5a3c,0,0.55,1.35);
+    box(g,0.85,0.5,0.68,0x38bdf8,-0.08,1.08,1.35);
+    [[-0.5,1.76],[0.5,1.76],[-0.5,0.94],[0.5,0.94]].forEach(function(p){
+      var wh=cyl(g,0.21,0.21,0.14,0x1f2937,p[0],0.24,p[1],12); wh.rotation.x=Math.PI/2;});
+  }
+  else if(type==="ferris"){
+    var wheel=add(g,new THREE.TorusGeometry(1.55,0.09,8,28),mat(0xdb2777,0.55),0,2.15,0);
+    for(var i=0;i<8;i++){var a=i/8*Math.PI*2;
+      box(g,0.42,0.42,0.42,[0xffc531,0x38bdf8,0x34d399,0xf472b6][i%4],Math.cos(a)*1.55,2.15+Math.sin(a)*1.55,0);
+      var spoke=cyl(g,0.035,0.035,1.55,0x9ca3af,Math.cos(a)*0.78,2.15+Math.sin(a)*0.78,0,5);
+      spoke.rotation.z=a+Math.PI/2;}
+    var legL=cyl(g,0.07,0.07,2.3,0x64748b,-0.62,1.05,0,6); legL.rotation.z=0.3;
+    var legR=cyl(g,0.07,0.07,2.3,0x64748b,0.62,1.05,0,6); legR.rotation.z=-0.3;
+  }
+  else if(type==="flower"){
+    box(g,1.7,1.25,1.3,0xffffff,0,0.63,-1.0);
+    var froof=cone(g,1.35,0.95,0xdb2777,0,1.72,-1.0,4); froof.rotation.y=Math.PI/4;
+    var fc=[0xf472b6,0xffc531,0xff5a3c,0xa78bfa,0xffffff,0x38bdf8];
+    for(var r3=0;r3<3;r3++)for(var c3=0;c3<6;c3++)
+      sph(g,0.19,fc[(r3+c3)%6],-1.9+c3*0.76,0.3,0.35+r3*0.72);
+  }
+  else if(type==="apple"){
+    for(var i=0;i<3;i++){var tx=-1.5+i*1.5;
+      cyl(g,0.11,0.15,1.15,0x8a5a34,tx,0.58,0,7);
+      sph(g,0.78,0x1f9d63,tx,1.55,0);
+      for(var j=0;j<6;j++){var aa=j/6*Math.PI*2;
+        sph(g,0.13,0xef4444,tx+Math.cos(aa)*0.66,1.45+Math.sin(aa*2)*0.28,Math.sin(aa)*0.66);}}
+  }
+  else if(type==="bromo"){
+    cyl(g,1.15,3.1,3.1,0x9a7b5f,0,1.55,0,22);
+    cyl(g,1.18,1.18,0.34,0x3b332c,0,3.12,0,22);
+    var gv=cyl(g,0.72,0.72,0.14,0xff7a2f,0,3.3,0,18);
+    gv.material=new THREE.MeshStandardMaterial({color:0xff7a2f,emissive:0xff5a1f,emissiveIntensity:0.9,roughness:0.5});
+    cone(g,1.35,2.5,0x2da35e,-3.1,1.25,1.2,9); cone(g,0.95,1.8,0x1f9d63,3.2,0.9,1.5,9);
+    for(var i=0;i<4;i++){var pf2=sph(g,0.42+i*0.16,0xffffff,0.25*i,3.85+i*0.55,-0.12*i);
+      pf2.material=new THREE.MeshStandardMaterial({color:0xffffff,transparent:true,opacity:0.75-i*0.13,roughness:1}); pf2.castShadow=false;}
+  }
+  else if(type==="viewpoint"){
+    cone(g,2.3,2.5,0x5b8c5a,0,1.25,-0.5,11);
+    box(g,2.0,0.22,1.1,0x8a5a34,0,2.35,0.35);
+    box(g,0.95,0.5,0.6,0xf59e0b,1.65,0.42,1.45,-0.5); box(g,0.7,0.42,0.55,0x334155,1.65,0.85,1.45,-0.5);
+    var sb2=sph(g,0.42,0xffc531,-1.9,3.2,-1.1);
+    sb2.material=new THREE.MeshStandardMaterial({color:0xffc531,emissive:0xff9a00,emissiveIntensity:0.85,roughness:0.4});
+  }
+  else if(type==="sandsea"){
+    for(var i=0;i<4;i++){var dune=sph(g,1.7,0xe7d3ac,-2.1+i*1.45,0.05,(i%2?0.65:-0.55)); dune.scale.set(1.25,0.34,0.8);}
+    box(g,1.0,0.52,0.62,0xff5a3c,0.4,0.55,0.9,0.4); box(g,0.72,0.44,0.56,0xffffff,0.4,1.0,0.9,0.4);
+    cone(g,1.15,2.0,0x9a7b5f,-2.3,1.0,-1.5,10);
+  }
+  else if(type==="savanna"){
+    for(var i=0;i<4;i++){var hv=sph(g,1.75,0x4ade80,-2.2+i*1.5,0.02,(i%2?0.7:-0.6)); hv.scale.set(1.3,0.42,0.85);}
+    cyl(g,0.09,0.13,1.0,0x8a5a34,0.8,0.75,0.6,6); sph(g,0.55,0x1f9d63,0.8,1.5,0.6);
+    cyl(g,0.09,0.13,0.85,0x8a5a34,-1.3,0.65,-0.2,6); sph(g,0.45,0x2da35e,-1.3,1.3,-0.2);
+  }
+  else if(type==="waterfall"){
+    box(g,3.8,2.9,1.1,0x6f665b,0,1.45,-1.25);
+    box(g,3.8,0.5,1.3,0x2da35e,0,3.05,-1.25);
+    for(var i=0;i<5;i++){
+      var fall=box(g,0.5,2.7,0.16,0x7dd3fc,-1.45+i*0.73,1.45,-0.62);
+      fall.material=new THREE.MeshStandardMaterial({color:0x7dd3fc,transparent:true,opacity:0.85,roughness:0.25});}
+    var wp=cyl(g,2.0,2.15,0.28,0x22d3ee,0,0.16,0.85,24); wp.scale.z=0.62;
+    cone(g,0.85,1.5,0x1f9d63,-2.5,0.75,0.4,8); cone(g,0.7,1.25,0x2da35e,2.55,0.63,0.3,8);
+  }
+  else if(type==="ulundanu"){
+    var dl=cyl(g,2.6,2.75,0.3,0x1d9fd1,0,0.16,0.5,26); dl.scale.z=0.72;
+    box(g,1.7,0.5,1.7,0x8d8378,0,0.42,-0.5);
+    for(var i=0;i<5;i++){
+      var tw2=box(g,1.35-i*0.2,0.34,1.35-i*0.2,0x5b3a1e,0,0.85+i*0.52,-0.5);
+      var rf2=cone(g,1.0-i*0.15,0.5,0x2f2a26,0,1.22+i*0.52,-0.5,4); rf2.rotation.y=Math.PI/4;}
+    cone(g,1.4,2.2,0x2da35e,-2.7,1.1,-1.4,9); cone(g,1.15,1.8,0x1f9d63,2.8,0.9,-1.3,9);
+  }
+  else if(type==="tanahlot"){
+    var tw3=cyl(g,2.5,2.65,0.3,0x1d9fd1,0,0.16,0.4,26); tw3.scale.z=0.75;
+    cone(g,1.25,1.7,0x6f665b,0,0.85,-0.4,9);
+    box(g,1.0,0.55,1.0,0x5b3a1e,0,1.85,-0.4);
+    var trf=cone(g,0.85,0.85,0x2f2a26,0,2.5,-0.4,4); trf.rotation.y=Math.PI/4;
+    var trf2=cone(g,0.5,0.6,0x2f2a26,0,3.1,-0.4,4); trf2.rotation.y=Math.PI/4;
+  }
+  else if(type==="uluwatu"){
+    box(g,3.4,2.2,1.8,0x9a7b5f,0,1.1,-0.9);
+    var gate=function(x){
+      var t=cyl(g,0.34,0.68,2.5,0xb4552d,x,3.35,-0.9,4); t.rotation.y=Math.PI/4; t.scale.z=0.62;
+      cone(g,0.32,0.7,0x8a3b1d,x,4.9,-0.9,4);};
+    gate(-0.72); gate(0.72);
+    var uw=cyl(g,2.3,2.45,0.28,0x22d3ee,0,0.15,1.5,24); uw.scale.z=0.55;
+    var sb3=sph(g,0.44,0xff8a3c,2.2,2.6,0.9);
+    sb3.material=new THREE.MeshStandardMaterial({color:0xff8a3c,emissive:0xff5a1f,emissiveIntensity:0.8,roughness:0.4});
+  }
+  else if(type==="gwk"){
+    box(g,2.0,1.1,2.0,0xe8e2d4,0,0.55,0);
+    cyl(g,0.42,0.62,2.1,0x0e7c8c,0,2.1,0,12);
+    sph(g,0.5,0xf2b98a,0,3.45,0);
+    cone(g,0.55,0.95,0xffc531,0,4.2,0,8);
+    var wingL=box(g,2.0,1.15,0.18,0x0e7c8c,-1.45,2.7,-0.25); wingL.rotation.z=0.5;
+    var wingR=box(g,2.0,1.15,0.18,0x0e7c8c,1.45,2.7,-0.25); wingR.rotation.z=-0.5;
+  }
+  else if(type==="beach"||type==="beach2"||type==="pinkbeach"||type==="jimbaran"){
+    var sandC=type==="pinkbeach"?0xfbcfe8:0xf6dc9f;
+    var bs=sph(g,2.4,sandC,0,0.02,0.7); bs.scale.set(1.35,0.3,0.85);
+    var bw=cyl(g,2.5,2.6,0.26,0x22d3ee,0,0.14,1.9,24); bw.scale.z=0.5;
+    box(g,3.6,1.7,0.9,0xe8e2d4,0,0.85,-1.35);
+    palm(g,-1.8,-0.2,0.95); palm(g,1.9,-0.35,0.8);
+    if(type==="jimbaran"){
+      [[-0.9,0.9],[0.85,1.05]].forEach(function(p){
+        cyl(g,0.05,0.05,1.05,0x8a5a34,p[0],0.62,p[1],6);
+        cone(g,0.72,0.42,0xff5a3c,p[0],1.3,p[1],10);
+        box(g,0.85,0.16,0.6,0xffffff,p[0],0.32,p[1]+0.35);});
+    } else {
+      cone(g,0.72,0.42,type==="pinkbeach"?0xdb2777:0xffc531,0.5,0.95,0.75,10);
+      cyl(g,0.05,0.05,0.95,0x8a5a34,0.5,0.5,0.75,6);
+    }
+  }
+  else if(type==="padar"){
+    cone(g,1.9,2.9,0x7fb069,-1.3,1.45,-0.7,9);
+    cone(g,1.45,2.2,0x2da35e,1.15,1.1,-1.0,9);
+    cone(g,1.05,1.6,0x1f9d63,0.2,0.8,0.9,9);
+    var pw=cyl(g,2.7,2.85,0.26,0x22d3ee,0,0.12,0.4,26); pw.scale.z=0.78;
+  }
+  else if(type==="komodo"){
+    var dr=new THREE.Group(); dr.position.set(0,0.1,0.5); dr.rotation.y=-0.6; g.add(dr);
+    var body=sph(dr,0.72,0x6b7c5e,0,0.42,0); body.scale.set(1.5,0.62,0.72);
+    sph(dr,0.38,0x5c6e50,1.2,0.5,0);
+    var tail=cone(dr,0.34,1.7,0x6b7c5e,-1.55,0.36,0,8); tail.rotation.z=Math.PI/2.15;
+    [[0.62,0.48],[0.62,-0.48],[-0.62,0.48],[-0.62,-0.48]].forEach(function(p){
+      cyl(dr,0.12,0.15,0.48,0x5c6e50,p[0],0.2,p[1],6);});
+    box(dr,0.55,0.05,0.1,0xef4444,1.72,0.44,0);
+    cone(g,1.25,1.9,0x7fb069,-1.9,0.95,-1.2,9); cone(g,0.95,1.45,0x2da35e,2.1,0.73,-1.1,9);
+  }
+  else if(type==="piaynemo"||type==="kabui"){
+    var lg=cyl(g,3.4,3.55,0.3,0x2dd4bf,0,0.14,0,30); lg.scale.z=0.82;
+    var karsts=[[-1.7,-1.0,2.6,1.1],[0.35,-1.6,3.2,1.3],[1.95,-0.5,2.2,0.95],[-0.6,0.85,1.9,0.85],[1.45,1.3,1.5,0.72],[-2.3,0.8,1.4,0.65]];
+    karsts.forEach(function(k){
+      cyl(g,k[3]*0.42,k[3],k[2],0x8a9a7b,k[0],k[2]/2,k[1],9);
+      var cap=sph(g,k[3]*0.62,0x1f9d63,k[0],k[2]+0.1,k[1]); cap.scale.y=0.55;});
+    if(type==="kabui"){ cyl(g,0.16,0.42,3.1,0x8a9a7b,0.2,1.55,1.9,8); sph(g,0.34,0x1f9d63,0.2,3.25,1.9); }
+  }
+  else if(type==="lagoon"){
+    var lg2=cyl(g,2.5,2.65,0.3,0x22d3ee,0,0.16,0,26); lg2.scale.z=0.8;
+    for(var i=0;i<6;i++){var a=i/6*Math.PI*2;
+      cone(g,0.85,1.7+((i*29)%10)/9,0x8a9a7b,Math.cos(a)*2.15,0.95,Math.sin(a)*1.65,8);
+      sph(g,0.42,0x1f9d63,Math.cos(a)*2.15,1.95+((i*29)%10)/9,Math.sin(a)*1.65);}
+  }
+  else if(type==="river"){
+    box(g,4.6,0.35,3.2,0x2da35e,0,0.18,0);
+    var rv=box(g,4.8,0.2,0.95,0x38bdf8,0,0.42,0.25,0.35);
+    rv.material=new THREE.MeshStandardMaterial({color:0x38bdf8,emissive:0x0284c7,emissiveIntensity:0.3,roughness:0.25});
+    [[-1.8,-1.1],[1.7,-1.15],[-0.4,-1.3],[1.9,1.2],[-1.9,1.25]].forEach(function(p){
+      cyl(g,0.09,0.13,1.05,0x8a5a34,p[0],0.85,p[1],6); sph(g,0.58,0x1f9d63,p[0],1.65,p[1]);});
+  }
+  else if(type==="tomb"){ joglo(g,2.7,0x0a6b3c,0xffffff);
+    cyl(g,0.07,0.07,2.0,0xffffff,-1.9,1.0,1.1,7); cone(g,0.26,0.6,0x0a6b3c,-1.9,2.3,1.1,8);
+    cyl(g,0.07,0.07,2.0,0xffffff,1.9,1.0,1.1,7); cone(g,0.26,0.6,0x0a6b3c,1.9,2.3,1.1,8);
+    box(g,3.6,0.22,2.9,0xd9e8d9,0,0.11,0.3); }
+  else if(type==="giri"||type==="muria"){
+    cone(g,2.6,2.1,0x2da35e,0,1.05,-0.6,12);
+    var top=new THREE.Group(); top.position.set(0,1.95,-0.6); top.scale.setScalar(0.72); g.add(top);
+    joglo(top,2.6,0x0a6b3c,0xffffff);
+    for(var i=0;i<4;i++) box(g,1.1,0.18,0.5,0xd9c9a8,0,0.28+i*0.46,1.75-i*0.42);
+  }
+  else if(type==="demakmosque"){
+    box(g,3.0,1.25,3.0,0xf3e5cf,0,0.63,0);
+    var dr1=cone(g,2.35,1.15,0x5b3a1e,0,1.85,0,4); dr1.rotation.y=Math.PI/4;
+    var dr2=cone(g,1.55,1.0,0x5b3a1e,0,2.75,0,4); dr2.rotation.y=Math.PI/4;
+    var dr3=cone(g,0.85,0.9,0x7c2d12,0,3.55,0,4); dr3.rotation.y=Math.PI/4;
+    cone(g,0.16,0.65,0xffc531,0,4.3,0,8);
+    box(g,0.7,1.0,0.1,0x0a6b3c,0,0.5,1.52);
+  }
+  else if(type==="kudustower"){
+    var twr=cyl(g,0.62,0.95,3.9,0xb4552d,0,1.95,-0.5,4); twr.rotation.y=Math.PI/4;
+    box(g,1.55,0.5,1.55,0x8a3b1d,0,3.95,-0.5);
+    var krf=cone(g,1.0,1.05,0x5b3a1e,0,4.7,-0.5,4); krf.rotation.y=Math.PI/4;
+    sph(g,0.34,0xffffff,0,4.0,0.32);
+    var side=new THREE.Group(); side.position.set(1.85,0,0.55); side.scale.setScalar(0.78); g.add(side);
+    joglo(side,2.4,0x0a6b3c,0xffffff);
+  }
+  else if(type==="cave"){
+    cone(g,2.3,2.4,0x6f665b,0,1.2,-0.5,12);
+    var mouth=sph(g,0.85,0x1f2937,0,0.85,0.95); mouth.scale.set(1,1.15,0.5);
+    box(g,3.4,0.22,2.2,0xd9c9a8,0,0.11,1.0);
+    cone(g,0.7,1.5,0x2da35e,-2.0,0.75,0.4,8); cone(g,0.55,1.2,0x1f9d63,2.0,0.6,0.3,8);
+  }
+  else if(type==="ampel"){ mosque(g,0x0a6b3c,true); }
+  else { mosque(g,0x0e7c8c,false); }
+  return g;
+}
+
+/* ---------- wilayah: landmark utama + bentuk wilayah + sub-destinasi ---------- */
+function regionSpread(id){
+  /* wilayah dengan banyak destinasi membuka bentuk 3D jauh lebih besar,
+     sub-landmark tersebar, bukan menumpuk di satu lingkaran kecil */
+  var n=REGIONS[id].subs.length;
+  return n>=20?2.7:n>=12?2.1:n>=8?1.75:n>=5?1.4:1;
+}
+function shapePoints(id){
+  var k=regionSpread(id);
+  if(REGIONS[id].shape) return REGIONS[id].shape.map(function(p){return[p[0]*k,p[1]*k];});
+  var pts=[],n=12,base=ORDER.indexOf(id)*1.37;
+  for(var i=0;i<n;i++){
+    var a=i/n*Math.PI*2;
+    var rr=(4.55+Math.sin(a*3+base)*0.55+Math.cos(a*2-base)*0.35)*k;
+    pts.push([Math.cos(a)*rr*1.12,Math.sin(a)*rr*0.8]);
+  }
+  return pts;
+}
+var regionObjs={};
+ORDER.forEach(function(id){
+  var r=REGIONS[id];
+  var root=new THREE.Group(); root.position.set(r.x,0.5,r.z); scene.add(root);
+  var disc=add(scene,new THREE.CylinderGeometry(2.25,2.45,0.5,LOWFX?18:22),mat(0xf6dc9f),r.x,0.28,r.z);
+  var main=null; /* landmark utama dibangun saat wilayah pertama tampil di mode aktif */
+  /* platform bentuk wilayah dibangun saat wilayah pertama dibuka */
+  var platWrap=new THREE.Group(); platWrap.position.set(r.x,0,r.z);
+  platWrap.visible=false; scene.add(platWrap);
+  /* sub-destinasi melingkar di dalam bentuk wilayah */
+  var subGroup=new THREE.Group(); subGroup.position.set(r.x,0.72,r.z); subGroup.visible=false; scene.add(subGroup);
+  var subObjs=r.subs.map(function(s,i){
+    var many=r.subs.length>14,spread=regionSpread(id);
+    var rings=many?3:(r.subs.length>7?2:1);
+    var ring=i%rings,perRing=Math.ceil(r.subs.length/rings);
+    var a=(Math.floor(i/rings)/Math.max(1,perRing))*Math.PI*2-Math.PI/2+0.35+ring*0.3;
+    var rr=(rings===1?3.85:(2.7+ring*1.55))*spread;
+    var dx=Math.cos(a)*rr,dz=Math.sin(a)*rr*0.72;
+    var holder=new THREE.Group(); holder.position.set(dx,0,dz);
+    subGroup.add(holder);
+    return {holder:holder,dx:dx,dz:dz,delay:Math.min(i,14)*110,type:s.type,
+      scale:many?0.64:(r.subs.length>7?0.46:0.52),built:false};
+  });
+  regionObjs[id]={root:root,main:main,disc:disc,platWrap:platWrap,subGroup:subGroup,subObjs:subObjs,
+    pop:0,target:0,from:0,start:0,dur:750,expand:0,expandTarget:0,expandFrom:0,expandStart:0};
+});
+function easeOutBack(t){var c=1.70158,u=t-1;return 1+(c+1)*u*u*u+c*u*u;}
+function applyMode(mode){
+  state.mode=mode;
+  var shown=0,now=performance.now();
+  ORDER.forEach(function(id){
+    var o=regionObjs[id];
+    var show=mode==="all"||REGIONS[id].modes.indexOf(mode)>=0;
+    if(show)ensureMainLandmark(id);
+    o.from=o.pop; o.target=show?1:0; o.dur=show?750:460;
+    o.start=now+(show?100+shown*90:ORDER.indexOf(id)*35);
+    if(show)shown++;
+    if(!show&&state.expanded===id)collapseRegion(id);
+  });
+}
+function ensureMainLandmark(id){
+  var o=regionObjs[id];if(!o||o.main)return;
+  o.main=buildLandmark(REGIONS[id].main.type);o.main.scale.setScalar(0.82);o.root.add(o.main);
+}
+function ensureSubLandmarks(id){
+  var o=regionObjs[id];if(!o||o.subsBuilt)return;o.subsBuilt=true;
+  ensureMainLandmark(id);
+  if(!o.platBuilt){o.platBuilt=true;
+    var r=REGIONS[id],pts=shapePoints(id),sh=new THREE.Shape();
+    pts.forEach(function(pt,i){ if(i===0)sh.moveTo(pt[0],-pt[1]); else sh.lineTo(pt[0],-pt[1]); });
+    sh.closePath();
+    var plat=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:0.34,bevelEnabled:false}),
+      new THREE.MeshStandardMaterial({color:r.modes.indexOf("ziarah")>=0?0xbbf7d0:0xfde68a,
+        roughness:0.9,transparent:true,opacity:0.96}));
+    plat.rotation.x=-Math.PI/2;plat.position.y=0.32;
+    plat.receiveShadow=true;plat.castShadow=false;o.platWrap.add(plat);
+    var linePts=pts.map(function(pt){return new THREE.Vector3(pt[0],0.72,pt[1]);});
+    linePts.push(linePts[0].clone());
+    o.platWrap.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(linePts),
+      new THREE.LineBasicMaterial({color:0xff5a3c,transparent:true,opacity:0.95})));
+  }
+  o.subObjs.forEach(function(so){
+    if(so.built)return;so.built=true;
+    var lm=buildLandmark(so.type);lm.scale.setScalar(so.scale);
+    if(r.subs.length>14){
+      /* wilayah besar: landmark mini cukup siluetnya — simpan 7 mesh
+         terbesar saja agar peta depan tetap ringan di 44 destinasi */
+      var meshes=[];lm.traverse(function(o){o.castShadow=false;if(o.isMesh)meshes.push(o);});
+      if(meshes.length>7){
+        meshes.forEach(function(o){
+          o.geometry.computeBoundingBox();
+          var bb=o.geometry.boundingBox;
+          o.userData._vol=Math.abs((bb.max.x-bb.min.x)*(bb.max.y-bb.min.y)*(bb.max.z-bb.min.z));});
+        meshes.sort(function(a,b){return b.userData._vol-a.userData._vol;});
+        meshes.slice(7).forEach(function(o){if(o.parent)o.parent.remove(o);});
+      }
+    }
+    so.holder.add(lm);
+    var sd=add(so.holder,new THREE.CylinderGeometry(1.35,1.45,0.24,LOWFX?14:20),mat(0xffffff),0,0.02,0);
+    sd.castShadow=false;
+  });
+}
+function expandRegion(id){
+  ensureSubLandmarks(id);
+  if(state.expanded&&state.expanded!==id)collapseRegion(state.expanded);
+  state.expanded=id;
+  var o=regionObjs[id];
+  o.expandFrom=o.expand; o.expandTarget=1; o.expandStart=performance.now();
+}
+function collapseRegion(id){
+  var o=regionObjs[id]; if(!o)return;
+  o.expandFrom=o.expand; o.expandTarget=0; o.expandStart=performance.now();
+  if(state.expanded===id)state.expanded=null;
+}
+
+/* ---------- penjelajah: chibi traveller (plan decision 7) ----------
+   Proportions follow the C04 chibi kit (big round head, short body). Built here in code because the C04 GLB
+   is not in this file yet; same joints and names as before, so the walk/idle in animate() still drive it. */
+var avatar=new THREE.Group(); avatar.scale.setScalar(1.22); scene.add(avatar);
+var avBody,avLegL,avLegR,avArmL,avArmR;
+(function buildAvatar(){
+  function sm(c,r){return new THREE.MeshStandardMaterial({color:c,roughness:r==null?0.7:r,metalness:0});}
+  var SKIN=sm(0xf2c9a5,0.75),HAIR=sm(0x4a2c22,0.55),TOP=sm(0xff5a3c,0.8),SHORT=sm(0x23305e,0.85),SHOE=sm(0xffffff,0.6),
+      SOLE=sm(0xffc531,0.6),CAP=sm(0x0e7c8c,0.7),PACK=sm(0xffc531,0.7),EYE=sm(0x3a1d0e,0.3),WHITE=sm(0xffffff,0.3),BLUSH=sm(0xff9fae,0.9);
+  BLUSH.transparent=true;BLUSH.opacity=0.6;
+  function leg(x){
+    var g=new THREE.Group();g.position.set(x,0.72,0);avatar.add(g);
+    add(g,new THREE.CapsuleGeometry(0.115,0.36,4,10),SHORT,0,-0.28,0);
+    add(g,new THREE.CapsuleGeometry(0.1,0.2,4,10),SKIN,0,-0.52,0);
+    var s=add(g,new THREE.CapsuleGeometry(0.12,0.16,4,10),SHOE,0,-0.66,0.06);s.rotation.x=Math.PI/2;
+    add(g,new THREE.BoxGeometry(0.24,0.05,0.4),SOLE,0,-0.72,0.06);
+    return g;
+  }
+  avLegL=leg(-0.15);avLegR=leg(0.15);
+  avBody=new THREE.Group();avBody.position.y=0.72;avatar.add(avBody);
+  var torso=add(avBody,new THREE.CapsuleGeometry(0.27,0.26,6,14),TOP,0,0.34,0);torso.scale.set(1,1,0.8);
+  add(avBody,new THREE.CylinderGeometry(0.27,0.29,0.12,16),SHORT,0,0.06,0);
+  var pk=add(avBody,new THREE.BoxGeometry(0.42,0.46,0.2),PACK,0,0.38,-0.3);
+  add(avBody,new THREE.BoxGeometry(0.3,0.16,0.06),sm(0xe0a400,0.7),0,0.3,-0.42);
+  function arm(x){
+    var g=new THREE.Group();g.position.set(x,0.56,0);avBody.add(g);
+    add(g,new THREE.CapsuleGeometry(0.095,0.1,4,10),TOP,0,-0.06,0);
+    add(g,new THREE.CapsuleGeometry(0.075,0.26,4,10),SKIN,0,-0.26,0);
+    add(g,new THREE.SphereGeometry(0.09,12,10),SKIN,0,-0.45,0);
+    return g;
+  }
+  avArmL=arm(-0.36);avArmR=arm(0.36);
+  add(avBody,new THREE.CylinderGeometry(0.09,0.1,0.1,12),SKIN,0,0.66,0);
+  var head=new THREE.Group();head.position.y=1.12;avBody.add(head);
+  var hd=add(head,new THREE.SphereGeometry(0.5,32,24),SKIN,0,0,0);hd.scale.set(1,0.93,0.95);
+  var hair=add(head,new THREE.SphereGeometry(0.53,32,18,0,Math.PI*2,0,1.45),HAIR,0,0.04,-0.03);hair.rotation.x=-0.38;
+  var fr=add(head,new THREE.SphereGeometry(0.42,24,12,0,Math.PI*2,0,1.15),HAIR,0,0.2,0.11);fr.scale.set(1.15,0.55,1.05);
+  var cap=add(head,new THREE.SphereGeometry(0.54,28,12,0,Math.PI*2,0,1.05),CAP,0,0.1,-0.02);
+  var brim=add(head,new THREE.CylinderGeometry(0.32,0.32,0.04,20,1,false,-Math.PI/2,Math.PI),CAP,0,0.3,0.3);brim.rotation.x=0.18;
+  var tail=add(head,new THREE.CapsuleGeometry(0.12,0.38,4,10),HAIR,0,-0.05,-0.56);tail.rotation.x=0.85;
+  [-1,1].forEach(function(sx){
+    var ew=add(head,new THREE.SphereGeometry(0.1,16,12),WHITE,sx*0.18,-0.03,0.42);ew.scale.set(1,1.15,0.5);
+    var ir=add(head,new THREE.SphereGeometry(0.075,14,12),EYE,sx*0.18,-0.035,0.455);ir.scale.set(1,1.1,0.45);
+    add(head,new THREE.SphereGeometry(0.025,8,6),WHITE,sx*0.18+0.025,0.01,0.49);
+    var bl=add(head,new THREE.SphereGeometry(0.07,10,8),BLUSH,sx*0.3,-0.16,0.36);bl.scale.set(1.3,0.6,0.4);bl.castShadow=false;
+  });
+  var mouth=add(head,new THREE.TorusGeometry(0.06,0.014,6,14,Math.PI),EYE,0,-0.2,0.44);mouth.rotation.z=Math.PI;
+})();
+avatar.position.set(-1,0.85,15.5); avatar.rotation.y=Math.PI;
+/* library traveller swap: the C04 chibi (front-v3-traveller.js) replaces the stand-in once it arrives.
+   The stand-in's joints stay (hidden), so animate() still runs unchanged; the C04 walk/idle clips play from scene.onBeforeRender. */
+SF.trav=null;
+SF.useTraveller=function(make){
+  var tv=make(THREE),sc=avatar.scale.x,bb=new THREE.Box3().setFromObject(avatar),h=(bb.max.y-bb.min.y)/sc;
+  var S=(h>0.5&&h<5?h:2.3)/tv.height;tv.mesh.scale.setScalar(S);
+  avatar.children.forEach(function(ch){ch.visible=false;});avatar.add(tv.mesh);
+  var prev=new THREE.Vector3().copy(avatar.position),last=performance.now(),ob=scene.onBeforeRender;
+  scene.onBeforeRender=function(){if(typeof ob==="function")ob.apply(this,arguments);
+    var now=performance.now(),dt=Math.min(0.05,(now-last)/1000);last=now;if(dt<=0)return;
+    var walking=!!travel&&!travel.overview,dx=avatar.position.x-prev.x,dz=avatar.position.z-prev.z;prev.copy(avatar.position);
+    var sp=Math.sqrt(dx*dx+dz*dz)/dt,rate=sp/(tv.walkSpeed*S*avatar.scale.x);
+    tv.tick(dt,walking,walking?rate:1,REDUCED&&!walking);};
+  SF.trav=tv;SF.stats.traveller={tris:Math.round(tv.tris),height:+h.toFixed(2)};
+};
+
+var stones=new THREE.Group(); scene.add(stones);
+/* SF: stepping stones share one geometry and two materials (the old code made 29 new ones per walk and never freed them) */
+var sfStoneG=new THREE.CylinderGeometry(0.62,0.72,0.22,9),sfStoneM=[new THREE.MeshStandardMaterial({color:0xffd76a,roughness:0.6}),new THREE.MeshStandardMaterial({color:0xffffff,roughness:0.6})];
+function buildStones(curve){
+  clearStones();
+  for(var i=1;i<30;i++){
+    var p=curve.getPoint(i/30);
+    var s=new THREE.Mesh(sfStoneG,sfStoneM[i%2]);
+    s.position.set(p.x,Math.max(0.05,p.y-0.14),p.z); s.receiveShadow=true; stones.add(s);
+  }
+}
+function clearStones(){while(stones.children.length)stones.remove(stones.children[0]);}
+
+/* ---------- kamera & perjalanan ---------- */
+function overviewCam(){
+  if(state.mode==="ziarah"){
+    if(innerWidth<760)return{pos:new THREE.Vector3(0,54,82),look:new THREE.Vector3(0,0,4)};
+    return{pos:new THREE.Vector3(-9,29,52),look:new THREE.Vector3(-7,0,5)};
+  }
+  if(innerWidth<760)return{pos:new THREE.Vector3(6,86,128),look:new THREE.Vector3(6,0,4)};
+  return{pos:new THREE.Vector3(-14,30,55),look:new THREE.Vector3(-7,0,5)};
+}
+function regionCam(id){
+  var r=REGIONS[id],wide=(innerWidth<760?1.18:1)*(0.66+regionSpread(id)*0.36);
+  return{pos:new THREE.Vector3(r.x+3.5*wide,13.5*wide,r.z+20*wide),
+         look:new THREE.Vector3(r.x,1.6,r.z+(innerWidth<760?6.5*wide:0))};
+}
+function pointCam(x,z){
+  var wide=innerWidth<760?1.3:1;
+  return{pos:new THREE.Vector3(x+3*wide,8.5*wide,z+15*wide),look:new THREE.Vector3(x,1.8,z)};
+}
+function fitFov(){
+  var a=innerWidth/innerHeight;
+  camera.fov=a<0.7?64:a<1.1?54:46; camera.aspect=a; camera.updateProjectionMatrix();
+}
+fitFov();
+var _ov=overviewCam();
+var camPos=_ov.pos.clone(),camLook=_ov.look.clone();
+var userYaw=0,userPitch=0,userZoom=1,travel=null;
+function ease(t){return t<0.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;}
+
+function startTravel(toPos,lookAtPos,cam,label,onArrive){
+  var from=avatar.position.clone(),dist=from.distanceTo(toPos);
+  userYaw=0;userPitch=0;userZoom=1;
+  if(dist<1.2||REDUCED){
+    avatar.position.copy(toPos);
+    avatar.rotation.y=Math.atan2(lookAtPos.x-toPos.x,lookAtPos.z-toPos.z);
+    camPos.copy(cam.pos);camLook.copy(cam.look);
+    if(onArrive)onArrive();
+    return;
+  }
+  var mid=from.clone().add(toPos).multiplyScalar(0.5);
+  var curve=new THREE.QuadraticBezierCurve3(from.clone(),
+    new THREE.Vector3(mid.x,1.7,mid.z),toPos.clone());
+  buildStones(curve);
+  travel={curve:curve,t:0,dur:Math.min(4.2,1.7+dist*0.055),cam:cam,onArrive:onArrive,toPos:toPos,lookAtPos:lookAtPos};
+  document.body.classList.add("traveling");
+  document.getElementById("travelTitle").textContent="Berjalan ke "+label+"…";
+  document.getElementById("travelSub").textContent="Ikuti batu pijakan melintasi miniatur";
+  document.getElementById("travelFill").style.width="0%";
+}
+function finishTravel(){
+  if(!travel)return;
+  var tr=travel;travel=null;
+  if(tr.overview){var ov=overviewCam();camPos.copy(ov.pos);camLook.copy(ov.look);}
+  else{
+    avatar.position.copy(tr.toPos);
+    avatar.rotation.y=Math.atan2(tr.lookAtPos.x-tr.toPos.x,tr.lookAtPos.z-tr.toPos.z);
+    camPos.copy(tr.cam.pos);camLook.copy(tr.cam.look);
+  }
+  document.body.classList.remove("traveling");
+  setTimeout(clearStones,900);
+  if(tr.onArrive)tr.onArrive();
+}
+document.getElementById("skip").addEventListener("click",finishTravel);
+function flyOverview(onArrive){
+  var ov=overviewCam();userYaw=0;userPitch=0;userZoom=1;
+  if(REDUCED||camPos.distanceTo(ov.pos)<2.5){
+    camPos.copy(ov.pos);camLook.copy(ov.look);if(onArrive)onArrive();return;
+  }
+  travel={overview:true,t:0,dur:2.0,onArrive:onArrive,
+    fromCam:camPos.clone(),fromLook:camLook.clone(),toCam:ov.pos,toLook:ov.look};
+  document.body.classList.add("traveling");
+  document.getElementById("travelTitle").textContent="Kembali melihat seluruh kepulauan…";
+  document.getElementById("travelSub").textContent="Seluruh Indonesia, satu miniatur";
+  document.getElementById("travelFill").style.width="0%";
+}
+var dragging=false,lastX=0,lastY=0;
+renderer.domElement.addEventListener("pointerdown",function(e){dragging=true;lastX=e.clientX;lastY=e.clientY;});
+window.addEventListener("pointerup",function(){dragging=false;});
+window.addEventListener("pointermove",function(e){
+  if(!dragging||travel||tour.active)return;
+  userYaw-=(e.clientX-lastX)*0.004;
+  userPitch=Math.max(-0.35,Math.min(0.5,userPitch+(e.clientY-lastY)*0.003));
+  lastX=e.clientX;lastY=e.clientY;
+});
+renderer.domElement.addEventListener("wheel",function(e){
+  if(tour.active)return;
+  e.preventDefault();
+  userZoom=Math.max(0.62,Math.min(1.6,userZoom+(e.deltaY>0?0.07:-0.07)));
+},{passive:false});
+
+/* ---------- pin ---------- */
+var pinsEl=document.getElementById("pins");
+var pinEls={},subPinEls={};
+ORDER.forEach(function(id){
+  var r=REGIONS[id],n=regionCount(id);
+  var b=document.createElement("button");
+  b.type="button";b.className="pin";
+  b.setAttribute("aria-label","Buka wilayah "+r.name+", "+n+" destinasi");
+  b.innerHTML='<span class="tag">'+esc(r.pin||r.name)+(n>1?'<span class="badge">'+n+'</span>':'')+
+    '</span><span class="stem"></span><span class="head"></span>';
+  b.addEventListener("click",function(){goRegion(id);});
+  pinsEl.appendChild(b);pinEls[id]=b;
+  subPinEls[id]=[];
+  var names=[r.main.name].concat(r.subs.map(function(s){return s.name;}));
+  names.forEach(function(nm,idx){
+    var sb=document.createElement("button");
+    sb.type="button";sb.className="pin sub";sb.style.display="none";
+    sb.setAttribute("aria-label","Lihat "+nm);
+    sb.innerHTML='<span class="tag">'+esc(nm)+'</span><span class="stem"></span><span class="head"></span>';
+    sb.addEventListener("click",function(){goSub(id,idx-1);});
+    pinsEl.appendChild(sb);subPinEls[id].push(sb);
+  });
+});
+var projV=new THREE.Vector3(),projV2=new THREE.Vector3();
+function placePin(el,x,y,z){
+  projV.set(x,y,z).project(camera);
+  if(projV.z>1||projV.x<-1.05||projV.x>1.05||projV.y<-1.05||projV.y>1.05){el.style.display="none";return;}
+  el.style.display="flex";
+  el.style.left=((projV.x*0.5+0.5)*innerWidth)+"px";
+  el.style.top=((-projV.y*0.5+0.5)*innerHeight)+"px";
+  var dist=camera.position.distanceTo(projV2.set(x,3,z));
+  el.style.opacity=travel?"0.3":"1";
+  el.style.pointerEvents=travel?"none":"auto";
+  el.style.transform="translate(-50%,-100%) scale("+Math.max(0.58,Math.min(0.92,23/dist))+")";
+}
+function updatePins(){
+  var placed=[];
+  var pinOrder=ORDER.slice().sort(function(a,b){return regionCount(b)-regionCount(a);});
+  pinOrder.forEach(function(id){
+    var r=REGIONS[id],o=regionObjs[id];
+    var visible=o.target===1&&o.pop>0.4;
+    if(!visible||state.expanded===id){pinEls[id].style.display="none";}
+    else{
+      placePin(pinEls[id],r.x,6.1,r.z);
+      if(pinEls[id].style.display!=="none"){
+        var px=parseFloat(pinEls[id].style.left),py=parseFloat(pinEls[id].style.top);
+        var w=74+(r.pin||r.name).length*6.4,h=34,clash=false;
+        for(var pi=0;pi<placed.length;pi++){
+          var q=placed[pi];
+          if(Math.abs(px-q.x)<(w+q.w)/2&&Math.abs(py-q.y)<(h+q.h)/2){clash=true;break;}
+        }
+        pinEls[id].classList.toggle("min",clash);
+        if(!clash)placed.push({x:px,y:py,w:w,h:h});
+      }
+    }
+    subPinEls[id].forEach(function(el,idx){
+      if(state.expanded!==id||o.expand<0.55){el.style.display="none";return;}
+      el.classList.toggle("min",REGIONS[id].subs.length>14);
+      if(idx===0){placePin(el,r.x,6.3,r.z);}
+      else{
+        var so=o.subObjs[idx-1];
+        placePin(el,r.x+so.dx,3.6,r.z+so.dz);
+      }
+    });
+  });
+}
+/* ---------- v3: richer overview, same island shapes: bumpy terrain with colour, beaches, foam, reefs, rocks, palms, dense forest, ridged mountains ---------- */
+(function sfOverview(){
+  if(SF.staticStart==null)return;
+  var HI=!LOWFX,list=scene.children.slice(SF.staticStart,SF.staticEnd),isl=[],hills=[];
+  list.forEach(function(o){if(o.isGroup&&o.children.length===2&&o.children[1].scale&&o.children[1].scale.x>2)isl.push(o);else if(o.isMesh&&o.geometry&&o.geometry.type==="ConeGeometry")hills.push(o);});
+  var s0=91;function rr(){s0=(s0*16807)%2147483647;return(s0-1)/2147483646;}
+  function noise(x,z){return Math.sin(x*1.7+0.3)*Math.cos(z*2.3-0.7)*0.5+Math.sin(x*4.1-z*3.3)*0.25+Math.cos(x*7.9+z*6.1)*0.12;}
+  var discs=ORDER.map(function(id){return[REGIONS[id].x,REGIONS[id].z];});
+  function nearDisc(x,z,r){for(var i=0;i<discs.length;i++){var d=discs[i];if((x-d[0])*(x-d[0])+(z-d[1])*(z-d[1])<r*r)return true;}return false;}
+  var foamG=new THREE.Group(),shallow=new THREE.Group(),deco=new THREE.Group();
+  var palmMs=[],rockMs=[],treeA=[],treeB=[],fieldMs=[],fieldC=[];
+  isl.forEach(function(g,gi){g.updateMatrixWorld(true);var rim=g.children[0],top=g.children[1],sx=top.scale.x,sz=top.scale.z,h=top.scale.y;
+    /* terrain: denser sphere, gentle bumps, colour from beach-green to forest green, kept low near region discs */
+    var W=HI?Math.min(72,Math.round(32+sx*1.4)):Math.min(40,Math.round(20+sx*0.7)),Hs=HI?26:14,geo=new THREE.SphereGeometry(1,W,Hs,0,Math.PI*2,0,Math.PI/2),p=geo.attributes.position,col=[];
+    var c1=new THREE.Color(0x4fc16f),c2=new THREE.Color(0x2f9e58),c3=new THREE.Color(0x7fd36a),wp=new THREE.Vector3();
+    for(var i=0;i<p.count;i++){var x=p.getX(i),y=p.getY(i),z=p.getZ(i);wp.set(x*sx,y*h-0.1,z*sz);wp.applyMatrix4(g.matrixWorld);
+      var n=noise(wp.x*0.35,wp.z*0.35),k=y>0.25?1+n*0.05*(nearDisc(wp.x,wp.z,3.2)?0:1):1;p.setY(i,y*k);
+      var c=c3.clone().lerp(c1,Math.min(1,y*2.2)).lerp(c2,Math.max(0,Math.min(1,(n+0.3)*0.9))*Math.min(1,y*1.6));col.push(c.r,c.g,c.b);}
+    geo.setAttribute("color",new THREE.Float32BufferAttribute(col,3));geo.computeVertexNormals();top.geometry=geo;
+    top.material=new THREE.MeshStandardMaterial({vertexColors:true,roughness:0.9});
+    var rg=new THREE.SphereGeometry(1,W,Math.round(Hs*0.7),0,Math.PI*2,0,Math.PI/2);rim.geometry=rg;
+    /* foam line and shallow reef water around each island */
+    var ry=g.rotation.y,cx=g.position.x,cz=g.position.z;
+    var fr=new THREE.Mesh(new THREE.RingGeometry(0.985,1.05,HI?96:40,1),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0.85,depthWrite:false}));
+    fr.rotation.x=-Math.PI/2;fr.rotation.z=ry;fr.scale.set(sx*1.16,sz*1.16,1);fr.position.set(cx,-0.535,cz);foamG.add(fr);
+    var sh=new THREE.Mesh(new THREE.RingGeometry(0.9,1.35,HI?96:40,1),new THREE.MeshBasicMaterial({color:0x6fe3e8,transparent:true,opacity:0.45,depthWrite:false}));
+    sh.rotation.x=-Math.PI/2;sh.rotation.z=ry;sh.scale.set(sx*1.16,sz*1.16,1);sh.position.set(cx,-0.545,cz);shallow.add(sh);
+    var cr=Math.cos(ry),sr=Math.sin(ry);function wpt(a,k){var lx=Math.cos(a)*sx*k,lz=Math.sin(a)*sz*k;return[cx+lx*cr+lz*sr,cz-lx*sr+lz*cr];}
+    /* palms on the beach ring, rocks at the waterline */
+    var np=Math.round((HI?1.6:0.7)*(sx+sz));for(var j=0;j<np;j++){var a=rr()*Math.PI*2,q=wpt(a,1.06+rr()*0.04);if(nearDisc(q[0],q[1],2.6))continue;palmMs.push([q[0],0.05,q[1],rr()*6,0.32+rr()*0.18]);}
+    var nk=Math.round((HI?2.2:0.9)*(sx+sz));for(var k2=0;k2<nk;k2++){var a2=rr()*Math.PI*2,q2=wpt(a2,1.12+rr()*0.06);rockMs.push([q2[0],-0.5,q2[1],rr()*6,0.18+rr()*0.3]);}
+    /* forest on the uplands; fields on the lowland edge */
+    var nt=Math.round((HI?2.6:1.1)*sx*sz);for(var t=0;t<nt;t++){var a3=rr()*Math.PI*2,d=Math.sqrt(rr())*0.86,q3=wpt(a3,d);if(nearDisc(q3[0],q3[1],3.0))continue;
+      var yy=h*Math.sqrt(Math.max(0,1-d*d))-0.1-0.02;(rr()<0.35?treeB:treeA).push([q3[0],yy,q3[1],rr()*6,0.5+rr()*0.5]);}
+    if(sx>8){var nf=HI?Math.round(sx*1.4):Math.round(sx*0.6);for(var f=0;f<nf;f++){var a4=rr()*Math.PI*2,d4=0.78+rr()*0.12,q4=wpt(a4,d4);if(nearDisc(q4[0],q4[1],3.0))continue;
+      var y4=h*Math.sqrt(Math.max(0,1-d4*d4))-0.1;fieldMs.push([q4[0],y4,q4[1],ry+a4,0.9+rr()*0.6]);fieldC.push([0xb9e36a,0x9fd65a,0xd8e86f,0x8ccf52][f%4]);}}
+  });
+  function im(geo,matl,L,cols){if(!L.length)return null;var m=new THREE.InstancedMesh(geo,matl,L.length),o=new THREE.Object3D();
+    L.forEach(function(t,i){o.position.set(t[0],t[1],t[2]);o.rotation.set(0,t[3],0);o.scale.setScalar(t[4]);o.updateMatrix();m.setMatrixAt(i,o.matrix);if(cols)m.setColorAt(i,new THREE.Color(cols[i]));});
+    m.castShadow=HI;m.receiveShadow=true;return m;}
+  var VCM=new THREE.MeshStandardMaterial({vertexColors:true,roughness:0.85}),WH=new THREE.MeshStandardMaterial({color:0xffffff,roughness:0.85});
+  var palmGeo=(function(){var g=new THREE.Group(),tr=new THREE.Mesh(new THREE.CylinderGeometry(0.06,0.09,1.6,HI?6:5),mat(0x8a5a34));tr.position.set(0.12,0.8,0);tr.rotation.z=-0.15;g.add(tr);
+    for(var k=0;k<(HI?7:5);k++){var a=k/(HI?7:5)*Math.PI*2,f=new THREE.Group();f.position.set(0.25,1.6,0);f.rotation.y=a;var l=new THREE.Mesh(new THREE.ConeGeometry(0.12,1.0,4),mat(k%2?0x1f9d63:0x27ad6c));l.position.set(0.45,-0.08,0);l.rotation.z=1.25;l.scale.z=0.35;f.add(l);g.add(f);}
+    var b=sfBake(g),geo=null;b.traverse(function(x){if(x.isMesh&&!geo)geo=x.geometry;});return geo;})();
+  var rockGeo=new THREE.DodecahedronGeometry(1,0);rockGeo.scale(1,0.55,1);
+  var tA=(function(){var g=new THREE.Group();var t=new THREE.Mesh(new THREE.CylinderGeometry(0.06,0.09,0.55,5),mat(0x8a5a34));t.position.y=0.27;g.add(t);
+    var a=new THREE.Mesh(new THREE.IcosahedronGeometry(0.42,HI?1:0),mat(0x2f9e58));a.position.y=0.8;g.add(a);if(HI){var b2=new THREE.Mesh(new THREE.IcosahedronGeometry(0.28,1),mat(0x3fb56a));b2.position.set(0.22,0.68,0.1);g.add(b2);}
+    var b=sfBake(g),geo=null;b.traverse(function(x){if(x.isMesh&&!geo)geo=x.geometry;});return geo;})();
+  var tB=(function(){var g=new THREE.Group();var t=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.08,0.5,5),mat(0x8a5a34));t.position.y=0.25;g.add(t);
+    var c1=new THREE.Mesh(new THREE.ConeGeometry(0.42,0.75,HI?8:6),mat(0x23864a));c1.position.y=0.8;g.add(c1);var c2=new THREE.Mesh(new THREE.ConeGeometry(0.3,0.6,HI?8:6),mat(0x2c9a55));c2.position.y=1.15;g.add(c2);
+    var b=sfBake(g),geo=null;b.traverse(function(x){if(x.isMesh&&!geo)geo=x.geometry;});return geo;})();
+  var fieldGeo=new THREE.BoxGeometry(1.1,0.05,0.7);
+  /* forest goes into cells so an opening region can hide what is under its plateau */
+  var cells={};function cellOf(t){var k=Math.floor(t[0]/8)+":"+Math.floor(t[2]/8);return cells[k]=cells[k]||{A:[],B:[],P:[],F:[],FC:[]};}
+  treeA.forEach(function(t){cellOf(t).A.push(t);});treeB.forEach(function(t){cellOf(t).B.push(t);});palmMs.forEach(function(t){cellOf(t).P.push(t);});fieldMs.forEach(function(t,i){var c=cellOf(t);c.F.push(t);c.FC.push(fieldC[i]);});
+  SF.ovCells=Object.keys(cells).map(function(k){var p=k.split(":").map(Number),c=cells[k],g=new THREE.Group();
+    [im(tA,VCM,c.A),im(tB,VCM,c.B),im(palmGeo,VCM,c.P),im(fieldGeo,WH,c.F,c.FC)].forEach(function(m){if(m)g.add(m);});sfFlatten(g);return{key:k,x:p[0]*8+4,z:p[1]*8+4,r:5.7,raw:g,hidBy:null};});
+  var rocks=im(rockGeo,mat(0x9a8f80),rockMs);if(rocks){rocks.castShadow=false;scene.add(rocks);}
+  scene.add(sfBake(foamG,{cast:false}));scene.add(sfBake(shallow,{cast:false}));
+  /* ridged mountains in place of the plain cones */
+  hills.forEach(function(m,hi){var g0=m.geometry.parameters,R=g0.radius,H=g0.height,seg=HI?48:20,rows=HI?14:6,geo=new THREE.CylinderGeometry(R*0.08,R,H,seg,rows,true),p=geo.attributes.position,col=[];
+    for(var i=0;i<p.count;i++){var y=p.getY(i),a=Math.atan2(p.getZ(i),p.getX(i)),t=(y+H/2)/H,rid=1+0.12*Math.sin(a*7+hi)*(1-t)*(t>0.02?1:0)+0.05*Math.sin(a*17+hi*3)*(1-t);p.setX(i,p.getX(i)*rid);p.setZ(i,p.getZ(i)*rid);
+      var c=new THREE.Color(0x2f9e58).lerp(new THREE.Color(0x6b8f4e),t*0.8);if(t>0.82)c.lerp(new THREE.Color(0xe9e4d8),(t-0.82)*4);col.push(c.r,c.g,c.b);}
+    geo.setAttribute("color",new THREE.Float32BufferAttribute(col,3));geo.computeVertexNormals();m.geometry=geo;m.material=VCM;});
+  /* softer, rounder clouds */
+  SF.ovStats={islands:isl.length,palms:palmMs.length,rocks:rockMs.length,trees:treeA.length+treeB.length,fields:fieldMs.length,cells:SF.ovCells.length};
+})();
+/* ---------- v3: merge static scenery and landmark meshes (fewer draw calls) ---------- */
+(function sfMergeStatic(){
+  if(SF.staticStart==null)return;
+  var grp=new THREE.Group(),grpJ=new THREE.Group(),cells={},list=scene.children.slice(SF.staticStart,SF.staticEnd),r=REGIONS.jogja;
+  list.forEach(function(o){scene.remove(o);var isTree=o.children.length&&o.children[0].isGroup,isHill=o.isMesh&&o.geometry&&o.geometry.type==="ConeGeometry";
+    if(isTree||isHill){var k=Math.floor(o.position.x/8)+":"+Math.floor(o.position.z/8);(cells[k]=cells[k]||new THREE.Group()).add(o);return;}
+    grp.add(o);});
+  scene.add(sfBake(grp));SF.staticJogja=sfBake(grpJ);scene.add(SF.staticJogja);
+  /* one baked mesh per 8x8 cell: old scenery trees and the new forest together */
+  (SF.ovCells||[]).forEach(function(c){(cells[c.key]=cells[c.key]||new THREE.Group()).add(c.raw);});
+  SF.cells=Object.keys(cells).map(function(k){var p=k.split(":").map(Number),b=sfBake(cells[k],{cast:!LOWFX});scene.add(b);return{x:p[0]*8+4,z:p[1]*8+4,r:5.7,obj:b,hidBy:null};});
+})();
+var sfBuildLandmarkOrig=buildLandmark;
+buildLandmark=function(type){return sfBake(sfBuildLandmarkOrig(type));};
+
+/* ---------- v3: detail kit, Jogja module and the other regions, loaded after first paint or on demand ---------- */
+var SFJ=null,SFR=null,SFKIT=null,sfMods={},sfQueue=[];
+function sfScript(name,ok,fail){var s=document.createElement("script");s.async=true;s.src=(window.SIMBA_ASSET_BASE||"assets/")+name+"?v="+SF.version;
+  s.onload=ok;s.onerror=fail;document.head.appendChild(s);}
+function sfCtx(){return{THREE:THREE,REGIONS:REGIONS,regionObjs:regionObjs,sfBake:sfBake,LOWFX:LOWFX,renderer:renderer,state:state,camLook:camLook,avatar:avatar,
+  subPinEls:subPinEls,placePin:placePin,buildLandmark:buildLandmark,ORDER:ORDER,SF:SF,KIT:SFKIT,sfFlatten:sfFlatten,travel:function(){return travel;}};}
+function sfRG(id){if(id==="jogja")return SFJ;return SFR&&SFR.has(id)?SFR.get(id):null;}
+function sfHandles(id){return id==="jogja"?!sfMods.jogja||sfMods.jogja!=="failed":!sfMods.regions||sfMods.regions!=="failed";}
+/* when a module arrives, swap in its overview landmark and rebuild an already-open region */
+function sfRefresh(id){var o=regionObjs[id];if(!o)return;if(o.main){o.root.remove(o.main);o.main=null;ensureMainLandmark(id);}
+  if(o.sfWaiting||state.expanded===id){o.sfWaiting=false;o.subsBuilt=false;ensureSubLandmarks(id);}}
+function sfFallback(id){var o=regionObjs[id];if(o&&o.sfWaiting&&!o.subObjs.some(function(q){return q.holder.children.length;})){o.sfWaiting=false;o.subsBuilt=false;sfEnsureSubOrig(id);}}
+function sfLoadAll(){if(sfMods.started)return;sfMods.started=true;
+  function mod(key,file,make,after){sfMods[key]="loading";sfScript(file,function(){try{make();sfMods[key]="ok";after();}catch(e){sfMods[key]="failed";if(window.console)console.error("SimbaFront "+key+" failed, keeping the old front for it",e);after(true);}},
+    function(){sfMods[key]="failed";if(window.console)console.warn("SimbaFront "+key+" file not found, keeping the old front for it");after(true);});}
+  function rest(){
+    mod("jogja","front-v2-jogja.js",function(){SFJ=window.SimbaFrontJogja(sfCtx());},function(bad){if(bad)sfFallback("jogja");else sfRefresh("jogja");});
+    mod("regions","front-v3-regions.js",function(){SFR=window.SimbaFrontRegions(sfCtx());},function(bad){ORDER.forEach(function(id){if(id==="jogja")return;if(bad)sfFallback(id);else if(SFR.has(id))sfRefresh(id);});});}
+  mod("traveller","front-v3-traveller.js",function(){SF.useTraveller(window.SimbaTraveller);},function(){});
+  mod("kit","front-v3-kit.js",function(){SFKIT=window.SimbaKit(THREE,sfBake,LOWFX,sfFlatten);},function(){rest();});}
+(window.requestIdleCallback||function(f){return setTimeout(f,1200);})(function(){sfLoadAll();},{timeout:2500});
+
+var sfEnsureMainOrig=ensureMainLandmark;
+ensureMainLandmark=function(id){var a=sfRG(id);if(!a)return sfEnsureMainOrig(id);var o=regionObjs[id];if(!o||o.main)return;o.main=a.overviewMain();o.root.add(o.main);};
+var sfEnsureSubOrig=ensureSubLandmarks;
+SF.lru=[];
+function sfKeepRecent(id){SF.lru=SF.lru.filter(function(x){return x!==id;});SF.lru.push(id);var extra=SF.lru.length-3,keep=[];
+  SF.lru.forEach(function(x){if(extra>0&&x!==id&&x!=="jogja"&&SFR&&SFR.has(x)){var g=SFR.get(x);if(g.release&&g.release()){extra--;return;}}keep.push(x);});SF.lru=keep;}
+ensureSubLandmarks=function(id){var a=sfRG(id);if(a){ensureMainLandmark(id);sfKeepRecent(id);a.ensure();return;}
+  var o=regionObjs[id];if(!o)return;if(!sfHandles(id)||sfMods[id==="jogja"?"jogja":"regions"]==="ok")return sfEnsureSubOrig(id);
+  o.subsBuilt=true;o.sfWaiting=true;sfLoadAll();};
+var sfStartTravelOrig=startTravel;
+startTravel=function(toPos,lookAtPos,cam,label,onArrive){
+  var id=state.expanded,a=id?sfRG(id):null,r=id?REGIONS[id]:null;
+  if(a&&a.built!==undefined){
+    a.sel=label;
+    if(label===r.main.name&&Math.abs(lookAtPos.x-r.x)<0.01&&Math.abs(lookAtPos.z-r.z)<0.01){var dx=a.mainLocal[0],dz=a.mainLocal[1];
+      toPos=toPos.clone().add(new THREE.Vector3(dx,0,dz));lookAtPos=lookAtPos.clone().add(new THREE.Vector3(dx,0,dz));cam=pointCam(r.x+dx,r.z+dz);}
+    if(a.inside(toPos.x,toPos.z)||a.inside(lookAtPos.x,lookAtPos.z)){toPos=toPos.clone();toPos.y=a.TOP+0.03;
+      if(label!==r.name){var fr=a.footR(label),c=[[fr+0.4,fr*0.3],[0.3,fr+0.4],[-fr-0.4,fr*0.3],[fr*0.3,-fr-0.4]];
+        for(var ci=0;ci<c.length;ci++){if(a.inside(lookAtPos.x+c[ci][0],lookAtPos.z+c[ci][1])){toPos.x=lookAtPos.x+c[ci][0];toPos.z=lookAtPos.z+c[ci][1];break;}}}}
+  }
+  if(SFJ&&a!==SFJ)SFJ.sel=null;
+  return sfStartTravelOrig(toPos,lookAtPos,cam,label,onArrive);
+};
+var sfRegionCamOrig=regionCam;
+regionCam=function(id){var a=sfRG(id);if(!a)return sfRegionCamOrig(id);var r=REGIONS[id],ph=innerWidth<760,s=id==="jogja"?1:Math.max(0.55,Math.max(a.box.hx,a.box.hz)/15.4);
+  return ph?{pos:new THREE.Vector3(r.x+1*s,46*s,r.z+38*s),look:new THREE.Vector3(r.x+0.5*s,0,r.z+4*s)}:{pos:new THREE.Vector3(r.x+6*s,31*s,r.z+30*s),look:new THREE.Vector3(r.x+5.5*s,0,r.z+1.5*s)};};
+var sfPointCamOrig=pointCam;
+pointCam=function(x,z){var id=state.expanded,a=id?sfRG(id):null;if(!a||!a.inside(x,z))return sfPointCamOrig(x,z);var ph=innerWidth<760,k=1;
+  a.heroes.forEach(function(h){var w=h.holder.getWorldPosition(new THREE.Vector3());if(Math.hypot(w.x-x,w.z-z)<0.3)k=Math.max(0.7,Math.min(2.6,a.footR(h.name)*0.95));});
+  if(k===1)k=0.55;
+  var T=a.TOP;return ph?{pos:new THREE.Vector3(x+1.2*k,T+6.0*k,z+9.5*k),look:new THREE.Vector3(x,T+0.3*k,z+0.9*k)}:{pos:new THREE.Vector3(x+2.1*k,T+2.9*k,z+5.3*k),look:new THREE.Vector3(x+1.15*k,T+0.3*k,z+0.15*k)};};
+var sfUpdatePinsOrig=updatePins;
+updatePins=function(){sfUpdatePinsOrig();
+  if(SFJ){SFJ.tick();SFJ.pins();}
+  if(SFR)ORDER.forEach(function(id){if(id==="jogja"||!SFR.has(id))return;var a=SFR.get(id);if(!a)return;a.tick();a.pins();});
+  if(!state.expanded){var cs=avatar.scale.x;if(Math.abs(cs-1.22)>0.005)avatar.scale.setScalar(cs+(1.22-cs)*0.35);if(!travel&&avatar.position.y>1.0)avatar.position.y=0.95;}
+  if(SF.cells)SF.cells.forEach(function(c){c.obj.visible=!c.hidBy;});};
+/* debug/inspection handle for previews and merge checks (read-only use) */
+window.SimbaFront={version:SF.version,get SF(){return SF;},get SFJ(){return SFJ;},get SFR(){return SFR;},get KIT(){return SFKIT;},get mods(){return sfMods;},get renderer(){return renderer;},get scene(){return scene;},get camera(){return camera;},get state(){return state;},
+  get regionObjs(){return regionObjs;},get regions(){return REGIONS;},get tour(){return typeof tour!=="undefined"?tour:null;},rg:function(id){return sfRG(id);},
+  goRegion:function(id){return goRegion(id);},goSub:function(id,i){return goSub(id,i);},goMenu:function(m){return goMenu(m);},
+  startVirtualTour:function(id){return startVirtualTour(id);},exitVirtualTour:function(){return exitVirtualTour();},get travel(){return travel;}};
+/* ==== SIMBA FRONT 3D v2 END ==== */
+
+/* ---------- UI ---------- */
+var panel=document.getElementById("panel");
+var navEl=document.getElementById("nav");
+MENUS.forEach(function(m){
+  var b=document.createElement("button");
+  b.type="button";b.dataset.menu=m.id;
+  b.innerHTML='<span class="dot">●</span>'+esc(m.label);
+  b.addEventListener("click",function(){goMenu(m.id);});
+  navEl.appendChild(b);
+});
+function setNav(){
+  Array.prototype.forEach.call(navEl.children,function(b){
+    b.classList.toggle("active",b.dataset.menu===state.menu);
+  });
+}
+var toastTimer=null;
+function toast(msg){
+  var t=document.getElementById("toast");
+  t.textContent=msg;t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){t.classList.remove("show");},3400);
+}
+var MODE_LABEL={open:"Open Trip",private:"Private Trip",ziarah:"Ziarah",all:"Semua"};
+function tripToggle(active){
+  return '<div class="trip-toggle" role="group" aria-label="Pilih jenis trip">'+
+    ["open","private","ziarah"].map(function(m){
+      return '<button type="button" class="'+(active===m?"sel"+(m==="ziarah"?" z":""):"")+
+        '" data-menu-go="'+m+'">'+MODE_LABEL[m]+'</button>';
+    }).join("")+'</div>'+
+    '<p class="mode-note">'+
+    (active==="open"?"Hanya destinasi Open Trip yang muncul dari tanah — Private & Ziarah disembunyikan. Ketuk pin ber-badge untuk membuka wilayahnya.":
+     active==="private"?"Hanya destinasi Private Trip yang muncul dari tanah — Open Trip & Ziarah disembunyikan. Ketuk pin ber-badge untuk membuka wilayahnya.":
+     "Hanya destinasi ziarah yang muncul dari tanah — makam para wali di Jawa. Ketuk pin ber-badge untuk membuka wilayahnya.")+'</p>';
+}
+function pkgCard(p,idx){
+  var r=REGIONS[p.region];
+  return '<button type="button" class="pkg" data-book-pkg="'+idx+'">'+
+    '<span class="thumb" style="background:'+r.grad+'"><b>'+esc(r.name)+'</b></span>'+
+    '<span class="body"><b class="t">'+esc(p.title)+'</b>'+
+    '<span class="sub" style="display:block">'+p.days+' · '+esc(p.itin)+'<br>'+
+    '<span class="price">'+esc(p.priceLabel)+'</span> / orang</span></span></button>';
+}
+function regionCards(mode){
+  return '<div class="grid">'+modeRegions(mode).map(function(id){
+    var r=REGIONS[id],n=regionCount(id);
+    var pkgs=PACKAGES.filter(function(p){return p.region===id&&(mode==="all"||p.mode===mode);});
+    var cheapest=pkgs.length?pkgs.reduce(function(a,b){return a.price<b.price?a:b;}):null;
+    return '<button type="button" class="card" data-region="'+id+'">'+
+      '<span class="thumb" style="background:'+r.grad+'"><b>'+esc(r.name)+'</b>'+
+      (n>1?'<span class="count">'+n+' destinasi</span>':'')+'</span>'+
+      '<span class="meta">'+esc(r.main.name)+(n>1?' + '+(n-1)+' lainnya':'')+'<br>'+
+      r.modes.map(function(m){return '<span class="avail '+m+'">'+MODE_LABEL[m]+'</span>';}).join(" ")+
+      (cheapest?'<br><b>'+esc(cheapest.priceLabel)+'</b>':'')+'</span></button>';
+  }).join("")+'</div>';
+}
+function renderMode(mode){
+  var hero={
+    open:{k:"Open Trip · Berangkat bareng, harga hemat",
+      h:'Jelajahi <span class="hl">Indonesia</span> sebelum kamu berangkat.',
+      p:"Paket open trip terencana dengan bus bersama dan harga bersahabat — diadaptasi dari paket biro wisata yang sudah berjalan. Kuota belum penuh? Kami tetap berangkat, dengan kendaraan lebih kecil."},
+    private:{k:"Private Trip · Rute sesukamu",
+      h:'Grupmu, rutemu, <span class="hl">waktumu.</span>',
+      p:"Ceritakan bentuk trip yang kamu mau. Tim Simba menegosiasikan hotel, makanan, kendaraan, dan pemandu langsung untuk grupmu — keluarga, komunitas, atau perusahaan."},
+    ziarah:{k:"Ziarah · Wali Songo & para ulama",
+      h:'Ziarah khusyuk, perjalanan <span class="hl">terurus.</span>',
+      p:"Rombongan ziarah ke makam Wali Songo dan para ulama Jawa, didampingi tour leader dan ustadz. Bus, penginapan, dan makan diatur Simba."}
+  }[mode];
+  var pkgs=PACKAGES.map(function(p,i){return{p:p,i:i};}).filter(function(x){return x.p.mode===mode;});
+  panel.innerHTML=
+    '<div class="kicker">'+hero.k+'</div>'+
+    tripToggle(mode)+
+    '<h1>'+hero.h+'</h1><p>'+hero.p+'</p>'+
+    '<div class="stats"><div class="stat"><b>'+modeRegions(mode).length+'</b><span>wilayah</span></div>'+
+    '<div class="stat"><b>All-in</b><span>hotel · makan · bus</span></div>'+
+    '<div class="stat"><b>DP</b><span>pembayaran fleksibel</span></div></div>'+
+    '<h3>Paket '+MODE_LABEL[mode]+'</h3>'+
+    pkgs.map(function(x){return pkgCard(x.p,x.i);}).join("")+
+    '<h3>Wilayah &amp; destinasi</h3>'+
+    '<p>Angka pada pin adalah jumlah destinasi di wilayah itu. Ketuk wilayahnya — bentuk wilayahnya terbuka di peta 3D dan semua destinasinya muncul.</p>'+
+    regionCards(mode)+
+    '<p class="note">Harga adalah rentang referensi paket biro wisata yang sudah berjalan, bukan harga final Simba. Harga final mengikuti musim dan hasil negosiasi mitra, dikonfirmasi sebelum kamu membayar. DP tidak dapat dikembalikan — dijelaskan jelas di awal.</p>';
+  panel.scrollTop=0;
+}
+function renderRegion(id){
+  var r=REGIONS[id],n=regionCount(id);
+  var pkgs=PACKAGES.map(function(p,i){return{p:p,i:i};})
+    .filter(function(x){return x.p.region===id&&(state.mode==="all"||x.p.mode===state.mode);});
+  panel.innerHTML=
+    '<button type="button" class="back" data-menu-go="'+(state.mode==="all"?"destinations":state.mode)+'">← Kembali</button>'+
+    '<div class="kicker">'+esc(r.area)+' · '+r.modes.map(function(m){return MODE_LABEL[m];}).join(" · ")+'</div>'+
+    '<h2 style="font-size:30px">'+esc(r.name)+(n>1?' <span class="avail open" style="vertical-align:middle">'+n+' destinasi</span>':'')+'</h2>'+
+    '<p>'+(n>1?"Wilayah "+esc(r.name)+" terbuka di peta — landmark utamanya <b>"+esc(r.main.name)+"</b>, ditambah "+(n-1)+" destinasi lain di dalamnya. Ketuk salah satu untuk berjalan ke sana."
+              :"Destinasi ziarah di "+esc(r.area)+".")+'</p>'+
+    (n>1?'<h3>'+n+' destinasi di '+esc(r.name)+' — ketuk untuk memilih</h3><div class="chips">'+
+      ['<button type="button" class="chip" data-sub="'+id+':-1">★ '+esc(r.main.name)+'</button>']
+      .concat(r.subs.map(function(s,i){
+        return '<button type="button" class="chip" data-sub="'+id+':'+i+'">'+esc(s.name)+'</button>';
+      })).join("")+'</div><h3>Virtual Tour 3D</h3>':"")+
+    (id==="malang"
+      ?'<button type="button" class="vt-cta" data-virtual-tour="jatim2"><span class="play">▶</span><span>Mulai Virtual Tour Jatim Park 2<small>Parkir 150 bus tarif konfirmasi, mulut harimau, loket Rp150.000 weekday bundle Eco/Drive Rp175-200rb 08.30-16.30, aquarium-reptil-nocturnal bawah tanah, savana koridor kaca, feeding pelikan Rp10.000, Giant Pendulum 13.00-16.00, Tiger Land, Drive Thru, Museum Satwa, Eco Active</small></span></button>'+
+       '<button type="button" class="vt-cta" data-virtual-tour="angkut"><span class="play">▶</span><span>Mulai Virtual Tour Museum Angkut<small>Parkir bus tarif belum terpublikasi, Pasar Apung depan, loket Rp110.000 flat 12.00-20.00, Main Hall, Runway 27, Pecinan, Batavia, Gangster Town, Eropa, Buckingham, Vegas, Hollywood, Rollover, Barbieland, Sinema 9D, parade 16.30</small></span></button>'+
+       '<button type="button" class="vt-cta" data-virtual-tour="santerra"><span class="play">▶</span><span>Mulai Virtual Tour Santerra de Laponte<small>Bus parkir di dalam Rp30/40rb, kubah pintu masuk, loket reguler Rp30/35rb terusan 21 wahana Rp70/85rb 08.00-17.00, Rabbit Town, Little Korea-Amsterdam, taman bunga, Rainbow Slide, Bianglala 45 m, Dino World, go-kart</small></span></button>'
+      :id==="bromo"
+      ?'<button type="button" class="vt-cta" data-virtual-tour="bromo"><span class="play">▶</span><span>Mulai Virtual Tour Bromo Tengger Semeru<small>Gateway Cemoro Lawang, tiket online Rp54/79rb + retribusi Rp25rb, sunrise Penanjakan 2.770 mdpl, jeep ke lautan pasir, Pura Poten, kawah dari 1 km, Pasir Berbisik, savana Watangan, jembatan kaca Seruni</small></span></button>'+
+       '<button type="button" class="vt-cta" data-virtual-tour="tumpak"><span class="play">▶</span><span>Mulai Virtual Tour Tumpak Sewu<small>Bus Parikesit Malang Rp40rb, loket WNI Rp20rb WNA Rp100rb dilaporkan, jam 06.00-17.00 konflik turun sebelum 14.00, panorama tirai 120 m, tangga terpisah baru 16 Des 2026, dasar amfiteater, Telaga Biru tidak biru Jul 2026, Goa Tetes, Kapas Biru, Semeru Level III</small></span></button>'
+      :id==="dieng"
+      ?'<button type="button" class="vt-cta" data-virtual-tour="dieng"><span class="play">▶</span><span>Mulai Virtual Tour Dieng Plateau<small>Bus besar parkir Wonosobo, minibus ke Sembungan, subuh Sikunir 2.263 mdpl, Ratapan Angin, Telaga Warna-Pengilon, Arjuna, boardwalk Sikidang</small></span></button>'+
+      '<button type="button" class="vt-cta" data-virtual-tour="nepal"><span class="play">▶</span><span>Mulai Virtual Tour Nepal van Java<small>Bus besar parkir bawah, ojek naik Dusun Butuh, huruf peach, Taman Depok, masjid, menara viral, gerbang Sejati, Sitegong-Sukomakmur</small></span></button>'+
+      '<button type="button" class="vt-cta" data-virtual-tour="menjer"><span class="play">▶</span><span>Mulai Virtual Tour Telaga Menjer<small>Bus besar transit Kalianget, micro-bus gerbang PLTA, pintu utama Rp5rb, perahu Rp20rb, Pandangan Pertama, Bukit Cinta, Kahyangan Skyline</small></span></button>'+
+      '<button type="button" class="vt-cta" data-virtual-tour="silancur"><span class="play">▶</span><span>Mulai Virtual Tour Silancur Highland<small>Minibus naik Kaliangkrik, loket mosaik Rp10/15rb, tangga turf, taman bunga, jembatan kaca, kafe berlevel, glamping silinder, sunrise Sumbing</small></span></button>'
+      :id==="jogja"
+      ?'<button type="button" class="vt-cta" data-virtual-tour="borobudur"><span class="play">▶</span><span>Mulai Virtual Tour Borobudur<small>Turun dari bus, jalan bebas seperti game 3D</small></span></button>'+
+       '<button type="button" class="vt-cta" data-virtual-tour="prambanan"><span class="play">▶</span><span>Mulai Virtual Tour Prambanan<small>Turun dari bus, jalan bebas seperti game 3D</small></span></button>'+
+       '<button type="button" class="vt-cta" data-virtual-tour="keraton"><span class="play">▶</span><span>Mulai Virtual Tour Keraton Jogja<small>Turun dari bus di Alun-alun Utara, jalan bebas seperti game 3D</small></span></button>'+
+       '<button type="button" class="vt-cta" data-virtual-tour="tamansari"><span class="play">▶</span><span>Mulai Virtual Tour Taman Sari<small>Turun dari bus di Plaza Ngasem, jalan bebas seperti game 3D</small></span></button>'+
+       '<button type="button" class="vt-cta" data-virtual-tour="malioboro"><span class="play">▶</span><span>Mulai Virtual Tour Malioboro<small>Turun dari bus di Kotabaru, jalan Tugu sampai Titik Nol seperti game 3D</small></span></button>'+
+       '<button type="button" class="vt-cta" data-virtual-tour="merapi"><span class="play">▶</span><span>Mulai Virtual Tour Lava Tour Merapi<small>Turun dari bus di basecamp, naik jeep terbuka ke Museum, Batu Alien, Bunker & Kali Kuning</small></span></button>'+
+       '<button type="button" class="vt-cta" data-virtual-tour="breksi"><span class="play">▶</span><span>Mulai Virtual Tour Tebing Breksi<small>Turun dari bus di loket, naik tangga naga ke puncak sunset & jeep Candi Ijo</small></span></button>'+
+       '<button type="button" class="vt-cta" data-virtual-tour="heha"><span class="play">▶</span><span>Mulai Virtual Tour HeHa Sky View<small>Turun dari bus di kantong parkir Patuk, teras balon, Sky Glass & Zona Aksi</small></span></button>'+
+       '<button type="button" class="vt-cta" data-virtual-tour="obelix"><span class="play">▶</span><span>Mulai Virtual Tour Obelix Hills<small>Bus parkir di bawah, shuttle naik, gapura pelangi, Casa Mexicana & sunset bukit batu</small></span></button>'+
+       '<button type="button" class="vt-cta" data-virtual-tour="seaview"><span class="play">▶</span><span>Mulai Virtual Tour Obelix Sea View<small>Bus parkir di bawah, shuttle naik Jl. Paralayang, amphitheatre mosaik, infinity pool & sunset laut</small></span></button>'+
+       '<button type="button" class="vt-cta" data-virtual-tour="pengger"><span class="play">▶</span><span>Mulai Virtual Tour Pinus Pengger<small>Parkir seberang jalan, tangga pinus, tangan raksasa Panca Wara & lampu kota Jogja</small></span></button>'+
+       '<button type="button" class="vt-cta" data-virtual-tour="mangunan"><span class="play">▶</span><span>Mulai Virtual Tour Hutan Pinus Mangunan<small>Bus study tour, loket Rp7rb, boardwalk menurun, kabut pagi & amphitheatre bangku lengkung</small></span></button>'+
+       '<button type="button" class="vt-cta" data-virtual-tour="parangtritis"><span class="play">▶</span><span>Mulai Virtual Tour Pantai Parangtritis<small>Bus di bekas TPR lama, tiket terusan Rp15rb, pasir hitam, gumuk, seafood Depok & senja Bukit Paralayang</small></span></button>'+
+       '<button type="button" class="vt-cta" data-virtual-tour="timang"><span class="play">▶</span><span>Mulai Virtual Tour Pantai Timang<small>Bus di basecamp, jeep Rp400rb jalur berbatu, gondola kuning & jembatan tali ke Pulau Panjang, lobster Pak Sis</small></span></button>'+
+       '<button type="button" class="vt-cta" data-virtual-tour="jomblang"><span class="play">▶</span><span>Mulai Virtual Tour Goa Jomblang<small>Bus jalan berbatu, pendopo Rp500rb maks 100/hari, turun tali 60 m, hutan purba & cahaya surga</small></span></button>'+
+       '<button type="button" class="vt-cta" data-virtual-tour="pindul"><span class="play">▶</span><span>Mulai Virtual Tour Goa Pindul & Sungai Oyo<small>Bus di basecamp, cave tubing ban hitam 350 m, shuttle, river tubing Oyo & Air Terjun Pengantin</small></span></button>'+
+       '<button type="button" class="vt-cta" data-virtual-tour="bintang"><span class="play">▶</span><span>Mulai Virtual Tour Bukit Bintang<small>Gratis tanpa loket: bangku beton tepi tebing, jagung bakar, teras warung & karpet lampu kota</small></span></button>'+
+       '<button type="button" class="vt-cta" data-virtual-tour="alkid"><span class="play">▶</span><span>Mulai Virtual Tour Alun-alun Kidul<small>Gratis tanpa loket: masangin beringin kembar, odong-odong campervan neon & angkringan lesehan</small></span></button>'+
+       '<button type="button" class="vt-cta" data-virtual-tour="beringharjo"><span class="play">▶</span><span>Mulai Virtual Tour Pasar Beringharjo<small>Turun Trans Jogja di Halte Malioboro 3, sarapan pecel-gudeg, los batik, jamu-rempah, bakpia & es dawet</small></span></button>'+
+       '<button type="button" class="vt-cta" data-virtual-tour="ullen"><span class="play">▶</span><span>Mulai Virtual Tour Museum Ullen Sentalu<small>Drop-off Kaliurang, pilih tur Adiluhung/Skriptorium/Vorstenlanden, gua andesit, kampung di atas air & Beukenhof</small></span></button>'+
+       '<button type="button" class="vt-cta" data-virtual-tour="bhumi"><span class="play">▶</span><span>Mulai Virtual Tour Bhumi Merapi<small>Bus parkir di bawah, tiket Rp35rb, mini zoo, Hobbit, Langlang Buana & Santorini mini</small></span></button>'+
+       '<button type="button" class="vt-cta" data-virtual-tour="ibarbo"><span class="play">▶</span><span>Mulai Virtual Tour Ibarbo Park<small>Apron bus raksasa, tiket 3 tingkat, aviary, Funtown donat pink, Carnival bebek & Splash</small></span></button>'+
+       '<button type="button" class="vt-cta" data-virtual-tour="suraloka"><span class="play">▶</span><span>Mulai Virtual Tour Suraloka Interactive Zoo<small>Parkir seberang jalan, Nocturnal-Aquatic-Reptile, feeding alpaca, kandang 3 lantai & otter show</small></span></button>'+
+       '<button type="button" class="vt-cta" data-virtual-tour="ledok"><span class="play">▶</span><span>Mulai Virtual Tour Ledok Sambi<small>Donasi sukarela, tangga curam ke lembah, piknik tikar Kali Kuning, flying fox & camping</small></span></button>'+
+       '<button type="button" class="vt-cta" data-virtual-tour="ratuboko"><span class="play">▶</span><span>Mulai Virtual Tour Ratu Boko<small>Parkir bawah bukit, tangga, gerbang 5 pintu, kaputren & sunset Andrawina</small></span></button>'+
+       '<button type="button" class="vt-cta" data-virtual-tour="candiijo"><span class="play">▶</span><span>Mulai Virtual Tour Candi Ijo<small>Bus di bawah, jeep Breksi naik, 11 teras, perwara, lingga-yoni & golden panorama</small></span></button>'+
+       '<button type="button" class="vt-cta" data-virtual-tour="indrayanti"><span class="play">▶</span><span>Mulai Virtual Tour Pantai Indrayanti<small>TPR Rp15rb 23 pantai, bus di parkir utara, resto kanopi putih, pasir putih, Bukit Karang & senja</small></span></button>'+
+       '<button type="button" class="vt-cta" data-virtual-tour="drini"><span class="play">▶</span><span>Mulai Virtual Tour Pantai Drini<small>TPR Rp15rb cashless, jembatan pulau Rp3rb, kano timur Rp50rb, rip barat, Drini Park & On The Rock</small></span></button>'+
+       '<button type="button" class="vt-cta" data-virtual-tour="wediombo"><span class="play">▶</span><span>Mulai Virtual Tour Pantai Wediombo<small>TPR Rp8rb juga Jungwok, parkir atas, tangga turun, surfing, laguna zamrud 600 m & senja barat</small></span></button>'+
+       '<button type="button" class="vt-cta" data-virtual-tour="sadranan"><span class="play">▶</span><span>Mulai Virtual Tour Pantai Sadranan<small>TPR Rp15rb 23 pantai QRIS, parkir bus barat, jeep merah, kano Rp100rb, snorkeling & batu karang berhutan</small></span></button>'+
+       '<button type="button" class="vt-cta" data-virtual-tour="nglambor"><span class="play">▶</span><span>Mulai Virtual Tour Pantai Nglambor<small>TPR Rp5rb tercatat (klaim Rp6-10rb), parkir atas, ojek Rp5rb turun, snorkeling-kano Rp50rb, batu Kalong-Kuntul</small></span></button>'+
+       '<button type="button" class="vt-cta" data-virtual-tour="siung"><span class="play">▶</span><span>Mulai Virtual Tour Pantai Siung<small>TPR Rp5rb tunai di darat, teluk karang raksasa, panjat tebing, camping, trek Pengilon-Banyu Tibo</small></span></button>'+
+       '<button type="button" class="vt-cta" data-virtual-tour="ngobaran"><span class="play">▶</span><span>Mulai Virtual Tour Pantai Ngobaran<small>TPR Rp8-10rb, bus dikawal, Pura Segara Wukir, Prasasti naga, karang alga hijau</small></span></button>'+
+       '<button type="button" class="vt-cta" data-virtual-tour="srigethuk"><span class="play">▶</span><span>Mulai Virtual Tour Air Terjun Sri Gethuk<small>Tiket Rp15rb + gethek Rp10rb = Rp25rb, Goa Rancang Kencono, Sungai Oyo, 3 tingkat</small></span></button>'+
+       '<button type="button" class="vt-cta" data-virtual-tour="puncaksegoro"><span class="play">▶</span><span>Mulai Virtual Tour Puncak Segoro<small>Bus tidak bisa masuk, shuttle Elf, Cliff Bar Rp55rb, Segoro Hinggil Rp80rb inclinator, senja tebing</small></span></button>'+
+       '<button type="button" class="vt-cta" data-virtual-tour="kalibiru"><span class="play">▶</span><span>Mulai Virtual Tour Kalibiru<small>Sepi sebagian tutup, tiket Rp10rb, bus tidak bisa naik, spot terkunci, Gardu Pandang 1 & Sermo surut</small></span></button>'+
+       '<button type="button" class="vt-cta" data-virtual-tour="pulepayung"><span class="play">▶</span><span>Mulai Virtual Tour Pule Payung<small>Tiket Rp20rb, bus tanpa parkir, Keranjang Sultan, Café Angkasa, Wolu & Sermo surut</small></span></button>'+
+       '<button type="button" class="vt-cta" data-virtual-tour="waduksermo"><span class="play">▶</span><span>Mulai Virtual Tour Waduk Sermo<small>Tiket Rp10rb, perahu Rp10rb pelampung wajib, camping Rp15rb, bendungan ditutup, makam surut</small></span></button>'+
+       '<button type="button" class="vt-cta" data-virtual-tour="kiskendo"><span class="play">▶</span><span>Mulai Virtual Tour Goa Kiskendo<small>Tiket Rp10rb, bus belum terverifikasi, wajah baru kepala bertaring, goa licin guano, Sumitro Rp350rb terpisah</small></span></button>'+
+       '<button type="button" class="vt-cta" data-virtual-tour="sonobudoyo"><span class="play">▶</span><span>Mulai Virtual Tour Museum Sonobudoyo<small>Tiket Rp10rb s.d. 21.00, bus di Ngabean/Menara Kopi, pendopo gamelan, Hasta Brata 6 lantai</small></span></button>'+
+       '<button type="button" class="vt-cta" data-virtual-tour="vredeburg"><span class="play">▶</span><span>Mulai Virtual Tour Benteng Vredeburg<small>Tiket resmi Rp15-25rb buka malam, bus di Ngabean/Menara Kopi, 55 minirama, fountain Tirta Abirawa</small></span></button>'+
+        '<button type="button" class="vt-cta" data-virtual-tour="tamanpintar"><span class="play">▶</span><span>Mulai Virtual Tour Taman Pintar<small>Oval-Kotak Rp14-24rb 08.30-16.00, bus drop Sriwedani, Koridor Air, Planetarium, Dino Adventure</small></span></button>'+
+       '<button type="button" class="vt-cta" data-virtual-tour="jogjabay"><span class="play">▶</span><span>Mulai Virtual Tour Jogja Bay<small>09.00-16.00, high season Rp85rb, 14 wahana rotasi, South Beach, Brando, Ziggy, Museum Air</small></span></button>'+
+       '<button type="button" class="vt-cta" data-virtual-tour="sambisari"><span class="play">▶</span><span>Mulai Virtual Tour Candi Sambisari<small>Tiket resmi Rp9.750, turun 6,5 m ke lubang candi, perwara barat, lingga-yoni</small></span></button>'+
+       '<button type="button" class="vt-cta" data-virtual-tour="kalasan"><span class="play">▶</span><span>Mulai Virtual Tour Candi Kalasan<small>Tiket resmi Rp5rb, candi Tara 778 M ber-perancah, cella tertutup, 52 stupa</small></span></button>'+
+       '<button type="button" class="vt-cta" data-virtual-tour="sari"><span class="play">▶</span><span>Mulai Virtual Tour Candi Sari<small>Tiket resmi Rp9.750, vihara 3 ruang masih dimasuki, perancah belakang, 9 stupa, kelelawar</small></span></button>'+
+       '<button type="button" class="vt-cta" data-virtual-tour="hehaocean"><span class="play">▶</span><span>Mulai Virtual Tour HeHa Ocean View<small>Tebing Samudra Hindia Panggang, HTM Rp30/35rb + retribusi Rp8rb, 11 spot foto gratis, bus medium Rp25rb</small></span></button>'
+      :'<button type="button" class="vt-soon" disabled>Virtual Tour segera hadir</button>')+
+    '<button type="button" class="subrow main" data-sub="'+id+':-1"><span class="n">★</span>'+
+    '<span><b>'+esc(r.main.name)+(r.main.soon?' <span class="avail ziarah">segera hadir</span>':'')+'</b><small>'+esc(r.main.desc)+'</small></span><span class="go">›</span></button>'+
+    r.subs.map(function(s,i){
+      return '<button type="button" class="subrow" data-sub="'+id+':'+i+'"><span class="n">'+(i+2)+'</span>'+
+        '<span><b>'+esc(s.name)+(s.soon?' <span class="avail ziarah">segera hadir</span>':'')+'</b><small>'+esc(s.desc)+'</small></span><span class="go">›</span></button>';
+    }).join("")+
+    (pkgs.length?'<h3>Paket ke '+esc(r.name)+'</h3>'+pkgs.map(function(x){return pkgCard(x.p,x.i);}).join(""):"")+
+    '<p class="note">Harga paket adalah rentang referensi biro wisata yang sudah berjalan. Harga final Simba dikonfirmasi setelah negosiasi mitra.</p>';
+  panel.scrollTop=0;
+}
+function renderSub(id,idx){
+  var r=REGIONS[id];
+  var item=idx<0?r.main:r.subs[idx];
+  var pkgs=PACKAGES.map(function(p,i){return{p:p,i:i};})
+    .filter(function(x){return x.p.region===id&&(state.mode==="all"||x.p.mode===state.mode);});
+  panel.innerHTML=
+    '<button type="button" class="back" data-region="'+id+'">← '+esc(r.name)+'</button>'+
+    '<div class="kicker">'+esc(r.name)+' · '+esc(r.area)+(idx<0?" · landmark utama":"")+'</div>'+
+    '<h2 style="font-size:30px">'+esc(item.name)+'</h2>'+
+    '<p>'+esc(item.desc)+'</p>'+
+    ((id==="dieng"&&idx<0)
+      ?'<button type="button" class="vt-cta" data-virtual-tour="dieng"><span class="play">▶</span><span>Mulai Virtual Tour Dieng Plateau<small>Bukit Sikunir Sembungan 2.263 mdpl, bus besar berhenti di Wonosobo lanjut minibus 12-18 kursi, tiket desa ±Rp15rb rentang Rp10-20rb jam 02.00-18.00 vs 24 jam konflik, naik tangga batu 20-45 menit gelap headlamp, Pos 2, sunrise Sindoro-Sumbing di atas lautan awan bisa berkabut total seperti 9 Okt 2026, turun sarapan pelataran, lanjut sirkuit Ratapan Angin-Telaga-Arjuna-Sikidang, Geopark Nasional 2025</small></span></button>'
+      :(id==="dieng"&&idx===0)
+      ?'<button type="button" class="vt-cta" data-virtual-tour="dieng"><span class="play">▶</span><span>Mulai Virtual Tour Dieng Plateau<small>Telaga Warna Dieng Wetan ±2.000 mdpl ±40 ha berubah toska-hijau-kuning kemerahan karena belerang dan matahari, tiket domestik ±Rp22rb akhir pekan ±Rp27rb asing ±Rp150rb angka lama Rp12,5-15rb kemungkinan basi jam konflik, dek bundar cokelat kemerahan Des 2026, jalur tepi 1,5 km, Pengilon cermin gelap, Gua Semar-Jaran, mulai subuh dari Sikunir</small></span></button>'
+      :(id==="dieng"&&idx===1)
+      ?'<button type="button" class="vt-cta" data-virtual-tour="dieng"><span class="play">▶</span><span>Mulai Virtual Tour Dieng Plateau<small>Batu Pandang Ratapan Angin ±2.100 mdpl dua boulder andesit di atas Dieng Plateau Theatre, naik ±300 m 10-15 menit, tiket ±Rp15rb rentang Rp10-30rb combo Telaga/Theatre belum jelas parkir motor Rp2rb mobil Rp5rb tabel 2025, telaga kembar Warna-Pengilon dan Prau satu bingkai, tanpa segmen video terverifikasi khusus spot ini</small></span></button>'
+      :(id==="dieng"&&idx===2)
+      ?'<button type="button" class="vt-cta" data-virtual-tour="dieng"><span class="play">▶</span><span>Mulai Virtual Tour Dieng Plateau<small>Candi Arjuna Dieng Kulon Batur Banjarnegara ±1 ha 5 candi abad ke-7 s.d. ke-9 tertua di Jawa, deret utara-selatan hadap barat Semar di depan Arjuna, Dwarawati-Bima-Gatotkaca di luar pagar, kain jarik dipinjamkan, terusan Sikidang Rp30rb/Rp35rb asing Rp50/60rb jam resmi Disparbud 07.00-16.00 vs panduan 17.00 konflik, parkir ±200 mobil 400 motor, ruwatan DCF XVI 28-30 Agu 2026</small></span></button>'
+      :(id==="dieng"&&idx===3)
+      ?'<button type="button" class="vt-cta" data-virtual-tour="dieng"><span class="play">▶</span><span>Mulai Virtual Tour Dieng Plateau<small>Kawah Sikidang Dieng Kulon lapangan lumpur-uap datar, boardwalk Jembatan Kahyangan >1 km, kawah utama berpindah seperti kidang, kolam lumpur belerang kuning, masker dianjurkan kabut tebal bisa ditutup, satu tiket terusan Arjuna Rp30/35rb, parkir motor Rp3rb mobil Rp7rb sekunder, keluar lewat suvenir, tiket 6 objek Rp60/70rb belum pasti dijual harian</small></span></button>'
+      :(id==="dieng"&&idx===4)
+      ?'<button type="button" class="vt-cta" data-virtual-tour="nepal"><span class="play">▶</span><span>Mulai Virtual Tour Nepal van Java<small>Dusun Butuh Desa Temanggung Kaliangkrik Magelang lereng Sumbing ±1.600-1.750 mdpl sumber beda, bus besar parkir bawah nama Bendongan/Sekar Pajang dilaporkan belum terverifikasi lanjut shuttle-ojek, jalan diaspal 1 Des 2024 tetap curam Simangu 35 derajat jalur Adipuro rusak, tiket konsensus Rp10rb parkir motor Rp3rb mobil Rp10rb jam 07.00-17.00 Jumat konflik cek @nepal_van_java, ojek keliling Rp35rb Taman Depok-Masjid Baituttaqwa-gardu atas-Top Sky View, huruf peach, menara viral pagi terkunci, gerbang Jalur Sejati, sirkuit Sitegong-Sukomakmur tiket Rp10rb masing-masing, jeep operator Rp400rb-1jt, terbaik sebelum 09.00 lalu kabut</small></span></button>'
+      :(id==="dieng"&&idx===5)
+      ?'<button type="button" class="vt-cta" data-virtual-tour="menjer"><span class="play">▶</span><span>Mulai Virtual Tour Telaga Menjer<small>Maron Garung Wonosobo ±12 km, bus besar transit Kalianget/Wonosobo tarif parkir Menjer belum terverifikasi lanjut micro-bus, gerbang PLTA Garung, pintu utama Rp5.000, Pandangan Pertama Rp10.000+parkir motor Rp5.000 mobil tidak masuk, Kahyangan Skyline Rp15.000 jam konflik, perahu bersama Rp20.000 semua dermaga, perahu pribadi Rp70-250rb belum pasti, camping paket tenda Rp100.000, dermaga utama ada papan berlubang</small></span></button>'
+      :(id==="dieng"&&idx===6)
+      ?'<button type="button" class="vt-cta" data-virtual-tour="silancur"><span class="play">▶</span><span>Mulai Virtual Tour Silancur Highland<small>Dadapan Mangli Kaliangkrik Magelang ±1.300 mdpl lereng Sumbing, jalan sempit tanjakan-tikungan minibus andal bus besar sulit parkir bus Rp20rb belum terverifikasi, tiket Rp10.000/Rp15.000 anak <6 Rp5.000 Sabtu ambigu, parkir mobil Rp10.000 motor Rp3-5.000 beda sumber, buka 05.00 tutup 21.00-22.00 konflik camping 24 jam, loket mosaik tangga turf, taman bunga berteras, ayunan, gardu, jembatan kaca biaya terpisah belum pasti, kafe berlevel harga menu belum terverifikasi, cottage marun, glamping silinder Rp650-975rb beda sumber, jeep operator Rp450-950rb, sunrise terbaik 05.00-07.00</small></span></button>'
+      :(id==="bromo"&&idx<0)
+      ?'<button type="button" class="vt-cta" data-virtual-tour="bromo"><span class="play">▶</span><span>Mulai Virtual Tour Bromo Tengger Semeru<small>Gateway Cemoro Lawang bus besar di luar kaldera lanjut jeep lokal wajib pasir-savana, tiket online WNI Rp54.000/libur Rp79.000 WNA Rp255.000 kuota 2.752, retribusi Probolinggo Rp25/35rb, layanan 00.00-17.00 WIB SOP indeks klaim 24 jam konflik, jeep tanpa tarif resmi Sukapura all-in Rp1,0-1,3jt Malang Rp1,7-1,75jt lokal ±Rp650-900rb, parkir bus dan DAMRI 2026 belum terverifikasi, Penanjakan 2.770 mdpl, Pura Poten batas legal, kawah Level II dari minimal 1 km, savana Watangan, jembatan kaca Seruni Rp55/110rb</small></span></button>'
+      :(id==="bromo"&&idx===0)
+      ?'<button type="button" class="vt-cta" data-virtual-tour="bromo"><span class="play">▶</span><span>Mulai Virtual Tour Bromo Tengger Semeru<small>Penanjakan 1 rim barat laut ±2.770 mdpl 5-10°C datang 03.30-04.00 saat ramai, teras railing warung parkir jeep, Bromo-Batok depan Semeru latar lautan awan, Kedaluh ex-Kingkong Lemah Pasar ex-Cinta ±2.680 mdpl, Pusung Duwur dan Hillside Cafe via Tumpang, macet jeep 3 km pernah menggagalkan sunrise Des 2026</small></span></button>'
+      :(id==="bromo"&&idx===1)
+      ?'<button type="button" class="vt-cta" data-virtual-tour="bromo"><span class="play">▶</span><span>Mulai Virtual Tour Bromo Tengger Semeru<small>Pasir Berbisik sektor timur-tenggara sirkuit standar, dataran abu pucat matahari keras gelap saat basah, desis angin dan lokasi film, nama Pusung Gedhe masih usulan, sektor persis timur vs selatan sumber berbeda, bab video operator Des 2026 gabungan kawah-pasir-savana tidak bisa dipecah</small></span></button>'
+      :(id==="bromo"&&idx===2)
+      ?'<button type="button" class="vt-cta" data-virtual-tour="bromo"><span class="play">▶</span><span>Mulai Virtual Tour Bromo Tengger Semeru<small>Savana Lembah Watangan ex-Bukit Teletubbies selatan kaldera ±382 ha, hijau menyala musim hujan cokelat emas kemarau, bekas bakar Agu-Sep 2026 menghijau 2-3 minggu Penanjakan buka lagi 23 Okt 2026, keluar Jemplang-Malang sharing ±Rp275-370rb/orang</small></span></button>'
+      :(id==="bromo"&&idx===3)
+      ?'<button type="button" class="vt-cta" data-virtual-tour="tumpak"><span class="play">▶</span><span>Mulai Virtual Tour Tumpak Sewu<small>Sidomulyo Pronojiwo Lumajang, bus Parikesit Pasar Gadang Rp40.000 angkot Rp5.000, loket WNI Rp20.000 WNA Rp100.000 dilaporkan angka lain beredar, jam Nov 2026 06.00-17.00 konflik daftar lama turun sebelum 14.00 atau pemandu Rp200rb/grup, parkir atas tarif resmi belum terverifikasi, sewa sepatu Rp20rb, panorama tirai ±120 m, tangga naik-turun terpisah selesai 16 Des 2026, persimpangan Goa Tetes, dasar papan Coban Sewu dugaan pungutan Des 2026, Telaga Biru tidak biru, Goa Tetes termasuk tiket belum pasti, Kapas Biru terpisah, Semeru Level III lahar Nov 2026</small></span></button>'
+      :(id==="malang"&&idx<0)
+      ?'<button type="button" class="vt-cta" data-virtual-tour="angkut"><span class="play">▶</span><span>Mulai Virtual Tour Museum Angkut<small>Jl. Terusan Sultan Agung No.2 Batu, parkir bus tarif/kapasitas belum terpublikasi resmi, Pasar Apung sebelum gerbang perahu Rp10-20rb bertentangan, tiket Rp110.000 flat pricelist Des 2026 JP1+Angkut Rp160rb buka 12.00-20.00, Vehicle 14.00 akhir pekan Man On Fire 15.15 Parade 16.30, Main Hall Mobil RI Bell 47J, L2 panel sepia, Runway 27 RI-1, Pecinan-Batavia-Stasiun Kota, Gangster-Broadway foam party, Eropa Italia-Paris-Jerman-Turki-London Belanda belum pasti kebakaran London 8 Mei 2025, Buckingham, Vegas, Hollywood, Rollover Rp20rb min 8th, Barbieland termasuk tiket, Sinema 9D</small></span></button>'
+      :(id==="malang"&&idx===0)
+      ?'<button type="button" class="vt-cta" data-virtual-tour="jatim2"><span class="play">▶</span><span>Mulai Virtual Tour Jatim Park 2<small>Jl. Oro-Oro Ombo No.9 Batu, parkir resmi 150 bus/500 mobil/670 motor tarif terkini belum terverifikasi, mulut harimau BATU SECRET ZOO, loket pricelist Des 2026 Rp150.000 hari biasa saja tercantum bundle +Eco Active/Drive Thru Rp175.000/Rp200.000 buka 08.30-16.30, VIP Aquarium 3D mulai Rp15.000, Monkey Island, Lemur Kingdom 6 spesies, Fantastic Aquarium-Reptile-Nocturnal bawah tanah, savana koridor kaca, badak putih, gajah, feeding pelikan Rp10.000, e-bike harga belum pasti, Giant Pendulum 270° 13.00-16.00, Tiger Land, Drive Thru anak Rp70rb dewasa Rp100rb, Museum Satwa termasuk tiket, Eco Active penguin-capybara</small></span></button>'
+      :(id==="malang"&&idx===1)
+      ?'<button type="button" class="vt-cta" data-virtual-tour="santerra"><span class="play">▶</span><span>Mulai Virtual Tour Santerra de Laponte<small>Florawisata Santerra de Laponte, Jurangrejo Pandesari Pujon Kab. Malang bukan Kota Batu, bus besar parkir di dalam Rp40.000 bus sedang Rp30.000 mobil Rp10.000 Elf Rp25.000 vlog Des 2025 tarif motor terpotong, kubah krem FLORA WISATA, loket resmi reguler Rp30.000/Rp35.000 terusan 21 wahana Rp70.000/Rp85.000 buka 08.00-17.00 anak <90cm dilaporkan gratis, Rabbit Town-hidroponik-rumah jamur, wahana shooting baru belum berfungsi Des 2026, Kids Zone-kolam, Little Korea-Amsterdam, taman bunga menara pelangi, Tower Drop-Colombus, Rainbow Slide 100 m, Glow-Mirror Maze, kastil Bianglala 45 m Mega Disco, jembatan kaca, Dino World air terjun Keranjang Sultan Rp25rb, go-kart Rp25rb jalan lagi 2026, keluar toko bunga</small></span></button>'
+      :(id==="malang"&&idx===3)
+      ?'<button type="button" class="vt-cta" data-virtual-tour="bromo"><span class="play">▶</span><span>Mulai Virtual Tour Bromo Tengger Semeru<small>Bromo dari Malang via Tumpang-Jemplang, jeep kota Malang all-in Rp1.700.000-1.750.000 sharing open trip ±Rp275.000-370.000/orang, Pusung Duwur dan Hillside Cafe 360°, sunrise Penanjakan, kawah kini tutup radius 1 km Level II sejak erupsi 5 Nov 2026</small></span></button>'
+      :(id==="jogja"&&idx<0)
+      ?'<button type="button" class="vt-cta" data-virtual-tour="borobudur"><span class="play">▶</span><span>Mulai Virtual Tour Borobudur<small>Turun dari bus di Kampung Seni, jalan bebas seperti game 3D</small></span></button>'
+      :(id==="jogja"&&idx===0)
+      ?'<button type="button" class="vt-cta" data-virtual-tour="prambanan"><span class="play">▶</span><span>Mulai Virtual Tour Prambanan<small>Turun dari bus di parkir Prambanan, jalan bebas seperti game 3D</small></span></button>'
+      :(id==="jogja"&&idx===1)
+      ?'<button type="button" class="vt-cta" data-virtual-tour="keraton"><span class="play">▶</span><span>Mulai Virtual Tour Keraton Jogja<small>Turun dari bus di Alun-alun Utara, jalan bebas seperti game 3D</small></span></button>'
+      :(id==="jogja"&&idx===2)
+      ?'<button type="button" class="vt-cta" data-virtual-tour="tamansari"><span class="play">▶</span><span>Mulai Virtual Tour Taman Sari<small>Turun dari bus di Plaza Ngasem, jalan bebas seperti game 3D</small></span></button>'
+      :(id==="jogja"&&idx===3)
+      ?'<button type="button" class="vt-cta" data-virtual-tour="malioboro"><span class="play">▶</span><span>Mulai Virtual Tour Malioboro<small>Turun dari bus di Kotabaru, jalan Tugu sampai Titik Nol seperti game 3D</small></span></button>'
+      :(id==="jogja"&&idx===4)
+      ?'<button type="button" class="vt-cta" data-virtual-tour="merapi"><span class="play">▶</span><span>Mulai Virtual Tour Lava Tour Merapi<small>Turun dari bus di basecamp, naik jeep terbuka menyusuri jalur lava seperti game 3D</small></span></button>'
+      :(id==="jogja"&&idx===5)
+      ?'<button type="button" class="vt-cta" data-virtual-tour="breksi"><span class="play">▶</span><span>Mulai Virtual Tour Tebing Breksi<small>Turun dari bus di loket, jalan plaza, naik tangga naga ke puncak sunset seperti game 3D</small></span></button>'
+      :(id==="jogja"&&idx===6)
+      ?'<button type="button" class="vt-cta" data-virtual-tour="heha"><span class="play">▶</span><span>Mulai Virtual Tour HeHa Sky View<small>Turun dari bus di kantong parkir, loket oranye, balon, Sky Glass, Zona Aksi & lampu kota</small></span></button>'
+      :(id==="jogja"&&idx===7)
+      ?'<button type="button" class="vt-cta" data-virtual-tour="obelix"><span class="play">▶</span><span>Mulai Virtual Tour Obelix Hills<small>Bus di bawah, shuttle naik jalan curam, loket, gapura pelangi, Rock Bar, Casa & sunset</small></span></button>'
+      :(id==="jogja"&&idx===8)
+      ?'<button type="button" class="vt-cta" data-virtual-tour="seaview"><span class="play">▶</span><span>Mulai Virtual Tour Obelix Sea View<small>Bus di bawah, shuttle Elf naik tebing, loket QR, huruf perak bougenville, sendratari & sunset Samudra Hindia</small></span></button>'
+      :(id==="jogja"&&idx===9)
+      ?'<button type="button" class="vt-cta" data-virtual-tour="pengger"><span class="play">▶</span><span>Mulai Virtual Tour Pinus Pengger<small>Turun bus seberang jalan, loket Rp7rb, tangga pinus, tangan raksasa & lampu kota</small></span></button>'
+      :(id==="jogja"&&idx===10)
+      ?'<button type="button" class="vt-cta" data-virtual-tour="mangunan"><span class="play">▶</span><span>Mulai Virtual Tour Hutan Pinus Mangunan<small>Turun bus study tour, warung, loket Rp7rb, boardwalk, gejog lesung & amphitheatre</small></span></button>'
+      :(id==="jogja"&&idx===11)
+      ?'<button type="button" class="vt-cta" data-virtual-tour="parangtritis"><span class="play">▶</span><span>Mulai Virtual Tour Pantai Parangtritis<small>Turun bus di bekas TPR lama, pos gang Rp15rb terusan Depok, pasir hitam, andong, gumuk & senja</small></span></button>'
+      :(id==="jogja"&&idx===12)
+      ?'<button type="button" class="vt-cta" data-virtual-tour="timang"><span class="play">▶</span><span>Mulai Virtual Tour Pantai Timang<small>Turun bus di basecamp, jeep jalur berbatu, Bukit foto, loket terpisah, gondola 1997, jembatan tali & lobster</small></span></button>'
+      :(id==="jogja"&&idx===13)
+      ?'<button type="button" class="vt-cta" data-virtual-tour="jomblang"><span class="play">▶</span><span>Mulai Virtual Tour Goa Jomblang<small>Turun bus jalan berbatu, registrasi pendopo, boots & helm, turun berpasangan 60 m, lorong lumpur & cahaya surga Grubug</small></span></button>'
+      :(id==="jogja"&&idx===14)
+      ?'<button type="button" class="vt-cta" data-virtual-tour="pindul"><span class="play">▶</span><span>Mulai Virtual Tour Goa Pindul & Sungai Oyo<small>Turun bus di basecamp, briefing life jacket & ban, cave tubing tiga zona, shuttle ke Oyo, Pengantin & sego abang</small></span></button>'
+      :(id==="jogja"&&idx===15)
+      ?'<button type="button" class="vt-cta" data-virtual-tour="bintang"><span class="play">▶</span><span>Mulai Virtual Tour Bukit Bintang<small>Turun di halaman warung tepi tanjakan, bangku beton balok hitam-putih, jagung bakar, teras railing hijau & lampu kota</small></span></button>'
+      :(id==="jogja"&&idx===16)
+      ?'<button type="button" class="vt-cta" data-virtual-tour="alkid"><span class="play">▶</span><span>Mulai Virtual Tour Alun-alun Kidul<small>Tiba naik bentor (bus di Ngabean), lapangan pasir gratis, masangin, odong-odong neon & sate seafood Rp5rb</small></span></button>'
+      :(id==="jogja"&&idx===17)
+      ?'<button type="button" class="vt-cta" data-virtual-tour="beringharjo"><span class="play">▶</span><span>Mulai Virtual Tour Pasar Beringharjo<small>Halte Malioboro 3, pecel-gudeg depan pasar, fasad menara kembar, batik Los 1–20, jamu, grosir, hijab, antik & es dawet</small></span></button>'
+      :(id==="jogja"&&idx===18)
+      ?'<button type="button" class="vt-cta" data-virtual-tour="ullen"><span class="play">▶</span><span>Mulai Virtual Tour Museum Ullen Sentalu<small>Parkir Kaliurang, papan nama bertumpuk, lobi kaca, Guwa Sela Giri, Kampung Kambang, Djagad, Esther Huis & Beukenhof</small></span></button>'
+      :(id==="jogja"&&idx===19)
+      ?'<button type="button" class="vt-cta" data-virtual-tour="bhumi"><span class="play">▶</span><span>Mulai Virtual Tour Bhumi Merapi<small>Parkir bawah Jl. Kaliurang KM 20, love locks, feeding hewan, papan penunjuk, gang London–Santorini & bom-bom</small></span></button>'
+      :(id==="jogja"&&idx===20)
+      ?'<button type="button" class="vt-cta" data-virtual-tour="ibarbo"><span class="play">▶</span><span>Mulai Virtual Tour Ibarbo Park<small>Jl. Magelang KM 14, mini zoo & poni, aviary unta-macaw-sulcata, London Bus, wahana bebek, Splash & parade salju</small></span></button>'
+      :(id==="jogja"&&idx===21)
+      ?'<button type="button" class="vt-cta" data-virtual-tour="suraloka"><span class="play">▶</span><span>Mulai Virtual Tour Suraloka Interactive Zoo<small>Jl. Boyong 97 Kaliurang, terusan Rp45rb, touchpool, Snake Cave, Thomas, aviary, parrot lantai 3 & otter</small></span></button>'
+      :(id==="jogja"&&idx===22)
+      ?'<button type="button" class="vt-cta" data-virtual-tour="ledok"><span class="play">▶</span><span>Mulai Virtual Tour Ledok Sambi<small>Jl. Kaliurang KM 19,2 Pakem, donasi sukarela, Warung Kopi Ledok, skuter, panahan, outbound & camping H-2</small></span></button>'
+      :(id==="jogja"&&idx===23)
+      ?'<button type="button" class="vt-cta" data-virtual-tour="ratuboko"><span class="play">▶</span><span>Mulai Virtual Tour Ratu Boko<small>Jl. Ratu Boko No.2 Prambanan, 07.00-17.00, weekday Rp40rb, terusan Prambanan, gerbang sunset & 35 kolam kaputren</small></span></button>'
+      :(id==="jogja"&&idx===24)
+      ?'<button type="button" class="vt-cta" data-virtual-tour="candiijo"><span class="play">▶</span><span>Mulai Virtual Tour Candi Ijo<small>Sambirejo Prambanan, 08.00-17.00, tiket Rp15rb, bus parkir di bawah + jeep Breksi, 11 teras & panorama Adisutjipto</small></span></button>'
+      :(id==="jogja"&&idx===25)
+      ?'<button type="button" class="vt-cta" data-virtual-tour="indrayanti"><span class="play">▶</span><span>Mulai Virtual Tour Pantai Indrayanti<small>Ngasem Tepus Gunungkidul, TPR Rp15rb terusan 23 pantai QRIS, resto gazebo, tikar Rp25rb, seafood & rip current</small></span></button>'
+      :(id==="jogja"&&idx===27)
+      ?'<button type="button" class="vt-cta" data-virtual-tour="wediombo"><span class="play">▶</span><span>Mulai Virtual Tour Pantai Wediombo<small>Jepitu Girisubo, TPR Rp8rb zona Jungwok bukan Rp15rb Baron, bus parkir atas, payung teal-merah, surfing pemandu Rp100rb, laguna zamrud bersyarat & senja barat</small></span></button>'
+      :(id==="jogja"&&idx===26)
+      ?'<button type="button" class="vt-cta" data-virtual-tour="drini"><span class="play">▶</span><span>Mulai Virtual Tour Pantai Drini<small>Banjarejo Tanjungsari, TPR Rp15rb 23 pantai cashless, pulau & jembatan putih, laguna kano timur, nelayan-rip barat, Drini Park, On The Rock, Tomorrow Beach baru</small></span></button>'
+      :(id==="jogja"&&idx===29)
+      ?'<button type="button" class="vt-cta" data-virtual-tour="nglambor"><span class="play">▶</span><span>Mulai Virtual Tour Pantai Nglambor<small>Purwodadi Tepus antara Jogan-Siung, TPR kawasan Rp5rb tercatat vs klaim Rp6-10rb, parkir atas sempit, ojek Rp5rb, BNS snorkeling Rp50rb, kano Rp50rb, jembatan-gondola status belum pasti</small></span></button>'
+      :(id==="jogja"&&idx===28)
+      ?'<button type="button" class="vt-cta" data-virtual-tour="sadranan"><span class="play">▶</span><span>Mulai Virtual Tour Pantai Sadranan<small>Pulegundes Sidoharjo Tepus, teluk 200 m Slili-Ngandong, TPR Rp15rb 23 pantai QRIS, parkir bus Rp30rb, kano Rp100rb, snorkeling Rp35-50rb, gazebo Rp30rb & Bukit Sadranan</small></span></button>'
+      :(id==="jogja"&&idx===31)
+      ?'<button type="button" class="vt-cta" data-virtual-tour="ngobaran"><span class="play">▶</span><span>Mulai Virtual Tour Pantai Ngobaran<small>Gebang Kanigoro Saptosari, TPR kawasan Rp8-10rb cek loket, bus besar dikawal jalan sempit ke terminal atas, warung-kostum Rp20-30rb, pelataran, Pura Segara Wukir timur, Prasasti-Wisnu barat, Masjid Aolia, karang alga bukan pantai renang</small></span></button>'
+      :(id==="jogja"&&idx===32)
+      ?'<button type="button" class="vt-cta" data-virtual-tour="srigethuk"><span class="play">▶</span><span>Mulai Virtual Tour Air Terjun Sri Gethuk<small>Menggoran Bleberan Playen, tiket Rp15rb termasuk Goa Rancang Kencono, gethek drum Rp10rb pp maks 12, total Rp25rb, bus parkir gratis rombongan Des 2025 (tarif kini belum pasti), warung plaza, turunan railing hijau, Sungai Oyo 450 m, air terjun 3 tingkat, kolam travertine, renang wajib pelampung + pemandu</small></span></button>'
+      :(id==="jogja"&&idx===33)
+      ?'<button type="button" class="vt-cta" data-virtual-tour="puncaksegoro"><span class="play">▶</span><span>Mulai Virtual Tour Puncak Segoro<small>Wiloso Girikarto Panggang, bus besar tidak bisa masuk jalan berbatu, shuttle Elf Rp350rb komersial belum resmi, parkir motor Rp3rb mobil Rp5rb, Cliff Bar Rp55rb tangga curam, Segoro Hinggil Rp80rb inclinator, all-in Rp105rb konflik, voucher Rp25rb, villa, tanpa toilet puncak, bibir tebing tanpa pagar</small></span></button>'
+      :(id==="jogja"&&idx===34)
+      ?'<button type="button" class="vt-cta" data-virtual-tour="kalibiru"><span class="play">▶</span><span>Mulai Virtual Tour Kalibiru<small>Kulon Progo Menoreh ±450 m, jalan curam bus besar tidak bisa naik, parkir sepi warung tutup, tiket Rp10rb + parkir Rp2rb Des 2026, jam buka konflik, spot viral terkunci/berantai, Gardu Pandang 1, Waduk Sermo surut, dek sofa, fotografer Rp5rb, cabang terbengkalai tertutup</small></span></button>'
+      :(id==="jogja"&&idx===35)
+      ?'<button type="button" class="vt-cta" data-virtual-tour="pulepayung"><span class="play">▶</span><span>Mulai Virtual Tour Pule Payung<small>Soropati Hargotirto Kokap, ±3 km Waduk Sermo ±1 km Kalibiru, tiket Rp20rb Sep+Des 2026, Wolu-Lollipop-Jembatan Surga termasuk vs ekstra konflik, bus besar kemungkinan tanpa parkir/shuttle, Keranjang Sultan ekstra sekali jalan, Café Angkasa robusta, Giant Swing-Sky Bike-Flying Fox harness, jalur tebing sempit, Sermo surut, kini sepi</small></span></button>'
+      :(id==="jogja"&&idx===36)
+      ?'<button type="button" class="vt-cta" data-virtual-tour="waduksermo"><span class="play">▶</span><span>Mulai Virtual Tour Waduk Sermo<small>Hargowilis Kokap Kulon Progo Menoreh, masuk jalan utama/TPR jangan puncak bendungan ditutup, tiket Rp10rb 2025-Jul 2026, parkir bus Rp10rb daftar 2025 belum terverifikasi 2026, Prasasti Bedol Desa 102 KK, perahu Rp10rb min 5 carter Rp75rb pelampung wajib, air 127,35 mdpl 24 Nov 2026 turun 4,85 m sejak Sep makam Nggudang terbuka, camping Bukit Semar Rp15rb, mi ayam-bakso Pak Giyanto Rp10-20rb</small></span></button>'
+      :(id==="jogja"&&idx===37)
+      ?'<button type="button" class="vt-cta" data-virtual-tour="kiskendo"><span class="play">▶</span><span>Mulai Virtual Tour Goa Kiskendo<small>Jatimulyo Girimulyo Kulon Progo Menoreh 700 mdpl, jalan curam berkelok bergelombang, bus besar parkir/drop-off belum terverifikasi kendaraan kecil saja, tiket Rp10rb/orang + parkir motor Rp2rb (mobil Rp5rb indeks, Rp6rb tarif lama), pemandu seikhlasnya s.d. Rp30-75rb konflik dan jam umum 09.00-17.00 konfirmasi, wajah baru dua kepala bertaring + prajurit kera, monyet liar, amphitheatre-mushola, papan 9 pertapaan urutan belum pasti, legenda Subali-Sugriwa, mulut licin gerbang lampu penjaga, tangga guano, ruang kelelawar sungai bawah tanah, tanjakan 45°, alkove titik balik, Sumitro terpisah Rp350rb turun tali 15 m, panggung Mrahaswara-pendopo, dawet sambal geblek ±Rp8rb di luar</small></span></button>'
+      :(id==="jogja"&&idx===38)
+      ?'<button type="button" class="vt-cta" data-virtual-tour="sonobudoyo"><span class="play">▶</span><span>Mulai Virtual Tour Museum Sonobudoyo<small>Jl. Pangurakan No.6 sisi utara Alun-Alun Utara, tiket resmi dewasa Rp10rb anak Rp5rb asing Rp20rb Selasa-Minggu 08.00-21.00 tiket terakhir 20.00 Senin tutup, bus besar uji coba larangan Senopati/Titik Nol sejak 14 Mar 2026 parkir Ngabean/eks Menara Kopi, pemandu gratis, pendopo gamelan, Thomas Karsten tata pamer 2024, Hasta Brata 6 lantai L1 transportasi L2 wayang L3 keris L4 wastra L5-L6 interaktif Jemparingan VR 15+, lift, membatik, Saraswati temporer, jadwal pentas konfirmasi</small></span></button>'
+      :(id==="jogja"&&idx===39)
+      ?'<button type="button" class="vt-cta" data-virtual-tour="vredeburg"><span class="play">▶</span><span>Mulai Virtual Tour Benteng Vredeburg<small>Jl. Margo Mulyo No.6 Titik Nol, tiket resmi dewasa WNI Rp15rb Sel-Kam, Rp20rb Jum-Min siang, Rp25rb Jum-Min malam, pelajar Rp10-20rb, anak 0-3 gratis, KITAS Rp25rb, asing Rp100rb, Sel-Kam 08.00-20.00 Jum-Min 08.00-21.00 Senin tutup, bus pariwisata uji coba larangan Senopati/Titik Nol sejak 14 Mar 2026 parkir Ngabean/eks-Menara Kopi, parkir mobil-motor selatan via Senopati tarif konflik, tidak ada re-entry, gerbang barat berpedimen di atas jagang, Cafe Rustenburg, Diorama I 11 minirama 1825-1942, II 19 minirama 1945-1947, III 18 minirama 1948-1949, IV 7 minirama 1950-1974 total 55 pintu sensor, ruang digital, Vredemart, perpustakaan, Taman Patriot-edupark, bastion Jayawisesa-Jayapurusa-Jayaprakosaningprang-Jayaprayitna, fountain Tirta Abirawa + video mapping Jum-Min malam jam konfirmasi, Holiday Fest musiman</small></span></button>'
+      :(id==="jogja"&&idx===40)
+      ?'<button type="button" class="vt-cta" data-virtual-tour="tamanpintar"><span class="play">▶</span><span>Mulai Virtual Tour Taman Pintar<small>Jl. Panembahan Senopati 1-3, 1,2 ha >1.500 alat peraga 50 zona, jam 08.30-16.00 WIB Senin konflik cek Instagram, loket Oval-Kotak anak Rp14rb dewasa Rp24rb tanpa tiket terusan Playground gratis wahana terpisah, Planetarium Rp25rb, Dino Adventure Rp20-25rb Teater 4D Rp15-20rb Fun Lab Rp12rb wajib Oval-Kotak dulu, PAUD Rp5rb Bahari Rp8rb Lalu Lintas Rp15rb Kampung Kerajinan batik Rp20rb gerabah Rp15rb lukis kaos Rp48rb, bus besar Senopati tutup 14 Mar 2026 drop Sriwedani 2-3 bus parkir Ngabean/eks Menara Kopi shuttle rombongan terdaftar, Koridor Air-Gong-Gedung Oval kuning toska, Akuarium-Paleozoic-Fosil Brachiosaurus bergerak-Cuaca BMKG, L2 Tata Surya-Biologi-Fisika-Listrik, Jembatan Sains pelangi, Gedung Kotak Geothermal-Jelajah Laut-Lorong Ilusi-robot-Eiffel-Kebaikan Air, L3 Dunia Terbalik-Dino-4D, QRIS TAP 16 Des 2026, Zona Swara ruang belum pasti</small></span></button>'
+      :(id==="jogja"&&idx===41)
+      ?'<button type="button" class="vt-cta" data-virtual-tour="jogjabay"><span class="play">▶</span><span>Mulai Virtual Tour Jogja Bay<small>Jl. Jenengan Raya Maguwoharjo Depok Sleman utara Stadion Maguwoharjo, wajah akhir 2026 Colorful Adventure bukan taman bajak laut 2015, jam 09.00-16.00 WIB loket s.d. 15.00 weekend s.d. 17.00 konflik, high season 21 Des 2026-17 Jan 2027 Rp85rb termasuk wahana + Museum Air, promo Des offline 55/65/75rb online 50/60/70rb Jumat Berkah 35rb syarat kanal, direktori resmi 14 wahana jam rotasi melawan klaim marketing 19, Brando 09-11 Joli-Timo 11-13 Memo 13-14 Bekti-Volcano 14-15 South Beach 11-15.30, sewa ban 15/30rb gazebo 150rb loker 20-40rb belum pasti, parkir ±30 bus 400 mobil 1.000 motor shuttle gratis tarif bus kini belum terverifikasi, kapal bajak laut-mercusuar warisan, Museum Air imersif baru rencana Mar-Mei 2027 belum dibangun</small></span></button>'
+      :(id==="jogja"&&idx===42)
+      ?'<button type="button" class="vt-cta" data-virtual-tour="sambisari"><span class="play">▶</span><span>Mulai Virtual Tour Candi Sambisari<small>Purwomartani Kalasan Sleman, candi Siwa ±abad ke-9 tertimbun Merapi ditemukan cangkul petani 1966, 6,5 m di bawah tanah, tiket resmi Rp9.750 pelajar Rp3.750 asing Rp19.750 dibulatkan Rp10rb di gerbang, terusan 3 candi Rp19.750, jam Sen-Jum 08-16 Sab-Min 07-17 konflik konfirmasi, tarif parkir bus belum terverifikasi, drone wajib izin, tulisan rumput CANDI SAMBISARI, tiga halaman berundak, dinding putih 50x48 m pintu utara tertutup, 8 lingga semu, 3 perwara reruntuhan barat, utama 13,65 m andesit gelap hadap barat makara-gana, relung penjaga kosong, selasar 12 umpak, Durga-Ganesha-Agastya, lingga-yoni bercerat naga, tangga licin musim hujan</small></span></button>'
+      :(id==="jogja"&&idx===43)
+      ?'<button type="button" class="vt-cta" data-virtual-tour="kalasan"><span class="play">▶</span><span>Mulai Virtual Tour Candi Kalasan<small>Kalibening Tirtomartani Kalasan Sleman sisi selatan Jl. Raya Yogya-Solo ±13 km timur Jogja, Trans Jogja 1A halte RS Bhayangkara/Pasar Kalasan tarif konflik, tiket resmi Indonesia.travel domestik Rp5rb asing Rp10rb, parkir motor Rp2rb vs Rp5rb mobil Rp10-20rb konflik, tarif-kapasitas bus belum terverifikasi area parkir tidak besar, jam konsensus 08.00-17.00 resmi hanya pagi-sore, Tarabhavana 778 M Rakai Panangkaran atas desakan guru Sailendra untuk dewi Tara arca perunggu ±4-6 m hilang singgasana kosong, denah salib hadap timur moonstone tangga timur, konservasi 2025-2026 perancah besi pita kuning tangga belum terpasang papan dilarang naik ke cella, 4 ruang beralas lotus kala selatan paling difoto, atap 3 tingkat Dhyani Buddha mahkota stupa hilang, 52 stupa, bajralepa putih-emas 3 lapis tinggal jejak, barisan artefak tenda pekerja, tengah permukiman, klaim AR belum terkoroborasi</small></span></button>'
+      :(id==="jogja"&&idx===44)
+      ?'<button type="button" class="vt-cta" data-virtual-tour="sari"><span class="play">▶</span><span>Mulai Virtual Tour Candi Sari<small>Bendan Tirtomartani Kalasan Sleman utara Jl. Raya Yogya-Solo di tengah permukiman, masjid di barat, kendaraan kecil saja bus besar kapasitas-tarif belum terverifikasi klaim minibus Rp10rb bus Rp20rb basi, tiket resmi Perbup Sleman 119/2025 umum Rp9.750 pelajar Rp3.750 asing Rp19.750 terusan 3 candi Rp19.750 8 candi Rp39.750 lawan klaim vlogger Mei 2026 Rp12.000 tanpa penjaga, jam buka ±08.00 tutup 15.00 vs 17.00 konflik, vihara abad ke-8 prasasti Kalasan 778 M Rakai Panangkaran Syailendra identifikasi diperdebatkan, denah 17,30x10 m tinggi ±17 m hadap timur tangga kala-gajah prasasti hitam Dwarapala hilang, tiga ruang utara-tengah-selatan masih dimasuki Mei 2026 lantai kayu atas hilang jadi enam ruang, bambu penyangga, jendela dua baris, relung kosong, relief 36 vs 38 sosok, vajralepa putih-kuning tinggal jejak, 3 sungkup 9 stupa, perancah belakang dan kedua ujung 2026, rumah kelelawar risiko tinggi, restorasi 1929-30 Kempers tak lengkap, tur 3D realistis lain belum ada</small></span></button>'
+      :(id==="jogja"&&idx===45)
+      ?'<button type="button" class="vt-cta" data-virtual-tour="hehaocean"><span class="play">▶</span><span>Mulai Virtual Tour HeHa Ocean View<small>Bolang Girikarto Panggang Gunungkidul tebing karst Samudra Hindia, BUKAN HeHa Sky View Patuk, bus medium disarankan parkir Rp25rb bus besar parkir luar + shuttle tarif belum terverifikasi, HTM sejak 1 Apr 2026 all-in Sen-Jum Rp30rb Sab-Min Rp35rb semua spot foto gratis plus retribusi Pemda Rp8rb/orang, jam infografik Des 2026 10.00-18.00 / 09.00-19.00 konflik sumber lain cek IG @hehaoceanview, 11 spot Santorini Trinity Glass Middle East Air Balloon Terra Curve Waterfall Ocean van Java Casa de Pietra Pink Horizon Rainbow Soul of the Sea, spot lama Ringstone-Hexagon-Polkadot status belum pasti, amphitheater Ocean Culture ±17.00 jadwal cek IG, Cliff Lounge Ocean Bar food corner, glamping-kabin 43 kamar, musala tepi tebing, Escape, wahana anak Rp20rb terpisah</small></span></button>'
+      :(id==="jogja"&&idx===30)
+      ?'<button type="button" class="vt-cta" data-virtual-tour="siung"><span class="play">▶</span><span>Mulai Virtual Tour Pantai Siung<small>Purwodadi Tepus, TPR kawasan Rp5rb tunai bukan QRIS Baron, bus besar belum pasti, teluk karang timur-barat, panjat 250 jalur historis, camping, Pengilon Rp2rb, Banyu Tibo Rp3rb, Watu Togok terlarang</small></span></button>'
+      :'<button type="button" class="vt-soon" disabled>Virtual Tour '+esc(item.name)+' segera hadir</button>')+
+    '<p>Destinasi ini termasuk dalam paket '+esc(r.name)+' berikut:</p>'+
+    (pkgs.length?pkgs.map(function(x){return pkgCard(x.p,x.i);}).join("")
+      :'<p class="note">Paket untuk mode ini sedang disiapkan — hubungi agen Simba di kotamu.</p>')+
+    '<h3>Destinasi lain di '+esc(r.name)+'</h3><div class="chips">'+
+    ['<button type="button" class="chip" data-sub="'+id+':-1">'+esc(r.main.name)+'</button>']
+      .concat(r.subs.map(function(s,i){
+        return '<button type="button" class="chip" data-sub="'+id+':'+i+'">'+esc(s.name)+'</button>';
+      })).join("")+'</div>';
+  panel.scrollTop=0;
+}
+function renderDestinations(){
+  panel.innerHTML=
+    '<div class="kicker">Semua Destinasi</div>'+
+    '<h2>Pilih wilayahnya. Kita berjalan ke sana.</h2>'+
+    '<p>Semua wilayah dari Open Trip, Private Trip, dan Ziarah. Angka pada kartu adalah jumlah destinasi di dalam wilayah itu — ketuk untuk membukanya di peta 3D.</p>'+
+    regionCards("all")+
+    '<p class="note">Harga adalah rentang referensi paket biro wisata yang sudah berjalan, bukan harga final Simba.</p>';
+  panel.scrollTop=0;
+}
+function renderAgents(){
+  panel.innerHTML=
+    '<div class="kicker">Agen Tiket · Mitra Lokal</div>'+
+    '<h2>Satu agen terlatih per radius.</h2>'+
+    '<p>Mitra lokal independen, dipilih dan dilatih Simba. Setiap agen mendapat kuota kursi, target, dan komisi — '+
+    'dan bonus untuk penjualan terbaik. Pesan lewat agen terdekat dari rumahmu.</p>'+
+    AGENTS.map(function(a){
+      return '<div class="agent"><span class="ava" style="background:'+a.color+'">'+esc(a.name[0])+'</span>'+
+        '<span><b>'+esc(a.name)+' — '+esc(a.city)+'</b><div class="sub">Kuota '+esc(a.quota)+' · mitra terlatih</div></span>'+
+        '<span class="km">'+esc(a.km)+'</span></div>';
+    }).join("")+
+    '<div class="btnrow"><button type="button" class="cta" data-menu-go="open">Lihat Open Trip</button>'+
+    '<button type="button" class="ghost" data-menu-go="ziarah">Lihat Ziarah</button></div>'+
+    '<p class="note">Pelanggan dari radius agen lain? Komisi dibagi dua dengan agen wilayah itu — tanpa rebutan. Kuota bisa dialihkan saat satu agen hampir penuh dan agen lain masih sepi.</p>';
+  panel.scrollTop=0;
+}
+
+/* ---------- pemesanan ---------- */
+function openBooking(pkgIdx){
+  var p=PACKAGES[pkgIdx];
+  state.booking={pkg:p};state.people=2;
+  renderBooking();
+}
+function renderBooking(){
+  var p=state.booking.pkg,r=REGIONS[p.region];
+  var total=p.price*state.people,dp=Math.round(total*0.3);
+  panel.innerHTML=
+    '<button type="button" class="back" data-menu-go="'+p.mode+'">← Kembali ke '+MODE_LABEL[p.mode]+'</button>'+
+    '<div class="kicker">Pemesanan · '+esc(r.name)+' · '+MODE_LABEL[p.mode]+'</div>'+
+    '<h2>'+esc(p.title)+'</h2>'+
+    '<p>'+p.days+' · '+esc(p.itin)+'<br>All-in: hotel, makanan, bus/kendaraan, dan pemandu diatur Simba.</p>'+
+    '<label class="f" for="bkDate">Tanggal berangkat</label>'+
+    '<input class="f" type="date" id="bkDate" value="2027-01-16">'+
+    '<label class="f">Jumlah orang</label>'+
+    '<div class="stepper"><button type="button" id="bkMinus" aria-label="Kurangi orang">−</button>'+
+    '<b>'+state.people+'</b><button type="button" id="bkPlus" aria-label="Tambah orang">+</button></div>'+
+    '<div class="estimate"><div class="kicker" style="color:#ffd76a">Perkiraan total · '+state.people+' orang</div>'+
+    '<div class="big">'+rp(total)+'</div>'+
+    '<small>Berdasarkan harga referensi '+esc(p.priceLabel)+'/orang. Bayar DP 30% sekarang: <b>'+rp(dp)+'</b> · sisanya nanti, pembayaran fleksibel.<br>'+
+    'DP tidak dapat dikembalikan. Harga final dikonfirmasi setelah negosiasi mitra.</small></div>'+
+    '<div class="btnrow"><button type="button" class="cta" id="bkConfirm">Konfirmasi pemesanan</button></div>';
+  panel.scrollTop=0;
+  document.getElementById("bkMinus").addEventListener("click",function(){
+    state.people=Math.max(1,state.people-1);renderBooking();});
+  document.getElementById("bkPlus").addEventListener("click",function(){
+    state.people=Math.min(50,state.people+1);renderBooking();});
+  document.getElementById("bkConfirm").addEventListener("click",function(){
+    var date=document.getElementById("bkDate").value||"2027-01-16";
+    var code="SIMBA-"+Math.random().toString(36).slice(2,7).toUpperCase();
+    panel.innerHTML=
+      '<div class="success"><div class="seal">✓</div>'+
+      '<h2>Kamu berangkat ke '+esc(r.name)+'!</h2>'+
+      '<p>'+esc(p.title)+' · '+state.people+' orang · '+esc(date)+'<br>'+
+      'DP yang dibayar: <b>'+rp(dp)+'</b> dari perkiraan total '+rp(total)+'</p>'+
+      '<span class="code">'+code+'</span>'+
+      '<p class="note">Konfirmasi prototipe — tidak ada pembayaran, tidak ada yang terkirim. '+
+      'Di alur aslinya: tautan pembayaran, harga final dikonfirmasi, dan agen di radiusmu diberi tahu.</p>'+
+      '<div class="btnrow" style="justify-content:center">'+
+      '<button type="button" class="cta" data-menu-go="open">Lihat trip lainnya</button>'+
+      '<button type="button" class="ghost" data-region="'+p.region+'">Kembali ke '+esc(r.name)+'</button></div></div>';
+    panel.scrollTop=0;
+    toast("Pemesanan terkonfirmasi · "+code);
+  });
+}
+
+/* ---------- navigasi ---------- */
+function goMenu(menuId){
+  state.menu=menuId;setNav();
+  if(state.expanded)collapseRegion(state.expanded);
+  if(menuId==="open"||menuId==="private"||menuId==="ziarah"){
+    var changed=state.mode!==menuId;
+    applyMode(menuId);
+    renderMode(menuId);
+    flyOverview(function(){renderMode(menuId);});
+    if(changed)toast(menuId==="ziarah"
+      ?"Destinasi ziarah muncul dari tanah!"
+      :"Destinasi "+MODE_LABEL[menuId]+" muncul dari tanah!");
+    return;
+  }
+  applyMode("all");
+  if(menuId==="destinations"){renderDestinations();flyOverview(function(){renderDestinations();});}
+  if(menuId==="agents"){renderAgents();flyOverview(function(){renderAgents();});}
+}
+function goRegion(id){
+  var r=REGIONS[id];
+  if(state.mode!=="all"&&r.modes.indexOf(state.mode)<0){
+    state.mode=r.modes[0];state.menu=r.modes[0];setNav();applyMode(state.mode);
+  }
+  expandRegion(id);
+  state.at=id;
+  renderRegion(id);
+  var to=new THREE.Vector3(r.x+1.5,0.95,r.z+5.6);
+  startTravel(to,new THREE.Vector3(r.x,1.5,r.z),regionCam(id),r.name,function(){renderRegion(id);});
+  if(regionCount(id)>1)toast(r.name+" terbuka — "+regionCount(id)+" destinasi di dalamnya");
+}
+function goSub(id,idx){
+  var r=REGIONS[id],o=regionObjs[id];
+  if(state.expanded!==id)expandRegion(id);
+  state.at=id;
+  renderSub(id,idx);
+  var tx,tz,label;
+  if(idx<0){tx=r.x;tz=r.z;label=r.main.name;}
+  else{var so=o.subObjs[idx];tx=r.x+so.dx;tz=r.z+so.dz;label=r.subs[idx].name;}
+  var to=new THREE.Vector3(tx+1.1,0.95,tz+3.1);
+  startTravel(to,new THREE.Vector3(tx,1.4,tz),pointCam(tx,tz),label,function(){renderSub(id,idx);});
+}
+panel.addEventListener("click",function(e){
+  var t=e.target.closest("[data-virtual-tour],[data-menu-go],[data-region],[data-sub],[data-book-pkg]");
+  if(!t)return;
+  if(t.dataset.virtualTour)return startVirtualTour(t.dataset.virtualTour);
+  if(t.dataset.menuGo)return goMenu(t.dataset.menuGo);
+  if(t.dataset.region)return goRegion(t.dataset.region);
+  if(t.dataset.sub){
+    var parts=t.dataset.sub.split(":");
+    return goSub(parts[0],parseInt(parts[1],10));
+  }
+  if(t.dataset.bookPkg!==undefined&&t.dataset.bookPkg!==""){
+    var idx=parseInt(t.dataset.bookPkg,10),p=PACKAGES[idx];
+    if(state.at!==p.region){
+      expandRegion(p.region);state.at=p.region;
+      var r=REGIONS[p.region];
+      renderRegion(p.region);
+      startTravel(new THREE.Vector3(r.x+1.5,0.95,r.z+5.6),
+        new THREE.Vector3(r.x,1.5,r.z),regionCam(p.region),r.name,
+        function(){openBooking(idx);});
+    }else openBooking(idx);
+  }
+});
+document.getElementById("headBook").addEventListener("click",function(){goMenu("open");});
+
+/* ===== lazy-load virtual tours: front page opens first, tour scenes
+   load only when a visitor taps a Virtual Tour button. Fix for the
+   artifact failing to open on phones (was 2.9MB JS up front). ===== */
+var tour={active:false,built:false,scene:null,camera:null,place:null,loading:false};
+function updateTour(dt,t){}
+function updateTourMarkers(){}
+var _toursLoading=false;
+function startVirtualTour(placeId){
+  if(window.__toursReady){window.__startVirtualTourReal(placeId);return;}
+  if(_toursLoading)return;
+  _toursLoading=true;
+  document.getElementById("tourLoadingTitle").textContent="Memuat Virtual Tour…";
+  document.getElementById("tourLoadingText").textContent=
+    "Mengunduh dunia 3D-nya sekali saja. Sebentar ya.";
+  document.getElementById("tourLoading").classList.add("show");
+  var el=document.createElement("script");
+  el.src="assets/tours.js";
+  el.onload=function(){
+    _toursLoading=false;
+    document.getElementById("tourLoading").classList.remove("show");
+    if(window.__startVirtualTourReal)window.__startVirtualTourReal(placeId);
+  };
+  el.onerror=function(){
+    _toursLoading=false;
+    document.getElementById("tourLoading").classList.remove("show");
+    toast("Virtual tour gagal dimuat — koneksi tersendat, ketuk lagi ya.");
+  };
+  document.body.appendChild(el);
+}
+
+var clock=new THREE.Clock();
+var tmpV=new THREE.Vector3(),tmpV2=new THREE.Vector3();
+function animate(){
+  requestAnimationFrame(animate);
+  var now0=performance.now();
+  if(!tour.active&&now0-(animate._frontAt||0)<33)return;
+  animate._frontAt=now0;
+  var dt=Math.min(clock.getDelta(),0.05),t=clock.elapsedTime,now=performance.now();
+  if(tour.active){
+    updateTour(dt,t);
+    renderer.shadowMap.needsUpdate=true;
+    renderer.render(tour.scene,tour.camera);
+    updateTourMarkers();
+    return;
+  }
+  clouds.forEach(function(c,i){c.position.x+=dt*(0.35+i*0.05);if(c.position.x>76)c.position.x=-76;});
+  boats.forEach(function(b){
+    b.g.position.y=b.baseY+Math.sin(t*1.4+b.phase)*0.09;
+    b.g.rotation.z=Math.sin(t*1.1+b.phase)*0.05;
+    b.g.position.x+=Math.sin(b.g.rotation.y)*dt*0.55;
+    b.g.position.z+=Math.cos(b.g.rotation.y)*dt*0.55;
+    if(Math.abs(b.g.position.x)>66||Math.abs(b.g.position.z)>44)b.g.rotation.y+=Math.PI;
+  });
+  ORDER.forEach(function(id){
+    var o=regionObjs[id];
+    if(REDUCED)o.pop=o.target;
+    else if(o.pop!==o.target){
+      var k=Math.max(0,Math.min(1,(now-(o.start||0))/(o.dur||750)));
+      o.pop=(o.from||0)+(o.target-(o.from||0))*k;
+    }
+    var sc=easeOutBack(Math.max(0,Math.min(1,o.pop)));
+    o.root.visible=o.pop>0.015;
+    o.root.position.y=0.5-(1-o.pop)*3.4;
+    o.root.scale.set(0.72+0.28*sc,Math.max(0.001,sc),0.72+0.28*sc);
+    o.disc.visible=o.pop>0.015;
+    o.disc.position.y=0.28-(1-o.pop)*1.5;
+    var ds=0.55+0.45*o.pop;o.disc.scale.set(ds,1,ds);
+    /* expand wilayah */
+    if(REDUCED)o.expand=o.expandTarget;
+    else if(o.expand!==o.expandTarget){
+      var ek=Math.max(0,Math.min(1,(now-o.expandStart)/700));
+      o.expand=o.expandFrom+(o.expandTarget-o.expandFrom)*ek;
+    }
+    var ex=o.expand;
+    o.platWrap.visible=ex>0.02&&o.pop>0.4;
+    o.subGroup.visible=ex>0.02&&o.pop>0.4;
+    if(o.platWrap.visible){
+      var ps=0.35+0.65*easeOutBack(Math.max(0,Math.min(1,ex)));
+      o.platWrap.scale.set(ps,1,ps);
+      o.platWrap.position.y=-(1-ex)*0.9;
+    }
+    if(o.subGroup.visible){
+      o.subObjs.forEach(function(so){
+        var sk=REDUCED?ex:Math.max(0,Math.min(1,(now-o.expandStart-so.delay)/620));
+        if(o.expandTarget===0)sk=ex;
+        var ssc=easeOutBack(sk);
+        so.holder.visible=sk>0.02;
+        so.holder.position.y=-(1-sk)*2.6;
+        so.holder.scale.set(0.6+0.4*ssc,Math.max(0.001,ssc),0.6+0.4*ssc);
+      });
+    }
+  });
+
+  if(travel){
+    travel.t+=dt/travel.dur;
+    var k=Math.min(1,travel.t),e=ease(k);
+    document.getElementById("travelFill").style.width=Math.round(k*100)+"%";
+    if(travel.overview){
+      camPos.lerpVectors(travel.fromCam,travel.toCam,e);
+      camLook.lerpVectors(travel.fromLook,travel.toLook,e);
+    }else{
+      var p=travel.curve.getPoint(e);
+      var ahead=travel.curve.getPoint(Math.min(1,e+0.03));
+      var bob=REDUCED?0:Math.abs(Math.sin(t*9))*0.14;
+      avatar.position.set(p.x,p.y+bob,p.z);
+      tmpV.subVectors(ahead,p);
+      if(tmpV.lengthSq()>0.0001)avatar.rotation.y=Math.atan2(tmpV.x,tmpV.z);
+      var swing=REDUCED?0:Math.sin(t*9)*0.75;
+      avLegL.rotation.x=swing;avLegR.rotation.x=-swing;
+      avArmL.rotation.x=-swing*0.8;avArmR.rotation.x=swing*0.8;
+      avBody.rotation.z=REDUCED?0:Math.sin(t*9)*0.05;
+      tmpV2.copy(tmpV).normalize();
+      var follow=new THREE.Vector3(
+        avatar.position.x-tmpV2.x*10.5,avatar.position.y+5.6,avatar.position.z-tmpV2.z*10.5);
+      var blend=ease(Math.min(1,Math.max(0,(k-0.78)/0.22)));
+      follow.lerp(travel.cam.pos,blend);
+      camPos.lerp(follow,1-Math.pow(0.0018,dt));
+      var lookTarget=new THREE.Vector3(
+        avatar.position.x+tmpV2.x*7,avatar.position.y+1.6,avatar.position.z+tmpV2.z*7);
+      lookTarget.lerp(travel.cam.look,blend);
+      camLook.lerp(lookTarget,1-Math.pow(0.0018,dt));
+    }
+    if(k>=1)finishTravel();
+  }else{
+    avLegL.rotation.x*=0.85;avLegR.rotation.x*=0.85;
+    avArmL.rotation.x=Math.sin(t*1.7)*0.09;
+    avArmR.rotation.x=-0.5+Math.sin(t*2.6)*0.38;
+    avBody.position.y=0.72+(REDUCED?0:Math.sin(t*2.2)*0.035);
+  }
+  tmpV.copy(camPos).sub(camLook);
+  var len=tmpV.length()*userZoom;
+  var theta=Math.atan2(tmpV.x,tmpV.z)+userYaw;
+  var phi=Math.acos(Math.max(-1,Math.min(1,tmpV.y/tmpV.length())))-userPitch;
+  phi=Math.max(0.18,Math.min(1.45,phi));
+  camera.position.set(
+    camLook.x+len*Math.sin(phi)*Math.sin(theta),
+    camLook.y+len*Math.cos(phi),
+    camLook.z+len*Math.sin(phi)*Math.cos(theta));
+  camera.lookAt(camLook);
+  if(travel||state.expanded&&regionObjs[state.expanded]&&regionObjs[state.expanded].expand!==regionObjs[state.expanded].expandTarget||now-(animate._shadowAt||0)>700){
+    renderer.shadowMap.needsUpdate=true;animate._shadowAt=now;}
+  renderer.render(scene,camera);
+  if(travel||now-(animate._pinAt||0)>90){updatePins();animate._pinAt=now;}
+}
+window.addEventListener("resize",function(){fitFov();renderer.setPixelRatio(1);renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.needsUpdate=true;
+  if(tour.camera){tour.camera.aspect=innerWidth/innerHeight;tour.camera.updateProjectionMatrix();}
+  if(tour.active&&document.getElementById("tourBigMap").classList.contains("show"))drawBigMap();});
+
+/* boot: Open Trip tampil pertama */
+setNav();
+applyMode("open");
+renderMode("open");
+animate();
+setTimeout(function(){toast("Destinasi Open Trip muncul! Ketuk pin ber-badge untuk membuka wilayahnya.");},700);
