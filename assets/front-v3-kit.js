@@ -422,7 +422,282 @@ window.SimbaKit=function(THREE,sfBake,LOWFX,sfFlatten){
       for(var h=0;h<(lod===0?8:4);h++){var a2=h/(lod===0?8:4)*Math.PI*2;P(cr,bx(0.1,0.12,0.06),0xffffff,Math.cos(a2)*0.45,0.25,Math.sin(a2)*0.45);}
       K.scatterTrees(g,lod===0?10:4,2.1,1.8,function(x,z){return Math.hypot(x+0.4,z+0.4)<1.2||Math.hypot(x-1.2,z-0.8)<0.8;},seed,lod);}
     return{g:g,h:2.7,r:2.3};};
-  /* theme parks & small attractions in Jogja reuse these */
+  /* ---------- named-place models (recognizable silhouettes) ---------- */
+  B.lawangsewu=function(lod,seed){var g=G();pad(g,2.4,2.0,0xd9d2c3,seed);
+    /* L-plan colonial, red-brown tile roofs, verdigris tower caps (research 2026-12-24) */
+    var main=colonial(g,3.4,1.15,1.25,0xf3ede0,0x9a4a38,lod,true);main.position.z=-0.55;
+    var wing=colonial(g,2.0,1.0,1.1,0xf3ede0,0x9a4a38,lod,true);
+    wing.position.set(-1.55,0,0.55);wing.rotation.y=Math.PI/2;
+    [-1.45,1.45].forEach(function(x){var t=G(g);t.position.set(x,0.1,-0.55);
+      P(t,bx(0.62,1.9,0.95),0xf3ede0,0,0.95,0);
+      var cap=P(t,sp(0.46,lod===0?16:10,lod===0?10:7),0x5e8c7b,0,2.05,0);cap.scale.set(1,1.25,1.35);
+      P(t,co(0.14,0.4,8),0x5e8c7b,0,2.72,0);P(t,sp(0.07,8,6),GOLD,0,2.97,0);
+      if(lod<2)for(var f=0;f<3;f++)P(t,bx(0.2,0.36,0.03),0x3a4a4a,0,0.45+f*0.58,0.49);});
+    if(lod<2){/* stained-glass centre bay amber/blue + Tugu Muda roundabout */
+      P(g,bx(0.5,0.95,0.05),0xd97706,0,0.85,0.05);P(g,bx(0.34,0.7,0.055),0x2f6f8f,0,0.85,0.06);
+      P(g,bx(3.6,0.05,0.85),0x6fc85a,0.35,0.14,1.25);
+      var tm=G(g);tm.position.set(1.15,0.12,1.35);
+      P(tm,cy(0.34,0.4,0.12,14),0xd9d2c3,0,0.06,0);
+      P(tm,cy(0.05,0.13,0.85,8),0xe8e1d3,0,0.55,0);
+      P(tm,co(0.11,0.3,8),0xff8a3c,0,1.12,0);
+      K.flag(g,-0.2,1.55,1.45,0xff3b30);
+      [[-1.9,1.35],[2.0,0.9]].forEach(function(p){K.tree(g,p[0],p[1],0.6).position.y=0.12;});}
+    return{g:g,h:3.05,r:2.4};};
+  B.kotalama=function(lod,seed){var g=G(),r=rng(seed||31);pad(g,2.4,2.0,0xd9d2c3,seed);
+    /* Gereja Blenduk: white octagon, big copper dome, twin towers, colonial blocks */
+    P(g,bx(4.5,0.04,0.75),0x6b6f66,0,0.13,1.25);
+    var W=[0xffffff,0xfff3e0,0xffe0b2,0xf3e5cf],n=lod===0?6:4;
+    for(var i=0;i<n;i++){var w=4.3/n*0.9,h=0.7+r()*0.5,x=-2.15+(i+0.5)*(4.3/n);
+      if(Math.abs(x)<0.85)continue;
+      var b=colonial(g,w,0.8,h,W[i%4],[0xb5533c,0x8a4b36,0x4a3628][i%3],lod,false);
+      b.position.set(x,0.1,-1.05);}
+    var ch=G(g);ch.position.set(0,0.1,-0.05);
+    P(ch,cy(0.78,0.85,1.05,8),0xf7f3e8,0,0.53,0);
+    var dome=P(ch,sp(0.8,lod===0?20:12,lod===0?14:8),0x8a4b36,0,1.12,0);dome.scale.y=1.12;
+    P(ch,cy(0.16,0.22,0.28,8),0xf7f3e8,0,2.05,0);
+    P(ch,co(0.2,0.42,8),0x8a4b36,0,2.38,0);P(ch,sp(0.08,8,6),GOLD,0,2.66,0);
+    [-0.85,0.85].forEach(function(x){var t=G(ch);t.position.set(x,0,0.55);
+      P(t,bx(0.42,1.55,0.42),0xf7f3e8,0,0.78,0);
+      var td=P(t,sp(0.3,10,8),0xb5533c,0,1.68,0);td.scale.y=1.15;
+      P(t,sp(0.06,8,6),GOLD,0,2.08,0);
+      if(lod<2){P(t,bx(0.18,0.3,0.03),0x2f6f8f,0,1.15,0.22);
+        P(t,cy(0.11,0.11,0.03,12),0xffffff,0,1.42,0.22,0,Math.PI/2);}});
+    if(lod<2){for(var c=0;c<4;c++)P(ch,cy(0.05,0.06,0.75,8),0xffffff,-0.45+c*0.3,0.38,0.95);
+      P(ch,bx(1.15,0.1,0.3),0xf7f3e8,0,0.82,0.95);
+      P(ch,bx(0.34,0.6,0.04),0x4a3628,0,0.32,0.82);
+      for(var k=0;k<4;k++)K.lamp(g,-1.8+k*1.2,1.05,0.42);}
+    return{g:g,h:2.85,r:2.4};};
+  B.sampookong=function(lod,seed){var g=G();pad(g,2.3,2.0,0xe8d9b8,seed);
+    /* all-red triple-tier temple, grey rock/cave wall behind, gold accents */
+    var rock=P(g,dd(1.15),0x8d8378,0,0.75,-1.35);rock.scale.set(1.7,1.05,0.65);
+    if(lod<2){var rock2=P(g,dd(0.8),0x7a7264,-1.5,0.5,-1.2);rock2.scale.set(1,0.9,0.6);
+      var rock3=P(g,dd(0.8),0x9a9182,1.5,0.5,-1.2);rock3.scale.set(1,0.9,0.6);}
+    P(g,bx(3.7,0.16,2.9),0xe8e1d3,0,0.16,-0.1);
+    var main=G(g);main.position.set(0,0.24,-0.5);
+    P(main,bx(1.75,1.1,1.05),0xb3231b,0,0.55,0);
+    var y=1.1,w=2.2;
+    for(var i=0;i<3;i++){var rf=P(main,new THREE.ConeGeometry(w*0.74,0.46,4),0x6e2a24,0,y+0.22,0,Math.PI/4);
+      rf.scale.z=0.7;
+      if(lod<2)[-1,1].forEach(function(k){var tip=P(main,co(0.09,0.3,6),0xd9a441,k*w*0.52,y+0.3,0);
+        tip.rotation.z=-k*0.7;});
+      y+=0.42;w*=0.72;}
+    P(main,sp(0.12,8,6),GOLD,0,y+0.14,0);
+    if(lod<2){P(main,bx(0.55,0.8,0.04),0x2a1a12,0,0.45,0.54);
+      [-0.62,0.62].forEach(function(x){P(main,bx(0.3,0.5,0.04),0xd9a441,x,0.6,0.54);});}
+    [-1.5,1.5].forEach(function(x){var p=G(g);p.position.set(x,0.24,-0.3);
+      P(p,bx(0.7,0.8,0.7),0xb3231b,0,0.4,0);
+      P(p,new THREE.ConeGeometry(0.66,0.45,4),0x6e2a24,0,1.02,0,Math.PI/4);
+      P(p,new THREE.ConeGeometry(0.42,0.38,4),0xb3231b,0,1.38,0,Math.PI/4);
+      P(p,sp(0.07,8,6),GOLD,0,1.64,0);});
+    if(lod<2){K.stairs(g,0,0.85,0,4,1.1,0.09,0.16,0xe8e1d3);
+      [-0.85,0.85].forEach(function(x){var lion=G(g);lion.position.set(x,0.24,0.75);
+        P(lion,bx(0.3,0.22,0.42),0x8d8378,0,0.2,0);
+        P(lion,sp(0.19,8,6),0x9a9182,0,0.48,0.12);});
+      var gp=K.gapura(g,0.8,0xb3231b,lod,false);gp.position.set(0,0.12,1.55);
+      [[-1.15,1.35],[1.15,1.35]].forEach(function(p){
+        P(g,sp(0.19,8,6),0xff3b30,p[0],0.9,p[1]);
+        P(g,cy(0.02,0.02,0.75,5),0x8a5a34,p[0],0.45,p[1]);});}
+    return{g:g,h:2.85,r:2.3};};
+  B.semilir=function(lod,seed){var g=G();pad(g,2.4,2.1,0x8fd46a,seed);
+    /* 7 brown woven-glass stupas, tallest centre + rainbow slide */
+    function stupa(x,z,s){var d=G(g);d.position.set(x,0.12,z);d.scale.setScalar(s);
+      P(d,cy(0.8,0.92,0.24,18),0xd9c7a1,0,0.12,0);
+      var bell=P(d,sp(0.72,lod===0?20:12,lod===0?14:8),0x8a6642,0,0.62,0);bell.scale.y=1.14;
+      if(lod<2){for(var q=0;q<6;q++){var a=q/6*Math.PI*2;
+          var rib=P(d,bx(0.045,0.95,0.045),0x6b4a2a,Math.cos(a)*0.62,0.62,Math.sin(a)*0.62);
+          rib.rotation.z=Math.cos(a)*0.35;rib.rotation.x=-Math.sin(a)*0.35;}
+        var glass=P(d,cy(0.55,0.66,0.3,14),0xb8cfc8,0,0.34,0);glass.material=cm(0xb8cfc8,0.25,0.1);}
+      P(d,cy(0.2,0.3,0.22,10),0x8a6642,0,1.44,0);
+      P(d,co(0.16,0.55,8),0x6b4a2a,0,1.82,0);
+      if(lod<2)P(d,bx(0.3,0.42,0.04),0x4a3628,0,0.42,0.7);}
+    stupa(0,-0.75,1.18);stupa(-1.35,-0.1,0.82);stupa(1.35,-0.1,0.82);
+    stupa(-0.8,-1.35,0.6);stupa(0.8,-1.35,0.6);stupa(-1.7,0.75,0.55);stupa(1.7,0.75,0.55);
+    if(lod<2){/* rainbow slide: 6 coloured lanes down a slope, front centre */
+      var cols=[0xff3b30,0xff8a3c,0xffc531,0x2fbf71,0x2f7fe0,0xa78bfa];
+      var hill2=P(g,bx(1.7,0.55,1.15),0x6fc85a,0,0.32,0.95);hill2.rotation.x=0.32;
+      cols.forEach(function(c,i){var lane=P(g,bx(0.2,0.05,1.35),c,-0.62+i*0.25,0.68,1.05);
+        lane.rotation.x=0.42;});
+      var fcols=[0xff4d6d,0xffc531,0xff8fab,0xa78bfa];
+      for(var i2=0;i2<8;i2++)P(g,sp(0.08,6,5),fcols[i2%4],-1.9+i2*0.55,0.22,1.8);}
+    return{g:g,h:2.7,r:2.4};};
+  B.saloka=function(lod,seed){var g=G();pad(g,2.4,2.1,0x8fd46a,seed);
+    /* Cakrawala wheel + green dragon Loka + coaster + drop tower + pool */
+    var w=G(g);w.position.set(-1.1,1.6,-0.7);var R=1.28,n=lod===0?16:10;
+    var rim=new THREE.Mesh(tor(R,0.045,5,lod===0?48:24),cm(0xffffff));w.add(rim);
+    var rim2=rim.clone();rim2.position.z=0.15;w.add(rim2);
+    for(var i=0;i<n;i++){var a=i/n*Math.PI*2;
+      var spoke=P(w,bx(0.025,R,0.025),0xff5a3c,Math.cos(a)*R/2,Math.sin(a)*R/2,0.07);
+      spoke.rotation.z=a-Math.PI/2;
+      if(lod<2)P(w,bx(0.17,0.17,0.17),
+        [0xffc531,0x12b5a5,0xa78bfa,0xff4d6d,0x2f7fe0][i%5],
+        Math.cos(a)*R,Math.sin(a)*R-0.12,0.07);}
+    [-1,1].forEach(function(k){var l=P(g,bx(0.07,1.85,0.07),0xdddddd,-1.1+k*0.52,0.92,-0.6);
+      l.rotation.z=-k*0.3;});
+    var pts=[[0.3,-1.25,0.3],[1.05,-0.85,1.2],[1.7,-0.15,0.45],[1.3,0.55,1.05],[0.55,0.95,0.4]];
+    for(var s2=0;s2<pts.length-1;s2++){var A=pts[s2],B2=pts[s2+1];
+      var len=Math.hypot(B2[0]-A[0],B2[2]-A[2],B2[1]-A[1]);
+      var seg=P(g,cy(0.045,0.045,len,6),0xd6336c,(A[0]+B2[0])/2,(A[1]+B2[1])/2+0.12,(A[2]+B2[2])/2);
+      seg.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),
+        new THREE.Vector3(B2[0]-A[0],B2[1]-A[1],B2[2]-A[2]).normalize());
+      P(g,cy(0.035,0.045,A[1]+0.12,5),0x9ca3af,A[0],(A[1]+0.12)/2,A[2]);}
+    P(g,bx(0.34,0.16,0.22),0xffc531,1.05,1.45,-0.85,0.6);
+    if(lod<2){/* green dragon mascot at gate */
+      var dr=G(g);dr.position.set(0.95,0.12,1.35);dr.rotation.y=-0.5;
+      var body=P(dr,sp(0.34,10,8),0x3e9b4f,0,0.42,0);body.scale.set(1.25,0.95,0.85);
+      P(dr,cy(0.13,0.19,0.55,8),0x3e9b4f,0.38,0.78,0).rotation.z=-0.5;
+      var head=P(dr,bx(0.42,0.3,0.34),0x3e9b4f,0.62,1.02,0);
+      P(dr,bx(0.3,0.12,0.26),0x8fd46a,0.68,0.86,0);
+      [-0.12,0.12].forEach(function(dz){P(dr,sp(0.07,8,6),0xffffff,0.72,1.16,dz);
+        P(dr,co(0.06,0.24,6),0xffc531,0.45,1.28,dz).rotation.z=0.5;});
+      var tail=P(dr,co(0.16,0.7,8),0x3e9b4f,-0.55,0.4,0);tail.rotation.z=1.25;
+      [-0.25,0.25].forEach(function(dx){P(dr,cy(0.09,0.11,0.4,8),0x2f7d3e,dx,0.2,0.22);
+        P(dr,cy(0.09,0.11,0.4,8),0x2f7d3e,dx,0.2,-0.22);});
+      /* drop tower + pool */
+      P(g,cy(0.09,0.13,1.7,8),0x2f7fe0,1.85,0.97,-1.15);
+      P(g,cy(0.3,0.3,0.18,10),0xffc531,1.85,1.55,-1.15);
+      P(g,co(0.24,0.4,8),0xff5a3c,1.85,2.0,-1.15);
+      K.water(g,0.75,0.55,0x2bb8d6,0.16,seed+5,lod).position.set(1.55,0.16,0.75);}
+    [-0.55,0.55].forEach(function(x){P(g,bx(0.16,1.0,0.16),0xff5a3c,x-0.55,0.62,1.5);});
+    P(g,bx(1.5,0.3,0.18),0xffc531,-0.55,1.25,1.5);
+    if(lod<2)for(var k2=0;k2<5;k2++)P(g,sp(0.08,6,5),
+      [0xff3b30,0x12b5a5,0xffc531][k2%3],-1.15+k2*0.3,1.48,1.5);
+    return{g:g,h:3.0,r:2.4};};
+  B.gedongsongo=function(lod,seed){var g=G();pad(g,2.4,2.1,0x7dcc63,seed);
+    /* 5 clusters of small dark andesite shrines up a pine slope, stone path, steam */
+    hill(g,2.25,1.2,1.95,0x5aa64d,lod===0?24:12,seed,0,-0.35,0.16);
+    function candi(x,z,y,s){var c=G(g);c.position.set(x,y,z);c.scale.setScalar(s);
+      P(c,bx(0.88,0.2,0.88),0x6e6e6a,0,0.1,0);
+      P(c,bx(0.58,0.55,0.58),0x5a5a58,0,0.48,0);
+      if(lod<2)P(c,bx(0.2,0.36,0.04),0x24221f,0,0.45,0.3);
+      var yy=0.76,ww=0.74;
+      for(var t=0;t<4;t++){P(c,bx(ww,0.12,ww),t%2?0x5a5a58:0x6e6e6a,0,yy+0.06,0);
+        yy+=0.14;ww*=0.8;}
+      P(c,cy(0.05,0.12,0.26,8),0x5a5a58,0,yy+0.13,0);}
+    /* cluster III centre-high with guardians, others scattered */
+    candi(0,-0.85,1.0,1.05);candi(-0.85,-0.85,0.92,0.72);candi(0.85,-0.85,0.92,0.72);
+    candi(-1.45,0.25,0.6,0.8);candi(1.45,0.25,0.6,0.8);
+    if(lod<2){candi(-0.8,0.95,0.34,0.62);candi(0.8,0.95,0.34,0.62);
+      candi(-1.7,1.15,0.22,0.5);candi(1.7,1.15,0.22,0.5);
+      [-0.45,0.45].forEach(function(x){P(g,bx(0.16,0.34,0.16),0x5a5a58,x,1.18,-0.25);});
+      for(var s3=0;s3<7;s3++)P(g,bx(0.34,0.05,0.2),0xb9b2a2,
+        Math.sin(s3*0.9)*0.35,0.2+s3*0.13,1.55-s3*0.3);
+      var steam=P(g,sp(0.34,10,8),0xf4f7f2,1.15,0.62,1.25);steam.scale.y=0.55;
+      var steam2=P(g,sp(0.24,10,8),0xffffff,1.3,0.85,1.15);steam2.scale.y=0.6;
+      P(g,cy(0.3,0.36,0.07,12),0xd8e86f,1.18,0.3,1.28);
+      K.scatterTrees(g,lod===0?16:7,2.2,1.9,
+        function(x,z){return Math.abs(x)<1.1&&z<0.5;},seed,lod,0.55,0.3);}
+    return{g:g,h:2.75,r:2.4};};
+  B.elingbening=function(lod,seed){var g=G();pad(g,2.4,2.1,0x7dcc63,seed);
+    /* white pavilion + turquoise infinity pool + white dragon boat to lake view */
+    K.water(g,1.9,1.0,0x5e9ea6,0.14,seed,lod).position.z=1.15;
+    hill(g,1.7,1.05,1.1,0x5aa64d,lod===0?18:10,seed+2,0,-1.15,0.2);
+    var pav=G(g);pav.position.set(-0.95,0.35,-0.45);
+    P(pav,bx(1.9,0.14,1.25),0xf6f2ea,0,0.07,0);
+    P(pav,bx(1.6,0.75,0.95),0xf6f2ea,0,0.52,-0.1);
+    var pr=P(pav,new THREE.ConeGeometry(1.45,0.55,4),0xb5533c,0,1.18,-0.1,Math.PI/4);
+    pr.scale.z=0.72;
+    if(lod<2){for(var c=0;c<5;c++)P(pav,cy(0.04,0.045,0.8,7),0xffffff,-0.8+c*0.4,0.55,0.55);
+      for(var w2=0;w2<3;w2++)P(pav,bx(0.3,0.42,0.03),0x2f6f8f,-0.5+w2*0.5,0.55,0.39);}
+    var pool=P(g,bx(1.7,0.14,0.8),0x4fb8b0,0.95,0.52,-0.15);
+    pool.material=cm(0x4fb8b0,0.2,0.1);
+    P(g,bx(1.85,0.1,0.95),0xf6f2ea,0.95,0.42,-0.15);
+    if(lod<2){/* dragon boat jutting toward the lake */
+      var db=G(g);db.position.set(0.25,0.42,0.85);db.rotation.y=0.35;
+      var hull=P(db,cy(0.22,0.13,1.9,12),0xffffff,0,0.12,0);hull.rotation.z=Math.PI/2;
+      hull.scale.z=0.75;
+      P(db,bx(1.5,0.08,0.42),0xf6f2ea,0,0.3,0);
+      P(db,cy(0.09,0.14,0.6,8),0xffffff,0.95,0.5,0).rotation.z=-0.55;
+      P(db,bx(0.45,0.3,0.32),0xffffff,1.22,0.78,0);
+      P(db,bx(0.34,0.12,0.26),0xffe0b2,1.3,0.62,0);
+      [-0.13,0.13].forEach(function(dz){P(db,sp(0.07,8,6),0x2b2b2b,1.36,0.88,dz);
+        P(db,co(0.06,0.3,6),0xd9a441,1.05,1.05,dz).rotation.z=0.6;
+        P(db,bx(0.5,0.05,0.2),0xffffff,-0.1,0.42,dz*2.4).rotation.x=dz>0?-0.4:0.4;});
+      var tail2=P(db,co(0.15,0.6,8),0xffffff,-1.05,0.35,0);tail2.rotation.z=1.9;
+      var fcols=[0xff4d6d,0xffc531,0xff8fab,0xa78bfa];
+      for(var i3=0;i3<9;i3++)P(g,sp(0.08,6,5),fcols[i3%4],-1.9+i3*0.48,0.24,0.35);
+      K.tree(g,-1.95,-0.9,0.6).position.y=0.15;
+      K.tree(g,1.95,-1.0,0.55).position.y=0.15;}
+    return{g:g,h:2.0,r:2.4};};
+  B.masjidagung=function(lod,seed){var g=G();pad(g,2.4,2.1,0xe9dfc9,seed);
+    /* MAJT: joglo-pyramidal roof + dome, 4 minarets, 6 umbrellas, tall tower */
+    P(g,bx(3.9,0.1,3.3),0xf4efe3,0,0.16,0.1);
+    var hall=G(g);hall.position.set(-0.55,0.2,-0.55);
+    P(hall,bx(1.85,0.85,1.85),0xffffff,0,0.43,0);
+    var pyr=P(hall,new THREE.ConeGeometry(1.55,0.85,4),0xb5533c,0,1.28,0,Math.PI/4);
+    var dome=P(hall,sp(0.52,lod===0?18:12,lod===0?12:8),0x0e7c8c,0,1.72,0);
+    dome.scale.y=1.05;
+    P(hall,co(0.1,0.42,8),GOLD,0,2.42,0);
+    [[-1.55,-1.45],[0.45,-1.45],[-1.55,0.35],[0.45,0.35]].forEach(function(p){
+      var mn=G(g);mn.position.set(p[0],0.2,p[1]);
+      P(mn,cy(0.09,0.14,1.85,8),0xffffff,0,0.93,0);
+      P(mn,cy(0.17,0.17,0.1,8),0x0e7c8c,0,1.55,0);
+      P(mn,co(0.15,0.42,8),0x0e7c8c,0,2.05,0);});
+    var tw=G(g);tw.position.set(1.6,0.12,-0.75);
+    P(tw,cy(0.16,0.26,3.0,10),0xf6f2ea,0,1.5,0);
+    P(tw,cy(0.3,0.3,0.14,10),0x0e7c8c,0,2.45,0);
+    P(tw,co(0.26,0.65,10),0x0e7c8c,0,3.32,0);P(tw,sp(0.07,8,6),GOLD,0,3.72,0);
+    if(lod<2){for(var u=0;u<6;u++){var ux=-1.55+(u%3)*1.05,uz=0.85+Math.floor(u/3)*0.75;
+        P(g,cy(0.025,0.025,0.85,5),0x8a5a34,ux,0.62,uz);
+        var um=P(g,co(0.44,0.3,8),0xf3e5cf,ux,1.18,uz);}
+      K.flag(g,-1.95,1.55,1.3,0xff3b30);}
+    return{g:g,h:3.85,r:2.4};};
+  B.trainmuseum=function(lod,seed){var g=G();pad(g,2.4,2.0,0xd9d2c3,seed);
+    var st=colonial(g,2.9,1.0,0.9,0xfff7ea,0x7c2d12,lod,true);st.position.z=-0.95;
+    P(g,bx(4.4,0.06,0.55),0x5a5a5a,0,0.15,0.75);
+    [-0.14,0.14].forEach(function(dz){P(g,bx(4.4,0.05,0.06),0x9ca3af,0,0.2,0.75+dz);});
+    var loco=G(g);loco.position.set(-0.35,0.2,0.75);
+    var boiler=P(loco,cy(0.3,0.3,1.7,14),0x1f2937,-0.45,0.48,0);boiler.rotation.z=Math.PI/2;
+    P(loco,bx(0.75,0.85,0.72),0x111827,0.75,0.62,0);
+    P(loco,bx(0.9,0.1,0.85),0xb91c1c,0.75,1.1,0);
+    P(loco,cy(0.11,0.16,0.45,10),0x111827,-1.05,0.95,0);
+    P(loco,sp(0.2,10,8),0xb91c1c,-0.25,0.85,0);
+    [[-0.95,0.3],[-0.95,-0.3],[0.05,0.3],[0.05,-0.3],[0.8,0.3],[0.8,-0.3]].forEach(function(p,i){
+      var wh=P(loco,cy(i<4?0.24:0.3,i<4?0.24:0.3,0.09,14),0xb91c1c,p[0],i<4?0.24:0.3,p[1]);wh.rotation.x=Math.PI/2;});
+    if(lod<2){var car=G(g);car.position.set(1.75,0.2,0.75);
+      P(car,bx(1.15,0.62,0.66),0x0e7c8c,0,0.55,0);P(car,bx(1.25,0.09,0.74),0x5b3a2a,0,0.9,0);
+      for(var i=0;i<3;i++)P(car,bx(0.2,0.26,0.03),0xbfe9ff,-0.36+i*0.36,0.62,0.34);}
+    return{g:g,h:1.9,r:2.4};};
+  B.rawapening=function(lod,seed){var g=G();pad(g,2.5,2.2,0x7dcc63,seed);
+    /* hyacinth lake: muted water, bright green mats, lift nets, reed edge */
+    K.water(g,2.05,1.55,0x5e9ea6,0.16,seed,lod);
+    hill(g,1.35,1.3,0.95,0x5aa64d,lod===0?20:10,seed+2,-1.5,-1.6,0.2);
+    hill(g,1.5,1.55,1.0,0x4f9e4a,lod===0?20:10,seed+3,1.4,-1.65,0.2);
+    if(lod<2){var r=rng(seed||17),mats=[];
+      for(var m2=0;m2<(lod===0?30:16);m2++){var a=r()*Math.PI*2,d=0.35+Math.sqrt(r())*0.6;
+        mats.push(mtx(Math.cos(a)*1.95*d,0.19,Math.sin(a)*1.45*d,r()*6,
+          0.5+r()*0.9,0,0,0.35));}
+      inst(g,comp(function(n){P(n,cy(0.3,0.34,0.07,10),0x69a84f,0,0,0);}),mats,
+        mats.map(function(_,i){return[0x69a84f,0x7fbf5a,0x558f42][i%3];}));
+      K.boat(g,-0.7,0.35,0.5,0xff5a3c,lod,0.8);K.boat(g,0.8,-0.3,-0.6,0xffc531,lod,0.7);
+      [[-1.2,-0.7],[0.25,0.85],[1.25,0.55]].forEach(function(p){
+        var ln=G(g);ln.position.set(p[0],0.16,p[1]);
+        P(ln,bx(0.42,0.05,0.42),0x8a5a34,0,0.12,0);
+        [[-0.18,-0.18],[0.18,-0.18],[-0.18,0.18],[0.18,0.18]].forEach(function(q){
+          P(ln,cy(0.02,0.02,0.42,5),0x6b4423,q[0],0.21,q[1]);});
+        P(ln,bx(0.4,0.03,0.4),0xbfe9ff,0,0.4,0);});
+      var ms=[];for(var i=0;i<(lod===0?26:12);i++){var a2=i/(lod===0?26:12)*Math.PI*2;
+        ms.push(mtx(Math.cos(a2)*2.05,0.14,Math.sin(a2)*1.55,0,0.85));}
+      inst(g,comp(function(n){P(n,co(0.07,0.44,5),0x2f8f4e,0,0.2,0);}),ms);}
+    return{g:g,h:1.95,r:2.5};};
+  B.tamansari=function(lod,seed){var g=G();pad(g,2.3,2.0,0xe9dfc4,seed);
+    /* sunken water castle: 3 turquoise pools, high cream walls, tower, fountains */
+    P(g,bx(3.6,0.5,0.18),0xf7f3e8,0,0.37,-1.35);P(g,bx(3.6,0.5,0.18),0xf7f3e8,0,0.37,1.35);
+    P(g,bx(0.18,0.5,2.9),0xf3ead2,-1.8,0.37,0);P(g,bx(0.18,0.5,2.9),0xf3ead2,1.8,0.37,0);
+    [-1.05,0,1.05].forEach(function(x,i){
+      P(g,bx(0.92,0.16,2.2),0x12b5c9,x,0.2,0);
+      P(g,bx(1.0,0.1,0.14),0xffffff,x,0.3,-1.12);P(g,bx(1.0,0.1,0.14),0xffffff,x,0.3,1.12);
+      if(lod<2)for(var f=0;f<3;f++){var fz=-0.7+f*0.7;
+        P(g,cy(0.05,0.09,0.22,8),0xfff7ea,x,0.36,fz);
+        P(g,sp(0.11,10,7),0xbfeef2,x,0.52,fz);}});
+    var tw=G(g);tw.position.set(0,0.12,-1.35);
+    P(tw,bx(0.55,1.15,0.45),0xf7f3e8,0,0.58,0);
+    P(tw,co(0.48,0.4,4),0x14453d,0,1.36,0,Math.PI/4);
+    P(tw,bx(0.2,0.34,0.05),0x14453d,0,0.72,0.24);
+    if(lod<2){[[-1.8,-1.35],[1.8,-1.35],[-1.8,1.35],[1.8,1.35]].forEach(function(q){
+      P(g,cy(0.14,0.18,0.85,8),0xf3ead2,q[0],0.55,q[1]);
+      P(g,co(0.24,0.3,8),0xb65c3d,q[0],1.12,q[1]);});
+      K.scatterTrees(g,lod===0?10:6,2.2,1.9,function(x,z){return Math.abs(x)<1.95&&Math.abs(z)<1.5;},seed+4,lod,0,0.12);}
+    return{g:g,h:1.85,r:2.3};};
   B.heha=B.viewpoint;B.obelix=B.viewpoint;B.seaview=B.beach2;B.ullen=B.museum;B.bhumi=B.flower;B.ibarbo=B.ferris;B.suraloka=B.flower;B.ledok=B.lake;
   B.indrayanti=B.beach;B.drini=B.island;B.wediombo=B.beach2;B.sadranan=B.snorkel;B.nglambor=B.snorkel;B.siung=B.beach2;B.ngobaran=B.beach2;
   /* ---------- build, bake, measure ---------- */

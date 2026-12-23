@@ -80,7 +80,7 @@ var REGIONS={
      {name:"Great Asia Africa",type:"flower",desc:"Jl. Raya Lembang 71 seberang Farmhouse: lembah berteras 5 ha, tiket Rp50rb flat+voucher, Korea-Thailand-Turki-India-Indonesia-Jepang-Afrika, Skyride Rp30rb, River Train Rp25rb, gondola Rp10rb; tarif bus & weekend cek pengelola."},
      {name:"Orchid Forest Cikole",type:"pengger",desc:"Cikole Lembang hutan pinus menurun: parkir A/B bus Rp50rb kapasitas belum terverifikasi, gerbang WNI Rp40rb+LHI Rp9/11rb jam Sen/Jum konflik weekend 08-19, Aspasia, Terrace Paphio, Golden Pine biru, Orchid House segitiga, catur-bazar, bola pingpong, Rabbit Forest, Orchid Castle Rp40rb, golf Rp10rb, Wood Bridge maks 5 di atas Garden of Light, flying fox Rp20rb gabungan, shuttle gratis ke parkir."},
      {name:"Floating Market Lembang",type:"lake2",desc:"Jl. Grand Hotel 33E danau Situ Umar: tiket Rp40rb tukar minuman jam weekday cek loket, Kota Mini, Rainbow Slide puncak Rp30/15rb, Kereta Danau Rp35rb ke Pasar Apung bayar koin, Kyotoku terapung; tarif bus belum terverifikasi."},
-     {name:"Dusun Bambu",type:"pengger",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Dusun Bambu",type:"pengger",desc:"Cisarua Lembang 15 ha menanjak: parkir bawah bus bisa masuk tarif konfirmasi, gelang Rp25/30/40rb jam musiman cek resmi, shuttle gratis naik, Pasar Khatulistiwa, Path of Water dinding oval, Taman Arimbi, Water Coaster, go-kart di atas playground, Lembur Urang, danau Purbasari, malam Mystical Forest."},
      {name:"Saung Angklung Udjo",type:"museum",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
      {name:"Trans Studio Bandung",type:"ferris",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
      {name:"Pangalengan",type:"tea",desc:"Hamparan kebun teh dan udara sejuk pegunungan."},
@@ -446,7 +446,7 @@ var state={menu:"open",mode:"open",expanded:null,at:null,booking:null,people:2};
    avatar, camera travel, pins). Tours, data, panels and the render loop sit outside and are untouched.
    v2 adds: plan data fixes applied at runtime, merged meshes (fewer draw calls), chibi traveller avatar,
    and the Jogja sample: real regency outline, all 47 places pinned, detailed landmarks with 3 detail levels. */
-var SF={version:"3.0-all",stats:{}};
+var SF={version:"3.2-semarang-models",stats:{}};
 /* --- plan decisions 3-6: data fixes, applied here so the data block outside stays byte-identical --- */
 (function sfDataPatch(){
   var SOON="Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip.";
@@ -1492,8 +1492,8 @@ function regionCam(id){
          look:new THREE.Vector3(r.x,1.6,r.z+(innerWidth<760?6.5*wide:0))};
 }
 function pointCam(x,z){
-  var wide=innerWidth<760?1.3:1;
-  return{pos:new THREE.Vector3(x+3*wide,8.5*wide,z+15*wide),look:new THREE.Vector3(x,1.8,z)};
+  var wide=innerWidth<760?1.15:1;
+  return{pos:new THREE.Vector3(x+1.6*wide,5.2*wide,z+8.5*wide),look:new THREE.Vector3(x,1.6,z)};
 }
 function fitFov(){
   var a=innerWidth/innerHeight;
@@ -1552,12 +1552,12 @@ function flyOverview(onArrive){
   document.getElementById("travelFill").style.width="0%";
 }
 /* map zoom/pan: only the 3D camera moves, UI (panel/slider/buttons) stays fixed */
-var ZOOM_MIN=0.32,ZOOM_MAX=2.4;
+var ZOOM_MIN=0.07,ZOOM_MAX=2.4; /* much closer: frame one destination model */
 function setMapZoom(z){userZoom=Math.max(ZOOM_MIN,Math.min(ZOOM_MAX,z));}
-document.getElementById("mapZoomIn").addEventListener("click",function(){setMapZoom(userZoom*0.78);});
-document.getElementById("mapZoomOut").addEventListener("click",function(){setMapZoom(userZoom*1.28);});
+document.getElementById("mapZoomIn").addEventListener("click",function(){setMapZoom(userZoom*0.66);});
+document.getElementById("mapZoomOut").addEventListener("click",function(){setMapZoom(userZoom*1.5);});
 document.getElementById("mapFit").addEventListener("click",function(){if(!tour.active)goMenu(state.menu);});
-renderer.domElement.addEventListener("dblclick",function(e){if(!tour.active)setMapZoom(userZoom*0.72);});
+renderer.domElement.addEventListener("dblclick",function(e){if(!tour.active)setMapZoom(userZoom*0.5);});
 var dragging=false,lastX=0,lastY=0,mapPointers={},pinchDist=0;
 function pointerDist(){var p=Object.keys(mapPointers).map(function(k){return mapPointers[k];});
   return p.length<2?0:Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);}
@@ -1902,12 +1902,13 @@ startTravel=function(toPos,lookAtPos,cam,label,onArrive){
 };
 var sfRegionCamOrig=regionCam;
 regionCam=function(id){var a=sfRG(id);if(!a)return sfRegionCamOrig(id);var r=REGIONS[id],ph=innerWidth<760,s=id==="jogja"?1:Math.max(0.55,Math.max(a.box.hx,a.box.hz)/15.4);
-  return ph?{pos:new THREE.Vector3(r.x+0.5*s,54*s,r.z+42*s),look:new THREE.Vector3(r.x+0.5*s,0,r.z+10.5*s)}:{pos:new THREE.Vector3(r.x+6*s,31*s,r.z+30*s),look:new THREE.Vector3(r.x+5.5*s,0,r.z+1.5*s)};};
+  if(id==="jogja")return ph?{pos:new THREE.Vector3(r.x+0.5*s,54*s,r.z+42*s),look:new THREE.Vector3(r.x+0.5*s,0,r.z+10.5*s)}:{pos:new THREE.Vector3(r.x+6*s,31*s,r.z+30*s),look:new THREE.Vector3(r.x+5.5*s,0,r.z+1.5*s)};
+  return ph?{pos:new THREE.Vector3(r.x+0.5*s,37*s,r.z+28*s),look:new THREE.Vector3(r.x+0.5*s,0,r.z+5.2*s)}:{pos:new THREE.Vector3(r.x+4*s,19.5*s,r.z+18.5*s),look:new THREE.Vector3(r.x+3.6*s,0,r.z+0.6*s)};};
 var sfPointCamOrig=pointCam;
 pointCam=function(x,z){var id=state.expanded,a=id?sfRG(id):null;if(!a||!a.inside(x,z))return sfPointCamOrig(x,z);var ph=innerWidth<760,k=1;
   a.heroes.forEach(function(h){var w=h.holder.getWorldPosition(new THREE.Vector3());if(Math.hypot(w.x-x,w.z-z)<0.3)k=Math.max(0.7,Math.min(2.6,a.footR(h.name)*0.95));});
   if(k===1)k=0.55;
-  var T=a.TOP;return ph?{pos:new THREE.Vector3(x+1.2*k,T+6.0*k,z+9.5*k),look:new THREE.Vector3(x,T+0.3*k,z+0.9*k)}:{pos:new THREE.Vector3(x+2.1*k,T+2.9*k,z+5.3*k),look:new THREE.Vector3(x+1.15*k,T+0.3*k,z+0.15*k)};};
+  var T=a.TOP;return ph?{pos:new THREE.Vector3(x+0.85*k,T+4.1*k,z+6.1*k),look:new THREE.Vector3(x,T+0.55*k,z+0.55*k)}:{pos:new THREE.Vector3(x+1.5*k,T+2.1*k,z+3.9*k),look:new THREE.Vector3(x+0.8*k,T+0.45*k,z+0.1*k)};};
 var sfUpdatePinsOrig=updatePins;
 updatePins=function(){sfUpdatePinsOrig();
   if(SFJ){SFJ.tick();SFJ.pins();}
@@ -2084,7 +2085,7 @@ function renderRegion(id){
       ?'<button type="button" class="vt-cta" data-virtual-tour="kawahputih"><span class="play">▶</span><span>Mulai Virtual Tour Kawah Putih Ciwidey<small>Bus parkir bawah Rp48rb tidak naik, loket paket Rp63rb WNI/Rp122rb WNA jam konflik cek loket, ontang-anting oranye 5 km, plaza atas tanpa warung, Skywalk Cantigi, sunrise Sunan Ibu, danau toska surut akhir 2026, Jembatan Apung baru 2025, Gua Belanda</small></span></button>'+
        '<button type="button" class="vt-cta" data-virtual-tour="farmhouse"><span class="play">▶</span><span>Mulai Virtual Tour Farmhouse Susu Lembang<small>Parkir depan seberang Great Asia Afrika tarif/kapasitas bus konfirmasi, loket scan belok kiri tiket Rp35/40rb vs Rp40rb flat cek loket 09.00-18.00/08.00-19.00, Gembok Cinta, koi-merpati, Hobbit lumut, plaza Eropa kincir merah kostum Rp85rb/jam, gelato, Pabrik Kue, arkade atas, Paris Train Rp25rb, balkon balon Rp20rb, playground gratis, slide tutup perbaikan, petting zoo, tukar susu</small></span></button>'+
        '<button type="button" class="vt-cta" data-virtual-tour="greatasia"><span class="play">▶</span><span>Mulai Virtual Tour Great Asia Afrika Lembang<small>Seberang Farmhouse, parkir punggungan tarif bus konfirmasi, loket Rp50rb flat+voucher 09.00-18.00/08.00-19.00 weekend cek loket, Museum LOTUS 2025, Korea kimchi, Thailand, Turki kubah, gondola Rp10rb, Jaipur-Taj, Indonesia taman bunga, Jepang torii, Skyride Rp30rb 250 m, Afrika lereng atas, River Train Rp25rb, food court tukar voucher</small></span></button>'+'<button type="button" class="vt-cta" data-virtual-tour="floating"><span class="play">▶</span><span>Mulai Virtual Tour Floating Market Lembang<small>Jl. Grand Hotel 33E danau Situ Umar, parkir atas-bawah motor Rp5rb mobil Rp10rb tarif bus belum terverifikasi, loket Rp40.000 tukar minuman jam weekday 09-18 vs 08-19 Nataru cek loket Sabtu s.d. 21.00, Kota Mini Eropa tiket terpisah, Kolam Hijab, Rainbow Garden, Rainbow Slide puncak dewasa Rp30rb anak Rp15rb, adventure Rp65rb, sawah Tajug, Rabbit House, dermaga Royal Cruise Rp35rb, Kereta Danau Rp35rb ke Pasar Apung koin kuning Rp5rb biru Rp10rb, Kyotoku terapung bergoyang, kasih makan ikan, gokart Rp60rb</small></span></button>'+'<button type="button" class="vt-cta" data-virtual-tour="tangkuban"><span class="play">▶</span><span>Mulai Virtual Tour Tangkuban Perahu<small>Lembang Cikole loket WNI Rp30/40rb bus Rp120/135rb jam buka konflik tutup 17.00, bus parkir bawah shuttle naik, rim Kawah Ratu Tugu Macan Bukit Sangkuriang, masjid kubah emas, Upas Hill ditutup, Domas berpemandu kolam mint rebus telur</small></span></button>'+
-        '<button type="button" class="vt-cta" data-virtual-tour="orchid"><span class="play">▶</span><span>Mulai Virtual Tour Orchid Forest Cikole<small>Parkir A/B bus Rp50rb, gerbang Rp40rb jam Sen/Jum konflik, Golden Pine biru, Orchid House segitiga, Rabbit Forest, Castle Rp40rb, Wood Bridge maks 5 di atas Garden of Light, shuttle gratis</small></span></button>'
+        '<button type="button" class="vt-cta" data-virtual-tour="orchid"><span class="play">▶</span><span>Mulai Virtual Tour Orchid Forest Cikole<small>Parkir A/B bus Rp50rb, gerbang Rp40rb jam Sen/Jum konflik, Golden Pine biru, Orchid House segitiga, Rabbit Forest, Castle Rp40rb, Wood Bridge maks 5 di atas Garden of Light, shuttle gratis</small></span></button>'+'<button type="button" class="vt-cta" data-virtual-tour="dusun"><span class="play">▶</span><span>Mulai Virtual Tour Dusun Bambu Lembang<small>Parkir bawah bus bisa masuk tarif konfirmasi, gelang Rp25/30/40rb jam musiman cek resmi, shuttle gratis naik, Pasar Khatulistiwa, Path of Water dinding oval, Arimbi, Water Coaster, Lembur Urang, Purbasari, malam Mystical Forest</small></span></button>'
       :'<button type="button" class="vt-soon" disabled>Virtual Tour segera hadir</button>')+
     '<button type="button" class="subrow main" data-sub="'+id+':-1"><span class="n">★</span>'+
     '<span><b>'+esc(r.main.name)+(r.main.soon?' <span class="avail ziarah">segera hadir</span>':'')+'</b><small>'+esc(r.main.desc)+'</small></span><span class="go">›</span></button>'+
@@ -2268,6 +2269,8 @@ function renderSub(id,idx){
       ?'<button type="button" class="vt-cta" data-virtual-tour="orchid"><span class="play">▶</span><span>Mulai Virtual Tour Orchid Forest Cikole<small>Genteng Cikole Lembang +-12 ha hutan pinus menurun, parkir atas A/B bus/enam roda Rp50.000 mobil Rp10.000 motor Rp5.000 kapasitas +-750 dan jarak akses belum terverifikasi, jalur penjual bunga, gerbang scan WNI Rp40.000 WNA Rp100.000 usia 3+ plus LHI Perhutani Rp9.000 weekday/Rp11.000 weekend, All Access tiket.com Rp101.000 +Castle Rp121.200 dicek 24 Des 2026, jam buka Sen/Jum konflik 09.00 vs 10.00 weekend 08.00-19.00 cek loket, Aspasia Coffee kabin kayu, mushola makanan luar dilarang, Terrace Paphio amfiteater, Pine Kitchen-food court, Golden Pine rumah kaca biru hydrangea, Orchid House segitiga klaim >157 jenis, catur raksasa bazar tanaman Rp80-250rb kata vlog, bola pingpong efek salju, Rabbit Forest pakan belum terverifikasi kuda Rp50rb, Orchid Castle Rp40rb termasuk pendamping, Putt-Putt Golf Rp10rb, Wood Bridge satu arah maks 5 orang dimensi belum terverifikasi di atas Garden of Light LED bunga terbaik 17.30, flying fox gabungan Rp20rb sampai 17.00, exit bawah shuttle gratis ke parkir A/B</small></span></button>'
       :(id==="bandung"&&idx===4)
       ?'<button type="button" class="vt-cta" data-virtual-tour="floating"><span class="play">▶</span><span>Mulai Virtual Tour Floating Market Lembang<small>Jl. Grand Hotel No.33E Lembang danau Situ Umar, parkir atas+bawah dua pintu motor Rp5.000 mobil Rp10.000 Jul 2026 tarif-kapasitas-titik turun bus 2025-2026 belum terverifikasi konfirmasi pengelola, loket Rp40.000/orang usia 2+ tukar 1 minuman tanpa kenaikan Nataru PR 22 Des 2026, jam reguler Sen-Jum 09.00-18.00 Sab 08.00-21.00 Min 08.00-19.00 vs weekday 08.00-19.00 konteks Nataru permanensi cek IG/loket, Kota Mini Eropa role-play pemadam-Academy-Sweet Factory-Barbie polisi putih-biru permainan Rp15-45rb tiket+paket gabungan belum terverifikasi, Kolam Hijab kanopi kursi sarang, Rainbow Garden teras bunga, Rainbow Slide titik tertinggi dua seluncuran dewasa Rp30.000 anak Rp15.000 dibuka 2022 bukan baru, adventure all-in Rp65.000 flying fox mancing Rp30.000, sawah Tajug saung lumbung, Rabbit House poni, dermaga Royal Cruise Rp35.000 donat Rp25.000 kayuh 30 menit, Kereta Danau terbaru Rp35.000 ke Pasar Apung pulang +Rp15.000 Sabtu ramai berhenti-berhenti, miniatur kereta, Pasar Apung perahu kuliner koin kuning Rp5.000 biru Rp10.000 bakso-cuanki Rp25.000, food court VR Korea, Kyotoku platform terapung bergoyang kostum Jepang-Korea harga sewa cek lokasi, kasih makan ikan pakan Rp5rb vs Rp10rb konflik, angsa-bebek-merpati-kakatua kolam berlumut Sep 2026, gokart Rp60.000, luas 7 vs 12 ha konflik</small></span></button>'
+      :(id==="bandung"&&idx===5)
+      ?'<button type="button" class="vt-cta" data-virtual-tour="dusun"><span class="play">▶</span><span>Mulai Virtual Tour Dusun Bambu Lembang<small>Jl. Kolonel Masturi KM 11 Kertawangi Cisarua +-15 ha kaki Burangrang menanjak, jalan bambu kuning parkir bawah bus/elf panjang bisa masuk luas bayar awal non-tunai tarif bus belum terverifikasi historis Rp25rb konfirmasi pengelola, lobi gelang barcode Sen-Kam Rp25.000 Jum-Min Rp30.000 peak Rp40.000 anak <80 cm gratis bundel Mystical Rp55rb konflik Rp20/40rb, jam musiman konflik 09.00-21.00 vs Faktora Sen-Kam 09-20 Jum-Sab 08-22 Min 08-21 Mystical 18-20 cek resmi, shuttle terbuka gratis naik 2-3 menit atau jalan sawah berpatung lampion kuning, pendopo maskot badut Burangrang, jembatan estetik motor mini, Pasar Khatulistiwa kayu dua lantai, terowongan warna hydrangea, Path of Water kabut piano-shouting fountain jembatan kaca +-Rp40-45rb malam Mystical Rp50rb proyeksi, dinding air terjun melengkung rumput oval, Taman Arimbi patung anyaman bunga merah-kuning, terowongan bambu, Water Coaster Rp60-70rb mountain coaster tidak berjalan Sep 2026, bumper boat +-Rp35rb, go-kart atas Rp75-80rb/5 menit min 140 cm playground bawah Rainbow Rp85-90rb seharian, e-bike Vespa +-Rp100rb/20 menit shooting panahan, Lembur Urang saung sawah Cepot amfiteater, Purbasari dermaga Sampan koi Rp25-50rb konflik, Lutung sarang burung Little Zoo posisi skematik, Kampung Layung Cabin Family tarif konfirmasi, keluar sawah jembatan bambu</small></span></button>'
       :'<button type="button" class="vt-soon" disabled>Virtual Tour '+esc(item.name)+' segera hadir</button>')+
     '<p>Destinasi ini termasuk dalam paket '+esc(r.name)+' berikut:</p>'+
     (pkgs.length?pkgs.map(function(x){return pkgCard(x.p,x.i);}).join("")

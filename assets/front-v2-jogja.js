@@ -15,8 +15,8 @@ window.SimbaFrontJogja=function(ctx){
       keys.forEach(function(k){var kn=nz(k);if(!hit&&(kn===n||(Math.min(kn.length,n.length)>=6&&(kn.indexOf(n)>=0||n.indexOf(kn)>=0))))hit=k;});
       if(!hit)return;COORD[nm]=COORD[hit];if(HERO[hit]&&!HERO[nm])HERO[nm]=HERO[hit];var ci=CITY.indexOf(hit);if(ci>=0&&dn.indexOf(hit)<0)CITY[ci]=nm;});
     CITY=CITY.filter(function(nm){return dn.indexOf(nm)>=0;});})();
-  var HSCALE={borobudur:0.78,prambanan:0.62,merapi:1,keraton:0.42,breksi:0.55,ratuboko:0.5};
-  var REG_COL={"Magelang":0x86d061,"Sleman":0x74c75a,"Kota Yogyakarta":0xf2e3b4,"Bantul":0x8fd66a,"Gunung Kidul":0xb5d873,"Kulon Progo":0x6cbf58};
+  var HSCALE={borobudur:0.92,prambanan:0.78,merapi:1,keraton:0.55,breksi:0.68,ratuboko:0.62};
+  var REG_COL={"Magelang":0x74c75a,"Sleman":0x5fb85a,"Kota Yogyakarta":0xf2e3b4,"Bantul":0x8fd66a,"Gunung Kidul":0xc9bfa3,"Kulon Progo":0x3e7d46};
   function pj(ll){return[(ll[1]-109.95)/0.91*800,(-7.40-ll[0])*879.1];}
   function loc(px){return[(px[0]-CX)*K,(px[1]-CY)*K];}
   function parse(d){return d.split("M").map(function(s){return s.replace(/Z/g,"").trim();}).filter(Boolean)
@@ -228,7 +228,7 @@ window.SimbaFrontJogja=function(ctx){
   /* spread crowded spots (the Prambanan cluster) a little, staying close to the real spot and inside the region */
   (function relax(){var FR={borobudur:2.1,prambanan:2.3,merapi:4.2,keraton:2.1,breksi:1.8,ratuboko:1.8};
     var items=names.filter(function(nm){return CITY.indexOf(nm)<0;}).map(function(nm){var k=HERO[nm],soon=nm!==R.main.name&&(R.subs.filter(function(x){return x.name===nm;})[0]||{}).soon;
-      return {nm:nm,p:place[nm],o:place[nm].slice(),r:k?FR[k]*HSCALE[k]*0.92:soon?0.38:0.55,fixed:false};});
+      return {nm:nm,p:place[nm],o:place[nm].slice(),r:k?FR[k]*HSCALE[k]*0.92:soon?0.38:0.8,fixed:false};});
     items.push({nm:"_kota",p:tuguL,o:tuguL,r:RR+0.75,fixed:true});
     for(var it=0;it<90;it++){for(var i=0;i<items.length;i++)for(var j=i+1;j<items.length;j++){var a=items[i],b=items[j],dx=b.p[0]-a.p[0],dz=b.p[1]-a.p[1],d=Math.hypot(dx,dz)||0.001,m=a.r+b.r;
       if(d<m){var push=(m-d)/2,ux=dx/d,uz=dz/d,wa=a.fixed?0:b.fixed?1:0.5,wb=1-wa;if(a.fixed)wb=1;
@@ -270,9 +270,99 @@ window.SimbaFrontJogja=function(ctx){
     tugu(ring,tuguL[0],tuguL[1],0.62);ring.children[ring.children.length-1].position.y=TOP+0.12;
     w.add(sfBake(ring,{cast:!LOWFX}));
     var keep=[[tuguL[0],tuguL[1],RR+1.2]];names.forEach(function(nm){var p=place[nm];keep.push([p[0],p[1],HERO[nm]?api.footR(nm)*1.05:0.6]);});
+
+    /* Jogja terrain per research 2026-12-24: Merapi north, Sleman rice apron,
+       terracotta city basin, Menoreh hills west, Bantul lowland + Dlingo pines,
+       pale Gunungkidul karst SE, black-sand west / white-cove east south coast. */
+    (function jogjaTerrain(){
+      var bg2=G();
+      function bx2(c,w2,h2,d2,x,y,z,ry){var m=new THREE.Mesh(new THREE.BoxGeometry(w2,h2,d2),cm(c));
+        m.position.set(x,y,z);m.rotation.y=ry||0;m.receiveShadow=true;bg2.add(m);return m;}
+      function seg2(c,w2,a,b,y){var dx=b[0]-a[0],dz=b[1]-a[1],L=Math.hypot(dx,dz);
+        return bx2(c,L,0.05,w2,(a[0]+b[0])/2,y,(a[1]+b[1])/2,-Math.atan2(dz,dx));}
+      function blob2(c,rx,ry,rz,x,y,z){var m=new THREE.Mesh(
+        new THREE.SphereGeometry(1,LOWFX?10:18,LOWFX?7:11,0,Math.PI*2,0,Math.PI/2),cm(c));
+        m.scale.set(rx,ry,rz);m.position.set(x,y,z);m.receiveShadow=true;bg2.add(m);return m;}
+      function clearOf(x,z,r){return !keep.some(function(q){
+        return (x-q[0])*(x-q[0])+(z-q[1])*(z-q[1])<Math.pow(q[2]+(r||0),2);});}
+      var P0=function(nm){return place[nm]||tuguL;};
+      /* south ocean + coast: black sand Glagah-Parangtritis, white coves east */
+      bx2(0x0e7c86,36,0.06,9,0,TOP-0.55,14.6);
+      bx2(0x083b5c,36,0.06,5,0,TOP-0.58,18.4);
+      var coast=[[-12,5.9],[-8,6.2],[-4.5,6.6],[-2.4,7.0],[0.4,8.3],[2.85,9.8],[4.9,10.4],
+        [6.5,10.9],[8.1,11.7],[9.6,12.1],[12,12.4]];
+      for(var ci=0;ci<coast.length-1;ci++){
+        seg2(coast[ci][0]<1?0x2b2b2e:0xf2e3c2,0.85,coast[ci],coast[ci+1],TOP-0.1);
+        seg2(0xffffff,0.34,[coast[ci][0],coast[ci][1]+0.62],[coast[ci+1][0],coast[ci+1][1]+0.62],TOP-0.32);
+        seg2(0xbfeef2,0.2,[coast[ci][0],coast[ci][1]+1.25],[coast[ci+1][0],coast[ci+1][1]+1.25],TOP-0.4);}
+      /* Merapi lahar fans + grey gullies on south slope */
+      var mer=P0("Lava Tour Merapi");
+      [[-1.2,2.6],[0.4,3.1],[1.7,2.4]].forEach(function(q){
+        seg2(0x8d8378,0.5,[mer[0]+q[0]*0.3,mer[1]+1.2],[mer[0]+q[0],mer[1]+q[1]],TOP+0.04);});
+      /* Sleman + Bantul rice patchwork */
+      var riceC=[0x4caf50,0x8bc34a,0x66bb4a,0xa8d86a,0x7fbf5a];
+      for(var ri=0;ri<(LOWFX?46:90);ri++){
+        var rx=-6.5+rnd()*11,rz=ri%2?-6.4+rnd()*3.6:2.6+rnd()*3.4;
+        if(!inJogja(rx,rz)||!clearOf(rx,rz,0.2))continue;
+        if(Math.hypot(rx-tuguL[0],rz-tuguL[1])<3.9)continue;
+        bx2(riceC[ri%5],0.95,0.05,0.7,rx,TOP+0.03,rz,Math.round(rnd()*2)*Math.PI/4);}
+      /* Menoreh rolling deep-green ridges west */
+      for(var mi=0;mi<(LOWFX?10:18);mi++){
+        var mx=-11+rnd()*4.6,mz=-5.5+rnd()*9.5;
+        if(!inJogja(mx,mz)||!clearOf(mx,mz,0.5))continue;
+        blob2(mi%2?0x1e5b3a:0x2c6e44,1.1+rnd()*1.1,0.55+rnd()*0.6,0.95+rnd()*0.8,mx,TOP-0.15,mz);}
+      /* Gunungkidul karst: pale limestone cone hills + olive scrub */
+      for(var ki=0;ki<(LOWFX?34:64);ki++){
+        var kx=3.4+rnd()*7.6,kz=-0.6+rnd()*10.4;
+        if(!inJogja(kx,kz)||!clearOf(kx,kz,0.25))continue;
+        if(kz>6.2+kx*0.5)continue;
+        var cone=new THREE.Mesh(new THREE.ConeGeometry(0.42+rnd()*0.5,0.5+rnd()*0.65,LOWFX?7:10),
+          cm(ki%3?0xb9ac8d:0x7a8450));
+        cone.position.set(kx,TOP+0.2,kz);cone.receiveShadow=true;bg2.add(cone);}
+      /* Dlingo pine hills SE of city */
+      for(var pi=0;pi<(LOWFX?12:24);pi++){
+        var px=0.2+rnd()*3.2,pz=1.2+rnd()*3.6;
+        if(!inJogja(px,pz)||!clearOf(px,pz,0.3))continue;
+        var pine=new THREE.Mesh(new THREE.ConeGeometry(0.2,0.72,7),cm(0x1e5b3a));
+        pine.position.set(px,TOP+0.36,pz);bg2.add(pine);}
+      /* dense terracotta city basin around Tugu ring */
+      var roofC=[0xb65c3d,0xc96a42,0x9c4a30,0x8a8f96];
+      for(var bi=0;bi<(LOWFX?60:120);bi++){
+        var ba=rnd()*Math.PI*2,bd=3.0+rnd()*1.5;
+        var bx3=tuguL[0]+Math.cos(ba)*bd*1.25,bz3=tuguL[1]+Math.sin(ba)*bd;
+        if(!inJogja(bx3,bz3)||!clearOf(bx3,bz3,0.1))continue;
+        var bh=0.22+rnd()*rnd()*0.75;
+        bx2(bi%3?0xf7f3e8:0xffe0b2,0.34,bh,0.3,bx3,TOP+bh/2,bz3,Math.round(rnd()*2)*Math.PI/2);
+        var rf=new THREE.Mesh(new THREE.ConeGeometry(0.27,0.15,4),cm(roofC[bi%4]));
+        rf.rotation.y=Math.PI/4;rf.position.set(bx3,TOP+bh+0.07,bz3);bg2.add(rf);}
+      /* rivers: Progo west, Opak east, Code through city, Oyo SE */
+      var river=function(pts,w2){for(var i=0;i<pts.length-1;i++)seg2(0x2aa8c9,w2,pts[i],pts[i+1],TOP+0.045);};
+      river([[-6.9,-5.5],[-6.6,-2],[-6.9,1.5],[-6.4,4.5],[-6.1,6.5]],0.34);
+      river([[2.6,-4.5],[2.1,-1.5],[1.7,1.5],[1.2,4.5],[0.6,7.6]],0.3);
+      river([[tuguL[0]+0.5,tuguL[1]-3.4],[tuguL[0]+0.35,tuguL[1]],[tuguL[0]+0.15,tuguL[1]+3.2]],0.14);
+      river([[4.6,1.8],[3.9,3.6],[4.8,5.2],[3.6,7.2],[2.9,9.5]],0.22);
+      /* roads: Magelang NW, Kaliurang N, Solo E, Wates W, Parangtritis S, Wonosari SE + coast */
+      var road=function(pts,w2){for(var i=0;i<pts.length-1;i++)seg2(0xf3ead2,w2,pts[i],pts[i+1],TOP+0.06);};
+      road([tuguL,[-3.6,-3.6],P0("Borobudur")],0.3);
+      road([tuguL,[0,-3.6],[mer[0]-0.4,mer[1]+2.2]],0.3);
+      road([tuguL,[0.8,-1.7],P0("Prambanan")],0.32);
+      road([tuguL,[-4.6,-0.6],[-7.6,-0.2],P0("Waduk Sermo")],0.3);
+      road([tuguL,[-1.9,2.8],P0("Pantai Parangtritis")],0.3);
+      road([tuguL,P0("HeHa Sky View"),[4.6,2.4],P0("Goa Pindul"),[6.4,6.8],P0("Pantai Indrayanti")],0.28);
+      road([P0("Pantai Ngobaran"),P0("Pantai Indrayanti"),P0("Pantai Timang"),P0("Pantai Wediombo")],0.24);
+      /* cosmological gold axis Merapi-Tugu-Keraton-south sea */
+      seg2(0xffc531,0.09,[mer[0]-0.6,mer[1]+2.6],tuguL,TOP+0.09);
+      seg2(0xffc531,0.09,tuguL,P0("Pantai Parangtritis"),TOP+0.09);
+      w.add(sfBake(bg2,{cast:false}));
+    })();
     var trees=[],N=LOWFX?260:620;for(var i=0;i<N*6&&trees.length<N;i++){var x=-15+rnd()*30,z=-14+rnd()*28;if(!inJogja(x,z))continue;
       if(!inJogja(x+0.5,z)||!inJogja(x-0.5,z)||!inJogja(x,z+0.5)||!inJogja(x,z-0.5))continue;
-      if(keep.some(function(q){return(x-q[0])*(x-q[0])+(z-q[1])*(z-q[1])<q[2]*q[2];}))continue;trees.push([x,z,0.38+rnd()*0.3,rnd()]);}
+      if(keep.some(function(q){return(x-q[0])*(x-q[0])+(z-q[1])*(z-q[1])<q[2]*q[2];}))continue;
+      if(Math.hypot(x-tuguL[0],z-tuguL[1])<3.9)continue; /* city basin, not forest */
+      if(x>3.6&&z>-0.5&&rnd()<0.82)continue; /* dry karst scrub */
+      if(z>6.2+Math.max(0,x)*0.5)continue; /* coast + ocean */
+      if(z<-2.5&&z>-6.8&&x>-5.5&&x<3&&rnd()<0.55)continue; /* Sleman rice */
+      trees.push([x,z,0.38+rnd()*0.3,rnd()]);}
     var trunk=new THREE.CylinderGeometry(0.05,0.07,0.3,5);trunk.translate(0,0.15,0);var cone=new THREE.ConeGeometry(0.26,0.66,6);cone.translate(0,0.6,0);var ball=new THREE.IcosahedronGeometry(0.28,0);ball.translate(0,0.52,0);
     var greens=[0x4fb552,0x5cc45a,0x3f9e4a,0x71cf5f,0x48a956].map(function(c){return new THREE.Color(c);});
     var tk=new THREE.InstancedMesh(trunk,cm(0x8a5a35),trees.length),cA=trees.filter(function(t){return t[3]<0.5;}),cB=trees.filter(function(t){return t[3]>=0.5;});
@@ -291,10 +381,12 @@ window.SimbaFrontJogja=function(ctx){
     o.subObjs.forEach(function(so,i){if(so.sfMain||so.built)return;so.built=true;var s=R.subs[i],kind=HERO[s.name];
       if(kind){addHero(s.name,kind,so.holder);return;}
       if(s.soon){so.holder.add(soonMarker());so.h=0.7;return;}
-      var lm=ctx.KIT&&ctx.KIT.has(s.type)?ctx.KIT.build(s.type,1,i*7+3):buildLandmark(s.type);var bb0=new THREE.Box3().setFromObject(lm),sz=bb0.getSize(new THREE.Vector3());var sc=Math.min(0.95/Math.max(sz.x,sz.z,0.01),0.95/Math.max(sz.y,0.01));
-      lm.scale.setScalar(sc);lm.traverse(function(x){if(x.isMesh)x.castShadow=false;});var wrap=new THREE.Group();wrap.position.set(so.dx,0,so.dz);wrap.add(lm);batch.add(wrap);
-      var bb=new THREE.Box3().setFromObject(lm);so.h=Math.max(0.6,bb.max.y-bb.min.y);so.batched=true;
-      var sd=new THREE.Mesh(new THREE.CylinderGeometry(0.55,0.6,0.08,16),cm(0xffffff));sd.position.y=0.02;sd.receiveShadow=true;wrap.add(sd);});
+      var lm=ctx.KIT&&ctx.KIT.has(s.type)?ctx.KIT.build(s.type,1,i*7+3):buildLandmark(s.type);var bb0=new THREE.Box3().setFromObject(lm),sz=bb0.getSize(new THREE.Vector3());var fit=CITY.indexOf(s.name)>=0?1.35:1.55;var sc=Math.min(fit/Math.max(sz.x,sz.z,0.01),fit/Math.max(sz.y,0.01));
+      lm.scale.setScalar(sc);lm.position.y=0.2;lm.traverse(function(x){if(x.isMesh)x.castShadow=false;});var wrap=new THREE.Group();wrap.position.set(so.dx,0,so.dz);wrap.add(lm);batch.add(wrap);
+      var bb=new THREE.Box3().setFromObject(lm);so.h=Math.max(0.8,bb.max.y-bb.min.y+0.2);so.batched=true;
+      var moundC=/beach|seaview|indrayanti|drini|wediombo|sadranan|nglambor|siung|ngobaran/.test(s.type)?0xf2e3c2:/cave/.test(s.type)?0xc9bfa3:/pengger|mangunan/.test(s.type)?0x2c6e44:/temple|candi/.test(s.type)?0xa8a196:0xfff3d2;
+      var sd=new THREE.Mesh(new THREE.CylinderGeometry(0.8,0.98,0.2,20),cm(moundC));sd.position.y=0.1;sd.receiveShadow=true;wrap.add(sd);
+      var rim=new THREE.Mesh(new THREE.TorusGeometry(0.8,0.045,6,28),cm(0xffc531));rim.rotation.x=Math.PI/2;rim.position.y=0.2;wrap.add(rim);});
     /* the smaller places are drawn as one batch: far fewer draw calls */
     var bk=sfBake(ctx.sfFlatten?ctx.sfFlatten(batch):batch,{cast:false});o.subGroup.add(bk);api.batch=bk;
     api.stats.build_ms=Math.round(performance.now()-t0);renderer.shadowMap.needsUpdate=true;
