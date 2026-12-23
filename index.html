@@ -422,6 +422,21 @@
     document.addEventListener(ev,function(e){e.preventDefault();},{passive:false});
   });
   document.addEventListener("dblclick",function(e){e.preventDefault();},{passive:false});
+  /* Chrome Android can ignore user-scalable=no: block page pinch everywhere
+     except the 3D map / big denah, which handle their own pinch camera zoom.
+     One-finger panel scroll is untouched. */
+  function zoomLockInMap(t){
+    return !!(t&&t.closest&&t.closest("#scene,#tourBigMap,#tourMapBtn"));
+  }
+  ["touchstart","touchmove"].forEach(function(ev){
+    document.addEventListener(ev,function(e){
+      if(e.touches&&e.touches.length>1&&!zoomLockInMap(e.target))
+        e.preventDefault();
+    },{passive:false,capture:true});
+  });
+  document.addEventListener("wheel",function(e){
+    if(e.ctrlKey&&!zoomLockInMap(e.target))e.preventDefault();
+  },{passive:false,capture:true});
   function load(src,next){
     var el=document.createElement("script");
     el.src=src; el.onload=next;
