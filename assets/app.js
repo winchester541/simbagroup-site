@@ -93,22 +93,22 @@ var REGIONS={
      {name:"Pulau-Pulau Kecil",type:"island",desc:"Island hopping naik kapal dari Jepara (Express Bahari)."}]},
  malang:{name:"Malang–Batu",pin:"Malang",area:"Malang Raya, Jawa Timur",x:3.5,z:11.5,modes:["open","private"],
    grad:"linear-gradient(135deg,#7c3aed,#db2777)",
-   main:{name:"Museum Angkut",type:"museum",desc:"Batu: Pasar Apung depan, tiket Rp110rb flat Des 2026 buka 12.00-20.00, Main Hall, Pecinan, Gangster Town, Eropa, Buckingham, Hollywood, parade 16.30."},
+   main:{name:"Museum Angkut",type:"angkut",desc:"Batu: Pasar Apung depan, tiket Rp110rb flat Des 2026 buka 12.00-20.00, Main Hall, Pecinan, Gangster Town, Eropa, Buckingham, Hollywood, parade 16.30."},
    subs:[
-     {name:"Jatim Park 2",type:"ferris",desc:"Batu: mulut harimau, loket Rp150rb weekday bundle Eco/Drive Rp175-200rb buka 08.30-16.30, aquarium bawah tanah, savana kaca, feeding pelikan, Tiger Land, Museum Satwa."},
-     {name:"Santerra de Laponte",type:"flower",desc:"Pujon, Kab. Malang: kubah pintu masuk, loket reguler Rp30/35rb terusan 21 wahana Rp70/85rb buka 08.00-17.00, Little Amsterdam, taman bunga, Bianglala 45 m, Dino World."},
-     {name:"Petik Apel",type:"apple",desc:"Batu dua operator: Kusuma Agrowisata shuttle jatah 4 buah makan di tenda harga cek loket, Kebun 8 Bumiaji Rp25rb makan sepuasnya bawa pulang Rp35rb/kg Jul 2026, rujakan bawah pohon."},
-     {name:"Bromo (dari Malang)",type:"bromoSmall",desc:"Sunrise Bromo naik jeep via Tumpang/Jemplang, kawah kini dilihat dari minimal 1 km."},
-     {name:"Jatim Park 1",type:"ferris",desc:"Batu: fasad ungu rusa emas dan gong, loket Rp110rb satu harga buka 08.30-16.30, kepala Bagong Museum Tubuh, Mega Science baru Sep 2026, Kampung Nusantara, 5 coaster, Sky Swinger, Waterboom."},
-     {name:"Batu Night Spectacular",type:"ferris",desc:"Batu: taman malam 15.00-23.00, reguler Rp45/65rb termasuk Maze, Lampion Garden & Stunt Show, terusan Rp115/125rb, wahana satuan Rp15rb, Gokart Rp60rb."},
-     {name:"Jatim Park 3",type:"ferris",desc:"Batu: Dino Park 10.00-19.00 gerbang sauropoda, Jelajah 5 Zaman, Sky Ride 350 m baru 2025, Ice Age, Legend Stars, Glow Garden, Fun Tech s.d. 21.00, harga cek jtp.id."},
-     {name:"Taman Rekreasi Selecta",type:"flower",desc:"Bumiaji Batu: reguler Rp50rb termasuk kolam Belanda, waterpark, akuarium koi, taman bunga & DinoRanch, Paket Wahana Rp80rb terusan X Mikutopia Rp145rb, Sky Bike, Bianglala merak."},
-     {name:"Coban Rondo",type:"waterfall",desc:"Pujon Kab. Malang: loket teal reguler Rp25rb terusan Rp35/40rb labirin-archery-shooting, parkir bus Rp20rb, Fun Park, camping pinus, air terjun 84 m."},
-     {name:"Coban Rais",type:"waterfall",desc:"Batu: bus parkir bawah pinus, loket Rp10-15rb tutup 15.00, Kenz's Hill sunrise di bekas Batu Flower Garden, trek sungai 2-2,5 km, air terjun pita sempit."},
-     {name:"Kampung Jodipan",type:"braga",desc:"Malang: tiga pintu Juanda tiket Rp5rb cek papan, gang payung, plaza Jiwa Arema, jembatan kaca kuning, Tridi tiket lagi Rp5rb, Biru Arema backdrop, parkir bus belum terverifikasi."},
-     {name:"Pantai Balekambang",type:"beach",desc:"Bantur Kab. Malang: gerbang merah tiket ±Rp20rb cek loket, Regen satu tiket, muara tenang, jembatan rel cyan ke Pura Amerta Jati terkunci, Jembatan Panjang Rp10rb, laut lepas dilarang berenang."},
-     {name:"Taman Safari Prigen",type:"savanna",desc:"Prigen Pasuruan lereng Arjuno: gerbang gading gajah buka 08.30 masuk terakhir 16.00, Explorer dewasa Rp145/165rb Adventure Plus Rp190/200rb cek booking, safari satu arah Eropa-Amerika ke Afrika karnivora jendela tutup, presentasi, Night Safari Jingle Jungle 24-30 Des."},
-     {name:"Madakaripura",type:"waterfall",desc:"Probolinggo: Bailey sementara beban belum terverifikasi, parkir pertama lanjut ojek, loket tiket konflik cek loket, helm biru ponco warna-warni, 4 penyeberangan sungai, Coban Kembar, tirai hujan satu orang, amfiteater ±200 m."}]},
+     {name:"Jatim Park 2",type:"jatim2",desc:"Batu: mulut harimau, loket Rp150rb weekday bundle Eco/Drive Rp175-200rb buka 08.30-16.30, aquarium bawah tanah, savana kaca, feeding pelikan, Tiger Land, Museum Satwa."},
+     {name:"Santerra de Laponte",type:"santerra",desc:"Pujon, Kab. Malang: kubah pintu masuk, loket reguler Rp30/35rb terusan 21 wahana Rp70/85rb buka 08.00-17.00, Little Amsterdam, taman bunga, Bianglala 45 m, Dino World."},
+     {name:"Petik Apel",type:"petikapel",desc:"Batu dua operator: Kusuma Agrowisata shuttle jatah 4 buah makan di tenda harga cek loket, Kebun 8 Bumiaji Rp25rb makan sepuasnya bawa pulang Rp35rb/kg Jul 2026, rujakan bawah pohon."},
+     {name:"Bromo (dari Malang)",type:"bromomalang",desc:"Sunrise Bromo naik jeep via Tumpang/Jemplang, kawah kini dilihat dari minimal 1 km."},
+     {name:"Jatim Park 1",type:"jatim1",desc:"Batu: fasad ungu rusa emas dan gong, loket Rp110rb satu harga buka 08.30-16.30, kepala Bagong Museum Tubuh, Mega Science baru Sep 2026, Kampung Nusantara, 5 coaster, Sky Swinger, Waterboom."},
+     {name:"Batu Night Spectacular",type:"bns",desc:"Batu: taman malam 15.00-23.00, reguler Rp45/65rb termasuk Maze, Lampion Garden & Stunt Show, terusan Rp115/125rb, wahana satuan Rp15rb, Gokart Rp60rb."},
+     {name:"Jatim Park 3",type:"jatim3",desc:"Batu: Dino Park 10.00-19.00 gerbang sauropoda, Jelajah 5 Zaman, Sky Ride 350 m baru 2025, Ice Age, Legend Stars, Glow Garden, Fun Tech s.d. 21.00, harga cek jtp.id."},
+     {name:"Taman Rekreasi Selecta",type:"selecta",desc:"Bumiaji Batu: reguler Rp50rb termasuk kolam Belanda, waterpark, akuarium koi, taman bunga & DinoRanch, Paket Wahana Rp80rb terusan X Mikutopia Rp145rb, Sky Bike, Bianglala merak."},
+     {name:"Coban Rondo",type:"cobanrondo",desc:"Pujon Kab. Malang: loket teal reguler Rp25rb terusan Rp35/40rb labirin-archery-shooting, parkir bus Rp20rb, Fun Park, camping pinus, air terjun 84 m."},
+     {name:"Coban Rais",type:"cobanrais",desc:"Batu: bus parkir bawah pinus, loket Rp10-15rb tutup 15.00, Kenz's Hill sunrise di bekas Batu Flower Garden, trek sungai 2-2,5 km, air terjun pita sempit."},
+     {name:"Kampung Jodipan",type:"jodipan",desc:"Malang: tiga pintu Juanda tiket Rp5rb cek papan, gang payung, plaza Jiwa Arema, jembatan kaca kuning, Tridi tiket lagi Rp5rb, Biru Arema backdrop, parkir bus belum terverifikasi."},
+     {name:"Pantai Balekambang",type:"balekambang",desc:"Bantur Kab. Malang: gerbang merah tiket ±Rp20rb cek loket, Regen satu tiket, muara tenang, jembatan rel cyan ke Pura Amerta Jati terkunci, Jembatan Panjang Rp10rb, laut lepas dilarang berenang."},
+     {name:"Taman Safari Prigen",type:"prigen",desc:"Prigen Pasuruan lereng Arjuno: gerbang gading gajah buka 08.30 masuk terakhir 16.00, Explorer dewasa Rp145/165rb Adventure Plus Rp190/200rb cek booking, safari satu arah Eropa-Amerika ke Afrika karnivora jendela tutup, presentasi, Night Safari Jingle Jungle 24-30 Des."},
+     {name:"Madakaripura",type:"madakaripura",desc:"Probolinggo: Bailey sementara beban belum terverifikasi, parkir pertama lanjut ojek, loket tiket konflik cek loket, helm biru ponco warna-warni, 4 penyeberangan sungai, Coban Kembar, tirai hujan satu orang, amfiteater ±200 m."}]},
  bromo:{name:"Bromo–Tumpak Sewu",pin:"Bromo",area:"Probolinggo & Lumajang",x:11.5,z:7.5,modes:["open"],
    grad:"linear-gradient(135deg,#334155,#f97316)",
    main:{name:"Gunung Bromo",type:"bromo",desc:"Sunrise Penanjakan, lautan pasir abu-hitam, Pura Poten, kawah dari minimal 1 km (Level II), savana dan jembatan kaca Seruni."},
@@ -446,7 +446,7 @@ var state={menu:"open",mode:"open",expanded:null,at:null,booking:null,people:2};
    avatar, camera travel, pins). Tours, data, panels and the render loop sit outside and are untouched.
    v2 adds: plan data fixes applied at runtime, merged meshes (fewer draw calls), chibi traveller avatar,
    and the Jogja sample: real regency outline, all 47 places pinned, detailed landmarks with 3 detail levels. */
-var SF={version:"3.2-semarang-models",stats:{}};
+var SF={version:"3.3-malang-models",stats:{}};
 /* --- plan decisions 3-6: data fixes, applied here so the data block outside stays byte-identical --- */
 (function sfDataPatch(){
   var SOON="Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip.";
