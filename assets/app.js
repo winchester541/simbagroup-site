@@ -217,26 +217,80 @@ var REGIONS={
      {name:"Citumang",type:"citumang",soon:1,desc:"Sungai hijau di ngarai hutan dekat Pangandaran dengan gua di ujungnya, favorit untuk body rafting mengikuti arus."},
      {name:"Kampung Naga",type:"kampungnaga",soon:1,desc:"Kampung adat Sunda di lembah hijau Tasikmalaya: rumah panggung beratap ijuk berderet seragam menghadap arah yang sama, sawah dan sungai di sisinya."}]},
  cirebonvac:{name:"Cirebon\u2013Kuningan",pin:"Cirebon",area:"Cirebon \u00b7 Kuningan \u00b7 Majalengka",x:-20,z:3,modes:["open", "private"],
-   grad:"linear-gradient(135deg,#b45309,#db2777)",
-   main:{name:"Keraton Kasepuhan",type:"keraton",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+   grad:"linear-gradient(135deg,#a84a38,#1d4e7e)",
+   main:{name:"Keraton Kasepuhan",type:"keratonkasepuhan",soon:1,desc:"Keraton tertua di Cirebon: Siti Inggil berpagar bata merah dengan gapura candi bentar, lima mande berjoglo sirap, dan piring keramik biru-putih tertanam di dinding bata."},
    subs:[
-     {name:"Goa Sunyaragi",type:"cave",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
-     {name:"Batik Trusmi",type:"braga",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
-     {name:"Telaga Biru Cicerem",type:"lake",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
-     {name:"Terasering Panyaweuyan",type:"tea",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."}]},
- tegal:{name:"Tegal\u2013Brebes",pin:"Tegal",area:"Tegal \u00b7 Brebes \u00b7 Slawi",x:-15,z:1.5,modes:["open", "private"],
-   grad:"linear-gradient(135deg,#0369a1,#f59e0b)",
-   main:{name:"Guci",type:"waterfall",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Gunung Ciremai",type:"ciremai",soon:1,desc:"Kerucut simetris raksasa di tengah, tertinggi di Jawa Barat (\u00b13.040\u20133.078 m, sumber berbeda): lereng hijau berlapis, sabuk pinus, kawah memanjang timur\u2013barat berurat belerang kuning."},
+     {name:"Masjid Agung Sang Cipta Rasa",type:"sangciptarasa",soon:1,desc:"Di barat alun-alun Kasepuhan: TANPA kubah \u2014 atap limasan tumpang tiga genting merah, dinding bata merah tanpa plester, gapura paduraksa."},
+     {name:"Gua Sunyaragi",type:"sunyaragi",soon:1,desc:"Taman air gua buatan Keraton Kasepuhan: gundukan batu karang bermotif awan mega mendung, mulut gua gelap, menara berundak, kolam biru dan patung gajah."},
+     {name:"Astana Sunan Gunung Jati",type:"gunungjati",soon:1,desc:"Kompleks makam di bukit utara kota: peziarah menaiki sembilan gapura candi bentar yang makin kecil, dinding bata merah berhias piring keramik Tiongkok."},
+     {name:"Kampung Batik Trusmi",type:"trusmi",soon:1,desc:"Pusat batik barat Cirebon: kain Mega Mendung raksasa di jemuran \u2014 awan memanjang bergradasi biru muda ke tua di atas kain marun, bak pewarna di bawahnya."},
+     {name:"Pantai Kejawanan",type:"kejawanan",soon:1,desc:"Satu-satunya pantai publik Kota Cirebon di samping Pelabuhan Perikanan Nusantara: pemecah ombak melengkung, perahu nelayan warna-warni, dermaga mangrove ke Laut Jawa."},
+     {name:"Setu Patok",type:"setupatok",soon:1,desc:"Waduk di timur Cirebon dengan bukit pulau kecil muncul di tengah danau, berlatar Gunung Ciremai."},
+     {name:"Telaga Biru Cicerem",type:"cicerem",soon:1,desc:"Telaga mata air kecil di kaki Ciremai, Kaduela Pasawahan: air biru toska paling jenuh di peta, ikan oranye terlihat di bawah permukaan jernih, ayunan dan dermaga."},
+     {name:"Talaga Remis",type:"talagaremis",soon:1,desc:"Kembaran Cicerem yang lebih gelap: danau hutan hijau tua berkanopi rapat di Mandirancan, perahu dayung di airnya yang teduh."},
+     {name:"Gedung Linggarjati",type:"linggarjati",soon:1,desc:"Situs Perundingan Linggarjati 1946 di Cilimus: vila kolonial putih satu lantai beratap genting merah, teras menghadap taman dan tiang bendera."},
+     {name:"Cibulan",type:"cibulan",soon:1,desc:"Pemandian mata air dingin sejak 1939 di Jalaksana: kolam persegi berdinding batu berisi ikan dewa gelap, tujuh mata air keramat, naungan beringin."},
+     {name:"Curug Putri Palutungan",type:"curugputri",soon:1,desc:"Air terjun di hutan pinus Buper Palutungan, lereng Ciremai Cigugur (tinggi dilaporkan \u00b19\u201320 m, sumber berbeda): tirai putih di batu lava gelap, tenda camping di bawah pinus lurus."},
+     {name:"Taman Kota Kuningan",type:"tamkotkuda",soon:1,desc:"Kuningan Kota Kuda: patung kuda PUTIH raksasa di alas batu benteng, monumen 0 km merah, jembatan pelangi, Masjid Syiarul Islam di belakangnya."},
+     {name:"Waduk Darma",type:"wadukdarma",soon:1,desc:"Waduk terbesar di peta ini (\u00b1400\u2013432 ha, sumber berbeda) di barat daya Kuningan: danau lebar tak beraturan berdinding bendungan, perahu kecil, rim perbukitan."},
+     {name:"Bandara Kertajati",type:"kertajati",soon:1,desc:"BIJB di dataran rendah utara Majalengka: atap terminal bergelombang seperti ekor merak mengembang, landasan panjang diagonal, menara ATC dan pesawat."},
+     {name:"Jatiwangi Genteng",type:"jatiwangi",soon:1,desc:"Ikon genteng tanah liat Majalengka: tungku hawu bercerobong bata tinggi, tumpukan dan rak jemur genteng merah melengkung, lubang galian tanah liat."},
+     {name:"Alun-alun Majalengka",type:"alimam",soon:1,desc:"Masjid Agung Al-Imam di sisi barat alun-alun: kubah EMAS mencolok dan menara tinggi \u2014 beda total dari Sang Cipta Rasa yang tanpa kubah."},
+     {name:"Terasering Panyaweuyan",type:"panyaweuyan",soon:1,desc:"Argapura di lereng barat Ciremai: teras bawang dan sayur mengikuti kontur bukit, garis hijau bergantian cokelat tanah \u2014 bukan sawah tergenang."},
+     {name:"Curug Ibun Pelangi",type:"curugibun",soon:1,desc:"Air terjun di ngarai sempit antara dua dinding lava tinggi Argapura, \u201cGreen Canyon\u201d Majalengka: kolam zamrud dan pelangi tipis di kabut semprotannya."},
+     {name:"Situ Cipanten",type:"situcipanten",soon:1,desc:"Danau mata air jernih di Sindang selatan Majalengka: air hijau-biru, ikan warna-warni, perahu angsa dan dermaga kayu di mangkuk hutan."},
+     {name:"Museum Talaga Manggung",type:"talagamanggung",soon:1,desc:"Bekas Kerajaan Talaga: rumah adat Bumi Alit, leuit lumbung padi tinggi bertiang bercakram anti-tikus, batu lingga-yoni dan palungguhan di halamannya."},
+     {name:"Kebun Teh Cipasung",type:"cipasung",soon:1,desc:"Karpet teh hijau tua berteras kontur di lereng Gunung Cakrabuana, Lemahsugih: gardu pandang di puncaknya, penanda selatan Majalengka pegunungan."}]},
+ tegal:{name:"Tegal\u2013Pekalongan",pin:"Tegal",area:"Tegal \u00b7 Pekalongan \u00b7 Pemalang \u00b7 Brebes",x:-15,z:1.5,modes:["open", "private"],
+   grad:"linear-gradient(135deg,#0369a1,#db2777)",
+   main:{name:"Guci Pancuran 13",type:"guci",soon:1,desc:"Pemandian air panas jernih tanpa bau belerang di lereng utara Gunung Slamet, Bumijawa: Pancuran 13 dengan tiga belas pancuran batu berteras, kolam-kolam hangat dan hutan pinus."},
    subs:[
-     {name:"Pantai Alam Indah",type:"beach",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
-     {name:"Mangrove Pandansari",type:"pengger",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."}]},
- purwokerto:{name:"Purwokerto\u2013Kebumen",pin:"Purwokerto",area:"Banyumas \u00b7 Kebumen",x:-13,z:13,modes:["open", "private"],
-   grad:"linear-gradient(135deg,#15803d,#f59e0b)",
-   main:{name:"Baturraden",type:"waterfall",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Curug Cantel",type:"cantel",soon:1,desc:"Air terjun tinggi di celah tebing hijau Sigedong, Bumijawa, dekat Guci: pita putih jatuh ke kolam di kaki lereng Slamet."},
+     {name:"Bukit Bintang & Baron Hill Guci",type:"baronhill",soon:1,desc:"Dek pandang di atas Guci dengan jembatan kaca Baron Hill membentang di atas lembah pinus, tenda camping dan lampu bintang di malam hari."},
+     {name:"Waduk Cacaban",type:"cacaban",soon:1,desc:"Waduk era 1952 di tengah jalan pantai ke Guci: dinding bendungan, warung apung dan perahu di airnya yang tenang."},
+     {name:"Alun-alun Tegal & Masjid Agung",type:"alunaluntegal",soon:1,desc:"Jantung Kota Tegal: lapangan hijau, air mancur menari, tulisan Tegal Bahari dan Masjid Agung di sisi barat alun-alun."},
+     {name:"Monumen Bahari",type:"monumenbahari",soon:1,desc:"Di dalam Pantai Alam Indah: monumen berbentuk kapal perang memajang tank PT-76, pesawat Nomad N-22, meriam dan torpedo."},
+     {name:"Pantai Alam Indah",type:"pai",soon:1,desc:"Pantai kota Tegal yang tenang di Laut Jawa: pasir pucat, promenade, pohon peneduh dan perahu nelayan, tanpa ombak besar."},
+     {name:"Teh Poci & Warteg Tegal",type:"tehpoci",soon:1,desc:"Ikon Tegal Kota Warteg: poci tanah liat teh melati dengan gula batu, dan warung tegal dengan bangku panjang serta etalase kaca lauk."},
+     {name:"Pantai Purwahamba Indah",type:"purwahamba",soon:1,desc:"Taman pantai di timur Kota Tegal: deretan cemara, pasir pucat, kolam dan wahana air menghadap Laut Jawa yang kalem."},
+     {name:"Pantai Widuri Pemalang",type:"widuri",soon:1,desc:"Pantai Pemalang di tengah jalur Pantura: dermaga kayu Dermaga Cinta menjorok ke laut tenang, hutan cemara dan sirkuit kecil."},
+     {name:"Museum Batik Pekalongan",type:"museumbatik",soon:1,desc:"Gedung kolonial putih bekas balai kota di kawasan Jetayu, Pekalongan: jendela-jendela tinggi dan kain batik pesisir warna-warni tergantung di fasadnya."},
+     {name:"Kampung Batik Kauman",type:"kaumanbatik",soon:1,desc:"Gang-gang sempit workshop batik Pekalongan: kain Jlamprang dan Buketan cerah pink-biru-kuning di jemuran, canting dan wajan malam di teras rumah."},
+     {name:"Masjid Agung Al-Jami' Kauman",type:"aljami",soon:1,desc:"Masjid tua Pekalongan di tepi alun-alun sejak 1852: atap joglo-limasan bertingkat tanpa kubah besar dan menara ramping di sisinya."},
+     {name:"Pantai Pasir Kencana",type:"pasirkencana",soon:1,desc:"Garis pantai terbangun Pekalongan: promenade melengkung, plaza, amfiteater bertangga dan panggung budaya menghadap laut tenang."},
+     {name:"Mangrove Park Pekalongan",type:"mangrovepark",soon:1,desc:"Boardwalk kayu zigzag di antara rumpun mangrove Pekalongan dengan menara pandang menjulang di ujungnya."},
+     {name:"Black Canyon Petungkriyono",type:"blackcanyon",soon:1,desc:"Kedung Sipingit di hutan hujan Petungkriyono: dinding batu hitam menjepit Sungai Welo yang jernih kehijauan, ban tubing mengapung di celahnya."},
+     {name:"Curug Bajing",type:"bajing",soon:1,desc:"Air terjun bertingkat tinggi di Petungkriyono sekitar 1.300 mdpl: air jatuh berundak di atas tangga batu di tengah hutan hujan."},
+     {name:"Linggoasri Kajen",type:"linggoasri",soon:1,desc:"Kawasan rekreasi pinus di jalan Kajen, selatan Pekalongan: lawn hijau, hutan pinus dan udara sejuk kaki perbukitan."},
+     {name:"Pantai Sigandu & Alas Roban",type:"sigandu",soon:1,desc:"Pantai tenang Batang di ujung timur peta, taman eco-park berpohon dengan latar perbukitan hutan Alas Roban."},
+     {name:"Mangrove Pandansari",type:"pandansari",soon:1,desc:"Hutan mangrove Brebes di pantai utara barat Tegal: boardwalk di antara bakau dan tambak yang tenang."}]},
+ purwokerto:{name:"Purwokerto\u2013Kebumen\u2013Cilacap",pin:"Purwokerto",area:"Banyumas \u00b7 Kebumen \u00b7 Cilacap",x:-13,z:13,modes:["open", "private"],
+   grad:"linear-gradient(135deg,#0f766e,#b45309)",
+   main:{name:"Baturraden Pancuran Pitu",type:"baturraden",soon:1,desc:"Lokawisata di lereng selatan Gunung Slamet: Pancuran Pitu, tujuh pancuran air panas belerang dari tebing keemasan ke kolam-kolam berteras, uap naik di antara pinus."},
    subs:[
-     {name:"Goa Jatijajar",type:"cave",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
-     {name:"Pantai Menganti",type:"beach",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
-     {name:"Benteng Van Der Wijck",type:"museum",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."}]},
+     {name:"Gunung Slamet",type:"slamet",soon:1,desc:"Gunung tertinggi di Jawa Tengah, kerucut simetris raksasa di utara Purwokerto: lereng bawah berhutan pinus, bagian atas kerikil abu-merah gundul dan kawah kecil berasap di puncak."},
+     {name:"Curug Jenggala",type:"jenggala",soon:1,desc:"Tiga air terjun sejajar di lereng Slamet dekat Baturraden, yang tengah paling lebar, dengan jembatan kayu foto di depannya dan kolam di bawah."},
+     {name:"Telaga Sunyi",type:"telagasunyi",soon:1,desc:"Kolam mata air kecil sebening kristal di hutan pinus Limpakuwus, timur Baturraden, dengan air terjun mini dan batu-batu di tepinya."},
+     {name:"Curug Cipendok",type:"cipendok",soon:1,desc:"Air terjun tunggal sangat tinggi di hutan tropis Cilongok, barat Banyumas: pita putih ramping jatuh dari celah tebing ke danau kecil."},
+     {name:"Menara Pandang Teratai",type:"menarateratai",soon:1,desc:"Ikon modern Purwokerto sejak 2022: menara ramping bermahkota bunga teratai mekar, jembatan lantai kaca dan kulit LED warna-warni di malam hari."},
+     {name:"Alun-alun Purwokerto & Pendopo Si Panji",type:"alunalunpurwo",soon:1,desc:"Lapangan kota Purwokerto dengan Pendopo Si Panji beratap joglo bertingkat, beringin besar dan jalur pejalan di rumput hijau."},
+     {name:"Museum BRI Purwokerto",type:"museumbri",soon:1,desc:"Gedung bank kolonial krem di Jalan Jenderal Soedirman, Purwokerto, museum perbankan pertama di Indonesia dengan portiko dan atap limasan gelap."},
+     {name:"Banyumas Lama & Museum Wayang",type:"banyumaslama",soon:1,desc:"Kota lama Banyumas di tenggara Purwokerto: pendopo duplikat Si Panji, Museum Wayang Sendang Mas dan layar wayang kulit bergunungan."},
+     {name:"Masjid Saka Tunggal Cikakak",type:"sakatunggal",soon:1,desc:"Masjid tua di Cikakak, Wangon, yang ditopang satu tiang utama tunggal di tengah ruangnya di bawah atap tajug bertingkat."},
+     {name:"Benteng Van der Wijck",type:"vanderwijck",soon:1,desc:"Benteng bata merah segi delapan di Gombong, Kebumen: drum oktagonal dua lantai berjendela lengkung, atap-atap kecil bata dan halaman tengah."},
+     {name:"Waduk Sempor",type:"sempor",soon:1,desc:"Bendungan urugan batu melengkung di utara Gombong, lengan-lengan waduk menjalar di antara perbukitan hijau."},
+     {name:"Watu Kelir Karangsambung",type:"watukelir",soon:1,desc:"Ikon Geopark Karangsambung\u2013Karangbolong di utara Kebumen: lempeng batu rijang merah tegak berlapis-lapis di perbukitan."},
+     {name:"Goa Jatijajar",type:"jatijajar",soon:1,desc:"Gua kapur di Ayah, Kebumen, dengan patung dinosaurus raksasa di mulut gua menyemburkan air sendang dari mulutnya, stalaktit di dalam gelapnya."},
+     {name:"Pantai Menganti",type:"menganti",soon:1,desc:"Teluk pasir putih di bawah tebing karst hijau Karangduwur, Ayah: perahu nelayan, jalan setapak tebing dan mercusuar di bukit selatan."},
+     {name:"Pantai Karangbolong",type:"karangbolong",soon:1,desc:"Batu karang raksasa berlubang alami di pantai selatan Kebumen, gua sarang walet dan dek pandang Sagara View di bukitnya, ombak besar Samudra Hindia di kakinya."},
+     {name:"Pantai Suwuk\u2013Logending",type:"suwuk",soon:1,desc:"Pantai pasir abu panjang di antara bukit kapur Ayah, mangrove dan perahu wisata di muara Logending."},
+     {name:"Benteng Pendem Cilacap",type:"pendem",soon:1,desc:"Benteng Belanda segi lima yang setengah terpendam di ujung timur Teluk Penyu: parit melingkar, atap-atap gundukan rumput dan deretan meriam, rendah bukan istana tinggi."},
+     {name:"Pantai Teluk Penyu",type:"telukpenyu",soon:1,desc:"Pantai pasir vulkanik cokelat-hitam Cilacap: perahu nelayan warna-warni, promenade dan warung, menghadap selat ke Nusakambangan."},
+     {name:"Pulau Nusakambangan",type:"nusakambangan",soon:1,desc:"Pulau punggungan hutan panjang yang melindungi pelabuhan Cilacap, teluk pasir putih di ujung timurnya dan benteng kecil Karang Bolong."},
+     {name:"Segara Anakan & Kampung Laut",type:"segaraanakan",soon:1,desc:"Laguna mangrove di barat Cilacap antara daratan dan Nusakambangan: labirin kanal bakau, dataran lumpur, rumah panggung Kampung Laut dan perahu compreng."},
+     {name:"Kilang Pertamina Cilacap",type:"pertamina",soon:1,desc:"Skyline industri Cilacap di belakang Benteng Pendem: tangki-tangki penyimpanan putih dan cerobong kilang RU IV."},
+     {name:"Muara Serayu & Widarapayung",type:"widarapayung",soon:1,desc:"Sungai Serayu bermuara ke Samudra Hindia di pantai panjang Widarapayung, garis buih ombak di beting pasir muaranya."}]},
  semarang:{name:"Semarang\u2013Ambarawa",pin:"Semarang",area:"Semarang \u00b7 Ambarawa \u00b7 Bandungan",x:-8,z:0,modes:["open", "private"],
    grad:"linear-gradient(135deg,#7c3aed,#f59e0b)",
    main:{name:"Lawang Sewu",type:"museum",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
@@ -482,7 +536,7 @@ var state={menu:"open",mode:"open",expanded:null,at:null,booking:null,people:2};
    avatar, camera travel, pins). Tours, data, panels and the render loop sit outside and are untouched.
    v2 adds: plan data fixes applied at runtime, merged meshes (fewer draw calls), chibi traveller avatar,
    and the Jogja sample: real regency outline, all 47 places pinned, detailed landmarks with 3 detail levels. */
-var SF={version:"3.8-bogor-models",stats:{}};
+var SF={version:"4.0-purwokerto-tegal-models",stats:{}};
 /* --- plan decisions 3-6: data fixes, applied here so the data block outside stays byte-identical --- */
 (function sfDataPatch(){
   var SOON="Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip.";
@@ -493,7 +547,6 @@ var SF={version:"3.8-bogor-models",stats:{}};
     if(s.name==="Habib Luthfi Pekalongan"){s.name="Kanzus Sholawat Pekalongan";}
   });
   var ADD={jogja:[["Candi Kalasan","temple"],["Candi Sari","temple"],["HeHa Ocean View","viewpoint"]],
-    cirebonvac:[["Waduk Darma","lake"]],
     tegal:[["Museum Batik Pekalongan","museum"],["Pantai Ujungnegoro","beach"]],
     semarang:[["Masjid Agung Jawa Tengah","demakmosque"],["Museum Kereta Api Ambarawa","museum"],["Rawa Pening","lake"]],
     surabayavac:[["Monumen Kapal Selam","monkasel"],["Jembatan Suramadu","suramadu"],
@@ -1712,7 +1765,7 @@ function placePin(el,x,y,z,big){
 }
 /* Pin kota utama: selalu diusahakan tampil semua di overview (stagger label
    ke atas/samping, stem memanjang), pin lain tampil bila tidak bertabrakan. */
-var MAIN_PINS={banten:1,jakarta:1,bogor:1,bandung:1,semarang:1,jogja:1,solo:1,
+var MAIN_PINS={banten:1,jakarta:1,bogor:1,bandung:1,cirebonvac:1,tegal:1,purwokerto:1,semarang:1,jogja:1,solo:1,
   surabayavac:1,malang:1,bali:1,lombok:1,bajo:1,rajaampat:1,medan:1,padang:1,
   palembang:1,makassar:1,manado:1};
 var pinPlaceCache={key:"",sol:{}};
@@ -1967,6 +2020,9 @@ regionCam=function(id){var a=sfRG(id);if(!a)return sfRegionCamOrig(id);var r=REG
   if(id==="lamonganvac")return ph?{pos:new THREE.Vector3(r.x+0.5,33*s,r.z+24*s),look:new THREE.Vector3(r.x+0.5,0,r.z+1.2)}:{pos:new THREE.Vector3(r.x+4*s,18.5*s,r.z+18*s),look:new THREE.Vector3(r.x+0.8,0,r.z+0.2)};
   if(id==="banten")return ph?{pos:new THREE.Vector3(r.x+0.3,41*s,r.z+26.5*s),look:new THREE.Vector3(r.x+0.3,0,r.z+2.4)}:{pos:new THREE.Vector3(r.x+3.2*s,20*s,r.z+19.5*s),look:new THREE.Vector3(r.x+0.6,0,r.z+1.8)};
   if(id==="bogor")return ph?{pos:new THREE.Vector3(r.x+0.2,50*s,r.z+32*s),look:new THREE.Vector3(r.x+0.2,0,r.z+1.9)}:{pos:new THREE.Vector3(r.x+3.6*s,22*s,r.z+21.5*s),look:new THREE.Vector3(r.x+0.4,0,r.z+1.0)};
+  if(id==="cirebonvac")return ph?{pos:new THREE.Vector3(r.x+0.2,46*s,r.z+29*s),look:new THREE.Vector3(r.x+0.2,0,r.z+1.6)}:{pos:new THREE.Vector3(r.x+3.6*s,21*s,r.z+20.5*s),look:new THREE.Vector3(r.x+0.4,0,r.z+0.8)};
+  if(id==="purwokerto")return ph?{pos:new THREE.Vector3(r.x+0.2,50*s,r.z+31*s),look:new THREE.Vector3(r.x+0.2,0,r.z+1.8)}:{pos:new THREE.Vector3(r.x+3.8*s,22*s,r.z+21.5*s),look:new THREE.Vector3(r.x+0.4,0,r.z+0.9)};
+  if(id==="tegal")return ph?{pos:new THREE.Vector3(r.x+0.4,48*s,r.z+29*s),look:new THREE.Vector3(r.x+0.4,0,r.z+1.2)}:{pos:new THREE.Vector3(r.x+4.0*s,21*s,r.z+21*s),look:new THREE.Vector3(r.x+0.6,0,r.z+0.4)};
   return ph?{pos:new THREE.Vector3(r.x+0.5*s,37*s,r.z+28*s),look:new THREE.Vector3(r.x+0.5*s,0,r.z+5.2*s)}:{pos:new THREE.Vector3(r.x+4*s,19.5*s,r.z+18.5*s),look:new THREE.Vector3(r.x+3.6*s,0,r.z+0.6*s)};};
 var sfPointCamOrig=pointCam;
 pointCam=function(x,z){var id=state.expanded,a=id?sfRG(id):null;if(!a||!a.inside(x,z))return sfPointCamOrig(x,z);var ph=innerWidth<760,k=1;

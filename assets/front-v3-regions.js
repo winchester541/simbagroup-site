@@ -94,7 +94,47 @@ window.SimbaFrontRegions=function(ctx){
       "Pantai Pangandaran":"pangandaran","Gunung Papandayan":"papandayan",
       "Cipanas Garut":"cipanasgarut","Tasikmalaya & Galunggung":"tasikmalaya",
       "Green Canyon":"greencanyon","Batu Karas":"batukaras",
-      "Darajat Pass":"darajat","Citumang":"citumang","Kampung Naga":"kampungnaga"};
+      "Darajat Pass":"darajat","Citumang":"citumang","Kampung Naga":"kampungnaga",
+      "Keraton Kasepuhan":"keratonkasepuhan","Gunung Ciremai":"ciremai",
+      "Masjid Agung Sang Cipta Rasa":"sangciptarasa","Gua Sunyaragi":"sunyaragi",
+      "Astana Sunan Gunung Jati":"gunungjati","Kampung Batik Trusmi":"trusmi",
+      "Pantai Kejawanan":"kejawanan","Setu Patok":"setupatok",
+      "Telaga Biru Cicerem":"cicerem","Talaga Remis":"talagaremis",
+      "Gedung Linggarjati":"linggarjati","Cibulan":"cibulan",
+      "Curug Putri Palutungan":"curugputri","Taman Kota Kuningan":"tamkotkuda",
+      "Waduk Darma":"wadukdarma","Bandara Kertajati":"kertajati",
+      "Jatiwangi Genteng":"jatiwangi","Alun-alun Majalengka":"alimam",
+      "Terasering Panyaweuyan":"panyaweuyan","Curug Ibun Pelangi":"curugibun",
+      "Situ Cipanten":"situcipanten","Museum Talaga Manggung":"talagamanggung",
+      "Kebun Teh Cipasung":"cipasung",
+      "Baturraden Pancuran Pitu":"baturraden","Gunung Slamet":"slamet",
+      "Curug Jenggala":"jenggala","Telaga Sunyi":"telagasunyi",
+      "Curug Cipendok":"cipendok","Menara Pandang Teratai":"menarateratai",
+      "Alun-alun Purwokerto & Pendopo Si Panji":"alunalunpurwo",
+      "Museum BRI Purwokerto":"museumbri",
+      "Banyumas Lama & Museum Wayang":"banyumaslama",
+      "Masjid Saka Tunggal Cikakak":"sakatunggal",
+      "Benteng Van der Wijck":"vanderwijck","Waduk Sempor":"sempor",
+      "Watu Kelir Karangsambung":"watukelir","Goa Jatijajar":"jatijajar",
+      "Pantai Menganti":"menganti","Pantai Karangbolong":"karangbolong",
+      "Pantai Suwuk\u2013Logending":"suwuk","Benteng Pendem Cilacap":"pendem",
+      "Pantai Teluk Penyu":"telukpenyu","Pulau Nusakambangan":"nusakambangan",
+      "Segara Anakan & Kampung Laut":"segaraanakan",
+      "Kilang Pertamina Cilacap":"pertamina",
+      "Muara Serayu & Widarapayung":"widarapayung",
+      "Guci Pancuran 13":"guci","Curug Cantel":"cantel",
+      "Bukit Bintang & Baron Hill Guci":"baronhill","Waduk Cacaban":"cacaban",
+      "Alun-alun Tegal & Masjid Agung":"alunaluntegal",
+      "Monumen Bahari":"monumenbahari","Pantai Alam Indah":"pai",
+      "Teh Poci & Warteg Tegal":"tehpoci","Pantai Purwahamba Indah":"purwahamba",
+      "Pantai Widuri Pemalang":"widuri","Museum Batik Pekalongan":"museumbatik",
+      "Kampung Batik Kauman":"kaumanbatik",
+      "Masjid Agung Al-Jami' Kauman":"aljami",
+      "Pantai Pasir Kencana":"pasirkencana",
+      "Mangrove Park Pekalongan":"mangrovepark",
+      "Black Canyon Petungkriyono":"blackcanyon","Curug Bajing":"bajing",
+      "Linggoasri Kajen":"linggoasri","Pantai Sigandu & Alas Roban":"sigandu",
+      "Mangrove Pandansari":"pandansari","Pantai Ujungnegoro":"ujungnegoro"};
     var types=[R.main.type].concat(R.subs.map(function(s){return s.type;}))
       .map(function(t,i){return NAME_TYPE[names[i]]||t;});
     var soonOf=[false].concat(R.subs.map(function(s){return !!s.soon;}));
@@ -117,7 +157,10 @@ window.SimbaFrontRegions=function(ctx){
     if(id==="bali"){FR=1.42;FRM=1.85;}
     if(id==="banten"){FR=1.95;FRM=2.45;}
     if(id==="bogor"){FR=1.42;FRM=1.85;}
-    if(id==="garut"){FR=1.85;FRM=2.3;} /* 9 heroes, Papandayan tallest */ /* 21 heroes, twin volcano terrain tallest */ /* 8 heroes, lighthouse tallest */ /* 23 heroes on one island, Agung terrain tallest */ /* dense centre cluster, Monas tallest */ /* shallow board: still popped, fits depth */
+    if(id==="garut"){FR=1.85;FRM=2.3;}
+    if(id==="cirebonvac"){FR=1.42;FRM=1.85;}
+    if(id==="purwokerto"){FR=1.42;FRM=1.85;} /* 23 heroes, Slamet tallest */
+    if(id==="tegal"){FR=1.42;FRM=1.85;} /* 21 heroes panorama, Guci main */ /* 23 heroes, Ciremai tallest */ /* 9 heroes, Papandayan tallest */ /* 21 heroes, twin volcano terrain tallest */ /* 8 heroes, lighthouse tallest */ /* 23 heroes on one island, Agung terrain tallest */ /* dense centre cluster, Monas tallest */ /* shallow board: still popped, fits depth */
     function footR(i){return i===0?FRM:FR;} /* every destination full-size recognizable model, soon or not */
     var place=[],islets=[],missing=[];names.forEach(function(nm,i){var c=coordOf(nm),p;if(c)p=loc(c);else{missing.push(nm);p=[cx+(rnd()-0.5)*4,cz+(rnd()-0.5)*4];}place.push(p);});
     if(id==="malang"){/* Batu cluster sits within ~4 km true scale: popped models are
@@ -282,6 +325,59 @@ window.SimbaFrontRegions=function(ctx){
         "Darajat Pass":[-3.4,-0.4],"Citumang":[7.0,1.7],
         "Kampung Naga":[-2.0,1.2]};
       names.forEach(function(nm,i){if(GT[nm])place[i]=GT[nm].slice();});}
+    if(id==="cirebonvac"){/* research 2026-12-24 cartogram: north up,
+        Java Sea NE, Cirebon cluster NE coast spread (Trusmi W,
+        Gunung Jati N, Kejawanan E shore, Setu Patok far E),
+        Ciremai dead centre, Kuningan east slope + SE town,
+        Majalengka W (Kertajati NW, Al-Imam W, tea SW). */
+      var CR={"Keraton Kasepuhan":[4.3,-3.9],"Gunung Ciremai":[0.2,0.8],
+        "Masjid Agung Sang Cipta Rasa":[2.5,-4.6],"Gua Sunyaragi":[3.1,-2.2],
+        "Astana Sunan Gunung Jati":[4.9,-6.6],"Kampung Batik Trusmi":[0.8,-5.9],
+        "Pantai Kejawanan":[6.2,-5.2],"Setu Patok":[7.6,-1.6],
+        "Telaga Biru Cicerem":[3.6,0.4],"Talaga Remis":[2.2,-1.2],
+        "Gedung Linggarjati":[5.0,1.6],"Cibulan":[4.2,3.4],
+        "Curug Putri Palutungan":[2.4,3.2],"Taman Kota Kuningan":[5.6,5.4],
+        "Waduk Darma":[1.2,6.0],"Bandara Kertajati":[-7.2,-6.8],
+        "Jatiwangi Genteng":[-4.6,-5.6],"Alun-alun Majalengka":[-6.4,-1.6],
+        "Terasering Panyaweuyan":[-3.2,0.6],"Curug Ibun Pelangi":[-4.9,2.2],
+        "Situ Cipanten":[-6.9,1.2],"Museum Talaga Manggung":[-3.4,4.6],
+        "Kebun Teh Cipasung":[-7.6,5.2]};
+      names.forEach(function(nm,i){if(CR[nm])place[i]=CR[nm].slice();});}
+    if(id==="purwokerto"){/* research 2026-12-24 cartogram: north up,
+        Slamet top-centre, Baturraden S slope, Purwokerto centre cluster,
+        Cilacap SW lobe, Kebumen karst coast SE, sea bottom. */
+      var PW={"Baturraden Pancuran Pitu":[-1.6,-3.9],"Gunung Slamet":[-1.2,-6.6],
+        "Curug Jenggala":[0.9,-3.4],"Telaga Sunyi":[2.6,-5.4],
+        "Curug Cipendok":[-7.6,-5.6],"Menara Pandang Teratai":[-2.9,-1.2],
+        "Alun-alun Purwokerto & Pendopo Si Panji":[-0.2,-0.8],
+        "Museum BRI Purwokerto":[2.2,-1.7],
+        "Banyumas Lama & Museum Wayang":[3.6,0.4],
+        "Masjid Saka Tunggal Cikakak":[-6.9,-1.1],
+        "Benteng Van der Wijck":[6.7,0.4],"Waduk Sempor":[5.6,-2.7],
+        "Watu Kelir Karangsambung":[8.1,-4.7],"Goa Jatijajar":[4.4,3.8],
+        "Pantai Menganti":[2.5,6.5],"Pantai Karangbolong":[8.7,5.1],
+        "Pantai Suwuk\u2013Logending":[6.0,6.3],
+        "Benteng Pendem Cilacap":[-7.5,4.5],"Pantai Teluk Penyu":[-4.8,5.2],
+        "Pulau Nusakambangan":[-8.9,7.1],
+        "Segara Anakan & Kampung Laut":[-10.7,3.2],
+        "Kilang Pertamina Cilacap":[-8.3,1.4],
+        "Muara Serayu & Widarapayung":[-1.7,6.2]};
+      names.forEach(function(nm,i){if(PW[nm])place[i]=PW[nm].slice();});}
+    if(id==="tegal"){/* research 2026-12-24 cartogram: north up, calm
+        Java Sea top, coast W->E Brebes/Tegal/Pemalang/Pekalongan/Batang,
+        Guci bottom-left on Slamet N face, Petungkriyono bottom-right. */
+      var TG={"Guci Pancuran 13":[-5.6,4.5],"Curug Cantel":[-3.1,5.4],
+        "Bukit Bintang & Baron Hill Guci":[-8.1,3.3],"Waduk Cacaban":[-3.5,0.7],
+        "Alun-alun Tegal & Masjid Agung":[-6.5,-2.5],"Monumen Bahari":[-4.9,-4.6],
+        "Pantai Alam Indah":[-7.3,-5.5],"Teh Poci & Warteg Tegal":[-4.1,-1.8],
+        "Pantai Purwahamba Indah":[-2.5,-5.4],"Pantai Widuri Pemalang":[0.9,-5.5],
+        "Museum Batik Pekalongan":[4.5,-2.6],"Kampung Batik Kauman":[7.0,-1.7],
+        "Masjid Agung Al-Jami' Kauman":[5.6,0.0],
+        "Pantai Pasir Kencana":[5.1,-5.6],"Mangrove Park Pekalongan":[7.7,-4.8],
+        "Black Canyon Petungkriyono":[8.5,5.1],"Curug Bajing":[10.7,3.3],
+        "Linggoasri Kajen":[6.3,2.7],"Pantai Sigandu & Alas Roban":[11.5,-4.9],
+        "Mangrove Pandansari":[-10.5,-5.1],"Pantai Ujungnegoro":[9.8,-3.1]};
+      names.forEach(function(nm,i){if(TG[nm])place[i]=TG[nm].slice();});}
     /* places at sea or on islands too small for the outline get an islet of their own */
     place.forEach(function(p,i){if(!onLand(p[0],p[1]))islets.push({x:p[0],z:p[1],r:footR(i)*1.25+0.25,i:i});});
     function inside(x,z){if(onLand(x,z))return true;for(var i=0;i<islets.length;i++){var q=islets[i];if((x-q.x)*(x-q.x)+(z-q.z)*(z-q.z)<q.r*q.r)return true;}return false;}
@@ -302,7 +398,10 @@ window.SimbaFrontRegions=function(ctx){
     if(id==="bali"){HX=13.4;HZ=11.2;}
     if(id==="banten"){HX=10.2;HZ=11.8;}
     if(id==="bogor"){HX=11.6;HZ=12.6;}
-    if(id==="garut"){HX=12.4;HZ=9.2;} /* wide 3:2 board, ocean S */ /* square board, Ciletuh S, Cianjur E */ /* strait+Sumatra ghost W, Sawarna S */ /* whole island + Penida + Bukit lobe */ /* panorama cartogram wider than outline frame */
+    if(id==="garut"){HX=12.4;HZ=9.2;}
+    if(id==="cirebonvac"){HX=11.4;HZ=10.6;}
+    if(id==="purwokerto"){HX=13.6;HZ=10.8;} /* Cilacap W lobe, ocean S */
+    if(id==="tegal"){HX=13.9;HZ=10.4;} /* Pantura panorama, sea N */ /* NE sea diagonal, Cipasung SW */ /* wide 3:2 board, ocean S */ /* square board, Ciletuh S, Cianjur E */ /* strait+Sumatra ghost W, Sawarna S */ /* whole island + Penida + Bukit lobe */ /* panorama cartogram wider than outline frame */
 
     function model(type,lod,i){var m=KIT&&KIT.has(type)?KIT.build(type,lod,i*7+3):null;
       if(!m){m=buildLandmark(type);var bb=new THREE.Box3().setFromObject(m),sz=bb.getSize(new THREE.Vector3());m.userData.r=Math.max(sz.x,sz.z)/2||1;m.userData.h=sz.y;m.userData.tris=0;m.userData.old=true;}
@@ -329,7 +428,7 @@ window.SimbaFrontRegions=function(ctx){
       bali:{farm:1},lombok:{coast:"S",hills:"N"},makassar:{coast:"W",city:1},
       manado:{coast:"N",city:1,hills:"S"},medan:{city:1,hills:"W",farm:1},
       padang:{coast:"W",hills:"E"},palembang:{city:1,farm:1},lamonganvac:{coast:"N",farm:1},
-      tegal:{coast:"N",farm:1},cirebonvac:{coast:"N",farm:1},purwokerto:{hills:"N",farm:1},
+      tegal:{coast:"N",farm:1},cirebonvac:{farm:1},purwokerto:{coast:"S",hills:"N",farm:1},
       garut:{coast:"S",hills:"N",farm:1},pacitan:{coast:"S",hills:"N"},
       blitar:{hills:"N",farm:1},banyuwangi:{coast:"E",hills:"W"}};
     var TP=TERRAIN[id]||{farm:1};
@@ -1697,6 +1796,89 @@ window.SimbaFrontRegions=function(ctx){
             cm(cn2%3?0x2f8f4e:0x357f47));
           cone2.position.set(cx6,TOP+0.45,cz6);bg.add(cone2);}
       }
+      if(id==="cirebonvac"){/* city 14 system, research 2026-12-24:
+          north up. Java Sea NE diagonal coast only, Cirebon city NE
+          on it, Majalengka W lowland to hills SW, Kuningan SE,
+          Gunung Ciremai lone cone dead centre. Pantura + rail hug
+          coast, Cipali straighter inland, rivers run north. */
+        var P0=function(nm){var i=names.indexOf(nm);return i>=0?place[i]:[(minX+maxX)/2,(minZ+maxZ)/2];};
+        var ker=P0("Keraton Kasepuhan"),cir=P0("Gunung Ciremai"),
+            kej=P0("Pantai Kejawanan"),tru=P0("Kampung Batik Trusmi"),
+            setu=P0("Setu Patok"),lin=P0("Gedung Linggarjati"),
+            tam=P0("Taman Kota Kuningan"),dar=P0("Waduk Darma"),
+            ker2=P0("Bandara Kertajati"),jat=P0("Jatiwangi Genteng"),
+            ali=P0("Alun-alun Majalengka"),pan=P0("Terasering Panyaweuyan"),
+            cip=P0("Kebun Teh Cipasung"),tal=P0("Museum Talaga Manggung");
+        function bx2(c,w2,h2,d2,x,y,z,ry){var m=new THREE.Mesh(new THREE.BoxGeometry(w2,h2,d2),cm(c));
+          m.position.set(x,y,z);m.rotation.y=ry||0;m.receiveShadow=true;bg.add(m);return m;}
+        function seg2(c,w2,a,b,y){var dx=b[0]-a[0],dz=b[1]-a[1],L=Math.hypot(dx,dz);
+          return bx2(c,L,0.05,w2,(a[0]+b[0])/2,y,(a[1]+b[1])/2,-Math.atan2(dz,dx));}
+        function blob2(c,rx,ry,rz,x,y,z){var m=new THREE.Mesh(
+          new THREE.SphereGeometry(1,LOWFX?12:20,LOWFX?8:12,0,Math.PI*2,0,Math.PI/2),cm(c));
+          m.scale.set(rx,ry,rz);m.position.set(x,y,z);m.receiveShadow=true;bg.add(m);return m;}
+        /* Java Sea: NE diagonal band only, deeper further out */
+        seg2(0x17b6c9,9.5,[-6,-13.5],[14,1.5],TOP-0.62);
+        seg2(0x0e6ea8,6,[-2,-15],[16,0],TOP-0.58);
+        /* coast sand + foam along the diagonal shoreline */
+        var coast=[[-3.5,-10.2],[0.5,-8.3],[3.8,-6.2],[6.8,-4.3],[9.8,-2.2],[12.2,-0.4]];
+        for(var ci5=0;ci5<coast.length-1;ci5++){
+          seg2(0xf6dc9f,0.7,coast[ci5],coast[ci5+1],TOP-0.1);
+          seg2(0xffffff,0.2,[coast[ci5][0]+0.45,coast[ci5][1]-0.5],
+            [coast[ci5+1][0]+0.45,coast[ci5+1][1]-0.5],TOP-0.48);}
+        /* tambak / salt-pond patchwork SW of shoreline */
+        var tamC=[0x9fd9f2,0xffffff,0xbfe8d8,0x7fc4c9];
+        for(var ti=0;ti<(LOWFX?16:30);ti++){var tx=-2.5+ti*0.48,tz=0.72*tx-9.9+rnd()*0.7;
+          bx2(tamC[ti%4],0.85,0.05,0.62,tx,TOP+0.02,tz,0.62);}
+        /* Ciremai skirt + southern hills (Cakrabuana SW, Kuningan SE) */
+        blob2(0x66b552,3.6,0.85,3.2,cir[0],TOP-0.34,cir[1]+0.4);
+        blob2(0x57b84a,3.0,0.75,2.6,cir[0]-2.6,TOP-0.3,cir[1]+1.8);
+        blob2(0x4f8f46,3.4,0.95,2.6,cip[0]+0.6,TOP-0.3,cip[1]+1.2);
+        blob2(0x357f47,3.2,0.85,2.4,-4.6,TOP-0.28,7.6);
+        blob2(0x2e7d46,3.4,0.9,2.5,3.2,TOP-0.28,8.6);
+        blob2(0x4f8f46,3.0,0.8,2.3,7.6,TOP-0.28,6.4);
+        blob2(0x7cc96a,2.9,0.65,2.1,-8.8,TOP-0.3,-3.4);
+        var anchors=place.slice();
+        /* north lowland rice patchwork (Majalengka N + Cirebon W) */
+        var padC5=[0xa8c256,0xd9c25a,0x9fd9f2,0x8fd14f];
+        for(var gx5=0;gx5<9;gx5++)for(var gz5=0;gz5<3;gz5++){
+          var px6=-9.6+gx5*1.35,pz6=-8.6+gz5*1.15;
+          if(pz6>0.72*px6-8.6)continue;
+          if(anchors.some(function(q){return Math.hypot(px6-q[0],pz6-q[1])<2.05;}))continue;
+          bx2(padC5[(gx5+gz5*2)%4],1.2,0.06,1.0,px6,TOP+0.04,pz6);}
+        /* town carpets: Cirebon city, Kuningan, Majalengka */
+        var blockC5=[0xfff3e0,0xffe0b2,0xf3e5cf,0xe8dcc4];
+        [[ker[0]-0.6,ker[1]+0.7],[tam[0]+0.8,tam[1]+0.6],[ali[0]-0.5,ali[1]-1.1]].forEach(function(tc){
+          for(var bi7=0;bi7<(LOWFX?14:28);bi7++){
+            var bx8=tc[0]+(rnd()-0.5)*4.4,bz8=tc[1]+(rnd()-0.5)*3.2;
+            if(anchors.some(function(q){return Math.hypot(bx8-q[0],bz8-q[1])<1.95;}))continue;
+            var bh6=0.2+rnd()*rnd()*0.65;
+            bx2(blockC5[bi7%4],0.42,bh6,0.38,bx8,TOP+bh6/2,bz8,Math.round(rnd()*2)*Math.PI/2);
+            bx2(0xb5532f,0.47,0.07,0.43,bx8,TOP+bh6+0.035,bz8);}});
+        /* roads: Pantura coast ribbon + rail, Cipali inland,
+           Cirebon>Kuningan climb, Majalengka spine */
+        function road(pts,c,w2){for(var i=0;i<pts.length-1;i++){
+          seg2(c||0xe8d9b0,w2||0.34,pts[i],pts[i+1],TOP+0.05);
+          seg2(0xffffff,0.06,pts[i],pts[i+1],TOP+0.08);}}
+        road([[-10.5,-8.9],[-5,-7.6],tru,ker,[7.2,-2.7],[10.8,-0.7]]);
+        road([[-10.5,-8.35],[-5,-7.05],[0.9,-5.35],[4.4,-3.35],[7.3,-2.15],[10.9,-0.15]],0x9aa0a6,0.14);
+        road([[-11,-4.2],jat,[-0.5,-4.6],[3.6,-3.2],[7.8,-1.9]],0xd9d2c3,0.4);
+        road([ker,lin,P0("Cibulan"),tam]);
+        road([tam,dar]);
+        road([ker2,jat,ali,P0("Situ Cipanten")]);
+        road([ali,tal,cip]);
+        road([pan,ali]);
+        /* rivers run north from Ciremai to the sea */
+        seg2(0x2f9fd1,0.26,[-1.6,-0.4],[-3.2,-3.4],TOP+0.045);
+        seg2(0x2f9fd1,0.26,[-3.2,-3.4],[-4.6,-6.8],TOP+0.045);
+        seg2(0x2f9fd1,0.26,[-4.6,-6.8],[-5.4,-9.6],TOP+0.045);
+        seg2(0x2f9fd1,0.24,[6.2,4.2],[8.2,1.2],TOP+0.045);
+        seg2(0x2f9fd1,0.24,[8.2,1.2],[9.9,-1.4],TOP+0.045);
+        /* mangrove fringe near Kejawanan / Gunung Jati coast */
+        for(var mg=0;mg<(LOWFX?18:36);mg++){var mx=2.2+rnd()*5.6,mz=0.72*mx-9.3+rnd()*0.8;
+          if(anchors.some(function(q){return Math.hypot(mx-q[0],mz-q[1])<1.8;}))continue;
+          var cone4=new THREE.Mesh(new THREE.ConeGeometry(0.3,0.8,LOWFX?6:8),cm(0x1f7a4d));
+          cone4.position.set(mx,TOP+0.35,mz);bg.add(cone4);}
+      }
       if(id==="garut"){/* city 13 system, research 2026-12-24: north up,
           volcanic highlands NW (Papandayan SW of Garut town, Cipanas/
           Guntur NW of it), Tasik centre-east with Galunggung NW of it,
@@ -1782,6 +1964,191 @@ window.SimbaFrontRegions=function(ctx){
             cm(cn3%3?0x2f8f4e:0x357f47));
           cone3.position.set(cx7,TOP+0.44,cz7);bg.add(cone3);}
       }
+      if(id==="purwokerto"){/* city 15 south system, research 2026-12-24:
+          north up, Slamet top-centre, Baturraden south slope, Purwokerto
+          centre, Cilacap SW lobe (Pendem/Teluk Penyu/Nusakambangan/
+          Segara Anakan), Kebumen karst coast SE, Indian Ocean bottom
+          with surf foam. Serayu ribbon NE to its mouth, Pansela road. */
+        var P0=function(nm){var i=names.indexOf(nm);return i>=0?place[i]:[(minX+maxX)/2,(minZ+maxZ)/2];};
+        var sla=P0("Gunung Slamet"),bat=P0("Baturraden Pancuran Pitu"),
+            men=P0("Menara Pandang Teratai"),alu=P0("Alun-alun Purwokerto & Pendopo Si Panji"),
+            van=P0("Benteng Van der Wijck"),jat=P0("Goa Jatijajar"),
+            meg=P0("Pantai Menganti"),kar=P0("Pantai Karangbolong"),
+            pen=P0("Benteng Pendem Cilacap"),tel=P0("Pantai Teluk Penyu"),
+            nus=P0("Pulau Nusakambangan"),seg=P0("Segara Anakan & Kampung Laut"),
+            per=P0("Kilang Pertamina Cilacap"),wid=P0("Muara Serayu & Widarapayung"),
+            cip=P0("Curug Cipendok"),wat=P0("Watu Kelir Karangsambung");
+        function bx2(c,w2,h2,d2,x,y,z,ry){var m=new THREE.Mesh(new THREE.BoxGeometry(w2,h2,d2),cm(c));
+          m.position.set(x,y,z);m.rotation.y=ry||0;m.receiveShadow=true;bg.add(m);return m;}
+        function seg2(c,w2,a,b,y){var dx=b[0]-a[0],dz=b[1]-a[1],L=Math.hypot(dx,dz);
+          return bx2(c,L,0.05,w2,(a[0]+b[0])/2,y,(a[1]+b[1])/2,-Math.atan2(dz,dx));}
+        function blob2(c,rx,ry,rz,x,y,z){var m=new THREE.Mesh(
+          new THREE.SphereGeometry(1,LOWFX?12:20,LOWFX?8:12,0,Math.PI*2,0,Math.PI/2),cm(c));
+          m.scale.set(rx,ry,rz);m.position.set(x,y,z);m.receiveShadow=true;bg.add(m);return m;}
+        /* Indian Ocean across bottom, deep teal, darkest south band */
+        flatBox(42,26,0x0e8aa8,0,TOP-0.62,2.0);
+        flatBox(42,8,0x0a5f86,0,TOP-0.58,11.6);
+        /* south coast: dark volcanic sand west (Cilacap), white Menganti,
+           grey Suwuk, karst east; scalloped surf foam lines */
+        var coast=[[-13.5,5.9],[-9,6.15],[-5,6.35],[-1.5,6.6],[2.2,7.0],[5.6,7.15],[8.8,6.55],[13,6.1]];
+        for(var ci6=0;ci6<coast.length-1;ci6++){
+          var sandC6=ci6<3?0x4a3f38:ci6===3?0xffffff:ci6===4?0xb8b0a4:0xf6dc9f;
+          seg2(sandC6,0.7,coast[ci6],coast[ci6+1],TOP+0.01);
+          seg2(0xffffff,0.22,[coast[ci6][0],coast[ci6][1]+0.7],
+            [coast[ci6+1][0],coast[ci6+1][1]+0.7],TOP-0.44);
+          seg2(0xe9fbff,0.14,[coast[ci6][0],coast[ci6][1]+1.3],
+            [coast[ci6+1][0],coast[ci6+1][1]+1.3],TOP-0.46);}
+        /* Nusakambangan long forested ridge offshore + Segara Anakan lagoon */
+        blob2(0x2e7d46,4.6,0.85,1.5,nus[0]+0.4,TOP-0.3,nus[1]+0.9);
+        blob2(0x357f47,3.2,0.7,1.2,nus[0]-2.6,TOP-0.28,nus[1]+0.7);
+        flatBox(6.4,4.6,0x7fc4b2,seg[0]-0.6,TOP-0.34,seg[1]+0.5);
+        blob2(0x6fbf4a,3.4,0.6,2.2,seg[0]-1.8,TOP-0.3,seg[1]-1.9);
+        /* Cilacap land lobe connecting the west cluster */
+        blob2(0x86d061,4.4,0.55,3.1,-7.6,TOP-0.32,2.6);
+        blob2(0x7cc96a,3.6,0.5,2.6,-4.4,TOP-0.3,3.4);
+        /* Slamet skirt + northern hills, Kebumen karst hills above coast */
+        blob2(0x57b84a,4.2,0.95,3.0,sla[0],TOP-0.34,sla[1]+1.2);
+        blob2(0x4f8f46,3.4,0.85,2.5,cip[0]-0.8,TOP-0.3,cip[1]+0.4);
+        blob2(0x66b552,3.2,0.8,2.3,wat[0]+0.6,TOP-0.3,wat[1]+0.8);
+        blob2(0x8a9a6a,3.6,0.9,2.2,jat[0]+1.2,TOP-0.28,jat[1]+1.5);
+        blob2(0x7a8a5e,3.2,0.85,2.0,kar[0]+0.8,TOP-0.28,kar[1]-1.6);
+        blob2(0x66b552,3.0,0.7,2.1,5.2,TOP-0.3,-5.6);
+        var anchors=place.slice();
+        /* rice patchwork plains: Banyumas + Kebumen lowlands */
+        var padC6=[0xa8c256,0xd9c25a,0x9fd9f2,0x8fd14f];
+        for(var gx6=0;gx6<13;gx6++)for(var gz6=0;gz6<4;gz6++){
+          var px7=-8.6+gx6*1.45,pz7=-2.9+gz6*1.25;
+          if(anchors.some(function(q){return Math.hypot(px7-q[0],pz7-q[1])<2.05;}))continue;
+          bx2(padC6[(gx6+gz6*2)%4],1.28,0.06,1.08,px7,TOP+0.04,pz7);}
+        /* town carpets: Purwokerto, Gombong, Cilacap */
+        var blockC6=[0xfff3e0,0xffe0b2,0xf3e5cf,0xe8dcc4];
+        [[men[0]-0.4,men[1]+1.15],[van[0]+0.9,van[1]+0.9],[pen[0]+0.7,pen[1]-1.5]].forEach(function(tc){
+          for(var bi8=0;bi8<(LOWFX?14:28);bi8++){
+            var bx9=tc[0]+(rnd()-0.5)*4.6,bz9=tc[1]+(rnd()-0.5)*3.1;
+            if(anchors.some(function(q){return Math.hypot(bx9-q[0],bz9-q[1])<1.95;}))continue;
+            var bh7=0.2+rnd()*rnd()*0.65;
+            bx2(blockC6[bi8%4],0.42,bh7,0.38,bx9,TOP+bh7/2,bz9,Math.round(rnd()*2)*Math.PI/2);
+            bx2(0xb5532f,0.47,0.07,0.43,bx9,TOP+bh7+0.035,bz9);}});
+        /* roads: Purwokerto-Baturraden climb, east to Gombong/Kebumen,
+           Pansela coast road, Cilacap link */
+        function road(pts,c,w2){for(var i=0;i<pts.length-1;i++){
+          seg2(c||0xe8d9b0,w2||0.34,pts[i],pts[i+1],TOP+0.05);
+          seg2(0xffffff,0.06,pts[i],pts[i+1],TOP+0.08);}}
+        road([alu,bat]);
+        road([alu,[1.8,-0.4],[4.2,0.2],van,[7.8,1.6],[9.4,3.6]]);
+        road([alu,[-4.6,0.6],[-6.4,2.4],per,pen]);
+        road([[pen[0]-1.2,pen[1]+1.5],tel,wid,[0.6,6.1],meg,[5.9,5.9],kar]);
+        road([van,jat]);road([jat,meg]);
+        /* Sungai Serayu: NE (Dieng side) through Banyumas to the mouth */
+        function river(pts){for(var i=0;i<pts.length-1;i++)
+          seg2(0x2f9fd1,0.3,pts[i],pts[i+1],TOP+0.045);}
+        river([[6.8,-6.4],[4.4,-4.2],[2.6,-2.2],[0.9,0.4],[-1.2,2.8],[-1.7,4.8],wid]);
+        river([[van[0]+1.6,van[1]+1.2],[7.4,3.4],[8.2,5.2]]);
+        /* mangrove fringe Segara Anakan + Logending */
+        for(var mg2=0;mg2<(LOWFX?18:36);mg2++){
+          var mx2=seg[0]-3.2+rnd()*6.2,mz2=seg[1]-1.6+rnd()*3.6;
+          if(anchors.some(function(q){return Math.hypot(mx2-q[0],mz2-q[1])<1.8;}))continue;
+          var cone5=new THREE.Mesh(new THREE.ConeGeometry(0.3,0.8,LOWFX?6:8),cm(0x1f7a4d));
+          cone5.position.set(mx2,TOP+0.35,mz2);bg.add(cone5);}
+        /* dark pine cones on Slamet south slope, anchors clear */
+        for(var cn4=0;cn4<(LOWFX?30:60);cn4++){
+          var cx8=sla[0]-4.4+rnd()*8.8,cz8=sla[1]-0.6+rnd()*4.6;
+          if(anchors.some(function(q){return Math.hypot(cx8-q[0],cz8-q[1])<2.0;}))continue;
+          var cone6=new THREE.Mesh(new THREE.ConeGeometry(0.3,0.9,LOWFX?6:8),
+            cm(cn4%3?0x1f6b3a:0x2f8f4e));
+          cone6.position.set(cx8,TOP+0.45,cz8);bg.add(cone6);}
+      }
+      if(id==="tegal"){/* city 15 north system, research 2026-12-24:
+          north up, calm pale Java Sea top with NO surf foam, Pantura
+          road+rail hugging coast, Tegal west, Pekalongan east (batik
+          brights only as accent), Guci on Slamet north face bottom-left,
+          Petungkriyono rainforest hills bottom-right. */
+        var P0=function(nm){var i=names.indexOf(nm);return i>=0?place[i]:[(minX+maxX)/2,(minZ+maxZ)/2];};
+        var guc=P0("Guci Pancuran 13"),pai=P0("Pantai Alam Indah"),
+            bah=P0("Monumen Bahari"),alu=P0("Alun-alun Tegal & Masjid Agung"),
+            wid=P0("Pantai Widuri Pemalang"),mus=P0("Museum Batik Pekalongan"),
+            kau=P0("Kampung Batik Kauman"),pas=P0("Pantai Pasir Kencana"),
+            man=P0("Mangrove Park Pekalongan"),bla=P0("Black Canyon Petungkriyono"),
+            baj=P0("Curug Bajing"),cac=P0("Waduk Cacaban"),pan=P0("Mangrove Pandansari"),
+            sig=P0("Pantai Sigandu & Alas Roban");
+        function bx2(c,w2,h2,d2,x,y,z,ry){var m=new THREE.Mesh(new THREE.BoxGeometry(w2,h2,d2),cm(c));
+          m.position.set(x,y,z);m.rotation.y=ry||0;m.receiveShadow=true;bg.add(m);return m;}
+        function seg2(c,w2,a,b,y){var dx=b[0]-a[0],dz=b[1]-a[1],L=Math.hypot(dx,dz);
+          return bx2(c,L,0.05,w2,(a[0]+b[0])/2,y,(a[1]+b[1])/2,-Math.atan2(dz,dx));}
+        function blob2(c,rx,ry,rz,x,y,z){var m=new THREE.Mesh(
+          new THREE.SphereGeometry(1,LOWFX?12:20,LOWFX?8:12,0,Math.PI*2,0,Math.PI/2),cm(c));
+          m.scale.set(rx,ry,rz);m.position.set(x,y,z);m.receiveShadow=true;bg.add(m);return m;}
+        /* calm Java Sea across top: pale grey-turquoise, glassy shallows */
+        flatBox(44,24,0x8fd0d8,0,TOP-0.62,-3.0);
+        flatBox(44,7,0x6fb8cc,0,TOP-0.58,-10.6);
+        var coast=[[-14,-4.55],[-9,-4.8],[-4,-4.95],[1,-4.85],[6,-4.95],[10,-4.75],[14,-4.5]];
+        for(var ci7=0;ci7<coast.length-1;ci7++){
+          seg2(0xf2e3b4,0.72,coast[ci7],coast[ci7+1],TOP+0.01);
+          seg2(0xd8f2f2,0.3,[coast[ci7][0],coast[ci7][1]-0.62],
+            [coast[ci7+1][0],coast[ci7+1][1]-0.62],TOP-0.46);}
+        /* Slamet north face: same cone, bottom-left-of-centre behind Guci */
+        var cone7=new THREE.Mesh(new THREE.CylinderGeometry(0.55,3.6,3.1,LOWFX?18:32),cm(0x3f8f46));
+        cone7.position.set(guc[0]-0.4,TOP+1.2,guc[1]+3.6);cone7.receiveShadow=true;bg.add(cone7);
+        var cone8=new THREE.Mesh(new THREE.CylinderGeometry(0.3,1.7,1.7,LOWFX?16:28),cm(0x8a6a58));
+        cone8.position.set(guc[0]-0.4,TOP+3.15,guc[1]+3.6);bg.add(cone8);
+        blob2(0x57b84a,4.0,0.85,2.6,guc[0]-0.4,TOP-0.32,guc[1]+1.7);
+        /* Petungkriyono rainforest hills bottom-right, Alas Roban east */
+        blob2(0x2e7d46,3.8,1.0,2.7,bla[0]+0.6,TOP-0.3,bla[1]+1.3);
+        blob2(0x357f47,3.3,0.9,2.4,baj[0]-0.4,TOP-0.28,baj[1]+1.7);
+        blob2(0x4f8f46,3.0,0.8,2.2,sig[0]+0.8,TOP-0.3,sig[1]+2.6);
+        blob2(0x66b552,3.2,0.7,2.2,cac[0]-1.2,TOP-0.3,cac[1]+2.2);
+        var anchors=place.slice();
+        /* coastal rice + tambak patchwork plain */
+        var padC7=[0xa8c256,0x9fd9f2,0xd9c25a,0x8fd14f];
+        for(var gx7=0;gx7<15;gx7++)for(var gz7=0;gz7<3;gz7++){
+          var px8=-10.6+gx7*1.5,pz8=-3.6+gz7*1.3;
+          if(anchors.some(function(q){return Math.hypot(px8-q[0],pz8-q[1])<2.0;}))continue;
+          bx2(padC7[(gx7+gz7*2)%4],1.32,0.06,1.12,px8,TOP+0.04,pz8);}
+        /* town carpets: Tegal + Pekalongan */
+        var blockC7=[0xfff3e0,0xffe0b2,0xf3e5cf,0xe8dcc4];
+        [[alu[0]+0.7,alu[1]+1.0],[mus[0]-0.3,mus[1]+1.15]].forEach(function(tc){
+          for(var bi9=0;bi9<(LOWFX?14:28);bi9++){
+            var bx10=tc[0]+(rnd()-0.5)*4.8,bz10=tc[1]+(rnd()-0.5)*3.0;
+            if(anchors.some(function(q){return Math.hypot(bx10-q[0],bz10-q[1])<1.95;}))continue;
+            var bh8=0.2+rnd()*rnd()*0.65;
+            bx2(blockC7[bi9%4],0.42,bh8,0.38,bx10,TOP+bh8/2,bz10,Math.round(rnd()*2)*Math.PI/2);
+            bx2(0xb5532f,0.47,0.07,0.43,bx10,TOP+bh8+0.035,bz10);}});
+        /* batik-bright accent dots only around Pekalongan */
+        var batikC=[0xdb2777,0x2b7fe0,0xffc531];
+        for(var bt=0;bt<(LOWFX?10:20);bt++){
+          var btx=mus[0]-2.2+rnd()*5.2,btz=mus[1]+0.4+rnd()*2.6;
+          if(anchors.some(function(q){return Math.hypot(btx-q[0],btz-q[1])<1.85;}))continue;
+          bx2(batikC[bt%3],0.5,0.09,0.4,btx,TOP+0.07,btz,rnd()*0.8);}
+        /* Pantura road + parallel rail along coast */
+        function road(pts,c,w2){for(var i=0;i<pts.length-1;i++){
+          seg2(c||0xe8d9b0,w2||0.36,pts[i],pts[i+1],TOP+0.05);
+          seg2(0xffffff,0.06,pts[i],pts[i+1],TOP+0.08);}}
+        road([[-13,-3.85],[-8,-4.05],alu,[ -2,-4.1],wid,[3.4,-4.05],pas,[8.6,-3.95],[13,-3.8]]);
+        road([[-13,-3.35],[-8,-3.55],[-3,-3.6],[2,-3.55],[7,-3.6],[13,-3.3]],0x9aa0a6,0.15);
+        road([alu,cac,guc]);
+        road([mus,[6.2,0.6],P0("Linggoasri Kajen"),bla]);
+        road([pan,alu]);
+        /* rivers run north to the calm sea */
+        seg2(0x2f9fd1,0.26,[guc[0]+1.4,guc[1]-0.6],[cac[0]+0.8,cac[1]+0.4],TOP+0.045);
+        seg2(0x2f9fd1,0.26,[cac[0]+0.8,cac[1]+0.4],[-2.2,-4.6],TOP+0.045);
+        seg2(0x2fd0a8,0.28,[bla[0]-0.4,bla[1]-0.8],[7.8,0.6],TOP+0.045);
+        seg2(0x2fd0a8,0.28,[7.8,0.6],[8.4,-4.5],TOP+0.045);
+        /* mangrove fringe along the calm coast */
+        for(var mg3=0;mg3<(LOWFX?18:36);mg3++){
+          var mx3=-12.5+rnd()*25,mz3=-4.35+rnd()*0.55;
+          if(anchors.some(function(q){return Math.hypot(mx3-q[0],mz3-q[1])<1.8;}))continue;
+          var cone9=new THREE.Mesh(new THREE.ConeGeometry(0.3,0.78,LOWFX?6:8),cm(0x1f7a4d));
+          cone9.position.set(mx3,TOP+0.34,mz3);bg.add(cone9);}
+        /* pine cones Guci slope + rainforest cones Petungkriyono */
+        for(var cn5=0;cn5<(LOWFX?34:68);cn5++){
+          var east=cn5%2===0;
+          var cx9=east?bla[0]-3.6+rnd()*7.4:guc[0]-4.0+rnd()*7.6,
+              cz9=east?bla[1]-1.2+rnd()*4.2:guc[1]-1.4+rnd()*4.0;
+          if(anchors.some(function(q){return Math.hypot(cx9-q[0],cz9-q[1])<2.0;}))continue;
+          var cone10=new THREE.Mesh(new THREE.ConeGeometry(0.3,0.9,LOWFX?6:8),
+            cm(cn5%3?0x1f6b3a:0x2f8f4e));
+          cone10.position.set(cx9,TOP+0.45,cz9);bg.add(cone10);}
+      }
       w.add(sfBake(bg,{cast:false}));
       /* hills + farm patches + city roads, sampled on land away from places */
       var keep=place.map(function(p,i){return[p[0],p[1],footR(i)*1.25];});
@@ -1818,6 +2185,9 @@ window.SimbaFrontRegions=function(ctx){
           if(id==="bali"&&(fz>6.0||fx<-6.0||fz<-5.2))continue;
           if(id==="banten"&&(fz<-1.6||fx<-2.6&&fz>4.2||fz>9.2))continue;
           if(id==="garut"&&(fz>3.2||fx<-4.6&&fz<-0.6))continue;
+          if(id==="cirebonvac"&&(fz<0.72*fx-8.8||Math.hypot(fx-0.2,fz-0.8)<3.1))continue;
+          if(id==="purwokerto"&&(fz>4.6||fz<-3.4||fx<-7.2&&fz>0.4))continue;
+          if(id==="tegal"&&(fz<-3.9||fz>2.6||fx>6.4&&fz>1.2))continue;
           if(id==="bogor"&&(fx<-4.2&&fz>0.6||fz<-5.4&&fx<3.6||Math.hypot(fx-4.4,fz+0.9)<4.1||Math.hypot(fx+6.2,fz+4.9)<3.6))continue; /* no paddies on ocean/Bogor city/volcanoes */ /* no paddies on Bukit/west/north coast */
           var fu=unitAt(fx,fz);if(!fu||/^Kota /.test(fu.name))continue;
           if(TP.hills==="S"&&fz>minZ+Ht*0.78)continue;
@@ -1854,7 +2224,7 @@ window.SimbaFrontRegions=function(ctx){
       w.add(sfBake(bg,{cast:false}));buildTerrain(w);
       var ob=new THREE.Object3D(),blocks=[],keep=place.map(function(p,i){return[p[0],p[1],footR(i)*1.1];}),trees=[],N=Math.round((LOWFX?0.5:1)*Math.min(700,landA*1.6));
       for(var i=0;i<N*6&&trees.length<N;i++){var x=-FW*K/2+rnd()*FW*K,z=-FH*K/2+rnd()*FH*K;if(!onLand(x,z)||!onLand(x+0.45,z)||!onLand(x-0.45,z)||!onLand(x,z+0.45)||!onLand(x,z-0.45))continue;
-        if(keep.some(function(q){return(x-q[0])*(x-q[0])+(z-q[1])*(z-q[1])<q[2]*q[2];}))continue;if(id==="malang"&&Math.hypot(x-place[4][0],z-place[4][1])<3.5)continue;if(id==="dieng"&&x>0.4&&x<4.8&&z>-0.9&&z<3.9)continue;if(id==="bromo"&&(Math.pow((x-0.1)/5.6,2)+Math.pow((z+2.3)/4.5,2)<1||Math.hypot(x+1.5,z-1.75)<3.2))continue;if(id==="solo"&&(Math.abs(x-4.35)<0.75&&z>-2.4||Math.hypot(x+9.7,z+3.05)<2.6||x>9.6))continue;if(id==="surabayavac"&&(z<0.6||x>0.2&&z>5.6))continue;if(id==="lamonganvac"&&z<-3.9)continue;if(id==="jakarta"&&(z<1.9||Math.abs(x-3.55)<0.8&&z>5.4&&z<10.8))continue;if(id==="banten"&&(z<-2.0&&x>0.2))continue;if(id==="bogor"&&(x<-4.2&&z>0.6||z<-5.6&&x<3.4))continue;if(id==="garut"&&z>5.6)continue;var uu=null;for(var ui=0;ui<units.length&&!uu;ui++)if(units[ui].rings.some(function(r){return pip([x,z],r);}))uu=units[ui];
+        if(keep.some(function(q){return(x-q[0])*(x-q[0])+(z-q[1])*(z-q[1])<q[2]*q[2];}))continue;if(id==="malang"&&Math.hypot(x-place[4][0],z-place[4][1])<3.5)continue;if(id==="dieng"&&x>0.4&&x<4.8&&z>-0.9&&z<3.9)continue;if(id==="bromo"&&(Math.pow((x-0.1)/5.6,2)+Math.pow((z+2.3)/4.5,2)<1||Math.hypot(x+1.5,z-1.75)<3.2))continue;if(id==="solo"&&(Math.abs(x-4.35)<0.75&&z>-2.4||Math.hypot(x+9.7,z+3.05)<2.6||x>9.6))continue;if(id==="surabayavac"&&(z<0.6||x>0.2&&z>5.6))continue;if(id==="lamonganvac"&&z<-3.9)continue;if(id==="jakarta"&&(z<1.9||Math.abs(x-3.55)<0.8&&z>5.4&&z<10.8))continue;if(id==="banten"&&(z<-2.0&&x>0.2))continue;if(id==="bogor"&&(x<-4.2&&z>0.6||z<-5.6&&x<3.4))continue;if(id==="garut"&&z>5.6)continue;if(id==="cirebonvac"&&(z<0.72*x-8.8||Math.hypot(x-0.2,z-0.8)<3.0))continue;if(id==="purwokerto"&&(z>5.6||z<-4.2))continue;if(id==="tegal"&&(z<-4.4||z>6.4))continue;var uu=null;for(var ui=0;ui<units.length&&!uu;ui++)if(units[ui].rings.some(function(r){return pip([x,z],r);}))uu=units[ui];
         var yT=uu&&uu.core?TOP:TOP-0.18;if(uu&&/^Kota /.test(uu.name)){blocks.push([x,z,yT,rnd()]);if(rnd()<0.75)blocks.push([x+0.34,z+0.3,yT,rnd()]);continue;}if(TP.farm&&rnd()<0.45)continue;trees.push([x,z,0.36+rnd()*0.3,rnd(),yT]);}
       /* city units get low town blocks instead of forest */
       if(blocks.length){var bgeo=new THREE.BoxGeometry(0.34,1,0.3);bgeo.translate(0,0.5,0);var roofG=new THREE.ConeGeometry(0.19,0.12,4);roofG.rotateY(Math.PI/4);roofG.translate(0,1.08,0);
