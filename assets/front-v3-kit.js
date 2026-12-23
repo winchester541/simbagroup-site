@@ -4346,6 +4346,1070 @@ window.SimbaKit=function(THREE,sfBake,LOWFX,sfFlatten){
         return Math.hypot(x+0.55,z+0.55)<1.5||Math.hypot(x-1.05,z+0.85)<0.7||z>0.4;},
         seed,lod,0.2,0.14);}
     return{g:g,h:3.65,r:2.6};};
+  /* ---------- Bogor-Puncak-Cianjur-Sukabumi heroes (research 2026-12-24):
+     Bogor city N-centre, Salak W, Puncak tea saddle E, Gede-Pangrango twin
+     centrepiece (Pangrango NW taller forested, Gede SE crater), Cianjur rice
+     E, Sukabumi S foot, Pelabuhanratu/Cimaja/Ciletuh SW Indian-Ocean coast,
+     Gunung Padang isolated S-centre. ---------- */
+  function teaRows(g,cx,cz,rx,rz,lod,seed,y0){var r=rng(seed||31),ms=[],cols=[];
+    var rows=lod===0?9:lod===1?6:3;
+    for(var row=0;row<rows;row++){var t=row/(rows-1||1),zz=cz-rz+t*rz*2,
+      half=rx*Math.sqrt(Math.max(0.12,1-Math.pow(t*2-1,2))),n=Math.max(3,Math.round(half*7));
+      for(var i=0;i<n;i++){var xx=cx-half+2*half*(i/(n-1||1));
+        ms.push(mtx(xx,(y0||0.16)+Math.sin(t*3.1)*0.05,zz+Math.sin(xx*1.4+row)*0.05,r()*3,0.85+r()*0.4,0,0,0.62));
+        cols.push(row%2?0x57b84a:0x3f9e4a);}}
+    inst(g,comp(function(n){P(n,ic(0.16,lod===0?1:0),0xffffff,0,0.08,0);}),ms,cols);}
+  function falls(g,x,z,h,w,lod,tilt){var f=G(g);f.position.set(x,0,z);f.rotation.x=tilt||0.12;
+    P(f,bx(w,h,0.05),0xe9fbff,0,h/2,0);
+    if(lod<2){var n=lod===0?9:5;for(var i=0;i<n;i++)
+      P(f,bx(0.035,h*0.94,0.02),0xbfe9ff,-w/2+ (i+0.5)*w/n,h/2,0.035);}
+    foamRing(g,x,z+0.28,w*0.85,w*0.5,lod,0.2);return f;}
+  function deer(g,x,z,ry,s){var d=G(g);d.position.set(x,0.16,z);d.rotation.y=ry||0;d.scale.setScalar(s||1);
+    var body=P(d,sp(0.22,12,8),0xc98a5a,0,0.34,0);body.scale.set(1.35,0.85,0.8);
+    [[-0.14,-0.07],[0.14,-0.07],[-0.14,0.07],[0.14,0.07]].forEach(function(q){
+      P(d,cy(0.025,0.03,0.3,6),0xb57a4a,q[0],0.15,q[1]);});
+    var neck=P(d,cy(0.05,0.07,0.3,7),0xc98a5a,0.32,0.52,0);neck.rotation.z=-0.5;
+    P(d,sp(0.1,10,7),0xd29a66,0.45,0.66,0).scale.set(1.3,0.85,0.8);
+    [-1,1].forEach(function(sd){var ant=P(d,cy(0.012,0.018,0.3,5),0x8a6a4a,0.42,0.86,sd*0.06);
+      ant.rotation.set(sd*0.35,0,-0.25);
+      P(d,cy(0.008,0.012,0.16,4),0x8a6a4a,0.48,0.92,sd*0.1).rotation.z=-0.9;});
+    for(var i=0;i<7;i++)P(d,sp(0.028,6,5),0xffffff,-0.2+i*0.07,0.42+(i%2)*0.07,(i%3-1)*0.13);
+    return d;}
+  function animal(g,kind,x,z,ry,s){var a=G(g);a.position.set(x,0.16,z);a.rotation.y=ry||0;a.scale.setScalar(s||1);
+    if(kind==="giraffe"){P(a,sp(0.3,12,8),0xf2b84b,0,0.62,0).scale.set(1.3,0.9,0.75);
+      [[-0.24,-0.1],[0.24,-0.1],[-0.24,0.1],[0.24,0.1]].forEach(function(q){
+        P(a,cy(0.04,0.05,0.62,6),0xe8a83c,q[0],0.31,q[1]);});
+      var nk=P(a,cy(0.09,0.13,0.85,8),0xf2b84b,0.48,1.15,0);nk.rotation.z=-0.42;
+      P(a,sp(0.13,10,7),0xf6c65c,0.72,1.58,0).scale.set(1.35,0.8,0.75);
+      [-1,1].forEach(function(sd){P(a,cy(0.02,0.03,0.16,5),0x8a5a34,0.66,1.74,sd*0.06);});
+      for(var i=0;i<9;i++)P(a,sp(0.055,6,5),0xb56a2a,-0.3+i*0.09,0.68+(i%3)*0.1,(i%2?0.2:-0.2));
+      P(a,cy(0.02,0.03,0.5,5),0xe8a83c,-0.42,0.55,0).rotation.z=0.3;}
+    else if(kind==="elephant"){P(a,sp(0.42,14,10),0x9aa3ab,0,0.55,0).scale.set(1.25,0.95,0.85);
+      [[-0.3,-0.16],[0.3,-0.16],[-0.3,0.16],[0.3,0.16]].forEach(function(q){
+        P(a,cy(0.09,0.11,0.52,8),0x8d979f,q[0],0.26,q[1]);});
+      P(a,sp(0.3,12,9),0xa5aeb5,0.55,0.72,0);
+      [-1,1].forEach(function(sd){var ear=P(a,sp(0.24,10,7),0x8d979f,0.42,0.72,sd*0.3);
+        ear.scale.set(0.7,1,0.25);
+        var tusk=P(a,co(0.035,0.34,7),0xffffff,0.82,0.48,sd*0.12);tusk.rotation.z=1.9;});
+      for(var t2=0;t2<4;t2++)P(a,cy(0.055-t2*0.008,0.065-t2*0.008,0.24,7),0x9aa3ab,
+        0.82+t2*0.05,0.62-t2*0.17,0).rotation.z=0.35+t2*0.18;}
+    else if(kind==="zebra"){P(a,sp(0.28,12,8),0xffffff,0,0.5,0).scale.set(1.35,0.9,0.75);
+      [[-0.22,-0.09],[0.22,-0.09],[-0.22,0.09],[0.22,0.09]].forEach(function(q){
+        P(a,cy(0.035,0.045,0.5,6),0xf2f2f2,q[0],0.25,q[1]);});
+      for(var i2=0;i2<6;i2++){var st=P(a,tor(0.24,0.035,4,14),0x2b2b2b,-0.28+i2*0.12,0.52,0);
+        st.rotation.y=Math.PI/2;st.scale.set(1,1,0.78);}
+      var nk2=P(a,cy(0.08,0.11,0.5,8),0xffffff,0.42,0.82,0);nk2.rotation.z=-0.5;
+      P(a,sp(0.12,10,7),0xffffff,0.62,1.06,0).scale.set(1.4,0.8,0.7);
+      P(a,bx(0.3,0.2,0.04),0x2b2b2b,0.38,0.98,0).rotation.z=-0.5;}
+    else if(kind==="tiger"){P(a,sp(0.3,12,8),0xf28c28,0,0.42,0).scale.set(1.45,0.85,0.75);
+      [[-0.26,-0.1],[0.26,-0.1],[-0.26,0.1],[0.26,0.1]].forEach(function(q){
+        P(a,cy(0.045,0.055,0.42,6),0xe87f1e,q[0],0.21,q[1]);});
+      for(var i3=0;i3<6;i3++){var st2=P(a,tor(0.23,0.03,4,14),0x2b2b2b,-0.32+i3*0.13,0.44,0);
+        st2.rotation.y=Math.PI/2;st2.scale.set(1,1,0.75);}
+      P(a,sp(0.19,12,9),0xf6a03c,0.5,0.55,0);
+      [-1,1].forEach(function(sd){P(a,sp(0.06,7,5),0xe87f1e,0.44,0.72,sd*0.12);});
+      P(a,sp(0.09,8,6),0xffffff,0.64,0.46,0).scale.set(1,0.7,0.9);
+      var tail=P(a,cy(0.03,0.04,0.6,6),0xf28c28,-0.52,0.55,0);tail.rotation.z=0.8;}
+    else if(kind==="panda"){P(a,sp(0.3,12,9),0xffffff,0,0.42,0).scale.set(1,1.05,0.9);
+      P(a,sp(0.22,12,9),0xffffff,0,0.86,0);
+      [-1,1].forEach(function(sd){P(a,sp(0.085,8,6),0x2b2b2b,sd*0.16,1.04,0);
+        P(a,sp(0.055,7,5),0x2b2b2b,sd*0.09,0.9,0.19).scale.set(0.8,1.2,0.5);
+        var arm=P(a,sp(0.11,8,6),0x2b2b2b,sd*0.3,0.5,0.05);arm.scale.set(0.7,1.5,0.7);
+        P(a,sp(0.12,8,6),0x2b2b2b,sd*0.2,0.1,0.22).scale.set(0.9,0.55,1.3);});
+      P(a,sp(0.045,7,5),0x2b2b2b,0,0.8,0.21);}
+    return a;}
+  /* Taman Safari: drive-through loop, hero animals, Panda Palace pair */
+  B.tamansafari=function(lod,seed){var g=G(),r=rng(seed||301);
+    pad(g,2.65,2.45,0x6fc85a,seed);
+    hill(g,2.3,0.5,2.0,0x57b84a,lod===0?30:14,seed+1,-0.4,-0.6,0.12);
+    var loop=new THREE.Mesh(tor(1.55,0.17,5,lod===0?56:28),cm(0x8a7f72));
+    loop.rotation.x=Math.PI/2;loop.scale.set(1.12,0.92,1);loop.position.y=0.17;g.add(loop);
+    var dash=new THREE.Mesh(tor(1.55,0.028,4,lod===0?56:28),cm(0xffffff));
+    dash.rotation.x=Math.PI/2;dash.scale.set(1.12,0.92,1);dash.position.y=0.24;g.add(dash);
+    animal(g,"giraffe",-0.75,-0.55,0.5,0.95);
+    animal(g,"elephant",0.85,-0.75,-0.6,0.9);
+    animal(g,"zebra",-0.15,0.55,2.6,0.85);
+    animal(g,"tiger",1.15,0.45,2.9,0.8);
+    if(lod<2){animal(g,"giraffe",0.25,-1.25,-0.4,0.62);
+      /* tiny cars on the loop */
+      for(var ci=0;ci<(lod===0?6:3);ci++){var ca=ci/6*Math.PI*2+0.4,
+        car=G(g);car.position.set(Math.cos(ca)*1.74,0.26,Math.sin(ca)*1.43);
+        car.rotation.y=-ca;
+        P(car,bx(0.3,0.11,0.16),[0xff5a3c,0x2f7fe0,0xffc531,0xffffff,0x12b5a5,0xff8fab][ci],0,0.06,0);
+        P(car,bx(0.17,0.09,0.14),0xbfe9ff,-0.02,0.15,0);}
+      /* Panda Palace: Chinese roof + panda statue pair */
+      var pp=G(g);pp.position.set(-1.55,0.14,1.35);pp.rotation.y=0.5;
+      P(pp,bx(0.95,0.5,0.7),0xb84a2b,0,0.25,0);
+      var pr=P(pp,new THREE.ConeGeometry(0.78,0.42,4),0x2f6f5e,0,0.72,0,Math.PI/4);pr.scale.z=0.8;
+      P(pp,bx(1.05,0.06,0.8),0xd9a441,0,0.53,0);
+      animal(pp,"panda",-0.62,0.55,0.3,0.62).position.y=0;
+      animal(pp,"panda",0.62,0.55,-0.3,0.62).position.y=0;
+      /* entrance wooden animal sculpture + carrot sellers */
+      var gate=G(g);gate.position.set(1.85,0.14,1.55);gate.rotation.y=-0.7;
+      [-0.45,0.45].forEach(function(x){P(gate,cy(0.06,0.08,0.85,7),0x8a5a34,x,0.42,0);});
+      P(gate,bx(1.15,0.16,0.1),0xa07850,0,0.92,0);
+      animal(gate,"elephant",0,0,0,0.42).position.y=0.95;
+      for(var cs=0;cs<3;cs++){P(g,co(0.09,0.24,7),0xff8a3c,1.35+cs*0.22,0.28,1.95);
+        P(g,ic(0.07,0),0x3f9e4a,1.35+cs*0.22,0.44,1.95);}}
+    K.scatterTrees(g,lod===0?30:14,2.5,2.3,function(x,z){
+      return Math.abs(Math.hypot(x/1.12,z/0.92)-1.55)<0.42||Math.hypot(x+0.75,z+0.55)<0.8;},seed,lod,0.15,0.14);
+    return{g:g,h:2.3,r:2.65};};
+  /* Kebun Raya Bogor: kenari tunnel, red bridge, Victoria lilies, Astrid strips */
+  B.kebunrayabogor=function(lod,seed){var g=G(),r=rng(seed||303);
+    pad(g,2.6,2.4,0x4f9e4a,seed);
+    P(g,bx(4.4,0.07,3.9),0x57b84a,0,0.14,0); /* deep-green square garden island */
+    /* Ciliwung bisecting */
+    var riv=P(g,bx(0.5,0.05,4.0),WATER(0x2bb8d6),0.55,0.19,0);riv.rotation.y=0.16;
+    /* red suspension bridge */
+    var br=G(g);br.position.set(0.55,0.2,0.15);br.rotation.y=Math.PI/2+0.16;
+    P(br,bx(1.5,0.07,0.34),0xd93a2b,0,0.34,0);
+    [-0.62,0.62].forEach(function(x){[-0.15,0.15].forEach(function(z){
+      P(br,cy(0.035,0.045,0.85,7),0xc22e20,x,0.42,z);});});
+    [-0.16,0.16].forEach(function(z){var cab=new THREE.Mesh(
+      tor(0.72,0.022,4,lod===0?28:14,Math.PI),cm(0xd93a2b));
+      cab.position.set(0,0.38,z);cab.rotation.z=0;cab.scale.y=0.62;br.add(cab);});
+    /* Canarium avenue: twin rows of huge buttressed trees, tunnel */
+    var av=lod===0?6:4;
+    for(var i=0;i<av;i++){var zz=-1.65+i*(3.3/(av-1));
+      [-0.95,-1.65].forEach(function(xx){var t=G(g);t.position.set(xx,0.16,zz);
+        P(t,cy(0.09,0.17,0.85,8),0x7a5230,0,0.42,0);
+        for(var bt=0;bt<4;bt++){var ba=bt/4*Math.PI*2;
+          var fin=P(t,bx(0.05,0.5,0.3),0x8a6a4a,Math.cos(ba)*0.16,0.24,Math.sin(ba)*0.16);
+          fin.rotation.y=-ba;}
+        P(t,ic(0.52,lod===0?2:1),0x2f8f4e,0.12,1.18,0).scale.y=0.85;
+        P(t,ic(0.36,lod===0?1:0),0x3fa463,-0.25,1.0,0.15);});}
+    /* Kolam Gunting + Victoria amazonica discs */
+    P(g,cy(0.85,0.9,0.07,lod===0?32:16),WATER(0x2ba8a0),1.45,0.19,-1.15).scale.z=0.78;
+    P(g,cy(0.5,0.55,0.07,20),WATER(0x2ba8a0),1.95,0.19,-0.45);
+    var lilies=lod===0?8:4;
+    for(var li=0;li<lilies;li++){var lx=1.05+r()*0.85,lz=-1.55+r()*0.85;
+      P(g,cy(0.17+r()*0.08,0.15,0.035,lod===0?20:10),0x3fa463,lx,0.25,lz);
+      var rim2=new THREE.Mesh(tor(0.18,0.028,5,lod===0?20:10),cm(0x57b84a));
+      rim2.rotation.x=Math.PI/2;rim2.position.set(lx,0.28,lz);g.add(rim2);
+      if(li%3===0)P(g,sp(0.06,8,6),li%2?0xff8fab:0xffffff,lx+0.14,0.3,lz+0.1);}
+    /* Astrid Avenue red/yellow strips */
+    for(var as=0;as<(lod===0?7:4);as++){
+      P(g,bx(0.5,0.06,0.34),0xd93a2b,1.55,0.2,0.55+as*0.22);
+      P(g,bx(0.5,0.06,0.34),0xffc531,2.08,0.2,0.55+as*0.22);}
+    if(lod<2){/* white main-gate pillars + giant rafflesia label flower */
+      [-0.3,0.3].forEach(function(x){P(g,bx(0.16,0.85,0.16),0xffffff,x-0.15,0.58,1.95);
+        P(g,sp(0.11,8,6),0xf2e8d5,x-0.15,1.06,1.95);});
+      var raf=G(g);raf.position.set(-2.0,0.18,1.55);
+      for(var rp=0;rp<5;rp++){var ra=rp/5*Math.PI*2;
+        var pet=P(raf,sp(0.24,10,7),0xb84a32,Math.cos(ra)*0.3,0.1,Math.sin(ra)*0.3);
+        pet.scale.set(1,0.35,0.75);pet.rotation.y=-ra;}
+      P(raf,cy(0.17,0.2,0.16,12),0x7a2a1a,0,0.14,0);
+      K.scatterTrees(g,lod===0?22:10,2.45,2.25,function(x,z){
+        return x<-0.6&&Math.abs(z)<1.9||Math.hypot(x-1.45,z+1.15)<1.0||Math.abs(x-0.55)<0.45;},seed,lod,0,0.16);}
+    return{g:g,h:1.9,r:2.6};};
+  /* Istana Bogor: low wide white colonnade, oval dome, deer on lawn */
+  B.istanabogor=function(lod,seed){var g=G(),r=rng(seed||305);
+    pad(g,2.65,2.4,0x8fd46a,seed);
+    P(g,bx(4.6,0.07,3.8),0x9ad56b,0,0.14,0); /* lawns */
+    var pal=G(g);pal.position.set(0,0.16,-0.85);
+    P(pal,bx(3.6,0.62,1.15),0xffffff,0,0.42,0); /* long low wings */
+    P(pal,bx(1.5,0.85,1.3),0xffffff,0,0.54,0);  /* centre block */
+    var roof=P(pal,new THREE.ConeGeometry(2.55,0.5,4),0x8a8f96,0,0.98,0,Math.PI/4);
+    roof.scale.set(1,1,0.34);
+    var ped=P(pal,new THREE.ConeGeometry(0.85,0.5,3),0xf6f1e4,0,1.12,0.42);
+    ped.rotation.set(0,0,0);ped.scale.set(1,1,0.35);
+    var dome=P(pal,new THREE.SphereGeometry(0.42,lod===0?24:12,lod===0?14:8,0,Math.PI*2,0,Math.PI/2),
+      0xb8c4c9,0,1.18,-0.1);dome.scale.set(1.25,0.85,1); /* oval dome */
+    P(pal,cy(0.02,0.035,0.3,6),GOLD,0,1.68,-0.1);
+    var cols=[],nc=lod===0?16:9;
+    for(var i=0;i<nc;i++){var xx=-1.65+i*(3.3/(nc-1));
+      cols.push(mtx(xx,0.42,0.66,0,1));cols.push(mtx(xx,0.42,-0.66,0,1));}
+    inst(pal,comp(function(n){P(n,cy(0.045,0.055,0.72,8),0xf6f1e4,0,0,0);
+      P(n,bx(0.13,0.06,0.13),0xe8e1d3,0,0.39,0);}),cols);
+    if(lod<2){for(var wi=0;wi<9;wi++)P(pal,bx(0.16,0.34,0.03),0x2f4a55,-1.5+wi*0.375,0.45,0.59);}
+    /* lotus pond in front + deer herd */
+    P(g,cy(0.95,1.0,0.07,lod===0?30:16),WATER(0x2bb8a8),0,0.19,0.85).scale.z=0.62;
+    for(var lo=0;lo<(lod===0?10:5);lo++)
+      P(g,cy(0.11,0.09,0.03,10),0x3fa463,-0.7+r()*1.4,0.25,0.6+r()*0.5);
+    var nd=lod===0?8:lod===1?5:3;
+    [[-1.7,0.75,0.6],[-1.15,1.35,2.4],[1.55,0.7,-0.7],[1.95,1.4,2.9],
+     [-0.4,1.75,1.2],[0.85,1.7,-2.2],[-2.05,1.6,0.2],[1.2,0.15,3.4]]
+     .slice(0,nd).forEach(function(q){deer(g,q[0],q[1],q[2],0.85);});
+    if(lod<2)K.scatterTrees(g,lod===0?16:8,2.5,2.25,function(x,z){
+      return Math.abs(z+0.85)<0.95||Math.hypot(x,z-0.85)<1.25;},seed,lod,0,0.16);
+    return{g:g,h:2.0,r:2.65};};
+  /* Tugu Kujang: white obelisk, gold kujang blade, angkot loop */
+  B.tugukujang=function(lod,seed){var g=G(),r=rng(seed||307);
+    pad(g,2.45,2.25,0xd8d2c4,seed);
+    var plaza=P(g,cy(1.85,1.95,0.12,lod===0?36:18),0xe8e1d3,0,0.14,0);
+    plaza.scale.z=0.9;
+    var road=new THREE.Mesh(tor(1.95,0.24,5,lod===0?48:24),cm(0x5a5f66));
+    road.rotation.x=Math.PI/2;road.scale.set(1.05,0.92,1);road.position.y=0.15;g.add(road);
+    /* triangular plaza wedge */
+    P(g,ext(shp([[0,-1.15],[0.95,0.75],[-0.95,0.75]]),0.1,0.03,1),0xf2e8d5,0,0.18,0);
+    var ob=G(g);ob.position.y=0.24;
+    P(ob,cy(0.52,0.66,0.3,lod===0?20:10),0xe8e1d3,0,0.15,0);
+    P(ob,cy(0.13,0.34,2.6,lod===0?4:4),0xffffff,0,1.6,0).rotation.y=Math.PI/4;
+    if(lod<2){P(ob,bx(0.5,0.14,0.5),0xd9a441,0,0.38,0);
+      for(var wi=0;wi<4;wi++)P(ob,bx(0.1,0.2,0.03),0x2f4a55,0,0.8+wi*0.5,0.24-wi*0.035);}
+    /* kujang blade: extruded curved profile, bronze-gold */
+    var ks=new THREE.Shape();
+    ks.moveTo(-0.09,0);ks.quadraticCurveTo(0.34,0.1,0.42,0.52);
+    ks.quadraticCurveTo(0.46,0.82,0.3,1.05);ks.quadraticCurveTo(0.34,0.66,0.16,0.42);
+    ks.quadraticCurveTo(0.02,0.22,-0.16,0.3);ks.quadraticCurveTo(-0.2,0.12,-0.09,0);
+    var blade=new THREE.Mesh(new THREE.ExtrudeGeometry(ks,
+      {depth:0.09,bevelEnabled:true,bevelThickness:0.02,bevelSize:0.02,bevelSegments:1,curveSegments:14}),GOLD);
+    blade.position.set(-0.05,2.92,-0.045);ob.add(blade);
+    P(ob,cy(0.045,0.06,0.34,8),0x6b4423,0,2.82,0); /* handle */
+    if(lod<2){for(var ai=0;ai<(lod===0?5:3);ai++){var aa=ai/5*Math.PI*2+0.6,
+        ang=G(g);ang.position.set(Math.cos(aa)*2.05,0.2,Math.sin(aa)*1.8);
+        ang.rotation.y=-aa+Math.PI/2;
+        P(ang,bx(0.42,0.2,0.2),0x2e9e5b,0,0.14,0); /* green angkot */
+        P(ang,bx(0.36,0.14,0.19),0xbfe9ff,0,0.3,0);
+        P(ang,bx(0.44,0.05,0.22),0xffffff,0,0.4,0);}
+      [[-1.7,-1.3],[1.75,-1.2],[-1.85,1.25],[1.8,1.35]].forEach(function(q,i){
+        K.house(g,q[0],q[1],0.62,0.52,0.44,0xfff3e0,[0xc2410c,0x0e7c8c,0xb84a2b,0x7c2d12][i],r()*0.6,lod)
+          .position.y=0.12;});
+      K.scatterTrees(g,lod===0?10:5,2.3,2.1,function(x,z){
+        return Math.hypot(x,z)<2.25;},seed,lod,0,0.12);}
+    return{g:g,h:4.3,r:2.45};};
+  /* Gunung Salak: dark eroded mass, double summit, Kawah Ratu steam, Curug Nangka */
+  B.salak=function(lod,seed){var g=G(),r=rng(seed||309);
+    pad(g,2.65,2.45,0x3f8f46,seed);
+    volcano(g,2.15,2.15,0.5,0x2e6b3e,seed,lod,-0.35,-0.45,0x6f7a6a);
+    volcano(g,1.45,1.7,0.4,0x357f47,seed+2,lod,0.85,-0.15,0x7a8574); /* double top */
+    volcano(g,1.1,1.05,0.3,0x2f7d3e,seed+4,lod,1.35,0.75,0x6f7a6a);  /* satellite cone */
+    /* Kawah Ratu pale-grey scar SW flank + steam */
+    var scar=P(g,sp(0.55,lod===0?20:10,lod===0?12:7),0xc9c2b4,-1.35,1.05,0.55);
+    scar.scale.set(1,0.55,0.8);scar.rotation.z=0.5;
+    if(lod<2){var sm=[];for(var si=0;si<(lod===0?12:6);si++)
+        sm.push(mtx(-1.35+si*0.07,1.45+si*0.16,0.55-si*0.02,si*1.2,0.14+si*0.03));
+      inst(g,comp(function(n){P(n,ic(1,1),0xf2f2f2,0,0,0);}),sm);
+      /* radial rain gullies */
+      for(var gu=0;gu<(lod===0?10:5);gu++){var ga=gu/10*Math.PI*2+0.3;
+        var gul=P(g,bx(0.07,1.5,0.04),0x245c34,Math.cos(ga)*1.25-0.35,0.85,Math.sin(ga)*1.25-0.45);
+        gul.rotation.set(Math.sin(ga)*0.55,-ga,-Math.cos(ga)*0.55);}}
+    /* Curug Nangka ribbon north slope */
+    var cliff=hill(g,0.75,1.0,0.55,0x5a6b52,lod===0?20:10,seed+6,1.55,1.45,0.25);
+    falls(g,1.55,1.78,0.95,0.34,lod,0.16).position.y=0.18;
+    P(g,cy(0.42,0.48,0.07,20),WATER(0x2bd8b8),1.55,0.2,2.05);
+    K.scatterTrees(g,lod===0?42:20,2.55,2.35,function(x,z){
+      return Math.hypot(x+0.35,z+0.45)<1.15||Math.hypot(x-1.55,z-1.7)<0.75;},seed,lod,0.3,0.3);
+    return{g:g,h:2.6,r:2.65};};
+  /* Curug Cilember: staircase of falls down pine slope */
+  B.cilember=function(lod,seed){var g=G(),r=rng(seed||311);
+    pad(g,2.5,2.3,0x4f9e4a,seed);
+    hill(g,2.3,1.7,2.0,0x3f8f46,lod===0?30:14,seed+1,0,-0.75,0.14);
+    var tiers=lod===2?2:3;
+    for(var ti=0;ti<tiers;ti++){var ty=1.45-ti*0.52,tz=-0.95+ti*0.72;
+      P(g,bx(0.95-ti*0.12,0.3,0.6),0x6f7a6a,0,ty-0.32,tz);
+      falls(g,0,tz+0.3,0.62,0.5-ti*0.07,lod,0.14).position.y=ty-0.62;
+      P(g,cy(0.5-ti*0.05,0.56,0.07,20),WATER(0x2bd8b8),0,ty-0.58,tz+0.62).scale.z=0.7;}
+    if(lod<2){/* boardwalk + steps beside */
+      for(var st=0;st<(lod===0?9:5);st++)
+        P(g,bx(0.42,0.06,0.3),0xa07850,0.85,1.5-st*0.17,-1.15+st*0.3);
+      K.rocks(g,lod===0?16:7,1.6,1.4,0x8d8378,seed,lod,0.07,0.2,0.2);}
+    K.scatterTrees(g,lod===0?38:18,2.4,2.2,function(x,z){
+      return Math.abs(x)<0.85&&z>-1.6;},seed,lod,0.75,0.35);
+    return{g:g,h:2.2,r:2.5};};
+  /* Gunung Mas tea: contour rows both sides of pass road, pickers */
+  B.gunungmas=function(lod,seed){var g=G(),r=rng(seed||313);
+    pad(g,2.65,2.45,0x76b84e,seed);
+    hill(g,2.45,0.85,1.15,0x69a84f,lod===0?30:14,seed+1,0,-1.15,0.1);
+    hill(g,2.45,0.7,1.05,0x7cc96a,lod===0?30:14,seed+2,0,1.25,0.1);
+    var rd=P(g,bx(5.0,0.07,0.55),0x5a5f66,0,0.34,0.05);rd.rotation.y=0.06;
+    P(g,bx(5.0,0.03,0.07),0xffffff,0,0.39,0.05).rotation.y=0.06;
+    teaRows(g,0,-1.15,2.15,0.85,lod,seed+3,0.62);
+    teaRows(g,0,1.3,2.15,0.75,lod,seed+5,0.52);
+    if(lod<2){for(var pk=0;pk<(lod===0?6:3);pk++){var px=-1.8+pk*0.72,
+        pz=pk%2?1.05:-0.95,py=pk%2?0.72:0.82;
+        P(g,co(0.14,0.12,10),0xe8d9a0,px,py+0.34,pz); /* conical hat */
+        P(g,cy(0.05,0.07,0.26,6),[0xff5a3c,0x2f7fe0,0xffc531][pk%3],px,py+0.14,pz);
+        P(g,cy(0.09,0.07,0.18,8),0xa07850,px-0.11,py+0.2,pz);} /* back basket */
+      var fac=G(g);fac.position.set(1.95,0.3,-0.55);
+      P(fac,bx(0.85,0.42,0.6),0xffffff,0,0.21,0);
+      var fr=P(fac,new THREE.ConeGeometry(0.68,0.34,4),0x2f6f5e,0,0.6,0,Math.PI/4);fr.scale.z=0.75;
+      P(fac,cy(0.05,0.07,0.7,7),0xb8a88a,0.32,0.75,-0.15);
+      var car=G(g);car.position.set(-0.9,0.4,0.02);car.rotation.y=0.06;
+      P(car,bx(0.42,0.14,0.2),0xff5a3c,0,0.08,0);P(car,bx(0.24,0.11,0.18),0xbfe9ff,-0.02,0.2,0);}
+    return{g:g,h:1.5,r:2.65};};
+  /* Atta'awun mushroom mosque + Telaga Warna + paraglider */
+  B.attaawun=function(lod,seed){var g=G(),r=rng(seed||315);
+    pad(g,2.6,2.4,0x69a84f,seed);
+    hill(g,2.4,0.75,2.1,0x57b84a,lod===0?28:14,seed+1,0.3,0.4,0.12);
+    var rd=P(g,bx(5.0,0.07,0.6),0x5a5f66,0,0.3,1.55);rd.rotation.y=-0.12;
+    var mos=G(g);mos.position.set(-0.85,0.42,-0.55);
+    P(mos,cy(0.85,0.95,0.55,lod===0?24:12),0xffffff,0,0.27,0);
+    if(lod<2){var wins=[];for(var wi=0;wi<10;wi++){var wa=wi/10*Math.PI*2;
+        wins.push(mtx(Math.cos(wa)*0.9,0.3,Math.sin(wa)*0.9,-wa+Math.PI/2,1));}
+      inst(mos,comp(function(n){P(n,bx(0.14,0.3,0.03),0x0e7c8c,0,0,0);}),wins);}
+    /* stacked mushroom-cap domes */
+    [[1.05,0.62,0x2f8f6e],[0.78,1.02,0xffffff],[0.5,1.36,0x2f8f6e]].forEach(function(q){
+      var cap=P(mos,new THREE.SphereGeometry(q[0],lod===0?28:14,lod===0?14:8,0,Math.PI*2,0,Math.PI/2),
+        q[2],0,q[1],0);cap.scale.y=0.52;
+      P(mos,cy(q[0]*0.42,q[0]*0.5,0.34,lod===0?18:10),0xf6f1e4,0,q[1]-0.05,0);});
+    P(mos,cy(0.02,0.04,0.34,6),GOLD,0,1.85,0);
+    P(mos,sp(0.06,8,6),GOLD,0,2.05,0);
+    /* Telaga Warna green lake + raft */
+    P(g,cy(1.0,1.08,0.08,lod===0?32:16),WATER(0x2ba86e),1.35,0.34,-0.75).scale.z=0.8;
+    P(g,cy(0.55,0.6,0.06,20),WATER(0x57c88a),1.1,0.4,-0.95).scale.z=0.8;
+    if(lod<2){var raft=G(g);raft.position.set(1.45,0.42,-0.6);raft.rotation.y=0.5;
+      P(raft,bx(0.55,0.06,0.4),0xa07850,0,0.03,0);
+      P(raft,bx(0.34,0.2,0.3),0xffffff,0,0.16,0);
+      var rr2=P(raft,new THREE.ConeGeometry(0.32,0.2,4),0xff8a3c,0,0.36,0,Math.PI/4);rr2.scale.z=0.85;
+      /* warung stalls along road */
+      warung(g,-1.9,1.15,0.2,0xff5a3c,lod).position.y=0.3;
+      warung(g,-1.25,1.3,0.1,0xffc531,lod).position.y=0.3;
+      warung(g,1.9,1.15,-0.2,0x12b5a5,lod).position.y=0.3;
+      /* mist band across pass */
+      var mist=[];for(var mi=0;mi<(lod===0?10:5);mi++)
+        mist.push(mtx(-2.1+mi*0.46,0.75+Math.sin(mi*1.7)*0.14,0.85,mi,0.34,0,0,0.45));
+      inst(g,comp(function(n){P(n,ic(1,1),0xffffff,0,0,0);}),mist);}
+    /* paraglider wing circling above */
+    var pg=G(g);pg.position.set(0.9,2.65,0.5);pg.rotation.set(0.15,-0.6,0.28);
+    var wing=P(pg,new THREE.CylinderGeometry(0.85,0.85,0.34,lod===0?20:10,1,true,0,Math.PI),
+      [0xff5a3c,0xffc531,0x2f7fe0][seed%3],0,0,0);
+    wing.rotation.set(0,0,Math.PI/2);wing.scale.set(1,1,0.55);
+    if(lod<2){[-0.55,0.55].forEach(function(x){
+        var line=P(pg,cy(0.008,0.008,0.62,4),0x374151,x,-0.34,0);line.rotation.z=x*0.5;});
+      P(pg,sp(0.07,8,6),0xc98a5a,0,-0.68,0);
+      P(pg,bx(0.1,0.22,0.08),0x2f4a55,0,-0.85,0);}
+    K.scatterTrees(g,lod===0?24:11,2.45,2.25,function(x,z){
+      return Math.hypot(x+0.85,z+0.55)<1.25||Math.hypot(x-1.35,z+0.75)<1.2||z>1.1;},seed,lod,0.4,0.3);
+    return{g:g,h:3.1,r:2.6};};
+  /* Kebun Raya Cibodas: Araucaria cones, pond+fountain, sakura, greenhouse */
+  B.cibodas=function(lod,seed){var g=G(),r=rng(seed||317);
+    pad(g,2.6,2.4,0x57b84a,seed);
+    hill(g,2.4,0.65,2.1,0x4f9e4a,lod===0?28:14,seed+1,0,-0.5,0.1);
+    /* big pond + fountain */
+    P(g,cy(1.05,1.12,0.08,lod===0?32:16),WATER(0x2bb8d6),-0.55,0.3,0.85).scale.z=0.78;
+    if(lod<2){P(g,cy(0.07,0.1,0.4,8),0xd9d2c3,-0.55,0.5,0.85);
+      var jet=P(g,co(0.3,0.65,lod===0?16:8),
+        new THREE.MeshStandardMaterial({color:0xe9fbff,transparent:true,opacity:0.75,roughness:0.3}),
+        -0.55,0.95,0.85);jet.rotation.x=Math.PI;
+      for(var lo=0;lo<7;lo++)P(g,cy(0.1,0.08,0.03,9),0x3fa463,
+        -1.25+r()*1.4,0.37,0.5+r()*0.7);}
+    /* Araucaria avenue: conical pines in twin rows */
+    var av2=lod===0?5:3;
+    for(var i=0;i<av2;i++){var zz=-1.7+i*(2.6/(av2-1));
+      [0.75,1.55].forEach(function(xx){var t=G(g);t.position.set(xx,0.3,zz);
+        P(t,cy(0.05,0.08,0.6,7),0x6b4423,0,0.3,0);
+        for(var tier=0;tier<4;tier++)
+          P(t,co(0.42-tier*0.085,0.42,lod===0?12:7),tier%2?0x2f7d3e:0x35985a,0,0.72+tier*0.3,0);});}
+    /* sakura cluster pink */
+    [[-1.75,-1.25],[-1.15,-1.65],[-2.0,-0.55]].forEach(function(q){
+      var t=G(g);t.position.set(q[0],0.3,q[1]);
+      P(t,cy(0.05,0.08,0.55,7),0x5b3a1e,0,0.27,0);
+      P(t,ic(0.46,lod===0?2:1),0xffb7d5,0,0.88,0).scale.y=0.8;
+      P(t,ic(0.3,lod===0?1:0),0xff8fab,0.3,0.72,0.12);});
+    if(lod<2){/* greenhouse glass + orange rhododendron dots + Curug Cibogo */
+      var gh=G(g);gh.position.set(1.75,0.3,1.45);gh.rotation.y=-0.4;
+      P(gh,bx(0.95,0.42,0.62),
+        new THREE.MeshStandardMaterial({color:0xbfe9ff,transparent:true,opacity:0.65,roughness:0.15}),0,0.21,0);
+      var gr2=P(gh,new THREE.ConeGeometry(0.72,0.34,4),0xe9fbff,0,0.59,0,Math.PI/4);gr2.scale.z=0.7;
+      var dots=[];for(var di=0;di<(lod===0?26:12);di++)
+        dots.push(mtx(-2.1+r()*4.2,0.42,-2.0+r()*4.0,r()*3,0.8+r()*0.5));
+      inst(g,comp(function(n){P(n,sp(0.055,7,5),0xff7a1a,0,0,0);}),dots);
+      falls(g,-2.05,1.55,0.7,0.3,lod,0.14).position.y=0.3;}
+    K.scatterTrees(g,lod===0?20:9,2.45,2.25,function(x,z){
+      return Math.hypot(x+0.55,z-0.85)<1.25||x>0.45;},seed,lod,0.35,0.3);
+    return{g:g,h:2.3,r:2.6};};
+  /* Curug Cibeureum trio: red moss cliff is the signature */
+  B.cibeureum=function(lod,seed){var g=G(),r=rng(seed||319);
+    pad(g,2.55,2.35,0x3f8f46,seed);
+    hill(g,2.35,1.55,1.5,0x357f47,lod===0?30:14,seed+1,0,-1.0,0.16);
+    /* rusty-red rock face */
+    var face=P(g,bx(2.5,1.85,0.5),0xa84a32,0,1.05,-0.95);face.rotation.x=0.1;
+    if(lod<2){for(var rb=0;rb<(lod===0?7:4);rb++)
+      P(g,bx(2.5-rb*0.14,0.16,0.06),rb%2?0xbf5a38:0x8f3a26,0,0.35+rb*0.26,-0.68+rb*0.012);}
+    falls(g,-0.35,-0.55,1.75,0.85,lod,0.08).position.y=0.22;   /* main curtain */
+    falls(g,0.85,-0.6,1.95,0.34,lod,0.08).position.y=0.22;    /* Cidendeng slim taller */
+    if(lod<2)falls(g,-1.35,-0.65,1.35,0.26,lod,0.08).position.y=0.22; /* Cikundul hidden */
+    P(g,cy(1.05,1.12,0.08,lod===0?30:16),WATER(0x2bd8b8),0,0.24,0.55).scale.z=0.72;
+    foamRing(g,-0.35,0.15,0.62,0.45,lod,0.3);
+    if(lod<2){K.rocks(g,lod===0?18:8,1.9,0.9,0x8a4a34,seed,lod,0.08,0.24,0.22);
+      var brd=P(g,bx(2.6,0.06,0.42),0xa07850,0,0.42,1.55);
+      for(var bp=0;bp<6;bp++)P(g,cy(0.03,0.04,0.42,6),0x8a5a34,-1.15+bp*0.46,0.2,1.55);}
+    K.scatterTrees(g,lod===0?34:16,2.45,2.25,function(x,z){
+      return Math.abs(x)<1.45&&z<0.9;},seed,lod,0.3,0.3);
+    return{g:g,h:2.5,r:2.55};};
+  /* Istana Cipanas: white veranda house, steaming hot pool, Gedung Bentol */
+  B.cipanas=function(lod,seed){var g=G(),r=rng(seed||321);
+    pad(g,2.6,2.4,0x8fd46a,seed);
+    P(g,bx(4.5,0.07,3.9),0x9ad56b,0,0.14,0);
+    var hs=G(g);hs.position.set(-0.45,0.16,-0.7);
+    P(hs,bx(2.5,0.72,1.5),0xffffff,0,0.45,0);
+    var rf=P(hs,new THREE.ConeGeometry(1.95,0.72,4),0x6b4a34,0,1.18,0,Math.PI/4);
+    rf.scale.set(1,1,0.68); /* wide roof */
+    /* deep veranda on four sides: timber posts + skirt roof */
+    var posts=[],np=lod===0?8:5;
+    for(var i=0;i<np;i++){var xx=-1.45+i*(2.9/(np-1));
+      posts.push(mtx(xx,0.4,1.0,0,1));posts.push(mtx(xx,0.4,-1.0,0,1));}
+    for(var j=0;j<4;j++){var zz=-0.75+j*0.5;
+      posts.push(mtx(-1.55,0.4,zz,0,1));posts.push(mtx(1.55,0.4,zz,0,1));}
+    inst(hs,comp(function(n){P(n,cy(0.04,0.05,0.8,7),0x6b4423,0,0,0);}),posts);
+    var skirt=P(hs,new THREE.ConeGeometry(2.35,0.42,4),0x8a5a34,0,0.95,0,Math.PI/4);
+    skirt.scale.set(1,1,0.72);
+    if(lod<2)for(var wi=0;wi<6;wi++)P(hs,bx(0.22,0.4,0.03),0x2f4a55,-1.05+wi*0.42,0.48,0.77);
+    /* steaming hot-spring pool */
+    P(g,cy(0.8,0.86,0.09,lod===0?28:14),0xd9c7a5,1.35,0.2,0.85);
+    P(g,cy(0.68,0.72,0.06,24),WATER(0x5fe0d8),1.35,0.26,0.85);
+    if(lod<2){var sm=[];for(var si=0;si<(lod===0?10:5);si++)
+        sm.push(mtx(1.2+si*0.05,0.55+si*0.15,0.85-si*0.03,si*1.3,0.12+si*0.025));
+      inst(g,comp(function(n){P(n,ic(1,1),0xffffff,0,0,0);}),sm);
+      /* Gedung Bentol bumpy river-stone walls */
+      var gb=G(g);gb.position.set(-1.85,0.16,1.15);gb.rotation.y=0.4;
+      P(gb,bx(0.95,0.6,0.75),0xa89a80,0,0.3,0);
+      var bumps=[];for(var bi=0;bi<(lod===0?36:16);bi++)
+        bumps.push(mtx(-0.42+r()*0.84,0.1+r()*0.45,0.39,r()*3,0.7+r()*0.6));
+      inst(gb,comp(function(n){P(n,sp(0.07,7,5),0xbfb49c,0,0,0);}),bumps);
+      var gr3=P(gb,new THREE.ConeGeometry(0.72,0.36,4),0x6b4a34,0,0.78,0,Math.PI/4);gr3.scale.z=0.8;
+      /* Pandawa pavilions */
+      [[1.8,-1.25],[0.9,-1.6]].forEach(function(q){
+        var pv=G(g);pv.position.set(q[0],0.16,q[1]);
+        P(pv,bx(0.7,0.1,0.6),0xd9c9a8,0,0.05,0);
+        [[-0.28,-0.22],[0.28,-0.22],[-0.28,0.22],[0.28,0.22]].forEach(function(c){
+          P(pv,cy(0.03,0.04,0.5,6),0x6b4423,c[0],0.35,c[1]);});
+        var pr2=P(pv,new THREE.ConeGeometry(0.58,0.36,4),0x8a5a34,0,0.78,0,Math.PI/4);
+        pr2.scale.z=0.85;});}
+    K.scatterTrees(g,lod===0?20:9,2.5,2.3,function(x,z){
+      return Math.hypot(x+0.45,z+0.7)<1.7||Math.hypot(x-1.35,z-0.85)<1.0;},seed,lod,0.25,0.16);
+    return{g:g,h:1.9,r:2.6};};
+  /* Taman Bunga Nusantara: giant peacock topiary, labyrinth, black swans */
+  B.tamanbunga=function(lod,seed){var g=G(),r=rng(seed||323);
+    pad(g,2.65,2.45,0x8fd46a,seed);
+    P(g,bx(4.6,0.07,4.0),0x9ad56b,0,0.14,0);
+    /* peacock: body sculpt + fan tail of coloured flower dots */
+    var pk=G(g);pk.position.set(-0.55,0.16,-0.35);
+    var tailC=[0xff4d6d,0xffc531,0x2f7fe0,0x12b5a5,0xa78bfa,0xff8a3c];
+    var fan=lod===0?9:6;
+    for(var fi=0;fi<fan;fi++){var fa=-1.05+fi*(2.1/(fan-1));
+      var feather=P(pk,bx(0.3,1.85,0.07),0x2f8f4e,
+        Math.sin(fa)*0.85,0.95,-0.42-Math.cos(fa)*0.12);
+      feather.rotation.z=-fa*0.82;
+      var eye=P(pk,sp(0.17,12,8),tailC[fi%6],
+        Math.sin(fa)*1.62,1.78-Math.abs(fa)*0.42,-0.5);
+      eye.scale.set(1,1.25,0.45);
+      P(pk,sp(0.08,8,6),0x123a6e,Math.sin(fa)*1.62,1.8-Math.abs(fa)*0.42,-0.42).scale.z=0.5;}
+    if(lod<2){var dots=[];for(var di=0;di<(lod===0?90:40);di++){
+        var da=(r()-0.5)*2.0,dd2=0.55+r()*1.15;
+        dots.push(mtx(Math.sin(da)*dd2*1.05,0.35+dd2*0.95-Math.abs(da)*0.3,-0.34,r()*3,0.8+r()*0.6));}
+      var dotCols=[];for(var dc=0;dc<dots.length;dc++)dotCols.push(tailC[dc%6]);
+      inst(pk,comp(function(n){P(n,sp(0.05,7,5),0xffffff,0,0,0);}),dots,dotCols);}
+    var body=P(pk,sp(0.42,16,11),0x1a5fb4,0,0.52,0.15);body.scale.set(0.85,1.05,1.25);
+    var neck=P(pk,cy(0.09,0.14,0.75,9),0x1a7fd4,0,1.12,0.42);neck.rotation.x=0.18;
+    P(pk,sp(0.16,12,9),0x1a7fd4,0,1.56,0.5);
+    P(pk,co(0.05,0.22,7),0x374151,0,1.52,0.72).rotation.x=Math.PI/2;
+    [-1,0,1].forEach(function(sd){P(pk,cy(0.012,0.016,0.26,5),0x1a5fb4,sd*0.07,1.82,0.46)
+      .rotation.z=-sd*0.35;P(pk,sp(0.045,7,5),0x2fbf71,sd*0.12,1.96,0.46);});
+    /* hedge labyrinth */
+    var lab=G(g);lab.position.set(1.55,0.16,1.25);
+    [[0,-0.62,1.35,0.14],[0,0.62,1.35,0.14],[-0.62,0,0.14,1.35],[0.62,0.2,0.14,0.85],
+     [-0.25,-0.25,0.75,0.12],[0.28,0.12,0.12,0.7],[-0.3,0.3,0.6,0.12]].forEach(function(q){
+      P(lab,bx(q[2],0.42,q[3]),0x2f8f4e,q[0],0.21,q[1]);});
+    /* swan lake + black swans + flower clock */
+    P(g,cy(0.85,0.92,0.07,lod===0?28:14),WATER(0x2bb8d6),1.6,0.2,-1.35).scale.z=0.75;
+    if(lod<2){[[1.35,-1.3,0.5],[1.85,-1.5,2.6]].forEach(function(q){
+        var sw=G(g);sw.position.set(q[0],0.26,q[1]);sw.rotation.y=q[2];
+        P(sw,sp(0.17,11,8),0x2b2b33,0,0.1,0).scale.set(1.35,0.8,0.85);
+        var sn=P(sw,cy(0.035,0.05,0.34,7),0x2b2b33,0.2,0.3,0);sn.rotation.z=-0.35;
+        P(sw,sp(0.07,8,6),0x2b2b33,0.3,0.48,0);
+        P(sw,co(0.03,0.14,6),0xd93a2b,0.42,0.46,0).rotation.z=-Math.PI/2;});
+      var clock=G(g);clock.position.set(-1.95,0.18,1.5);clock.rotation.x=-0.5;
+      P(clock,cy(0.5,0.54,0.08,24),0xffffff,0,0,0);
+      for(var hi=0;hi<12;hi++){var ha=hi/12*Math.PI*2;
+        P(clock,sp(0.055,7,5),tailC[hi%6],Math.cos(ha)*0.4,0.06,Math.sin(ha)*0.4);}
+      P(clock,bx(0.05,0.04,0.34),0x374151,0,0.07,-0.1);
+      P(clock,bx(0.26,0.04,0.05),0x374151,0.1,0.07,0);}
+    return{g:g,h:2.5,r:2.65};};
+  /* Cianjur: Pandanwangi paddy checkerboard + modest town */
+  B.cianjur=function(lod,seed){var g=G(),r=rng(seed||325);
+    pad(g,2.65,2.45,0xb9e36a,seed);
+    var padC=[0x9fd9f2,0x8fd14f,0xe6c84f,0x6fbf4a,0xbfe9ff,0xd8b84a];
+    var gx2=lod===0?6:4,gz2=lod===0?5:4;
+    for(var ix=0;ix<gx2;ix++)for(var iz=0;iz<gz2;iz++){
+      if(ix>=2&&ix<=3&&iz>=1&&iz<=2)continue; /* town clearing */
+      P(g,bx(0.78,0.07,0.82),padC[(ix*2+iz*3)%6],
+        -2.05+ix*0.82,0.18,-1.7+iz*0.86);}
+    if(lod<2){/* keramba rafts hint at NE edge reservoir */
+      P(g,bx(1.5,0.06,1.1),WATER(0x2bb8d6),1.95,0.17,-1.75);
+      for(var kr=0;kr<6;kr++){var kx=1.45+(kr%3)*0.48,kz=-2.05+Math.floor(kr/3)*0.55;
+        P(g,bx(0.4,0.05,0.4),0xa07850,kx,0.24,kz);
+        P(g,bx(0.2,0.14,0.2),0xffffff,kx,0.33,kz);}}
+    var town=[[-0.55,-0.5],[0.25,-0.55],[-0.5,0.35],[0.3,0.3],[-0.1,-0.05]];
+    town.forEach(function(q,i){if(lod===2&&i>2)return;
+      K.house(g,q[0],q[1],0.58,0.5,0.4,[0xfff3e0,0xffffff,0xf3e5cf][i%3],
+        [0xc2410c,0x0e7c8c,0xb84a2b][i%3],(r()-0.5)*0.5,lod).position.y=0.2;});
+    if(lod<2){var mos=G(g);mos.position.set(-0.15,0.2,-1.05);
+      P(mos,bx(0.7,0.42,0.6),0xffffff,0,0.21,0);
+      K.tajug(mos,0.85,3,0x0a6b3c,0.42,lod);
+      P(g,bx(0.4,0.05,4.4),0x8a7f72,0.95,0.2,0).rotation.y=0.08;
+      K.scatterTrees(g,lod===0?12:6,2.5,2.3,function(x,z){
+        return Math.abs(x)<1.1&&Math.abs(z)<1.2;},seed,lod,0,0.2);}
+    return{g:g,h:1.4,r:2.65};};
+  /* Gede-Pangrango twin: Pangrango NW taller forested, Gede SE crater+edelweiss */
+  B.gedepangrango=function(lod,seed){var g=G(),r=rng(seed||327);
+    pad(g,2.7,2.5,0x3f8f46,seed);
+    volcano(g,1.75,2.5,0.28,0x2e7d46,seed,lod,-0.8,-0.55,0x357f47); /* Pangrango forested */
+    P(g,cy(0.3,0.36,0.09,lod===0?20:10),0xd8e6c8,-0.8,2.52,-0.55); /* Mandalawangi meadow */
+    volcano(g,1.6,2.25,0.52,0x4a7a52,seed+2,lod,0.95,0.55,0x8a7d5a); /* Gede crater */
+    P(g,cy(0.44,0.5,0.1,lod===0?24:12),0xd8b84a,0.95,2.2,0.55);     /* sulphur floor */
+    P(g,cy(0.26,0.3,0.08,16),0x6f665b,0.95,2.27,0.55);
+    /* Kandang Badak saddle */
+    hill(g,1.15,0.95,0.9,0x357f47,lod===0?22:11,seed+4,0.1,0.0,0.12);
+    if(lod<2){var sm=[];for(var si=0;si<(lod===0?11:5);si++)
+        sm.push(mtx(0.95+si*0.06,2.5+si*0.15,0.55-si*0.02,si*1.25,0.12+si*0.028));
+      inst(g,comp(function(n){P(n,ic(1,1),0xf2f2f2,0,0,0);}),sm);
+      /* Suryakencana silver edelweiss crescent */
+      var ed=[];for(var ei=0;ei<(lod===0?60:26);ei++){
+        var ea=-0.7+r()*1.5,ed2=0.85+r()*0.5;
+        ed.push(mtx(0.95+Math.cos(ea)*ed2,2.25-ed2*0.85,0.55+Math.sin(ea)*ed2*0.8,r()*3,0.7+r()*0.7));}
+      inst(g,comp(function(n){P(n,sp(0.045,7,5),0xf6f1e4,0,0,0);}),ed);
+      /* Cibodas gate marker NE foot */
+      var gate=G(g);gate.position.set(2.05,0.14,-1.35);gate.rotation.y=-0.6;
+      [-0.32,0.32].forEach(function(x){P(gate,cy(0.05,0.07,0.7,7),0x8a5a34,x,0.35,0);});
+      P(gate,bx(0.85,0.14,0.09),0x2f6f5e,0,0.78,0);}
+    K.scatterTrees(g,lod===0?40:18,2.6,2.4,function(x,z){
+      return Math.hypot(x+0.8,z+0.55)<1.25||Math.hypot(x-0.95,z-0.55)<1.15;},seed,lod,0.35,0.35);
+    return{g:g,h:3.1,r:2.7};};
+  /* Situ Gunung: 243 m catenary bridge over ravine, lake, Curug Sawer */
+  B.situgunung=function(lod,seed){var g=G(),r=rng(seed||329);
+    pad(g,2.65,2.45,0x3f8f46,seed);
+    /* deep forested ravine */
+    var rav=P(g,bx(1.5,0.1,4.4),0x1e4d33,0.15,0.1,0);rav.rotation.y=0.1;
+    hill(g,1.55,1.05,2.3,0x357f47,lod===0?26:13,seed+1,-1.55,0,0.14);
+    hill(g,1.55,1.15,2.3,0x2f7d3e,lod===0?26:13,seed+2,1.85,0,0.14);
+    /* suspension bridge deck + catenary cables */
+    var brg=G(g);brg.position.set(0.15,0,0.1);brg.rotation.y=0.1;
+    var planks=[],np2=lod===0?26:14;
+    for(var pi=0;pi<np2;pi++){var t=pi/(np2-1),xx=-1.95+t*3.9,
+      yy=1.62-Math.sin(t*Math.PI)*0.34;
+      planks.push(mtx(xx,yy,0,0,1));}
+    inst(brg,comp(function(n){P(n,bx(0.16,0.045,0.42),0xa07850,0,0,0);}),planks);
+    [-0.24,0.24].forEach(function(z){
+      var cab=new THREE.Mesh(tor(2.05,0.03,5,lod===0?44:22,Math.PI),cm(0x374151));
+      cab.position.set(0,1.32,z);cab.rotation.z=Math.PI;cab.scale.y=0.42;brg.add(cab);
+      var hand=new THREE.Mesh(tor(2.05,0.018,4,lod===0?44:22,Math.PI),cm(0x5a6570));
+      hand.position.set(0,1.62,z);hand.rotation.z=Math.PI;hand.scale.y=0.2;brg.add(hand);});
+    if(lod<2){var hang=[];for(var hi2=0;hi2<(lod===0?17:9);hi2++){
+        var t2=hi2/((lod===0?17:9)-1),hx=-1.9+t2*3.8,
+        hy=1.62-Math.sin(t2*Math.PI)*0.34;
+        hang.push(mtx(hx,hy+0.22,-0.24,0,1));hang.push(mtx(hx,hy+0.22,0.24,0,1));}
+      inst(brg,comp(function(n){P(n,cy(0.012,0.012,0.48,4),0x374151,0,0,0);}),hang);
+      /* tiny walkers */
+      [[-0.8,0xff5a3c],[0.15,0x2f7fe0],[0.95,0xffc531]].forEach(function(q){
+        var wt=(q[0]+1.95)/3.9,wy=1.66-Math.sin(wt*Math.PI)*0.34;
+        P(brg,cy(0.045,0.06,0.24,6),q[1],q[0],wy+0.12,0);
+        P(brg,sp(0.055,7,5),0xc98a5a,q[0],wy+0.3,0);});
+      [-2.0,2.0].forEach(function(x){[-0.28,0.28].forEach(function(z){
+        P(brg,cy(0.06,0.08,1.15,7),0x6b4423,x,1.35,z);});});}
+    /* lake disc + Curug Sawer behind */
+    P(g,cy(0.78,0.85,0.08,lod===0?28:14),WATER(0x2bb8a8),-1.65,0.72,1.55).scale.z=0.8;
+    falls(g,2.0,-1.7,1.05,0.36,lod,0.14).position.y=0.55;
+    K.scatterTrees(g,lod===0?36:16,2.55,2.35,function(x,z){
+      return Math.abs(x-0.15)<0.85||Math.hypot(x+1.65,z-1.55)<0.95;},seed,lod,0.4,0.55);
+    return{g:g,h:2.3,r:2.65};};
+  /* Sukabumi city + Goalpara tea slopes north */
+  B.sukabumi=function(lod,seed){var g=G(),r=rng(seed||331);
+    pad(g,2.6,2.4,0xa8d86a,seed);
+    hill(g,2.4,0.8,1.1,0x69a84f,lod===0?28:14,seed+1,0,-1.5,0.1);
+    teaRows(g,0,-1.5,2.1,0.7,lod,seed+3,0.58);
+    P(g,bx(1.15,0.07,1.0),0x8fd14f,-0.85,0.18,0.75); /* Lapang Merdeka */
+    var blocks=[[-1.7,-0.25],[ -0.85,-0.35],[0.1,-0.3],[1.0,-0.4],[1.85,-0.25],
+      [-1.75,0.65],[0.35,0.6],[1.25,0.55],[1.95,1.25],[0.45,1.45],[-0.55,1.65],[1.35,1.7]];
+    blocks.forEach(function(q,i){if(lod===2&&i>6)return;
+      K.house(g,q[0],q[1],0.56,0.48,0.38+r()*0.25,
+        [0xfff3e0,0xffffff,0xf3e5cf,0xe3f2fd][i%4],
+        [0xc2410c,0x0e7c8c,0xb84a2b,0x7c2d12][i%4],(r()-0.5)*0.4,lod).position.y=0.16;});
+    if(lod<2){var mos=G(g);mos.position.set(0.95,0.16,-0.95);
+      P(mos,bx(0.72,0.44,0.62),0xffffff,0,0.22,0);
+      K.tajug(mos,0.88,3,0x0e7c8c,0.44,lod);
+      P(g,bx(4.4,0.05,0.4),0x5a5f66,0,0.18,0.15).rotation.y=0.04;
+      /* mochi shop sign */
+      var shop=G(g);shop.position.set(-1.85,0.16,1.55);
+      P(shop,bx(0.72,0.46,0.55),0xffffff,0,0.23,0);
+      P(shop,bx(0.8,0.2,0.06),0xff8fab,0,0.58,0.3);
+      [-0.2,0,0.2].forEach(function(x){P(shop,sp(0.09,9,7),0xfff3e0,x,0.58,0.36).scale.y=0.75;});
+      K.scatterTrees(g,lod===0?14:7,2.5,2.3,function(x,z){return z>-0.75;},seed,lod,0.2,0.4);}
+    return{g:g,h:1.7,r:2.6};};
+  /* Pelabuhanratu: horseshoe bay, jukung fleet, white hotel slab */
+  B.pelabuhanratu=function(lod,seed){var g=G(),r=rng(seed||333);
+    seaPatch(g,2.65,2.45,0x0e7ea8,lod,seed);
+    P(g,ext(shp(blob(30,2.35,1.25,0.1,seed)),0.14,0.05,2),0xf6e3b8,0,0.02,-1.25);
+    P(g,ext(shp(blob(26,2.3,0.95,0.12,seed+1)),0.18,0.05,2),0x6fc85a,0,0.03,-1.8);
+    foamRing(g,0,-0.35,2.15,1.05,lod,0.07);
+    /* harbour mole curving into bay */
+    for(var mi=0;mi<(lod===0?8:5);mi++){var ma=0.35+mi*0.24;
+      P(g,bx(0.52,0.16,0.3),0x9a8f80,Math.cos(ma)*1.85-0.4,0.14,Math.sin(ma)*1.15-0.35)
+        .rotation.y=-ma;}
+    var boats2=lod===0?7:4;
+    for(var bi=0;bi<boats2;bi++)
+      K.boat(g,-1.7+bi*0.55+(r()-0.5)*0.2,0.55+(bi%3)*0.5,(r()-0.5)*1.2,
+        [0xff5a3c,0xffc531,0x12b5a5,0x2f7fe0][bi%4],lod,0.72);
+    /* Samudra Beach Hotel white slab */
+    var hotel=G(g);hotel.position.set(1.55,0.16,-1.45);hotel.rotation.y=-0.35;
+    P(hotel,bx(1.35,0.85,0.55),0xffffff,0,0.42,0);
+    P(hotel,bx(1.45,0.1,0.65),0x8a5a34,0,0.9,0);
+    if(lod<2){var wins=[];for(var wi=0;wi<14;wi++)
+        wins.push(mtx(-0.55+(wi%7)*0.18,0.28+Math.floor(wi/7)*0.34,0.29,0,1));
+      inst(hotel,comp(function(n){P(n,bx(0.1,0.16,0.03),0x2f4a55,0,0,0);}),wins);
+      /* fish market + town */
+      warung(g,-1.65,-1.15,0.3,0xff5a3c,lod).position.y=0.14;
+      warung(g,-0.95,-1.35,0.15,0x12b5a5,lod).position.y=0.14;
+      [[-0.2,-1.7],[0.55,-1.6]].forEach(function(q,i){
+        K.house(g,q[0],q[1],0.58,0.5,0.42,0xfff3e0,[0xc2410c,0x0e7c8c][i],r()*0.5,lod)
+          .position.y=0.16;});
+      /* Karang Hawu rock shelf */
+      P(g,bx(1.15,0.22,0.6),0x8d7f68,-2.0,0.16,0.35).rotation.y=0.5;
+      foamRing(g,-2.0,0.55,0.7,0.45,lod,0.08);}
+    var palms=lod===0?6:3;
+    for(var pi=0;pi<palms;pi++)K.palm(g,-2.0+pi*0.8,-0.95+r()*0.25,0.4+r()*0.14,lod,0.3).position.y=0.14;
+    return{g:g,h:1.5,r:2.65};};
+  /* Cimaja surf: peeling reef wave, surfers, rice behind rocky coast */
+  B.cimaja=function(lod,seed){var g=G(),r=rng(seed||335);
+    seaPatch(g,2.65,2.45,0x0e7ea8,lod,seed);
+    P(g,ext(shp(blob(28,2.3,1.05,0.12,seed)),0.14,0.05,2),0xcbb59a,0,0.02,-1.45);
+    for(var tr=0;tr<3;tr++)P(g,bx(2.6-tr*0.35,0.09,0.5),
+      [0x8fd14f,0xb9e36a,0x6fbf4a][tr],-0.3,0.24+tr*0.13,-1.85+tr*0.42);
+    if(lod<2)K.rocks(g,lod===0?16:7,2.2,0.35,0x8d8378,seed,lod,0.08,0.22,0.1);
+    /* peeling white wave curl */
+    var wave=new THREE.Mesh(tor(1.15,0.3,lod===0?14:8,lod===0?40:20,Math.PI*1.1),
+      new THREE.MeshStandardMaterial({color:0x1fb8c8,roughness:0.25,transparent:true,opacity:0.94}));
+    wave.position.set(-0.55,0.42,0.75);wave.rotation.set(0,0.45,2.5);g.add(wave);
+    var crest=new THREE.Mesh(tor(1.15,0.11,6,lod===0?40:20,Math.PI*0.75),cm(0xffffff));
+    crest.position.set(-0.55,0.47,0.75);crest.rotation.set(0,0.45,2.8);g.add(crest);
+    foamRing(g,0.4,1.15,1.7,0.7,lod,0.07);
+    if(lod<2){[[-0.75,1.15,0xff5a3c],[0.25,1.45,0xffc531],[1.15,1.0,0x12b5a5]].forEach(function(q){
+        var bd=P(g,bx(0.1,0.03,0.58),q[2],q[0],0.18,q[1]);bd.rotation.y=0.55;
+        P(g,cy(0.05,0.06,0.34,6),0x8a5a34,q[0],0.38,q[1]);
+        P(g,sp(0.065,8,6),0xc98a5a,q[0],0.6,q[1]);});
+      warung(g,1.75,-0.95,-0.4,0xff8a3c,lod).position.y=0.14;
+      K.house(g,1.15,-1.55,0.58,0.5,0.42,0xfff3e0,0xc2410c,0.3,lod).position.y=0.2;}
+    var palms2=lod===0?5:3;
+    for(var pj=0;pj<palms2;pj++)K.palm(g,-1.9+pj*0.95,-1.05+r()*0.2,0.4+r()*0.13,lod,0.32).position.y=0.14;
+    return{g:g,h:1.8,r:2.65};};
+  /* Ciletuh amphitheatre: horseshoe cliffs, Sodong twin falls, rice floor */
+  B.ciletuh=function(lod,seed){var g=G(),r=rng(seed||337);
+    seaPatch(g,2.7,2.5,0x0e6ea8,lod,seed);
+    /* amphitheatre rim arc opening south to Palangpang beach */
+    var rimN=lod===0?11:7;
+    for(var i=0;i<rimN;i++){var a=Math.PI*(0.08+0.84*i/(rimN-1)),
+      xx=Math.cos(a)*2.05,zz=-Math.sin(a)*1.75+0.55,
+      hh=1.15+Math.sin(a)*0.75;
+      var cliff=hill(g,0.72,hh,0.62,i%2?0x8a9a6a:0x7a8a5e,lod===0?18:10,seed+i*3,xx,zz,0.24);
+      if(lod<2)P(g,bx(0.62,0.12,0.5),0xa89a80,xx,hh*0.55,zz+0.3).rotation.y=-a;}
+    /* rice checkerboard floor */
+    var padC2=[0x8fd14f,0xb9e36a,0x9fd9f2,0xe6c84f];
+    for(var ix=0;ix<4;ix++)for(var iz=0;iz<3;iz++)
+      P(g,bx(0.72,0.07,0.62),padC2[(ix+iz*2)%4],-1.15+ix*0.76,0.2,-0.55+iz*0.66);
+    P(g,ext(shp(blob(26,2.1,0.75,0.1,seed+2)),0.12,0.04,2),0xf6e3b8,0,0.03,1.55);
+    foamRing(g,0,1.35,2.0,0.65,lod,0.07);
+    /* Curug Sodong twin falls + Cimarinjung tall fall off rim */
+    falls(g,-1.55,-0.95,1.25,0.3,lod,0.12).position.y=0.35;
+    falls(g,-1.05,-1.1,1.25,0.3,lod,0.12).position.y=0.35;
+    if(lod<2){falls(g,1.65,-0.85,1.55,0.36,lod,0.12).position.y=0.35;
+      falls(g,0.35,-1.55,0.95,0.7,lod,0.12).position.y=0.5; /* Awang broad curtain */
+      /* Panenjoan viewpoint pavilion on rim */
+      var pv=G(g);pv.position.set(0.15,1.95,-1.35);
+      P(pv,bx(0.72,0.09,0.6),0xd9c9a8,0,0.05,0);
+      [[-0.3,-0.24],[0.3,-0.24],[-0.3,0.24],[0.3,0.24]].forEach(function(c){
+        P(pv,cy(0.03,0.04,0.5,6),0x6b4423,c[0],0.34,c[1]);});
+      var pr3=P(pv,new THREE.ConeGeometry(0.6,0.36,4),0x8a5a34,0,0.76,0,Math.PI/4);
+      pr3.scale.z=0.85;
+      K.boat(g,-1.35,1.95,0.6,0xff5a3c,lod,0.75);
+      K.boat(g,1.25,2.05,-0.5,0xffc531,lod,0.65);}
+    K.scatterTrees(g,lod===0?26:12,2.55,2.35,function(x,z){
+      return Math.hypot(x,z-0.1)<1.75||z>1.0;},seed,lod,0.25,0.7);
+    return{g:g,h:2.9,r:2.7};};
+  /* Gunung Padang: five stone terraces, hexagonal columns, steep stair */
+  B.gunungpadang=function(lod,seed){var g=G(),r=rng(seed||339);
+    pad(g,2.6,2.4,0x6fbf5c,seed);
+    hill(g,2.35,0.85,2.1,0x57a84e,lod===0?28:14,seed+1,0,0.35,0.12);
+    var hexes=[],terraces=5;
+    for(var ti=0;ti<terraces;ti++){var tw=3.1-ti*0.42,td=0.78,
+      ty=0.42+ti*0.34,tz=1.15-ti*0.62;
+      P(g,bx(tw,0.3,td),ti%2?0x8d8378:0x9a9184,0,ty,tz);
+      P(g,bx(tw+0.14,0.09,td+0.14),0x7d7264,0,ty-0.17,tz);
+      var nh=lod===0?16:8;
+      for(var hi3=0;hi3<nh;hi3++){
+        hexes.push(mtx(-tw/2+0.18+hi3*(tw-0.36)/(nh-1),ty+0.3,tz+td/2-0.14,
+          r()*3,0.75+r()*0.6,r()*0.5,r()*0.5));
+        if(hi3%2===0)hexes.push(mtx(-tw/2+0.3+hi3*(tw-0.6)/(nh-1),ty+0.22,tz-0.12,
+          r()*3,0.6+r()*0.5,Math.PI/2,0));}}
+    inst(g,comp(function(n){P(n,cy(0.09,0.09,0.62,6),0x6f665b,0,0,0);}),hexes);
+    /* steep central stair */
+    var steps=lod===0?16:8;
+    for(var si2=0;si2<steps;si2++)
+      P(g,bx(0.55,0.11,0.3),0xb8a88a,0,0.35+si2*0.115,1.85-si2*0.19);
+    if(lod<2){/* scattered standing stones + shelter */
+      var stand=[];for(var st2=0;st2<(lod===0?14:7);st2++)
+        stand.push(mtx(-1.9+r()*3.8,0.55+r()*0.5,-1.7+r()*1.1,r()*3,0.9+r()*0.8,r()*0.4,0));
+      inst(g,comp(function(n){P(n,cy(0.1,0.11,0.8,6),0x7d7264,0,0,0);}),stand);
+      var sh=G(g);sh.position.set(1.95,0.2,1.55);sh.rotation.y=-0.5;
+      P(sh,bx(0.8,0.42,0.62),0xf3e5cf,0,0.21,0);
+      var sr=P(sh,new THREE.ConeGeometry(0.66,0.34,4),0x8a5a34,0,0.6,0,Math.PI/4);sr.scale.z=0.8;}
+    K.scatterTrees(g,lod===0?24:11,2.5,2.3,function(x,z){
+      return Math.abs(x)<1.85&&z>-1.9&&z<2.0;},seed,lod,0.3,0.3);
+    return{g:g,h:2.6,r:2.6};};
+  /* Cimory Dairyland: barn entrance, dairy cows, hobbit houses, windmills */
+  B.cimory=function(lod,seed){var g=G(),r=rng(seed||341);
+    pad(g,2.6,2.4,0x8fd46a,seed);
+    P(g,bx(4.5,0.07,3.9),0x9ad56b,0,0.14,0);
+    /* iconic barn building */
+    var barn=G(g);barn.position.set(-1.15,0.16,-1.05);barn.rotation.y=0.35;
+    P(barn,bx(1.7,0.95,1.15),0xb84a2b,0,0.48,0);
+    var brf=P(barn,new THREE.ConeGeometry(1.35,0.72,4),0x6b4a34,0,1.3,0,Math.PI/4);
+    brf.scale.set(1,1,0.72);
+    P(barn,bx(0.62,0.72,0.05),0xffffff,0,0.38,0.59);
+    P(barn,bx(0.5,0.6,0.03),0x8f3a26,0,0.36,0.62);
+    if(lod<2){[-0.55,0.55].forEach(function(x){
+        P(barn,bx(0.3,0.34,0.04),0xffffff,x,0.62,0.59);
+        P(barn,bx(0.22,0.26,0.03),0x2f4a55,x,0.62,0.62);});
+      P(barn,cy(0.16,0.16,0.05,14),0xffffff,0,1.02,0.55).rotation.x=Math.PI/2;}
+    /* giant Dutch windmill */
+    var wm=G(g);wm.position.set(1.55,0.16,-1.15);
+    P(wm,cy(0.34,0.52,1.85,lod===0?16:9),0xf3e5cf,0,0.92,0);
+    P(wm,co(0.46,0.5,lod===0?16:9),0x8a5a34,0,2.08,0);
+    var blades=G(wm);blades.position.set(0,1.78,0.42);blades.rotation.z=0.4;
+    for(var bl=0;bl<4;bl++){var bg2=G(blades);bg2.rotation.z=bl*Math.PI/2;
+      P(bg2,bx(0.09,1.05,0.04),0xffffff,0,0.58,0);
+      P(bg2,bx(0.34,0.78,0.03),[0xff8fab,0xffc531,0x7fd4e0,0xa8e063][bl],0.2,0.72,0.01);}
+    P(blades,sp(0.1,9,7),0xd9a441,0,0,0.05);
+    /* dairy cows black-white + merino sheep in fenced pasture */
+    function cow(x,z,ry,s){var c=G(g);c.position.set(x,0.18,z);c.rotation.y=ry;c.scale.setScalar(s);
+      P(c,sp(0.34,13,9),0xffffff,0,0.48,0).scale.set(1.35,0.9,0.8);
+      [[-0.28,-0.11],[0.28,-0.11],[-0.28,0.11],[0.28,0.11]].forEach(function(q){
+        P(c,cy(0.045,0.055,0.46,6),0xf2f2f2,q[0],0.23,q[1]);});
+      for(var i=0;i<6;i++)P(c,sp(0.11,8,6),0x2b2b33,-0.32+i*0.13,0.55+(i%2)*0.12,(i%3-1)*0.2)
+        .scale.set(1.1,0.8,0.5);
+      P(c,sp(0.17,11,8),0xffffff,0.55,0.62,0).scale.set(1.15,0.9,0.85);
+      P(c,sp(0.11,9,7),0xffc4d0,0.72,0.5,0).scale.set(0.8,0.7,1);
+      [-1,1].forEach(function(sd){P(c,sp(0.07,7,5),0x2b2b33,0.48,0.74,sd*0.17).scale.set(0.7,0.5,1);
+        var horn=P(c,co(0.03,0.18,6),0xe8d9a0,0.5,0.84,sd*0.1);horn.rotation.x=sd*0.7;});
+      P(c,sp(0.13,9,7),0xffc4d0,-0.05,0.24,0).scale.set(1,0.75,0.9);}
+    cow(-0.55,0.75,0.6,0.95);cow(0.75,0.35,-2.4,0.85);
+    if(lod<2){cow(-1.65,1.35,2.8,0.72);
+      [[1.75,0.95],[1.25,1.5]].forEach(function(q){var sh=G(g);
+        sh.position.set(q[0],0.18,q[1]);sh.rotation.y=r()*3;
+        P(sh,ic(0.26,lod===0?2:1),0xffffff,0,0.36,0).scale.set(1.25,0.9,0.9);
+        P(sh,sp(0.11,9,7),0x5b4a3a,0.34,0.42,0);
+        [[-0.16,-0.08],[0.16,-0.08],[-0.16,0.08],[0.16,0.08]].forEach(function(c2){
+          P(sh,cy(0.03,0.035,0.3,5),0x5b4a3a,c2[0],0.15,c2[1]);});});
+      K.fence(g,[[-2.15,0.15],[2.15,0.15],[2.15,1.95],[-2.15,1.95],[-2.15,0.15]],
+        0.34,0xffffff,0.42,lod);
+      /* hobbit houses Magic Village */
+      [[-2.0,-0.35],[-1.35,-0.15]].forEach(function(q,i){var hb=G(g);
+        hb.position.set(q[0],0.16,q[1]);
+        hill(hb,0.52,0.5,0.48,0x57b84a,lod===0?18:10,seed+i,0,-0.05,0.08);
+        P(hb,cy(0.17,0.17,0.06,14),[0xffc531,0x2f7fe0][i],0,0.26,0.44).rotation.x=Math.PI/2;
+        P(hb,sp(0.035,7,5),GOLD,0.08,0.26,0.49);});
+      /* tulip rows + small colourful windmills De Windmills */
+      var tulips=[],tcols=[],tc=[0xff4d6d,0xffc531,0xff8fab,0xa78bfa,0xff7a00];
+      for(var ti=0;ti<(lod===0?48:22);ti++){
+        tulips.push(mtx(0.55+r()*1.9,0.34,-0.55+r()*0.75,r()*3,0.85+r()*0.5));
+        tcols.push(tc[ti%5]);}
+      inst(g,comp(function(n){P(n,cy(0.012,0.016,0.3,5),0x3f9e4a,0,-0.08,0);
+        P(n,sp(0.055,8,6),0xffffff,0,0.12,0).scale.y=1.3;}),tulips,tcols);
+      for(var sw2=0;sw2<(lod===0?6:3);sw2++){var sx=0.7+sw2*0.34,sz2=-0.85+(sw2%2)*0.3;
+        P(g,cy(0.014,0.018,0.5,5),0xffffff,sx,0.42,sz2);
+        var pin=G(g);pin.position.set(sx,0.7,sz2);pin.rotation.z=sw2*0.7;
+        for(var pb=0;pb<4;pb++){var pbg=G(pin);pbg.rotation.z=pb*Math.PI/2;
+          P(pbg,bx(0.11,0.2,0.015),tc[(sw2+pb)%5],0.05,0.12,0);}}}
+    return{g:g,h:2.6,r:2.6};};
+  /* ---------- Garut-Tasik-Pangandaran heroes (research 2026-12-24):
+     Papandayan SW of Garut, Cipanas/Guntur NW, Galunggung NW of Tasik,
+     Green Canyon inland NW of Batu Karas, Batu Karas N-S black crescent
+     sea E/NE headland SE, Pangandaran isthmus + Pananjung south. ---------- */
+  function steamPuffs(g,x,y,z,n,lod,s){for(var i=0;i<n;i++){var p=P(g,ic((0.16+i*0.05)*(s||1),lod===0?1:0),0xffffff,
+    x+Math.sin(i*1.7)*0.12*(s||1),y+i*0.24*(s||1),z+Math.cos(i*1.3)*0.08);p.scale.y=0.75;}}
+  function surfer(g,x,z,ry,col){var s=G(g);s.position.set(x,0.22,z);s.rotation.y=ry||0;
+    var bd=P(s,sp(0.16,9,6),col||0xffc531,0,0.02,0);bd.scale.set(1.9,0.22,0.55);
+    P(s,cy(0.035,0.045,0.34,6),0x8a5a3a,0,0.24,0);
+    P(s,sp(0.07,8,6),0xc98a5a,0,0.47,0);
+    var arm=P(s,cy(0.02,0.025,0.34,5),0xc98a5a,0,0.32,0);arm.rotation.x=1.2;}
+  /* Papandayan: broad truncated twin-peak, crater plateau, Kawah Mas
+     sulfur yellow, Hutan Mati bleached trunks, edelweiss meadow */
+  B.papandayan=function(lod,seed){var g=G(),r=rng(seed||401);
+    pad(g,2.7,2.5,0x8a9a7a,seed);
+    hill(g,2.45,1.15,2.2,0x4f8f46,lod===0?36:16,seed+1,0,0.35,0.16);
+    /* twin truncated peaks + flat Alun-Alun plateau, NOT a perfect cone */
+    var p1=P(g,cy(0.85,1.75,1.85,lod===0?36:18),0x9c9283,-0.75,1.05,-0.55);
+    var p2=P(g,cy(0.7,1.45,1.6,lod===0?36:18),0xa89c88,0.85,0.92,-0.35);
+    P(g,cy(1.15,1.3,0.22,lod===0?36:18),0xcac0aa,0.05,1.92,-0.45);
+    /* four crater bowls */
+    [[-0.75,-0.75,0.42],[0.55,-0.25,0.34],[-0.05,-0.15,0.28],[0.95,-0.65,0.24]].forEach(function(q){
+      var rim=P(g,tor(q[2],0.09,6,lod===0?28:14),0x8e8676,q[0],2.02,q[1]);rim.rotation.x=Math.PI/2;
+      P(g,cy(q[2]*0.85,q[2]*0.85,0.06,18),0x6b6252,q[0],1.99,q[1]);});
+    /* Kawah Mas sulfur yellow + steaming vents */
+    P(g,cy(0.55,0.7,0.14,20),0xf2d13c,-0.55,1.72,0.35);
+    P(g,cy(0.34,0.45,0.12,16),0xe8b81e,0.35,1.6,0.55);
+    steamPuffs(g,-0.55,1.95,0.35,lod===0?6:3,lod,1);
+    steamPuffs(g,0.4,1.8,0.55,lod===0?5:3,lod,0.8);
+    if(lod<2)steamPuffs(g,-0.75,2.25,-0.75,4,lod,0.7);
+    /* Hutan Mati: bleached dead trunks on pale ash slope */
+    P(g,bx(2.2,0.08,1.5),0xd8d2c2,0.15,0.72,1.15).rotation.x=0.32;
+    var dead=[],dn=lod===0?90:lod===1?42:14;
+    for(var di=0;di<dn;di++)dead.push(mtx(-0.95+r()*2.2,0.78+r()*0.35,0.75+r()*1.15,r()*3,0.75+r()*0.7,(r()-0.5)*0.35,(r()-0.5)*0.35));
+    inst(g,comp(function(n){P(n,cy(0.018,0.035,0.62,5),0xe8e2d2,0,0.31,0);
+      var b1=P(n,cy(0.01,0.016,0.3,4),0xd8d0bc,0.09,0.48,0);b1.rotation.z=-0.8;
+      var b2=P(n,cy(0.01,0.016,0.26,4),0xcfc6ae,-0.08,0.56,0);b2.rotation.z=0.85;}),dead);
+    /* Tegal Alun edelweiss silvery meadow cap */
+    var ed=[],en=lod===0?70:30;
+    for(var ei=0;ei<en;ei++){var ea=r()*6.28,ed2=Math.sqrt(r())*0.95;
+      ed.push(mtx(0.05+Math.cos(ea)*ed2,2.06, -0.45+Math.sin(ea)*ed2*0.8,r()*3,0.8+r()*0.6));}
+    if(lod<2)inst(g,comp(function(n){P(n,ic(0.055,0),0xe6e8da,0,0.04,0);}),ed);
+    /* Pondok Saladah camp tents + trail switchbacks */
+    if(lod<2){[[-1.7,1.5],[-1.25,1.75],[1.75,1.35]].forEach(function(q,i){
+        var t=P(g,new THREE.ConeGeometry(0.26,0.34,4),[0xff8a3c,0x2f7fe0,0xffc531][i],q[0],0.32,q[1],Math.PI/4);t.scale.z=0.8;});
+      for(var sw=0;sw<5;sw++)P(g,bx(0.85-sw*0.09,0.035,0.13),0xe8dcc0,-0.2+(sw%2?0.28:-0.28),0.5+sw*0.3,1.55-sw*0.28)
+        .rotation.y=(sw%2?-0.5:0.5);}
+    K.scatterTrees(g,lod===0?34:15,2.5,2.3,function(x,z){
+      return z>-1.9&&z<1.9&&Math.abs(x)<2.1;},seed,lod,0.45,0.14);
+    return{g:g,h:2.9,r:2.7};};
+  /* Cipanas Garut: thatch bungalows on balong fish ponds, steaming pools,
+     bald Guntur cone backdrop NW, Sabda Alam slide cue */
+  B.cipanasgarut=function(lod,seed){var g=G(),r=rng(seed||403);
+    pad(g,2.65,2.45,0x7cc96a,seed);
+    /* Guntur backdrop NW */
+    var gun=P(g,cy(0.32,1.55,2.15,lod===0?32:16),0x8a9a6a,-1.45,1.05,-1.35);
+    P(g,cy(0.42,0.62,0.3,18),0xa89c88,-1.45,2.05,-1.35);
+    hill(g,1.7,0.6,1.4,0x57b84a,lod===0?24:12,seed+2,-1.3,-1.1,0.14);
+    /* balong ponds turquoise */
+    [[0.35,0.55,1.65,1.25],[1.55,-0.75,0.95,0.8],[-0.55,1.55,1.05,0.7]].forEach(function(q,i){
+      var pond=P(g,cy(q[2],q[2]*1.03,0.1,lod===0?32:16),WATER(0x2fc4b2),q[0],0.17,q[1]);pond.scale.z=q[3]/q[2];});
+    /* stilt bungalows standing in the ponds */
+    function bung(x,z,ry){var b=G(g);b.position.set(x,0.2,z);b.rotation.y=ry;
+      [[-0.24,-0.18],[0.24,-0.18],[-0.24,0.18],[0.24,0.18]].forEach(function(q){
+        P(b,cy(0.03,0.035,0.42,6),0x6b4a2a,q[0],0.1,q[1]);});
+      P(b,bx(0.62,0.36,0.5),0xa07850,0,0.48,0);
+      var rf=P(b,new THREE.ConeGeometry(0.58,0.4,4),0x8a6a3a,0,0.86,0,Math.PI/4);rf.scale.z=0.82;
+      P(b,bx(0.72,0.05,0.6),0xc9a86a,0,0.3,0);
+      if(lod<2)P(b,bx(0.18,0.24,0.03),0x3a2a18,0,0.46,0.26);}
+    bung(-0.35,0.15,0.3);bung(0.65,-0.15,-0.25);bung(1.25,0.85,0.7);
+    bung(-0.15,1.15,2.8);bung(1.65,-0.75,0.15);
+    if(lod<2){bung(0.15,0.72,1.4);bung(-0.85,1.55,-0.4);}
+    /* boardwalks over ponds */
+    [[-0.35,0.15,0.65,-0.15],[0.65,-0.15,1.25,0.85],[-0.15,1.15,0.15,0.72]].forEach(function(q){
+      var dx=q[2]-q[0],dz=q[3]-q[1],L=Math.hypot(dx,dz);
+      var bw=P(g,bx(L,0.05,0.2),0xc9a86a,(q[0]+q[2])/2,0.34,(q[1]+q[3])/2);bw.rotation.y=-Math.atan2(dz,dx);});
+    /* terraced soak pools + steam (instant read) */
+    [[-1.55,0.75,0.62],[-1.35,1.45,0.5],[-0.65,-0.55,0.44]].forEach(function(q){
+      P(g,cy(q[2],q[2]*1.08,0.22,20),0xd9c9a8,q[0],0.24,q[1]);
+      P(g,cy(q[2]*0.82,q[2]*0.82,0.08,20),WATER(0x7fe8dc),q[0],0.37,q[1]);
+      steamPuffs(g,q[0],0.55,q[1],lod===0?5:3,lod,0.85);});
+    /* Sabda Alam cue: slide tower + wave pool */
+    if(lod<2){var st=G(g);st.position.set(2.0,0.14,1.35);
+      P(st,bx(0.16,1.15,0.16),0x2f7fe0,0,0.57,0);
+      P(st,bx(0.42,0.08,0.42),0xffc531,0,1.18,0);
+      var sl=P(st,bx(0.2,0.05,1.05),0xff5a3c,0,0.72,0.42);sl.rotation.x=0.72;
+      var wp=P(g,cy(0.62,0.66,0.1,22),WATER(0x2f9fd1),1.35,0.18,1.75);wp.scale.z=0.72;
+      var br=P(g,tor(0.55,0.045,5,20,Math.PI),0xffffff,1.35,0.22,1.75);br.rotation.z=0;}
+    [[-2.1,0.2],[2.25,-0.2],[-1.9,2.0],[0.9,2.05]].forEach(function(q,i){
+      K.palm(g,q[0],q[1],0.72,lod,i%2?0.35:-0.2);});
+    K.scatterTrees(g,lod===0?22:10,2.5,2.3,function(x,z){
+      return Math.hypot(x-0.35,z-0.55)<1.85||Math.hypot(x+1.45,z+1.35)<1.6;},seed,lod,0.1,0.14);
+    return{g:g,h:2.5,r:2.65};};
+  /* Tasikmalaya: Masjid Agung gold conical roofs + 4 minarets, giant
+     Payung Geulis umbrellas, Galunggung horseshoe + emerald lake NW */
+  B.tasikmalaya=function(lod,seed){var g=G(),r=rng(seed||405);
+    pad(g,2.65,2.45,0x9ad56b,seed);
+    /* Galunggung backdrop NW: horseshoe crater open ESE, emerald lake */
+    var gal=P(g,cy(0.85,1.6,1.75,lod===0?32:16),0x6a8a5e,-1.5,0.9,-1.4);
+    var lake=P(g,cy(0.58,0.58,0.1,24),WATER(0x12b76a),-1.35,1.82,-1.25);lake.scale.z=0.82;
+    P(g,co(0.22,0.34,12),0x8e8676,-1.35,1.95,-1.25); /* central scoria cone */
+    if(lod<2)for(var ys=0;ys<6;ys++)P(g,bx(0.3,0.05,0.14),0xffc531,-0.75+ys*0.03,0.45+ys*0.24,-0.72+ys*0.02);
+    /* Ten Thousand Hills hummocks toward city */
+    for(var hm=0;hm<(lod===0?16:8);hm++)
+      hill(g,0.32+r()*0.22,0.3+r()*0.25,0.3,hm%2?0x66b552:0x57b84a,10,seed+hm,-0.9+r()*1.5,-0.7+r()*1.1,0.2);
+    /* alun-alun + Masjid Agung */
+    P(g,bx(2.5,0.07,2.1),0xe9e4d8,0.75,0.15,0.45);
+    P(g,bx(1.5,0.06,0.9),0x8fd46a,0.75,0.2,1.35);
+    var ms=G(g);ms.position.set(0.75,0.18,-0.15);
+    P(ms,bx(1.55,0.62,1.25),0xfff7ea,0,0.31,0);
+    /* five gold conical roofs */
+    [[0,0,0.62,0.72],[-0.52,-0.38,0.34,0.44],[0.52,-0.38,0.34,0.44],
+     [-0.52,0.38,0.34,0.44],[0.52,0.38,0.34,0.44]].forEach(function(q){
+      P(ms,co(q[2],q[3],lod===0?20:12),GOLD,q[0],0.62+q[3]/2,q[1]);
+      P(ms,sp(0.05,8,6),GOLD,q[0],0.66+q[3],q[1]);});
+    /* four minarets */
+    [[-0.95,-0.72],[0.95,-0.72],[-0.95,0.72],[0.95,0.72]].forEach(function(q){
+      P(ms,cy(0.09,0.13,1.75,lod===0?12:8),0xfff7ea,q[0],0.87,q[1]);
+      P(ms,cy(0.16,0.16,0.09,12),0xd9a441,q[0],1.45,q[1]);
+      P(ms,co(0.15,0.42,12),GOLD,q[0],1.95,q[1]);});
+    if(lod<2)for(var ar=0;ar<5;ar++)P(ms,bx(0.16,0.34,0.03),0x2f4a55,-0.56+ar*0.28,0.3,0.64);
+    /* giant Payung Geulis painted umbrellas */
+    function payung(x,z,col,s){var p=G(g);p.position.set(x,0.16,z);p.scale.setScalar(s||1);
+      P(p,cy(0.025,0.03,0.95,6),0x8a6a3a,0,0.47,0);
+      P(p,co(0.62,0.3,lod===0?24:12),col,0,1.05,0);
+      if(lod<2){for(var rib=0;rib<8;rib++){var a=rib/8*6.28;
+          var rb=P(p,bx(0.58,0.025,0.045),0xffffff,Math.cos(a)*0.3,0.97,Math.sin(a)*0.3);rb.rotation.y=-a;}
+        for(var fl=0;fl<6;fl++){var fa=fl/6*6.28;
+          P(p,sp(0.07,7,5),0xfff2f6,Math.cos(fa)*0.38,1.08,Math.sin(fa)*0.38).scale.y=0.45;}}}
+    payung(-0.75,1.55,0xff4d6d,1.05);payung(2.05,1.35,0x12b5a5,0.9);
+    if(lod<2)payung(1.95,-1.25,0xffc531,0.8);
+    /* paddy patchwork lowland */
+    var padC=[0x9fd9f2,0x8fd14f,0xe6c84f,0x6fbf4a];
+    for(var gx=0;gx<3;gx++)for(var gz=0;gz<2;gz++)
+      P(g,bx(0.62,0.05,0.55),padC[(gx+gz*2)%4],-1.95+gx*0.68,0.17,1.15+gz*0.62);
+    K.scatterTrees(g,lod===0?20:9,2.5,2.3,function(x,z){
+      return Math.abs(x-0.75)<1.6&&Math.abs(z-0.45)<1.5||Math.hypot(x+1.5,z+1.4)<1.7;},seed,lod,0.05,0.14);
+    return{g:g,h:2.6,r:2.65};};
+  /* Green Canyon Cukang Taneuh: emerald slot cutaway, mossy limestone
+     walls, soil-bridge arch, stalactites, wooden boat, rafters */
+  B.greencanyon=function(lod,seed){var g=G(),r=rng(seed||407);
+    pad(g,2.6,2.4,0x4f8f46,seed);
+    /* two near-vertical mossy cliff walls, river slot between, open S */
+    [-1,1].forEach(function(sd){
+      var wall=hill(g,1.05,1.85,2.25,sd<0?0x7a8a6a:0x6a7d5e,lod===0?30:14,seed+sd,sd*1.35,-0.25,0.3);
+      wall.position.y=0.1;
+      hill(g,0.85,1.25,1.7,0x5aa64d,lod===0?24:12,seed+sd+3,sd*1.55,0.45,0.3).position.y=0.55;});
+    /* emerald river below rim */
+    var riv=P(g,bx(1.05,0.1,4.3),WATER(0x0fae8a),0,0.32,-0.1);
+    P(g,bx(0.7,0.06,4.3),WATER(0x2fe0b8),0,0.39,-0.1);
+    /* soil bridge arch spanning the top (Cukang Taneuh) */
+    var arch=P(g,tor(1.05,0.3,7,lod===0?26:14,Math.PI),0x6a8a4e,0,1.85,-0.85);
+    P(g,bx(2.5,0.22,0.75),0x7a9a52,0,1.98,-0.85);
+    K.scatterTrees(g,lod===0?10:5,1.1,0.35,null,seed+8,lod,0,2.05);
+    /* stalactites + cave mouths */
+    if(lod<2){for(var st2=0;st2<(lod===0?14:7);st2++){
+        var sd2=st2%2?1:-1;
+        P(g,co(0.07,0.42+r()*0.3,7),0xb8a888,sd2*(0.55+r()*0.25),1.35+r()*0.5,-1.7+r()*3.1)
+          .rotation.x=Math.PI;}
+      [-1,1].forEach(function(sd3){
+        var cave=P(g,cy(0.34,0.34,0.08,16),0x1a2418,sd3*0.62,0.72,0.85);
+        cave.rotation.z=Math.PI/2;cave.scale.y=1;cave.scale.x=1.35;});
+      /* waterfall threads */
+      falls(g,-0.68,0.15,1.15,0.2,lod,0.06).position.y=0.35;
+      falls(g,0.68,-1.45,0.95,0.16,lod,0.06).position.y=0.35;}
+    /* wooden motorboat + body-rafters in emerald water */
+    var bt=K.boat(g,0,0.95,1.35,0x8a5a34,lod,0.85);bt.position.y=0.38;
+    if(lod<2)[[-0.22,-0.35],[0.2,-0.75],[-0.1,0.25]].forEach(function(q,i){
+      P(g,sp(0.11,8,6),[0xff5a3c,0xffc531,0x2f7fe0][i],q[0],0.46,q[1]).scale.y=0.6;
+      P(g,sp(0.06,7,5),0xc98a5a,q[0],0.58,q[1]);});
+    /* jungle rim trees on cliff tops */
+    K.scatterTrees(g,lod===0?30:14,2.45,2.25,function(x,z){
+      return Math.abs(x)<1.05;},seed,lod,0.15,1.15);
+    K.rocks(g,lod===0?16:7,0.55,2.0,0x8d9a7d,seed+4,lod,0.09,0.22,0.36);
+    return{g:g,h:2.7,r:2.6};};
+  /* Batu Karas: black-sand N-S crescent, sea E/NE, SE headland, long
+     peeling right-hand wave wall + longboarders, warungs west */
+  B.batukaras=function(lod,seed){var g=G(),r=rng(seed||409);
+    pad(g,2.6,2.5,0x17b6c9,seed);
+    /* sea east, black crescent beach running N-S */
+    var sea=P(g,bx(2.7,0.09,4.9),WATER(0x12a8c9),1.25,0.16,0);
+    var sand=P(g,cy(1.85,1.95,0.16,lod===0?36:18),0x2b2b33,-0.75,0.18,0);sand.scale.z=1.28;
+    var land=P(g,cy(1.55,1.65,0.2,lod===0?36:18),0x7cc96a,-1.35,0.2,0);land.scale.z=1.3;
+    /* SE headland */
+    hill(g,0.95,0.85,1.05,0x4f8f46,lod===0?24:12,seed+1,0.55,1.95,0.18).position.y=0.12;
+    /* long curling right-hand wave wall peeling along crescent */
+    var wave=P(g,tor(1.55,0.34,8,lod===0?44:22,Math.PI*0.95),WATER(0x1fc4d6),0.15,0.42,0.1);
+    wave.rotation.set(Math.PI/2,0,0.35);wave.scale.set(1,1.25,1);
+    var foam=P(g,tor(1.62,0.11,6,lod===0?44:22,Math.PI*0.95),0xffffff,0.15,0.68,0.1);
+    foam.rotation.set(Math.PI/2,0,0.35);foam.scale.set(1,1.25,1);
+    if(lod<2){var foam2=P(g,tor(1.25,0.07,5,36,Math.PI*0.9),0xe9fbff,0.05,0.34,0.15);
+      foam2.rotation.set(Math.PI/2,0,0.35);foam2.scale.set(1,1.25,1);}
+    surfer(g,1.15,0.95,-0.7,0xffc531);surfer(g,1.45,-0.35,-0.5,0xff5a3c);
+    if(lod<2)surfer(g,0.85,-1.25,-0.9,0x12b5a5);
+    /* Cijulang river mouth NW */
+    var rm=P(g,bx(1.9,0.07,0.42),WATER(0x2fc4b2),-0.55,0.24,-2.05);rm.rotation.y=0.45;
+    /* surf warungs / homestays west of beach */
+    [[-1.85,-1.15],[-2.0,-0.25],[-1.9,0.7],[-1.65,1.55]].forEach(function(q,i){
+      K.house(g,q[0],q[1],0.52,0.44,0.36,0xfff3e0,[0xc2410c,0x0e7c8c,0xb84a2b,0x8a5a34][i],1.25,lod)
+        .position.y=0.28;});
+    [[-1.15,-1.75],[-1.3,1.95],[-2.15,1.15],[0.15,2.15]].forEach(function(q,i){
+      var p=K.palm(g,q[0],q[1],0.78,lod,i%2?0.4:-0.25);p.position.y=0.24;});
+    if(lod<2){K.boat(g,1.95,-1.65,0.8,0x2f7fe0,lod,0.8).position.y=0.2;
+      K.umbrella(g,-0.35,-0.85,0xff4d6d);K.umbrella(g,-0.15,0.55,0xffc531);}
+    return{g:g,h:1.7,r:2.6};};
+  /* Pangandaran: narrow isthmus, twin beaches (W surf black sand, E calm
+     fishing outriggers), Pananjung forest peninsula south, Pasir Putih */
+  B.pangandaran=function(lod,seed){var g=G(),r=rng(seed||411);
+    pad(g,2.6,2.6,0x17b6c9,seed);
+    /* mainland north + narrow sandy isthmus running south */
+    var main=P(g,cy(1.9,2.0,0.2,lod===0?36:18),0x8fd46a,0,0.18,-1.85);main.scale.z=0.72;
+    P(g,bx(0.85,0.16,2.5),0x3a3a42,0,0.2,-0.15); /* black-sand isthmus */
+    P(g,bx(0.5,0.2,2.5),0xe8d9b0,0,0.24,-0.15);
+    /* west beach surf + east beach calm */
+    var ww=P(g,tor(1.15,0.2,7,lod===0?36:18,Math.PI*0.8),WATER(0x1fc4d6),-0.75,0.34,-0.15);
+    ww.rotation.set(Math.PI/2,0,1.15);ww.scale.set(1,1.35,1);
+    var wf=P(g,tor(1.2,0.07,5,36,Math.PI*0.8),0xffffff,-0.75,0.5,-0.15);
+    wf.rotation.set(Math.PI/2,0,1.15);wf.scale.set(1,1.35,1);
+    surfer(g,-1.55,0.45,-0.4,0xffc531);
+    if(lod<2)surfer(g,-1.75,-0.75,-0.6,0xff5a3c);
+    /* east fishing outriggers */
+    [[1.45,-0.85,0.5],[1.7,0.15,0.9],[1.35,0.95,0.3]].forEach(function(q,i){
+      K.boat(g,q[0],q[1],q[2],[0xff5a3c,0x2f7fe0,0x12b76a][i],lod,0.82).position.y=0.18;});
+    /* town strip on isthmus */
+    [[-0.28,-1.05],[0.3,-0.55],[-0.3,-0.05],[0.28,0.45]].forEach(function(q,i){
+      K.house(g,q[0],q[1],0.44,0.38,0.34,0xfff3e0,[0xc2410c,0x0e7c8c,0xb84a2b,0xff8a3c][i],i%2?0.2:-0.15,lod)
+        .position.y=0.3;});
+    /* Pananjung peninsula: forested headland jutting south */
+    hill(g,1.45,1.05,1.55,0x2e7d46,lod===0?32:16,seed+1,0,1.85,0.18).position.y=0.1;
+    hill(g,1.05,0.75,1.1,0x357f47,lod===0?24:12,seed+2,0.35,2.15,0.2).position.y=0.35;
+    /* Pasir Putih white cove contrast */
+    var pw=P(g,cy(0.62,0.68,0.12,22),0xffffff,-0.95,0.24,1.55);pw.scale.z=0.75;
+    if(lod<2){deer(g,0.55,1.75,0.6,0.85).position.y=0.72;
+      /* hero Rafflesia patma */
+      var raf=G(g);raf.position.set(-0.45,0.78,2.25);
+      for(var rp=0;rp<5;rp++){var ra=rp/5*6.28;
+        P(raf,sp(0.17,9,6),0xb83a2a,Math.cos(ra)*0.2,0.05,Math.sin(ra)*0.2).scale.y=0.42;}
+      P(raf,cy(0.15,0.18,0.1,14),0x7c2418,0,0.1,0);
+      /* macaque dots in reserve trees */
+      [[0.9,2.3],[-0.8,2.45]].forEach(function(q){
+        P(g,sp(0.09,8,6),0x8a7a66,q[0],1.05,q[1]);});}
+    K.scatterTrees(g,lod===0?34:16,1.35,1.45,function(x,z){return false;},seed,lod,0.05,0.62)
+      && g.children.slice(-2).forEach(function(c){c.position.z+=1.9;});
+    [[-1.9,-1.9],[1.9,-1.85],[-0.65,0.95]].forEach(function(q,i){
+      var p=K.palm(g,q[0],q[1],0.75,lod,i%2?0.35:-0.2);p.position.y=0.24;});
+    return{g:g,h:2.0,r:2.6};};
+  /* Darajat Pass: terraced hot-spring pools + steam, Garut highlands */
+  B.darajat=function(lod,seed){var g=G(),r=rng(seed||413);
+    pad(g,2.55,2.35,0x7cc96a,seed);
+    hill(g,2.2,0.85,1.9,0x57b84a,lod===0?28:14,seed+1,-0.5,-0.9,0.15);
+    [[-0.9,0.35,0.85],[0.35,0.75,0.72],[1.25,0.05,0.58],[-0.25,-0.55,0.52]].forEach(function(q,i){
+      P(g,cy(q[2],q[2]*1.1,0.3+i*0.08,22),0xd9c9a8,q[0],0.28+i*0.05,q[1]);
+      P(g,cy(q[2]*0.82,q[2]*0.82,0.09,22),WATER(i%2?0x7fe8dc:0x2fc4b2),q[0],0.46+i*0.05,q[1]);
+      steamPuffs(g,q[0],0.7+i*0.05,q[1],lod===0?5:3,lod,0.9);});
+    if(lod<2){var st=G(g);st.position.set(1.75,0.14,1.15);
+      P(st,bx(0.15,1.0,0.15),0xff8a3c,0,0.5,0);
+      var sl=P(st,bx(0.2,0.05,0.95),0x2f7fe0,0,0.62,0.4);sl.rotation.x=0.7;
+      K.house(g,-1.75,1.35,0.62,0.5,0.42,0xfff3e0,0xc2410c,0.4,lod).position.y=0.14;}
+    K.scatterTrees(g,lod===0?26:12,2.4,2.2,function(x,z){
+      return Math.hypot(x,z-0.3)<1.9;},seed,lod,0.35,0.14);
+    return{g:g,h:2.1,r:2.55};};
+  /* Citumang: green river gorge + cave, body-rafting near Pangandaran */
+  B.citumang=function(lod,seed){var g=G(),r=rng(seed||415);
+    pad(g,2.55,2.35,0x4f8f46,seed);
+    [-1,1].forEach(function(sd){
+      hill(g,1.0,1.35,2.1,sd<0?0x5aa64d:0x4f8f46,lod===0?26:12,seed+sd,sd*1.4,-0.2,0.25).position.y=0.08;});
+    P(g,bx(1.0,0.1,4.2),WATER(0x12b58a),0,0.3,-0.1);
+    P(g,bx(0.62,0.06,4.2),WATER(0x3fe0b0),0,0.37,-0.1);
+    var cave=P(g,tor(0.62,0.28,7,lod===0?22:12,Math.PI),0x7a8a6a,0,0.75,-1.55);
+    P(g,cy(0.5,0.5,0.08,18),0x1a2418,0,0.72,-1.58).rotation.x=Math.PI/2;
+    if(lod<2){falls(g,0.62,0.65,0.85,0.18,lod,0.06).position.y=0.32;
+      [[-0.2,-0.5],[0.22,0.05],[-0.12,0.65]].forEach(function(q,i){
+        P(g,sp(0.11,8,6),[0xffc531,0xff5a3c,0x2f7fe0][i],q[0],0.44,q[1]).scale.y=0.6;
+        P(g,sp(0.06,7,5),0xc98a5a,q[0],0.56,q[1]);});}
+    K.scatterTrees(g,lod===0?28:13,2.4,2.2,function(x,z){
+      return Math.abs(x)<1.0;},seed,lod,0.1,0.85);
+    return{g:g,h:2.2,r:2.55};};
+  /* Kampung Naga: traditional stilt village in a green valley, Tasik */
+  B.kampungnaga=function(lod,seed){var g=G(),r=rng(seed||417);
+    pad(g,2.55,2.35,0x8fd46a,seed);
+    hill(g,1.6,0.95,2.1,0x57b84a,lod===0?26:12,seed+1,-1.55,-0.3,0.16);
+    hill(g,1.5,0.85,2.0,0x66b552,lod===0?26:12,seed+2,1.65,0.25,0.16);
+    /* river through valley floor */
+    var rv=P(g,bx(0.55,0.07,4.3),WATER(0x2f9fd1),0.95,0.18,0);rv.rotation.y=0.12;
+    /* rows of uniform thatch stilt houses facing same way */
+    function naga(x,z){var b=G(g);b.position.set(x,0.14,z);b.rotation.y=0.35;
+      [[-0.2,-0.15],[0.2,-0.15],[-0.2,0.15],[0.2,0.15]].forEach(function(q){
+        P(b,cy(0.028,0.032,0.4,6),0x6b4a2a,q[0],0.12,q[1]);});
+      P(b,bx(0.56,0.34,0.44),0xc9a86a,0,0.48,0);
+      var rf=P(b,new THREE.ConeGeometry(0.54,0.42,4),0x5b4a2e,0,0.86,0,Math.PI/4);rf.scale.z=0.85;}
+    [[-0.75,-1.25],[-0.05,-1.35],[-0.85,-0.45],[-0.12,-0.55],
+     [-0.8,0.4],[-0.08,0.3],[-0.7,1.2],[0.02,1.1]].forEach(function(q){naga(q[0],q[1]);});
+    if(lod<2){naga(0.45,-0.95);naga(0.4,0.75);}
+    /* rice terraces on valley side */
+    var padC=[0x9fd9f2,0x8fd14f,0xe6c84f];
+    for(var tr=0;tr<3;tr++)P(g,bx(1.15-tr*0.18,0.07,0.62),padC[tr],1.55,0.24+tr*0.22,-1.35+tr*0.15);
+    K.scatterTrees(g,lod===0?24:11,2.4,2.2,function(x,z){
+      return Math.abs(x+0.35)<1.25&&Math.abs(z)<1.85;},seed,lod,0.2,0.14);
+    return{g:g,h:1.9,r:2.55};};
   B.heha=B.viewpoint;B.obelix=B.viewpoint;B.seaview=B.beach2;B.ullen=B.museum;B.bhumi=B.flower;B.ibarbo=B.ferris;B.suraloka=B.flower;B.ledok=B.lake;
   B.indrayanti=B.beach;B.drini=B.island;B.wediombo=B.beach2;B.sadranan=B.snorkel;B.nglambor=B.snorkel;B.siung=B.beach2;B.ngobaran=B.beach2;
   /* ---------- build, bake, measure ---------- */

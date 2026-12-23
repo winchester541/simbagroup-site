@@ -180,23 +180,42 @@ var REGIONS={
      {name:"Pulau Pari",type:"pulaupari",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
      {name:"Pulau Tidung",type:"pulautidung",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
      {name:"Pulau Harapan",type:"pulaulharapan",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."}]},
- bogor:{name:"Bogor\u2013Puncak",pin:"Bogor",area:"Bogor \u00b7 Puncak \u00b7 Sukabumi",x:-27.5,z:11,modes:["open", "private"],
+ bogor:{name:"Bogor\u2013Puncak\u2013Sukabumi",pin:"Bogor",area:"Bogor \u00b7 Puncak \u00b7 Cianjur \u00b7 Sukabumi",x:-27.5,z:11,modes:["open", "private"],
    grad:"linear-gradient(135deg,#059669,#84cc16)",
-   main:{name:"Taman Safari Bogor",type:"flower",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+   main:{name:"Taman Safari Bogor",type:"tamansafari",soon:1,desc:"Cisarua di Jalan Raya Puncak: safari drive-through 170 ha, jerapah, gajah, zebra, harimau dan Panda Palace dengan sepasang patung panda."},
    subs:[
-     {name:"Kebun Raya Bogor",type:"pengger",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
-     {name:"Cimory Dairyland",type:"flower",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
-     {name:"Situ Gunung",type:"lake",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
-     {name:"Geopark Ciletuh",type:"viewpoint",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."}]},
- garut:{name:"Garut\u2013Pangandaran",pin:"Garut",area:"Garut \u00b7 Pangandaran \u00b7 Tasikmalaya",x:-21,z:15,modes:["open", "private"],
+     {name:"Kebun Raya Bogor",type:"kebunrayabogor",soon:1,desc:"87 ha sejak 1817 di jantung kota: lorong pohon kenari raksasa, jembatan gantung merah di atas Ciliwung, Kolam Gunting dengan teratai Victoria raksasa."},
+     {name:"Istana Bogor",type:"istanabogor",soon:1,desc:"Istana putih berkolom rendah dan lebar di tepi Kebun Raya, kubah oval, halaman rumput dengan rusa tutul berkeliaran bebas."},
+     {name:"Tugu Kujang",type:"tugukujang",soon:1,desc:"Obelisk putih 25 m di persimpangan Pajajaran, puncaknya bilah kujang Sunda keemasan; angkot hijau berputar di bawahnya."},
+     {name:"Gunung Salak & Curug Nangka",type:"salak",soon:1,desc:"Massa gelap basah 2.211 m di barat Bogor, kawah Kawah Ratu berasap di lerengnya, Curug Nangka jatuh di hutan lereng utara."},
+     {name:"Curug Cilember",type:"cilember",soon:1,desc:"Air terjun tujuh tingkat di hutan pinus Cisarua, 900\u20131.000 mdpl, kolam-kolam kecil di tiap tingkatnya."},
+     {name:"Kebun Teh Gunung Mas",type:"gunungmas",soon:1,desc:"Hamparan teh mengikuti kontur di kedua sisi Jalan Raya Puncak KM 87, 800\u20131.200 mdpl, pemetik teh di antara barisan perdu."},
+     {name:"Masjid Atta'awun & Telaga Warna",type:"attaawun",soon:1,desc:"Di puncak pas \u00b11.500 m: masjid berkubah bertumpuk mirip jamur raksasa, Telaga Warna kehijauan dan paralayang melingkar di atasnya."},
+     {name:"Kebun Raya Cibodas",type:"cibodas",soon:1,desc:"85 ha di lereng Gede\u2013Pangrango 1.300\u20131.425 mdpl sejak 1852: lorong pinus Araucaria, kolam besar berair mancur, sakura merah muda."},
+     {name:"Curug Cibeureum",type:"cibeureum",soon:1,desc:"Tirai air \u00b150 m (sumber berbeda 40\u201360 m) di tebing berlumut merah Sphagnum, diapit Curug Cidendeng dan Cikundul, dari gerbang Cibodas."},
+     {name:"Istana Cipanas",type:"cipanas",soon:1,desc:"Istana presiden 1.100 mdpl di kaki Gede: rumah putih berveranda kayu keliling, kolam sumber air panas berasap di tamannya."},
+     {name:"Taman Bunga Nusantara",type:"tamanbunga",soon:1,desc:"35 ha taman bunga dekat Cipanas: topiari merak raksasa berekor kipas bunga warna-warni, labirin pagar tanaman, danau angsa hitam."},
+     {name:"Cianjur & Sawah Pandanwangi",type:"cianjur",soon:1,desc:"Kota di dataran sawah datar: petak Pandanwangi biru cermin, hijau muda dan emas panen dalam satu papan catur."},
+     {name:"Gunung Gede\u2013Pangrango",type:"gedepangrango",soon:1,desc:"Kerucut kembar: Pangrango 3.019 m berhutan penuh di barat laut, Gede 2.958 m berkawah abu-kuning berasap dan padang edelweiss Suryakencana."},
+     {name:"Situ Gunung",type:"situgunung",soon:1,desc:"Jembatan gantung 243 m di atas jurang hutan Gede Pangrango di atas Sukabumi, danau Situ Gunung dan Curug Sawer 35 m di dekatnya."},
+     {name:"Sukabumi & Kebun Teh Goalpara",type:"sukabumi",soon:1,desc:"Kota di kaki selatan Gede, Lapang Merdeka di tengahnya, lereng teh Goalpara/Pondok Halimun di utara kota."},
+     {name:"Pelabuhanratu",type:"pelabuhanratu",soon:1,desc:"Kota nelayan di teluk tapal kuda Samudra Hindia: perahu jukung warna-warni, dermaga, hotel putih Samudra Beach di tepinya."},
+     {name:"Cimaja",type:"cimaja",soon:1,desc:"Break karang kanan \u00b18 km barat Pelabuhanratu: ombak putih menggulung rapi, peselancar, sawah di belakang pantai berbatu."},
+     {name:"Geopark Ciletuh",type:"ciletuh",soon:1,desc:"Amfiteater alam tapal kuda terbesar Indonesia membuka ke Pantai Palangpang: tebing melingkar, Curug Sodong kembar, sawah di dasarnya."},
+     {name:"Situs Gunung Padang",type:"gunungpadang",soon:1,desc:"Lima teras batu di bukit 885 m Cianjur selatan: dinding kolom andesit heksagonal dan tangga batu curam 370 anak tangga."},
+     {name:"Cimory Dairyland",type:"cimory",soon:1,desc:"Megamendung di Jalan Raya Puncak: peternakan ala Eropa, sapi perah dan domba merino, rumah hobbit Magic Village, kincir angin warna-warni De Windmills."}]},
+ garut:{name:"Garut\u2013Tasik\u2013Pangandaran",pin:"Garut",area:"Garut \u00b7 Tasikmalaya \u00b7 Pangandaran",x:-21,z:15,modes:["open", "private"],
    grad:"linear-gradient(135deg,#0e7c8c,#84cc16)",
-   main:{name:"Pantai Pangandaran",type:"beach",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+   main:{name:"Pantai Pangandaran",type:"pangandaran",soon:1,desc:"Kota di tanah genting pasir sempit antara dua pantai: Barat berpasir hitam untuk selancar dan sunset, Timur lebih tenang dengan perahu nelayan, ujungnya semenanjung hutan Pananjung dan teluk Pasir Putih."},
    subs:[
-     {name:"Gunung Papandayan",type:"crater",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
-     {name:"Darajat Pass",type:"lake2",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
-     {name:"Green Canyon",type:"river",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
-     {name:"Citumang",type:"river",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
-     {name:"Kampung Naga",type:"pengger",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."}]},
+     {name:"Gunung Papandayan",type:"papandayan",soon:1,desc:"Barat daya Garut: gunung kembar terpotong dengan dataran kawah Alun-Alun, Kawah Mas kuning belerang berasap, Hutan Mati bertunggul putih di abu pucat, dan padang edelweiss Tegal Alun."},
+     {name:"Cipanas Garut",type:"cipanasgarut",soon:1,desc:"Di kaki Gunung Guntur barat laut Garut: bungalow bambu beratap ijuk berdiri di atas kolam ikan balong, kolam rendam air panas berasap, dan seluncuran Sabda Alam."},
+     {name:"Tasikmalaya & Galunggung",type:"tasikmalaya",soon:1,desc:"Kota Santri dengan Masjid Agung beratap kerucut emas dan empat menara, payung geulis raksasa bercat bunga kamboja, berlatar kawah tapal kuda Galunggung berdanau zamrud di barat lautnya."},
+     {name:"Green Canyon",type:"greencanyon",soon:1,desc:"Cukang Taneuh di Cijulang: sungai zamrud di ngarai kapur berdinding lumut, jembatan tanah alami membentang di atasnya, perahu kayu dan body rafting di bawahnya."},
+     {name:"Batu Karas",type:"batukaras",soon:1,desc:"Desa selancar berpasir hitam: pantai sabit utara\u2013selatan dengan laut di timur, ombak kanan panjang mengelupas rapi di sepanjang teluk, warung dan homestay di belakang pantai."},
+     {name:"Darajat Pass",type:"darajat",soon:1,desc:"Kolam-kolam air panas bertingkat di dataran tinggi Garut, uap naik dari air hangatnya di antara perbukitan hijau."},
+     {name:"Citumang",type:"citumang",soon:1,desc:"Sungai hijau di ngarai hutan dekat Pangandaran dengan gua di ujungnya, favorit untuk body rafting mengikuti arus."},
+     {name:"Kampung Naga",type:"kampungnaga",soon:1,desc:"Kampung adat Sunda di lembah hijau Tasikmalaya: rumah panggung beratap ijuk berderet seragam menghadap arah yang sama, sawah dan sungai di sisinya."}]},
  cirebonvac:{name:"Cirebon\u2013Kuningan",pin:"Cirebon",area:"Cirebon \u00b7 Kuningan \u00b7 Majalengka",x:-20,z:3,modes:["open", "private"],
    grad:"linear-gradient(135deg,#b45309,#db2777)",
    main:{name:"Keraton Kasepuhan",type:"keraton",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
@@ -463,7 +482,7 @@ var state={menu:"open",mode:"open",expanded:null,at:null,booking:null,people:2};
    avatar, camera travel, pins). Tours, data, panels and the render loop sit outside and are untouched.
    v2 adds: plan data fixes applied at runtime, merged meshes (fewer draw calls), chibi traveller avatar,
    and the Jogja sample: real regency outline, all 47 places pinned, detailed landmarks with 3 detail levels. */
-var SF={version:"3.7-banten-models",stats:{}};
+var SF={version:"3.8-bogor-models",stats:{}};
 /* --- plan decisions 3-6: data fixes, applied here so the data block outside stays byte-identical --- */
 (function sfDataPatch(){
   var SOON="Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip.";
@@ -474,7 +493,7 @@ var SF={version:"3.7-banten-models",stats:{}};
     if(s.name==="Habib Luthfi Pekalongan"){s.name="Kanzus Sholawat Pekalongan";}
   });
   var ADD={jogja:[["Candi Kalasan","temple"],["Candi Sari","temple"],["HeHa Ocean View","viewpoint"]],
-    bogor:[["Situs Gunung Padang","viewpoint"]],cirebonvac:[["Waduk Darma","lake"]],
+    cirebonvac:[["Waduk Darma","lake"]],
     tegal:[["Museum Batik Pekalongan","museum"],["Pantai Ujungnegoro","beach"]],
     semarang:[["Masjid Agung Jawa Tengah","demakmosque"],["Museum Kereta Api Ambarawa","museum"],["Rawa Pening","lake"]],
     surabayavac:[["Monumen Kapal Selam","monkasel"],["Jembatan Suramadu","suramadu"],
@@ -1947,6 +1966,7 @@ regionCam=function(id){var a=sfRG(id);if(!a)return sfRegionCamOrig(id);var r=REG
   if(id==="jakarta")return ph?{pos:new THREE.Vector3(r.x+1.2,42*s,r.z+27*s),look:new THREE.Vector3(r.x+1.2,0,r.z+1.4)}:{pos:new THREE.Vector3(r.x+3.4*s,21*s,r.z+21*s),look:new THREE.Vector3(r.x+2.6*s,0,r.z+1.2)};
   if(id==="lamonganvac")return ph?{pos:new THREE.Vector3(r.x+0.5,33*s,r.z+24*s),look:new THREE.Vector3(r.x+0.5,0,r.z+1.2)}:{pos:new THREE.Vector3(r.x+4*s,18.5*s,r.z+18*s),look:new THREE.Vector3(r.x+0.8,0,r.z+0.2)};
   if(id==="banten")return ph?{pos:new THREE.Vector3(r.x+0.3,41*s,r.z+26.5*s),look:new THREE.Vector3(r.x+0.3,0,r.z+2.4)}:{pos:new THREE.Vector3(r.x+3.2*s,20*s,r.z+19.5*s),look:new THREE.Vector3(r.x+0.6,0,r.z+1.8)};
+  if(id==="bogor")return ph?{pos:new THREE.Vector3(r.x+0.2,50*s,r.z+32*s),look:new THREE.Vector3(r.x+0.2,0,r.z+1.9)}:{pos:new THREE.Vector3(r.x+3.6*s,22*s,r.z+21.5*s),look:new THREE.Vector3(r.x+0.4,0,r.z+1.0)};
   return ph?{pos:new THREE.Vector3(r.x+0.5*s,37*s,r.z+28*s),look:new THREE.Vector3(r.x+0.5*s,0,r.z+5.2*s)}:{pos:new THREE.Vector3(r.x+4*s,19.5*s,r.z+18.5*s),look:new THREE.Vector3(r.x+3.6*s,0,r.z+0.6*s)};};
 var sfPointCamOrig=pointCam;
 pointCam=function(x,z){var id=state.expanded,a=id?sfRG(id):null;if(!a||!a.inside(x,z))return sfPointCamOrig(x,z);var ph=innerWidth<760,k=1;
