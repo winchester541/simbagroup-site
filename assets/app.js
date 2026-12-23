@@ -73,11 +73,11 @@ var REGIONS={
      {name:"Silancur Highland",type:"viewpoint",desc:"Dadapan Mangli Kaliangkrik Magelang ±1.300 mdpl lereng Sumbing: minibus saja bus besar sulit, tiket Rp10/15rb, taman bunga berteras, jembatan kaca, kafe berlevel, cottage marun, glamping silinder, sunrise 05.00-07.00."}]},
  bandung:{name:"Bandung–Lembang",pin:"Bandung",area:"Ciwidey · Lembang · Pangalengan",x:-17.5,z:9.5,modes:["open","private"],
    grad:"linear-gradient(135deg,#059669,#84cc16)",
-   main:{name:"Kawah Putih Ciwidey",type:"kawahputih",desc:"Danau kawah putih kehijauan, sunrise-nya terkenal."},
+   main:{name:"Kawah Putih Ciwidey",type:"kawahputih",desc:"Ciwidey: bus berhenti di bawah Rp48rb, paket Rp63rb WNI ontang-anting oranye naik 5 km, plaza atas tanpa warung, danau toska pH 0,5-1,3 surut akhir 2026, Jembatan Apung baru 2025 Rp17,5rb, Gua Belanda, sunrise Sunan Ibu; jam konflik cek loket."},
    subs:[
      {name:"Tangkuban Parahu",type:"crater",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
      {name:"Farmhouse Lembang",type:"flower",desc:"Jl. Raya Lembang 108 seberang Great Asia Afrika: gerbang belok kiri, Gembok Cinta, plaza Eropa kincir merah, Paris Train, petting zoo, tukar susu; tiket konflik cek loket, slide tutup perbaikan."},
-     {name:"Great Asia Africa",type:"flower",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Great Asia Africa",type:"flower",desc:"Jl. Raya Lembang 71 seberang Farmhouse: lembah berteras 5 ha, tiket Rp50rb flat+voucher, Korea-Thailand-Turki-India-Indonesia-Jepang-Afrika, Skyride Rp30rb, River Train Rp25rb, gondola Rp10rb; tarif bus & weekend cek pengelola."},
      {name:"Orchid Forest Cikole",type:"pengger",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
      {name:"Floating Market Lembang",type:"lake2",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
      {name:"Dusun Bambu",type:"pengger",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
@@ -266,6 +266,64 @@ var REGIONS={
      {name:"Pantai Papuma",type:"beach2",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
      {name:"Meru Betiri",type:"pengger",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."}]},
  /* ---- ZIARAH ---- */
+ medan:{name:"Medan",area:"Medan \u00b7 Danau Toba \u00b7 Bukit Lawang",x:-29.5,z:-14,modes:["open", "private"],
+   grad:"linear-gradient(135deg,#0e7c8c,#12b5a5)",
+   main:{name:"Danau Toba",type:"lake",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+   subs:[
+     {name:"Istana Maimun",type:"museum",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Masjid Raya Al-Mashun",type:"viewpoint",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Bukit Lawang",type:"viewpoint",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Berastagi",type:"viewpoint",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Pulau Samosir",type:"island",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."}
+]},
+ padang:{name:"Padang",area:"Padang \u00b7 Bukittinggi \u00b7 Harau",x:-36,z:-8,modes:["open", "private"],
+   grad:"linear-gradient(135deg,#b45309,#f59e0b)",
+   main:{name:"Jam Gadang Bukittinggi",type:"viewpoint",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+   subs:[
+     {name:"Pantai Air Manis",type:"beach",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Lembah Harau",type:"viewpoint",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Istana Pagaruyung",type:"museum",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Ngarai Sianok",type:"viewpoint",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Pulau Pagang",type:"island",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."}
+]},
+ palembang:{name:"Palembang",area:"Palembang \u00b7 Sungai Musi",x:-42,z:-2.5,modes:["open", "private"],
+   grad:"linear-gradient(135deg,#0369a1,#38bdf8)",
+   main:{name:"Jembatan Ampera",type:"viewpoint",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+   subs:[
+     {name:"Benteng Kuto Besak",type:"museum",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Pulau Kemaro",type:"island",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Masjid Agung Palembang",type:"viewpoint",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Museum Sultan Mahmud Badaruddin II",type:"museum",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."}
+]},
+ lombok:{name:"Lombok",area:"Lombok \u00b7 Gili \u00b7 Mandalika",x:24.5,z:14.5,modes:["open", "private"],
+   grad:"linear-gradient(135deg,#059669,#34d399)",
+   main:{name:"Gunung Rinjani",type:"viewpoint",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+   subs:[
+     {name:"Gili Trawangan",type:"island",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Pantai Kuta Mandalika",type:"beach",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Desa Sade",type:"museum",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Bukit Merese",type:"viewpoint",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Air Terjun Benang Kelambu",type:"waterfall",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."}
+]},
+ makassar:{name:"Makassar",area:"Makassar \u00b7 Rammang-Rammang",x:18.5,z:-10.5,modes:["open", "private"],
+   grad:"linear-gradient(135deg,#7c3aed,#db2777)",
+   main:{name:"Pantai Losari",type:"beach",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+   subs:[
+     {name:"Benteng Rotterdam",type:"museum",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Trans Studio Makassar",type:"ferris",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Pulau Samalona",type:"island",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Rammang-Rammang",type:"viewpoint",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Masjid 99 Kubah",type:"viewpoint",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."}
+]},
+ manado:{name:"Manado",area:"Manado \u00b7 Bunaken \u00b7 Tondano",x:29.5,z:-9,modes:["open", "private"],
+   grad:"linear-gradient(135deg,#0891b2,#22d3ee)",
+   main:{name:"Bunaken",type:"island",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+   subs:[
+     {name:"Danau Tondano",type:"lake",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Bukit Kasih",type:"viewpoint",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Patung Yesus Memberkati",type:"viewpoint",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Pulau Siladen",type:"island",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."}
+]},
  cirebon:{name:"Cirebon",area:"Jawa Barat",x:-18.5,z:5,modes:["ziarah"],
    grad:"linear-gradient(135deg,#0a6b3c,#12b76a)",
    main:{name:"Sunan Gunung Jati",type:"tomb",desc:"Makam Syarif Hidayatullah, penyebar Islam di Jawa Barat."},subs:[]},
@@ -1250,7 +1308,7 @@ function applyMode(mode){
     var show=mode==="all"||REGIONS[id].modes.indexOf(mode)>=0;
     if(show)ensureMainLandmark(id);
     o.from=o.pop; o.target=show?1:0; o.dur=show?750:460;
-    o.start=now+(show?100+shown*90:ORDER.indexOf(id)*35);
+    o.start=now+(show?100+shown*55:ORDER.indexOf(id)*35);
     if(show)shown++;
     if(!show&&state.expanded===id)collapseRegion(id);
   });
@@ -1389,13 +1447,42 @@ function buildStones(curve){
 function clearStones(){while(stones.children.length)stones.remove(stones.children[0]);}
 
 /* ---------- kamera & perjalanan ---------- */
+/* Overview: fit seluruh Indonesia (semua pin kota utama) ke area peta yang
+   benar-benar terlihat — di atas panel bawah (mobile) / di kiri panel (desktop),
+   di bawah nav. Solver proyeksi iteratif: geser pusat + jarak sampai bbox
+   kepulauan pas di rect target. */
 function overviewCam(){
-  if(state.mode==="ziarah"){
-    if(innerWidth<760)return{pos:new THREE.Vector3(0,54,82),look:new THREE.Vector3(0,0,4)};
-    return{pos:new THREE.Vector3(-9,29,52),look:new THREE.Vector3(-7,0,5)};
+  var W=innerWidth,H=innerHeight,mobile=W<760;
+  var bounds=state.mode==="ziarah"?[-38,22,-3,18]:[-45,45,-21,17];
+  var panelEl=document.getElementById("panel"),navEl2=document.getElementById("nav");
+  var pr=panelEl?panelEl.getBoundingClientRect():null;
+  var nr=navEl2&&navEl2.children.length?navEl2.getBoundingClientRect():null;
+  var tx0=8,ty0=(nr?nr.bottom:(mobile?178:128))+8,tx1=W-8,ty1=H-8;
+  if(mobile){if(pr&&pr.height>40&&pr.top<H)ty1=Math.min(ty1,pr.top-6);}
+  else if(pr&&pr.width>40)tx1=Math.min(tx1,pr.left-14);
+  if(tx1-tx0<200)tx1=W-8;
+  if(ty1-ty0<120)ty1=H-8;
+  var el=(mobile?56:48)*Math.PI/180,sinEl=Math.sin(el),cosEl=Math.cos(el);
+  var fov=(W/H<0.7?64:W/H<1.1?54:46)*Math.PI/180;
+  var tanV=Math.tan(fov/2),tanH=tanV*W/H;
+  var cx=(bounds[0]+bounds[1])/2,cz=(bounds[2]+bounds[3])/2,d=150;
+  function proj(x,y,z){
+    var vx=x-cx,vy=y-d*sinEl,vz=z-(cz+d*cosEl);
+    var camy=vy*cosEl-vz*sinEl,depth=-(vy*sinEl+vz*cosEl);
+    return[(vx/(depth*tanH)*0.5+0.5)*W,(-camy/(depth*tanV)*0.5+0.5)*H];
   }
-  if(innerWidth<760)return{pos:new THREE.Vector3(6,86,128),look:new THREE.Vector3(6,0,4)};
-  return{pos:new THREE.Vector3(-14,30,55),look:new THREE.Vector3(-7,0,5)};
+  for(var it=0;it<36;it++){
+    var minX=1e9,maxX=-1e9,minY=1e9,maxY=-1e9;
+    [bounds[0],bounds[1]].forEach(function(x){[bounds[2],bounds[3]].forEach(function(z){
+      [0,6.5].forEach(function(y){var p=proj(x,y,z);
+        if(p[0]<minX)minX=p[0];if(p[0]>maxX)maxX=p[0];
+        if(p[1]<minY)minY=p[1];if(p[1]>maxY)maxY=p[1];});});});
+    d*=Math.max((maxX-minX)/(tx1-tx0),(maxY-minY)/(ty1-ty0));
+    var wpp=2*d*tanV/H;
+    cx+=((minX+maxX)/2-(tx0+tx1)/2)*wpp;
+    cz+=((minY+maxY)/2-(ty0+ty1)/2)*wpp/sinEl;
+  }
+  return{pos:new THREE.Vector3(cx,d*sinEl,cz+d*cosEl),look:new THREE.Vector3(cx,0,cz)};
 }
 function regionCam(id){
   var r=REGIONS[id];
@@ -1441,7 +1528,7 @@ function startTravel(toPos,lookAtPos,cam,label,onArrive){
 function finishTravel(){
   if(!travel)return;
   var tr=travel;travel=null;
-  if(tr.overview){var ov=overviewCam();camPos.copy(ov.pos);camLook.copy(ov.look);}
+  if(tr.overview){camPos.copy(tr.toCam);camLook.copy(tr.toLook);}
   else{
     avatar.position.copy(tr.toPos);
     avatar.rotation.y=Math.atan2(tr.lookAtPos.x-tr.toPos.x,tr.lookAtPos.z-tr.toPos.z);
@@ -1469,6 +1556,7 @@ var ZOOM_MIN=0.32,ZOOM_MAX=2.4;
 function setMapZoom(z){userZoom=Math.max(ZOOM_MIN,Math.min(ZOOM_MAX,z));}
 document.getElementById("mapZoomIn").addEventListener("click",function(){setMapZoom(userZoom*0.78);});
 document.getElementById("mapZoomOut").addEventListener("click",function(){setMapZoom(userZoom*1.28);});
+document.getElementById("mapFit").addEventListener("click",function(){if(!tour.active)goMenu(state.menu);});
 renderer.domElement.addEventListener("dblclick",function(e){if(!tour.active)setMapZoom(userZoom*0.72);});
 var dragging=false,lastX=0,lastY=0,mapPointers={},pinchDist=0;
 function pointerDist(){var p=Object.keys(mapPointers).map(function(k){return mapPointers[k];});
@@ -1549,36 +1637,126 @@ ORDER.forEach(function(id){
   });
 });
 var projV=new THREE.Vector3(),projV2=new THREE.Vector3();
-function placePin(el,x,y,z){
+function placePin(el,x,y,z,big){
   projV.set(x,y,z).project(camera);
-  if(projV.z>1||projV.x<-1.05||projV.x>1.05||projV.y<-1.05||projV.y>1.05){el.style.display="none";return;}
+  if(projV.z>1||projV.x<-1.05||projV.x>1.05||projV.y<-1.05||projV.y>1.05){el.style.display="none";return null;}
   el.style.display="flex";
-  el.style.left=((projV.x*0.5+0.5)*innerWidth)+"px";
-  el.style.top=((-projV.y*0.5+0.5)*innerHeight)+"px";
+  var px=(projV.x*0.5+0.5)*innerWidth,py=(-projV.y*0.5+0.5)*innerHeight;
+  el.style.left=px+"px";
+  el.style.top=py+"px";
   var dist=camera.position.distanceTo(projV2.set(x,3,z));
   el.style.opacity=travel?"0.3":"1";
   el.style.pointerEvents=travel?"none":"auto";
-  el.style.transform="translate(-50%,-100%) scale("+Math.max(0.58,Math.min(0.92,23/dist))+")";
+  var s=big?Math.max(innerWidth<760?0.72:0.85,Math.min(1,60/dist))
+           :Math.max(0.58,Math.min(0.92,23/dist));
+  el.style.transform="translate(-50%,-100%) scale("+s+")";
+  return{px:px,py:py,s:s};
+}
+/* Pin kota utama: selalu diusahakan tampil semua di overview (stagger label
+   ke atas/samping, stem memanjang), pin lain tampil bila tidak bertabrakan. */
+var MAIN_PINS={banten:1,jakarta:1,bogor:1,bandung:1,semarang:1,jogja:1,solo:1,
+  surabayavac:1,malang:1,bali:1,lombok:1,bajo:1,rajaampat:1,medan:1,padang:1,
+  palembang:1,makassar:1,manado:1};
+var pinPlaceCache={key:"",sol:{}};
+function layoutRegionPins(items){
+  var key=[innerWidth,innerHeight,state.mode,state.expanded||"",
+    items.map(function(it){return it.id;}).join(","),
+    Math.round(camPos.x),Math.round(camPos.y),Math.round(camPos.z),
+    Math.round(camLook.x),Math.round(camLook.z),Math.round(userZoom*40)].join("|");
+  var sol;
+  if(key===pinPlaceCache.key){sol=pinPlaceCache.sol;}
+  else{
+    var obstacles=[];
+    ["nav","panel","mapZoom"].forEach(function(id){
+      var e=document.getElementById(id);if(!e)return;
+      var r=e.getBoundingClientRect();
+      if(r.width>0&&r.height>0)obstacles.push({x0:r.left,y0:r.top,x1:r.right,y1:r.bottom});
+    });
+    var cand=[];
+    [0,-24,-48,-72,-96,-120,-144,-168,-192].forEach(function(dy){
+      (dy===0?[0]:[-0.85,-0.45,0,0.45,0.85]).forEach(function(dxf){cand.push({dxf:dxf,dy:dy});});
+    });
+    function rectFor(it,c){
+      var lx=Math.max(4+it.w/2,Math.min(innerWidth-4-it.w/2,it.px+c.dxf*it.w));
+      var top=it.py-(26-c.dy)*it.s-it.h;
+      return{x0:lx-it.w/2,y0:top,x1:lx+it.w/2,y1:top+it.h,lx:lx};
+    }
+    function clash(r,placed){
+      for(var i=0;i<placed.length;i++){var q=placed[i];
+        if(!(r.x1<q.x0+2||r.x0>q.x1-2||r.y1<q.y0+2||r.y0>q.y1-2))return true;}
+      return false;
+    }
+    var seed=1234567+items.length*131;
+    function rng(){seed=(seed*1103515245+12345)%2147483648;return seed/2147483648;}
+    var prev=pinPlaceCache.sol,best=null,bestScore=-1e18;
+    var trials=items.length>24?42:72;
+    for(var t=0;t<trials;t++){
+      var order=items.slice();
+      for(var a=order.length-1;a>0;a--){var b=Math.floor(rng()*(a+1));var tmp=order[a];order[a]=order[b];order[b]=tmp;}
+      /* kota utama selalu duluan; pin lain mengisi celah */
+      order.sort(function(p,q){return (q.main?1:0)-(p.main?1:0);});
+      var placed=obstacles.slice(),cur={},mainPlaced=0,placedN=0,cost=0;
+      order.forEach(function(it){
+        var cs=cand.slice();
+        for(var a2=cs.length-1;a2>0;a2--){var b2=Math.floor(rng()*(a2+1));var tmp2=cs[a2];cs[a2]=cs[b2];cs[b2]=tmp2;}
+        var pv=prev[it.id];
+        function candCost(c){
+          var r=rectFor(it,c),cross=0;
+          items.forEach(function(o){
+            if(o===it)return;
+            if(o.px>r.x0+7&&o.px<r.x1-7&&r.y1<o.py-8&&r.y0<o.py)cross++;
+          });
+          return Math.abs(c.dy)*0.6+Math.abs(c.dxf)*18+cross*34+
+            (pv&&(pv.dxf!==c.dxf||pv.dy!==c.dy)?14:0);
+        }
+        cs.forEach(function(c){c._cost=candCost(c)+rng()*46;});
+        cs.sort(function(p,q){return p._cost-q._cost;});
+        for(var ci=0;ci<cs.length;ci++){
+          var r=rectFor(it,cs[ci]);
+          if(r.y0<58||r.y1>innerHeight-2)continue;
+          if(!clash(r,placed)){
+            placed.push(r);
+            cur[it.id]={dxf:cs[ci].dxf,dy:cs[ci].dy,lx:r.lx};
+            placedN++;if(it.main)mainPlaced++;
+            cost+=cs[ci]._cost;
+            break;
+          }
+        }
+      });
+      var score=mainPlaced*10000+placedN*100-cost;
+      if(score>bestScore){bestScore=score;best=cur;}
+    }
+    sol=best||{};
+    pinPlaceCache={key:key,sol:sol};
+  }
+  items.forEach(function(it){
+    var c=sol[it.id];
+    if(!c){it.el.style.display="none";return;}
+    it.el.style.display="flex";
+    var stemExtra=Math.min(52,-c.dy);
+    it.el.children[1].style.height=(13+stemExtra)+"px";
+    it.el.children[1].style.flexBasis=(13+stemExtra)+"px";
+    it.el.children[0].style.transform="translate("+((c.lx-it.px)/it.s)+"px,"+(c.dy+stemExtra)+"px)";
+  });
 }
 function updatePins(){
-  var placed=[];
-  var pinOrder=ORDER.slice().sort(function(a,b){return regionCount(b)-regionCount(a);});
-  pinOrder.forEach(function(id){
+  var items=[];
+  ORDER.forEach(function(id){
     var r=REGIONS[id],o=regionObjs[id];
-    var visible=o.target===1&&o.pop>0.4;
+    var isMain=!!MAIN_PINS[id]||(state.mode==="ziarah"&&r.modes.length===1&&r.modes[0]==="ziarah");
+    var far=camera.position.distanceTo(camLook)*userZoom>95;
+    var visible=o.target===1&&o.pop>0.4&&(!far||isMain);
     if(!visible||state.expanded===id){pinEls[id].style.display="none";}
     else{
-      placePin(pinEls[id],r.x,6.1,r.z);
-      if(pinEls[id].style.display!=="none"){
-        var px=parseFloat(pinEls[id].style.left),py=parseFloat(pinEls[id].style.top);
-        var w=74+(r.pin||r.name).length*6.4,h=34,clash=false;
-        for(var pi=0;pi<placed.length;pi++){
-          var q=placed[pi];
-          if(Math.abs(px-q.x)<(w+q.w)/2&&Math.abs(py-q.y)<(h+q.h)/2){clash=true;break;}
+      var p=placePin(pinEls[id],r.x,6.1,r.z,1);
+      if(p){
+        var el=pinEls[id],nowMs=performance.now();
+        if(!el._tagW||nowMs-(el._tagAt||0)>2500){
+          el._tagW=el.children[0].offsetWidth;el._tagH=el.children[0].offsetHeight;el._tagAt=nowMs;
         }
-        pinEls[id].classList.toggle("min",clash);
-        if(clash)pinEls[id].style.display="none";
-        if(!clash)placed.push({x:px,y:py,w:w,h:h});
+        el.style.zIndex=isMain?3:2;
+        items.push({id:id,el:el,px:p.px,py:p.py,s:p.s,
+          w:el._tagW*p.s+10,h:el._tagH*p.s+2,main:isMain});
       }
     }
     subPinEls[id].forEach(function(el,idx){
@@ -1591,6 +1769,7 @@ function updatePins(){
       }
     });
   });
+  if(items.length)layoutRegionPins(items);
 }
 /* ---------- v3: richer overview, same island shapes: bumpy terrain with colour, beaches, foam, reefs, rocks, palms, dense forest, ridged mountains ---------- */
 (function sfOverview(){
@@ -1902,7 +2081,9 @@ function renderRegion(id){
        '<button type="button" class="vt-cta" data-virtual-tour="sari"><span class="play">▶</span><span>Mulai Virtual Tour Candi Sari<small>Tiket resmi Rp9.750, vihara 3 ruang masih dimasuki, perancah belakang, 9 stupa, kelelawar</small></span></button>'+
        '<button type="button" class="vt-cta" data-virtual-tour="hehaocean"><span class="play">▶</span><span>Mulai Virtual Tour HeHa Ocean View<small>Tebing Samudra Hindia Panggang, HTM Rp30/35rb + retribusi Rp8rb, 11 spot foto gratis, bus medium Rp25rb</small></span></button>'
       :id==="bandung"
-      ?'<button type="button" class="vt-cta" data-virtual-tour="farmhouse"><span class="play">▶</span><span>Mulai Virtual Tour Farmhouse Susu Lembang<small>Parkir depan seberang Great Asia Afrika tarif/kapasitas bus konfirmasi, loket scan belok kiri tiket Rp35/40rb vs Rp40rb flat cek loket 09.00-18.00/08.00-19.00, Gembok Cinta, koi-merpati, Hobbit lumut, plaza Eropa kincir merah kostum Rp85rb/jam, gelato, Pabrik Kue, arkade atas, Paris Train Rp25rb, balkon balon Rp20rb, playground gratis, slide tutup perbaikan, petting zoo, tukar susu</small></span></button>'
+      ?'<button type="button" class="vt-cta" data-virtual-tour="kawahputih"><span class="play">▶</span><span>Mulai Virtual Tour Kawah Putih Ciwidey<small>Bus parkir bawah Rp48rb tidak naik, loket paket Rp63rb WNI/Rp122rb WNA jam konflik cek loket, ontang-anting oranye 5 km, plaza atas tanpa warung, Skywalk Cantigi, sunrise Sunan Ibu, danau toska surut akhir 2026, Jembatan Apung baru 2025, Gua Belanda</small></span></button>'+
+       '<button type="button" class="vt-cta" data-virtual-tour="farmhouse"><span class="play">▶</span><span>Mulai Virtual Tour Farmhouse Susu Lembang<small>Parkir depan seberang Great Asia Afrika tarif/kapasitas bus konfirmasi, loket scan belok kiri tiket Rp35/40rb vs Rp40rb flat cek loket 09.00-18.00/08.00-19.00, Gembok Cinta, koi-merpati, Hobbit lumut, plaza Eropa kincir merah kostum Rp85rb/jam, gelato, Pabrik Kue, arkade atas, Paris Train Rp25rb, balkon balon Rp20rb, playground gratis, slide tutup perbaikan, petting zoo, tukar susu</small></span></button>'+
+       '<button type="button" class="vt-cta" data-virtual-tour="greatasia"><span class="play">▶</span><span>Mulai Virtual Tour Great Asia Afrika Lembang<small>Seberang Farmhouse, parkir punggungan tarif bus konfirmasi, loket Rp50rb flat+voucher 09.00-18.00/08.00-19.00 weekend cek loket, Museum LOTUS 2025, Korea kimchi, Thailand, Turki kubah, gondola Rp10rb, Jaipur-Taj, Indonesia taman bunga, Jepang torii, Skyride Rp30rb 250 m, Afrika lereng atas, River Train Rp25rb, food court tukar voucher</small></span></button>'
       :'<button type="button" class="vt-soon" disabled>Virtual Tour segera hadir</button>')+
     '<button type="button" class="subrow main" data-sub="'+id+':-1"><span class="n">★</span>'+
     '<span><b>'+esc(r.main.name)+(r.main.soon?' <span class="avail ziarah">segera hadir</span>':'')+'</b><small>'+esc(r.main.desc)+'</small></span><span class="go">›</span></button>'+
@@ -2074,8 +2255,12 @@ function renderSub(id,idx){
       ?'<button type="button" class="vt-cta" data-virtual-tour="hehaocean"><span class="play">▶</span><span>Mulai Virtual Tour HeHa Ocean View<small>Bolang Girikarto Panggang Gunungkidul tebing karst Samudra Hindia, BUKAN HeHa Sky View Patuk, bus medium disarankan parkir Rp25rb bus besar parkir luar + shuttle tarif belum terverifikasi, HTM sejak 1 Apr 2026 all-in Sen-Jum Rp30rb Sab-Min Rp35rb semua spot foto gratis plus retribusi Pemda Rp8rb/orang, jam infografik Des 2026 10.00-18.00 / 09.00-19.00 konflik sumber lain cek IG @hehaoceanview, 11 spot Santorini Trinity Glass Middle East Air Balloon Terra Curve Waterfall Ocean van Java Casa de Pietra Pink Horizon Rainbow Soul of the Sea, spot lama Ringstone-Hexagon-Polkadot status belum pasti, amphitheater Ocean Culture ±17.00 jadwal cek IG, Cliff Lounge Ocean Bar food corner, glamping-kabin 43 kamar, musala tepi tebing, Escape, wahana anak Rp20rb terpisah</small></span></button>'
       :(id==="jogja"&&idx===30)
       ?'<button type="button" class="vt-cta" data-virtual-tour="siung"><span class="play">▶</span><span>Mulai Virtual Tour Pantai Siung<small>Purwodadi Tepus, TPR kawasan Rp5rb tunai bukan QRIS Baron, bus besar belum pasti, teluk karang timur-barat, panjat 250 jalur historis, camping, Pengilon Rp2rb, Banyu Tibo Rp3rb, Watu Togok terlarang</small></span></button>'
+      :(id==="bandung"&&idx===-1)
+      ?'<button type="button" class="vt-cta" data-virtual-tour="kawahputih"><span class="play">▶</span><span>Mulai Virtual Tour Kawah Putih Ciwidey<small>Ciwidey Bandung dari Bandung +-2 jam, bus parkir bawah Rp48.000 tidak naik motor Rp10rb mobil Rp18rb atau LHKP Rp179rb/mobil ke atas, loket paket Rp63.000 WNI/Rp122.000 WNA jam belum terverifikasi sunrise 04.00-06.30 reguler pagi-16.00 cek loket, warung-musholla-helm di bawah, ontang-anting oranye berangkat penuh +-5 km 15 menit, Plaza atas info-toilet-musholla 3 shelter baru tanpa warung, Café 2356 posisi/jam konflik, Skywalk Cantigi bambu +-500 m Rp17rb, dek Sunan Ibu permanen sunrise paket +-Rp84rb tier lain konflik, shelter lansia, tangga turun, sabun belerang, panahan Rp20/22rb, fotografer Rp10rb, danau Patuha pH 0,5-1,3 maksimal 15 menit surut +-30% akhir 2026 vs air tinggi Apr 2026, Gua Belanda, Jembatan Apung Rp17.500 diganti 2025, tepi jauh hutan mati</small></span></button>'
       :(id==="bandung"&&idx===1)
       ?'<button type="button" class="vt-cta" data-virtual-tour="farmhouse"><span class="play">▶</span><span>Mulai Virtual Tour Farmhouse Susu Lembang<small>Jl. Raya Lembang No.108 Gudangkahuripan seberang Great Asia Afrika, parkir diperluas tarif/kapasitas bus belum terverifikasi, loket scan belok kiri Sen-Jum 09.00-18.00 Sab-Min 08.00-19.00 tiket konflik Rp35/40rb vs Rp40rb flat+Sipahh cek loket, kolam air terjun, Jembatan Gembok Cinta sumur buntu, koi Rp10rb, merpati-kakatua, Hobbit dinding lumut pintu merah, plaza half-timbered kincir bata oranye baling merah, kostum Rp85rb/jam, gelato oranye/pink, Pabrik Kue tembus arkade atas, Paris Train merah Rp25rb 2 putaran, balkon balon Rp20rb, playground sintetis gratis Istana Balon Rp25rb, rainbow slide tutup perbaikan, teras kopi, petting Merino-anak sapi-kelinci, tukar susu sebelum keluar</small></span></button>'
+      :(id==="bandung"&&idx===2)
+      ?'<button type="button" class="vt-cta" data-virtual-tour="greatasia"><span class="play">▶</span><span>Mulai Virtual Tour Great Asia Afrika Lembang<small>Jl. Raya Lembang-Bandung No.71 Gudangkahuripan seberang Farmhouse jembatan biru, lembah berteras +-5 ha parkir punggungan atas mobil Rp10rb di muka tarif-kapasitas bus belum terverifikasi Rp40rb vs Rp25rb/2 jam+Rp5rb/jam konfirmasi pengelola, loket Rp50.000 flat weekday-weekend usia 2+ termasuk voucher Sen-Jum 09.00-18.00 Sab-Min 08.00-19.00 klaim weekend Rp65-85rb dan Nataru 21.00 cek loket, Whoosh Value+ gratis H+3 laporan Des 2026, papan 8 label, Museum LOTUS AI KAA 1955 dibuka 7 Sep 2025 posisi-harga cek lokasi, Korea hanok kimchi hanbok +-Rp50rb, Thailand emas-biru, Timur Tengah/Turki kubah warna satu zona dua label, gondola incline Rp10rb melewati 3 zona, India Jaipur pink kostum Rp50/100rb mini Taj, Indonesia hanya taman bunga musholla-toilet, kolam pakan Rp5rb Vespa Rp15rb bumper boat Rp25rb kuda Rp30rb, Jepang torii jembatan merah bambu pagoda kimono +-Rp100rb, Skyride Rp30rb 250 m tinggi 3-6 m, Afrika lereng atas pondok jerami, River Train Rp25rb dua putaran viral 2025, food court bawah makan Rp15-25rb tukar voucher, pulang gondola+lift, China/Big Dino belum terverifikasi</small></span></button>'
       :'<button type="button" class="vt-soon" disabled>Virtual Tour '+esc(item.name)+' segera hadir</button>')+
     '<p>Destinasi ini termasuk dalam paket '+esc(r.name)+' berikut:</p>'+
     (pkgs.length?pkgs.map(function(x){return pkgCard(x.p,x.i);}).join("")
@@ -2380,7 +2565,15 @@ function animate(){
   renderer.render(scene,camera);
   if(travel||now-(animate._pinAt||0)>90){updatePins();animate._pinAt=now;}
 }
+var _lastResizeWH=[innerWidth,innerHeight];
 window.addEventListener("resize",function(){fitFov();renderer.setPixelRatio(1);renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.needsUpdate=true;
+  if(Math.abs(innerWidth-_lastResizeWH[0])>40||Math.abs(innerHeight-_lastResizeWH[1])>120){
+    _lastResizeWH=[innerWidth,innerHeight];
+    if(!state.expanded&&!travel&&!tour.active){
+      var ovR=overviewCam();camPos.copy(ovR.pos);camLook.copy(ovR.look);
+      userZoom=1;userYaw=0;userPitch=0;
+    }
+  }
   if(tour.camera){tour.camera.aspect=innerWidth/innerHeight;tour.camera.updateProjectionMatrix();}
   if(tour.active&&document.getElementById("tourBigMap").classList.contains("show"))drawBigMap();});
 
@@ -2388,5 +2581,6 @@ window.addEventListener("resize",function(){fitFov();renderer.setPixelRatio(1);r
 setNav();
 applyMode("open");
 renderMode("open");
+var _ovBoot=overviewCam();camPos.copy(_ovBoot.pos);camLook.copy(_ovBoot.look);
 animate();
 setTimeout(function(){toast("Destinasi Open Trip muncul! Ketuk pin ber-badge untuk membuka wilayahnya.");},700);
