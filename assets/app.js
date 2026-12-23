@@ -99,10 +99,11 @@ var REGIONS={
      {name:"Santerra de Laponte",type:"flower",desc:"Pujon, Kab. Malang: kubah pintu masuk, loket reguler Rp30/35rb terusan 21 wahana Rp70/85rb buka 08.00-17.00, Little Amsterdam, taman bunga, Bianglala 45 m, Dino World."},
      {name:"Petik Apel",type:"apple",desc:"Memetik apel langsung di kebun Batu."},
      {name:"Bromo (dari Malang)",type:"bromoSmall",desc:"Sunrise Bromo naik jeep via Tumpang/Jemplang, kawah kini dilihat dari minimal 1 km."},
-     {name:"Jatim Park 1",type:"ferris",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
-     {name:"Jatim Park 3",type:"ferris",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
-     {name:"Selecta",type:"flower",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
-     {name:"Coban Rondo",type:"waterfall",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Jatim Park 1",type:"ferris",desc:"Batu: fasad ungu rusa emas dan gong, loket Rp110rb satu harga buka 08.30-16.30, kepala Bagong Museum Tubuh, Mega Science baru Sep 2026, Kampung Nusantara, 5 coaster, Sky Swinger, Waterboom."},
+     {name:"Batu Night Spectacular",type:"ferris",desc:"Batu: taman malam 15.00-23.00, reguler Rp45/65rb termasuk Maze, Lampion Garden & Stunt Show, terusan Rp115/125rb, wahana satuan Rp15rb, Gokart Rp60rb."},
+     {name:"Jatim Park 3",type:"ferris",desc:"Batu: Dino Park 10.00-19.00 gerbang sauropoda, Jelajah 5 Zaman, Sky Ride 350 m baru 2025, Ice Age, Legend Stars, Glow Garden, Fun Tech s.d. 21.00, harga cek jtp.id."},
+     {name:"Taman Rekreasi Selecta",type:"flower",desc:"Bumiaji Batu: reguler Rp50rb termasuk kolam Belanda, waterpark, akuarium koi, taman bunga & DinoRanch, Paket Wahana Rp80rb terusan X Mikutopia Rp145rb, Sky Bike, Bianglala merak."},
+     {name:"Coban Rondo",type:"waterfall",desc:"Pujon Kab. Malang: loket teal reguler Rp25rb terusan Rp35/40rb labirin-archery-shooting, parkir bus Rp20rb, Fun Park, camping pinus, air terjun 84 m."},
      {name:"Coban Rais",type:"waterfall",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
      {name:"Kampung Jodipan",type:"braga",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
      {name:"Pantai Balekambang",type:"beach",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
@@ -1397,7 +1398,9 @@ function overviewCam(){
   return{pos:new THREE.Vector3(-14,30,55),look:new THREE.Vector3(-7,0,5)};
 }
 function regionCam(id){
-  var r=REGIONS[id],wide=(innerWidth<760?1.18:1)*(0.66+regionSpread(id)*0.36);
+  var r=REGIONS[id];
+  if(id==="jogja"&&innerWidth<760)return{pos:new THREE.Vector3(r.x+0.5,54,r.z+42),look:new THREE.Vector3(r.x+0.5,0,r.z+10.5)};
+  var wide=(innerWidth<760?1.18:1)*(0.66+regionSpread(id)*0.36);
   return{pos:new THREE.Vector3(r.x+3.5*wide,13.5*wide,r.z+20*wide),
          look:new THREE.Vector3(r.x,1.6,r.z+(innerWidth<760?6.5*wide:0))};
 }
@@ -1461,19 +1464,65 @@ function flyOverview(onArrive){
   document.getElementById("travelSub").textContent="Seluruh Indonesia, satu miniatur";
   document.getElementById("travelFill").style.width="0%";
 }
-var dragging=false,lastX=0,lastY=0;
-renderer.domElement.addEventListener("pointerdown",function(e){dragging=true;lastX=e.clientX;lastY=e.clientY;});
-window.addEventListener("pointerup",function(){dragging=false;});
-window.addEventListener("pointermove",function(e){
-  if(!dragging||travel||tour.active)return;
-  userYaw-=(e.clientX-lastX)*0.004;
-  userPitch=Math.max(-0.35,Math.min(0.5,userPitch+(e.clientY-lastY)*0.003));
+/* map zoom/pan: only the 3D camera moves, UI (panel/slider/buttons) stays fixed */
+var ZOOM_MIN=0.32,ZOOM_MAX=2.4;
+function setMapZoom(z){userZoom=Math.max(ZOOM_MIN,Math.min(ZOOM_MAX,z));}
+document.getElementById("mapZoomIn").addEventListener("click",function(){setMapZoom(userZoom*0.78);});
+document.getElementById("mapZoomOut").addEventListener("click",function(){setMapZoom(userZoom*1.28);});
+renderer.domElement.addEventListener("dblclick",function(e){if(!tour.active)setMapZoom(userZoom*0.72);});
+var dragging=false,lastX=0,lastY=0,mapPointers={},pinchDist=0;
+function pointerDist(){var p=Object.keys(mapPointers).map(function(k){return mapPointers[k];});
+  return p.length<2?0:Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);}
+function clampMapPan(){
+  var bx0=-58,bx1=58,bz0=-38,bz1=38;
+  if(state.expanded&&REGIONS[state.expanded]){var r=REGIONS[state.expanded];
+    bx0=r.x-27;bx1=r.x+27;bz0=r.z-27;bz1=r.z+27;}
+  var cx=Math.max(bx0,Math.min(bx1,camLook.x))-camLook.x;
+  var cz=Math.max(bz0,Math.min(bz1,camLook.z))-camLook.z;
+  camLook.x+=cx;camLook.z+=cz;camPos.x+=cx;camPos.z+=cz;
+}
+renderer.domElement.addEventListener("pointerdown",function(e){
+  if(tour.active)return;
+  mapPointers[e.pointerId]={x:e.clientX,y:e.clientY};
+  if(Object.keys(mapPointers).length===2)pinchDist=pointerDist();
+  dragging=true;lastX=e.clientX;lastY=e.clientY;
+  try{renderer.domElement.setPointerCapture(e.pointerId);}catch(err){}
+});
+function endMapPointer(e){
+  delete mapPointers[e.pointerId];
+  if(Object.keys(mapPointers).length<2)pinchDist=0;
+  if(!Object.keys(mapPointers).length)dragging=false;
   lastX=e.clientX;lastY=e.clientY;
+}
+renderer.domElement.addEventListener("pointerup",endMapPointer);
+renderer.domElement.addEventListener("pointercancel",endMapPointer);
+renderer.domElement.addEventListener("pointermove",function(e){
+  if(!dragging||travel||tour.active)return;
+  if(mapPointers[e.pointerId])mapPointers[e.pointerId]={x:e.clientX,y:e.clientY};
+  if(Object.keys(mapPointers).length>=2){
+    var d=pointerDist();
+    if(pinchDist>0&&d>0)setMapZoom(userZoom*pinchDist/d);
+    pinchDist=d;lastX=e.clientX;lastY=e.clientY;return;
+  }
+  var dx=e.clientX-lastX,dy=e.clientY-lastY;
+  lastX=e.clientX;lastY=e.clientY;
+  var k=camPos.distanceTo(camLook)*userZoom*0.0016;
+  var theta=Math.atan2(camPos.x-camLook.x,camPos.z-camLook.z);
+  var rx=Math.cos(theta),rz=-Math.sin(theta);
+  var fx=-Math.sin(theta),fz=-Math.cos(theta);
+  var mx=(-rx*dx+fx*dy)*k,mz=(-rz*dx+fz*dy)*k;
+  camLook.x+=mx;camLook.z+=mz;camPos.x+=mx;camPos.z+=mz;
+  clampMapPan();
 });
 renderer.domElement.addEventListener("wheel",function(e){
   if(tour.active)return;
   e.preventDefault();
-  userZoom=Math.max(0.62,Math.min(1.6,userZoom+(e.deltaY>0?0.07:-0.07)));
+  setMapZoom(userZoom*Math.exp(e.deltaY*0.0012));
+},{passive:false});
+/* stop the page itself pinch-zooming when the gesture starts on the map */
+document.getElementById("scene").addEventListener("gesturestart",function(e){e.preventDefault();});
+document.getElementById("scene").addEventListener("touchmove",function(e){
+  if(e.touches.length>1)e.preventDefault();
 },{passive:false});
 
 /* ---------- pin ---------- */
@@ -1528,6 +1577,7 @@ function updatePins(){
           if(Math.abs(px-q.x)<(w+q.w)/2&&Math.abs(py-q.y)<(h+q.h)/2){clash=true;break;}
         }
         pinEls[id].classList.toggle("min",clash);
+        if(clash)pinEls[id].style.display="none";
         if(!clash)placed.push({x:px,y:py,w:w,h:h});
       }
     }
@@ -1634,7 +1684,9 @@ function sfRG(id){if(id==="jogja")return SFJ;return SFR&&SFR.has(id)?SFR.get(id)
 function sfHandles(id){return id==="jogja"?!sfMods.jogja||sfMods.jogja!=="failed":!sfMods.regions||sfMods.regions!=="failed";}
 /* when a module arrives, swap in its overview landmark and rebuild an already-open region */
 function sfRefresh(id){var o=regionObjs[id];if(!o)return;if(o.main){o.root.remove(o.main);o.main=null;ensureMainLandmark(id);}
-  if(o.sfWaiting||state.expanded===id){o.sfWaiting=false;o.subsBuilt=false;ensureSubLandmarks(id);}}
+  if(o.sfWaiting||state.expanded===id){o.sfWaiting=false;o.subsBuilt=false;ensureSubLandmarks(id);}
+  if(state.expanded===id&&state.regionFitPending===id&&!travel){state.regionFitPending=null;
+    var cam=regionCam(id);camPos.copy(cam.pos);camLook.copy(cam.look);userYaw=0;userPitch=0;userZoom=1;}}
 function sfFallback(id){var o=regionObjs[id];if(o&&o.sfWaiting&&!o.subObjs.some(function(q){return q.holder.children.length;})){o.sfWaiting=false;o.subsBuilt=false;sfEnsureSubOrig(id);}}
 function sfLoadAll(){if(sfMods.started)return;sfMods.started=true;
   function mod(key,file,make,after){sfMods[key]="loading";sfScript(file,function(){try{make();sfMods[key]="ok";after();}catch(e){sfMods[key]="failed";if(window.console)console.error("SimbaFront "+key+" failed, keeping the old front for it",e);after(true);}},
@@ -1671,7 +1723,7 @@ startTravel=function(toPos,lookAtPos,cam,label,onArrive){
 };
 var sfRegionCamOrig=regionCam;
 regionCam=function(id){var a=sfRG(id);if(!a)return sfRegionCamOrig(id);var r=REGIONS[id],ph=innerWidth<760,s=id==="jogja"?1:Math.max(0.55,Math.max(a.box.hx,a.box.hz)/15.4);
-  return ph?{pos:new THREE.Vector3(r.x+1*s,46*s,r.z+38*s),look:new THREE.Vector3(r.x+0.5*s,0,r.z+4*s)}:{pos:new THREE.Vector3(r.x+6*s,31*s,r.z+30*s),look:new THREE.Vector3(r.x+5.5*s,0,r.z+1.5*s)};};
+  return ph?{pos:new THREE.Vector3(r.x+0.5*s,54*s,r.z+42*s),look:new THREE.Vector3(r.x+0.5*s,0,r.z+10.5*s)}:{pos:new THREE.Vector3(r.x+6*s,31*s,r.z+30*s),look:new THREE.Vector3(r.x+5.5*s,0,r.z+1.5*s)};};
 var sfPointCamOrig=pointCam;
 pointCam=function(x,z){var id=state.expanded,a=id?sfRG(id):null;if(!a||!a.inside(x,z))return sfPointCamOrig(x,z);var ph=innerWidth<760,k=1;
   a.heroes.forEach(function(h){var w=h.holder.getWorldPosition(new THREE.Vector3());if(Math.hypot(w.x-x,w.z-z)<0.3)k=Math.max(0.7,Math.min(2.6,a.footR(h.name)*0.95));});
@@ -1791,7 +1843,8 @@ function renderRegion(id){
     (id==="malang"
       ?'<button type="button" class="vt-cta" data-virtual-tour="jatim2"><span class="play">▶</span><span>Mulai Virtual Tour Jatim Park 2<small>Parkir 150 bus tarif konfirmasi, mulut harimau, loket Rp150.000 weekday bundle Eco/Drive Rp175-200rb 08.30-16.30, aquarium-reptil-nocturnal bawah tanah, savana koridor kaca, feeding pelikan Rp10.000, Giant Pendulum 13.00-16.00, Tiger Land, Drive Thru, Museum Satwa, Eco Active</small></span></button>'+
        '<button type="button" class="vt-cta" data-virtual-tour="angkut"><span class="play">▶</span><span>Mulai Virtual Tour Museum Angkut<small>Parkir bus tarif belum terpublikasi, Pasar Apung depan, loket Rp110.000 flat 12.00-20.00, Main Hall, Runway 27, Pecinan, Batavia, Gangster Town, Eropa, Buckingham, Vegas, Hollywood, Rollover, Barbieland, Sinema 9D, parade 16.30</small></span></button>'+
-       '<button type="button" class="vt-cta" data-virtual-tour="santerra"><span class="play">▶</span><span>Mulai Virtual Tour Santerra de Laponte<small>Bus parkir di dalam Rp30/40rb, kubah pintu masuk, loket reguler Rp30/35rb terusan 21 wahana Rp70/85rb 08.00-17.00, Rabbit Town, Little Korea-Amsterdam, taman bunga, Rainbow Slide, Bianglala 45 m, Dino World, go-kart</small></span></button>'
+       '<button type="button" class="vt-cta" data-virtual-tour="jatim1"><span class="play">▶</span><span>Mulai Virtual Tour Jatim Park 1<small>Parkir bus luas tarif konfirmasi, fasad ungu rusa emas-gong, loket Rp110.000 satu harga +Museum Tubuh Rp120rb +Mega Science Rp150rb 08.30-16.30, kepala Bagong, Kampung Nusantara, Science Center Tesla Coil, Ulat-Crazy Donut, Superman-Himalaya-Sky Swinger, Waterboom, pasar oleh-oleh</small></span></button>'+'<button type="button" class="vt-cta" data-virtual-tour="santerra"><span class="play">▶</span><span>Mulai Virtual Tour Santerra de Laponte<small>Bus parkir di dalam Rp30/40rb, kubah pintu masuk, loket reguler Rp30/35rb terusan 21 wahana Rp70/85rb 08.00-17.00, Rabbit Town, Little Korea-Amsterdam, taman bunga, Rainbow Slide, Bianglala 45 m, Dino World, go-kart</small></span></button>'+
+       '<button type="button" class="vt-cta" data-virtual-tour="bns"><span class="play">▶</span><span>Mulai Virtual Tour Batu Night Spectacular<small>Parkir motor Rp5rb mobil Rp10rb bus konfirmasi, loket reguler Rp45/65rb terusan Rp115/125rb buka 15.00-23.00, topeng karnaval, wahana satuan Rp15rb, Lampion Garden, Stunt Show, Gokart Rp60rb, Night Market</small></span></button>'+'<button type="button" class="vt-cta" data-virtual-tour="selecta"><span class="play">▶</span><span>Mulai Virtual Tour Taman Rekreasi Selecta<small>Parkir motor Rp5rb mobil Rp10rb bus Rp20-50rb belum terverifikasi, loket reguler Rp50rb Paket Wahana Rp80rb terusan X Mikutopia Rp145rb buka 08.00-17.00 operator, akuarium koi, DinoRanch, kolam Belanda, taman bunga, Sky Bike, Bianglala merak</small></span></button>'+'<button type="button" class="vt-cta" data-virtual-tour="cobanrondo"><span class="play">▶</span><span>Mulai Virtual Tour Coban Rondo<small>Patung Sapi Pujon, loket teal reguler Rp25rb terusan Rp35/40rb labirin-archery-shooting parkir bus Rp20rb jam buka konflik, Fun Park flying fox-ATV-berkuda, Kafe Kentir, camping pinus, air terjun 84 m</small></span></button>'+'<button type="button" class="vt-cta" data-virtual-tour="jatim3"><span class="play">▶</span><span>Mulai Virtual Tour Jatim Park 3<small>Parkir bus tarif tanya booth belum terverifikasi, jam per zona resmi Dino 10-19 Legend 10-19 Musik 11-19 Glow 11.30-19.30 Fun Tech 12-21, harga indeks bundel Dino+Legend Rp140/170rb cek jtp.id, gerbang sauropoda, Museum Dino, Dino Fosil RC, Jelajah 5 Zaman, Sky Ride 350 m baru 2025, Hutan Dino, Ice Age, Istana Boneka, Legend Stars, Glow Garden, Museum Musik</small></span></button>'
       :id==="bromo"
       ?'<button type="button" class="vt-cta" data-virtual-tour="bromo"><span class="play">▶</span><span>Mulai Virtual Tour Bromo Tengger Semeru<small>Gateway Cemoro Lawang, tiket online Rp54/79rb + retribusi Rp25rb, sunrise Penanjakan 2.770 mdpl, jeep ke lautan pasir, Pura Poten, kawah dari 1 km, Pasir Berbisik, savana Watangan, jembatan kaca Seruni</small></span></button>'+
        '<button type="button" class="vt-cta" data-virtual-tour="tumpak"><span class="play">▶</span><span>Mulai Virtual Tour Tumpak Sewu<small>Bus Parikesit Malang Rp40rb, loket WNI Rp20rb WNA Rp100rb dilaporkan, jam 06.00-17.00 konflik turun sebelum 14.00, panorama tirai 120 m, tangga terpisah baru 16 Des 2026, dasar amfiteater, Telaga Biru tidak biru Jul 2026, Goa Tetes, Kapas Biru, Semeru Level III</small></span></button>'
@@ -1903,6 +1956,16 @@ function renderSub(id,idx){
       ?'<button type="button" class="vt-cta" data-virtual-tour="santerra"><span class="play">▶</span><span>Mulai Virtual Tour Santerra de Laponte<small>Florawisata Santerra de Laponte, Jurangrejo Pandesari Pujon Kab. Malang bukan Kota Batu, bus besar parkir di dalam Rp40.000 bus sedang Rp30.000 mobil Rp10.000 Elf Rp25.000 vlog Des 2025 tarif motor terpotong, kubah krem FLORA WISATA, loket resmi reguler Rp30.000/Rp35.000 terusan 21 wahana Rp70.000/Rp85.000 buka 08.00-17.00 anak <90cm dilaporkan gratis, Rabbit Town-hidroponik-rumah jamur, wahana shooting baru belum berfungsi Des 2026, Kids Zone-kolam, Little Korea-Amsterdam, taman bunga menara pelangi, Tower Drop-Colombus, Rainbow Slide 100 m, Glow-Mirror Maze, kastil Bianglala 45 m Mega Disco, jembatan kaca, Dino World air terjun Keranjang Sultan Rp25rb, go-kart Rp25rb jalan lagi 2026, keluar toko bunga</small></span></button>'
       :(id==="malang"&&idx===3)
       ?'<button type="button" class="vt-cta" data-virtual-tour="bromo"><span class="play">▶</span><span>Mulai Virtual Tour Bromo Tengger Semeru<small>Bromo dari Malang via Tumpang-Jemplang, jeep kota Malang all-in Rp1.700.000-1.750.000 sharing open trip ±Rp275.000-370.000/orang, Pusung Duwur dan Hillside Cafe 360°, sunrise Penanjakan, kawah kini tutup radius 1 km Level II sejak erupsi 5 Nov 2026</small></span></button>'
+      :(id==="malang"&&idx===4)
+      ?'<button type="button" class="vt-cta" data-virtual-tour="jatim1"><span class="play">▶</span><span>Mulai Virtual Tour Jatim Park 1<small>Jl. Kartika No.2 Sisir Batu, parkir bus sangat luas tarif belum terverifikasi resmi, fasad ungu Jawa Timur Park I rusa emas dan gong besar, loket pricelist Des 2026 Rp110.000 satu harga terusan Museum Tubuh Rp120.000 terusan Mega Science Rp150.000 buka 08.30-16.30 tukar tiket terakhir 15.00/15.30 konflik, kepala Bagong mulut pintu 14 zona organ, Mega Science trial Sep 2026 1.640 peraga-artefak, Galeri Etnik Kampung Nusantara, Heritage, Science Center Tesla Coil, Taman Sejarah Numismatik, Ulat Crazy Donut Happy Sky, Keraton Hantu Dark Ride Metaverse, Enterprise Gyroscope, Himalaya Superman Gatot Kaca Sky Swinger, Waterboom Funtastic, Sky Ride, Indigokart, pasar oleh-oleh</small></span></button>'
+      :(id==="malang"&&idx===5)
+      ?'<button type="button" class="vt-cta" data-virtual-tour="bns"><span class="play">▶</span><span>Mulai Virtual Tour Batu Night Spectacular<small>Jl. Hayam Wuruk No.1 Oro-Oro Ombo Batu dekat Jatim Park 2, parkir motor Rp5.000 mobil Rp10.000 bus tarif/petak belum terverifikasi, buka tiap hari 15.00-23.00 WIB masuk terakhir dilaporkan 22.00, reguler Rp45.000/Rp65.000 termasuk Maze of Horror, Lampion Garden, Stunt Show, terusan Rp115.000/Rp125.000 kecuali Gokart Rp60.000/2 putaran, Nerd Wars, Rotation Bike, satuan mulai Rp15.000 konflik klaim Rp20.000, topeng karnaval, tangga turun, Rodeo, Bumper, Kursi Terbang, Little Chicken Run dan Air Bus baru 2025, Mega Disco, eskalator food court, klaster horor, Drop & Twist, loop lampion kastil-LOVE-Eiffel-angsa, Hightech VR, Night Market, Food Garden tanpa tiket</small></span></button>'
+      :(id==="malang"&&idx===6)
+      ?'<button type="button" class="vt-cta" data-virtual-tour="jatim3"><span class="play">▶</span><span>Mulai Virtual Tour Jatim Park 3<small>Jl. Ir. Soekarno No.144 Beji Junrejo Batu (No.112 = Royal Ole2 seberang jalan), parkir-drop-off bus luas tarif/kapasitas belum terverifikasi tanya booth, jam resmi per zona jtp.id Dino Park 10.00-19.00 Legend Stars 10.00-19.00 Museum Musik 11.00-19.00 Glow Garden 11.30-19.30 Fun Tech 12.00-21.00, harga konsensus indeks Des 2026 Legend Rp70/90rb FunTech Rp40rb Musik Rp50rb Glow Rp90/110rb bundel Dino+Legend Rp140/170rb Dino+Glow Rp160/180rb bundel besar Rp160/190rb belum terverifikasi live cek jtp.id/tiket, gerbang sauropoda, Museum Dino, Dino Fosil ekskavator RC baru 2026, Jelajah 5 Zaman kereta 48 orang, Raptor Spinner, Jurassic Sky Ride 350 m diresmikan 1 Nov 2025, Hutan Dino Jembatan Akar, Dinotopia, Ice Age mammoth, Jurassic Action, Bom Bom, Istana Boneka, Food Court, Legend Stars, Glow Garden, Fun Tech Jumping Grids, Museum Musik Dunia</small></span></button>'
+      :(id==="malang"&&idx===7)
+      ?'<button type="button" class="vt-cta" data-virtual-tour="selecta"><span class="play">▶</span><span>Mulai Virtual Tour Taman Rekreasi Selecta<small>Jl. Raya Selecta No.1 Tulungrejo Bumiaji Batu, lereng 1.100-1.150 m, parkir menurun motor Rp5.000 mobil Rp10.000 bus Rp20-50rb belum terverifikasi anggarkan Rp50rb, loket resmi reguler Rp50.000 termasuk kolam Belanda-waterpark-akuarium koi-taman bunga-DinoRanch, Paket Wahana Rp80.000, terusan Selecta X Mikutopia Rp145.000, buka 08.00-17.00 operator konflik 06/07.00, Sky Bike Rp20rb, Garden Tram, Family Coaster Rp30rb di luar terusan, Bianglala topiary merak, Goa Singa, paddle boat, Pasar Selecta</small></span></button>'
+      :(id==="malang"&&idx===8)
+      ?'<button type="button" class="vt-cta" data-virtual-tour="cobanrondo"><span class="play">▶</span><span>Mulai Virtual Tour Coban Rondo<small>Jl. Coban Rondo Pandesari Pujon Kab. Malang, pertigaan Patung Sapi, gerbang loket teal Econique reguler Rp25.000 terusan Rp35.000 weekday/Rp40.000 weekend termasuk labirin-archery-shooting anak <5 gratis satu sumber, parkir motor Rp5rb mobil Rp10rb bus Rp20rb, jam buka konflik 07/08.00-16/17.00 belum resmi, Fun Park ATV off-road Rp150rb berkuda Rp20rb flying fox harga belum terverifikasi, labirin tanaman menara pandang, kolam koi, rainbow, track ATV Rp30rb, petik stroberi, Kafe Kentir viewpoint D, villa-Bobocabin-Kanana, camping ±200 tenda listrik Rp75rb, parkir air terjun monyet, jalur paving ±200 m, gapura hydrangea, foto cetak Rp15rb, air terjun 84 m dilarang di bawah jatuhan, gazebo atas</small></span></button>'
       :(id==="jogja"&&idx<0)
       ?'<button type="button" class="vt-cta" data-virtual-tour="borobudur"><span class="play">▶</span><span>Mulai Virtual Tour Borobudur<small>Turun dari bus di Kampung Seni, jalan bebas seperti game 3D</small></span></button>'
       :(id==="jogja"&&idx===0)
@@ -2084,6 +2147,7 @@ function renderBooking(){
 
 /* ---------- navigasi ---------- */
 function goMenu(menuId){
+  state.regionFitPending=null;document.body.classList.remove("region-open");
   state.menu=menuId;setNav();
   if(state.expanded)collapseRegion(state.expanded);
   if(menuId==="open"||menuId==="private"||menuId==="ziarah"){
@@ -2105,14 +2169,23 @@ function goRegion(id){
   if(state.mode!=="all"&&r.modes.indexOf(state.mode)<0){
     state.mode=r.modes[0];state.menu=r.modes[0];setNav();applyMode(state.mode);
   }
+  if(typeof sfLoadAll==="function")sfLoadAll();
   expandRegion(id);
   state.at=id;
+  state.regionFitPending=id;
+  /* deterministic: cancel any walk, bring the map into view now, fit camera */
+  travel=null;document.body.classList.remove("traveling");clearStones();
+  userYaw=0;userPitch=0;userZoom=1;
+  avatar.position.set(r.x+1.5,0.95,r.z+5.6);
+  avatar.rotation.y=Math.PI;
+  var cam=regionCam(id);camPos.copy(cam.pos);camLook.copy(cam.look);
+  document.body.classList.add("region-open");
   renderRegion(id);
-  var to=new THREE.Vector3(r.x+1.5,0.95,r.z+5.6);
-  startTravel(to,new THREE.Vector3(r.x,1.5,r.z),regionCam(id),r.name,function(){renderRegion(id);});
+  panel.scrollTop=0;
   if(regionCount(id)>1)toast(r.name+" terbuka — "+regionCount(id)+" destinasi di dalamnya");
 }
 function goSub(id,idx){
+  state.regionFitPending=null;document.body.classList.remove("region-open");
   var r=REGIONS[id],o=regionObjs[id];
   if(state.expanded!==id)expandRegion(id);
   state.at=id;
