@@ -81,8 +81,8 @@ var REGIONS={
      {name:"Orchid Forest Cikole",type:"pengger",desc:"Cikole Lembang hutan pinus menurun: parkir A/B bus Rp50rb kapasitas belum terverifikasi, gerbang WNI Rp40rb+LHI Rp9/11rb jam Sen/Jum konflik weekend 08-19, Aspasia, Terrace Paphio, Golden Pine biru, Orchid House segitiga, catur-bazar, bola pingpong, Rabbit Forest, Orchid Castle Rp40rb, golf Rp10rb, Wood Bridge maks 5 di atas Garden of Light, flying fox Rp20rb gabungan, shuttle gratis ke parkir."},
      {name:"Floating Market Lembang",type:"lake2",desc:"Jl. Grand Hotel 33E danau Situ Umar: tiket Rp40rb tukar minuman jam weekday cek loket, Kota Mini, Rainbow Slide puncak Rp30/15rb, Kereta Danau Rp35rb ke Pasar Apung bayar koin, Kyotoku terapung; tarif bus belum terverifikasi."},
      {name:"Dusun Bambu",type:"pengger",desc:"Cisarua Lembang 15 ha menanjak: parkir bawah bus bisa masuk tarif konfirmasi, gelang Rp25/30/40rb jam musiman cek resmi, shuttle gratis naik, Pasar Khatulistiwa, Path of Water dinding oval, Taman Arimbi, Water Coaster, go-kart di atas playground, Lembur Urang, danau Purbasari, malam Mystical Forest."},
-     {name:"Saung Angklung Udjo",type:"museum",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
-     {name:"Trans Studio Bandung",type:"ferris",soon:1,desc:"Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip."},
+     {name:"Saung Angklung Udjo",type:"museum",desc:"Jl. Padasuka 118 Bandung 1,2 ha bambu sejak 1966 UNESCO 2010: loket WNI Rp85rb pelajar Rp60rb kalung angklung mini, snack sambutan, workshop meraut-stem, Buruan Sari Asih, Bale Karesmen bangku U 6 tingkat kapasitas 500 show 15.30-17.00, 9 segmen wayang-helaran-topeng-mini-arumba-masal-interaktif satu nada-trio-menari bersama; jam gerbang konflik cek resmi."},
+     {name:"Trans Studio Bandung",type:"ferris",desc:"Indoor 4,2 ha Trans Studio Mall lantai 2 Gatot Subroto 289A: resmi 20 wahana 3 zona, setiap hari 10.00-17.00 tukar tiket maks 15.30, Sen-Jum Rp200rb Sab-Min/peak Rp300rb usia 1+, Studio Central Hollywood Eiffel pink Racing Coaster 120 km/jam Vertigo Giant Swing CNN Dunia Anak, Lost City Kong-Jelajah basah-Sky Pirates, Magic Corner Black Heart-Dragon-Dunia Lain horor-Negeri Raksasa; tenant & Pulau Liliput verifikasi lokasi."},
      {name:"Pangalengan",type:"tea",desc:"Hamparan kebun teh dan udara sejuk pegunungan."},
      {name:"Jalan Braga",type:"braga",desc:"Kawasan heritage Bandung, kafe dan bangunan kolonial."}]},
  karimunjawa:{name:"Karimunjawa",pin:"Karimunjawa",area:"Menjangan \u00b7 Cemara \u00b7 Kemujan \u00b7 Tanjung Gelam \u00b7 Bukit Love",x:0.5,z:-3,modes:["open"],
@@ -176,9 +176,9 @@ var REGIONS={
      {name:"Misool",type:"misool",soon:1,desc:"Daratan besar kedua, jauh di selatan seberang celah laut terbuka \u2014 jangan digambar menempel Waigeo. Pulau utamanya lebih rendah dari Waigeo: dataran rendah timur laut, perbukitan karst di tengah, bund selatan. Penanda aslinya pinggiran timur dan selatan yang larut jadi ratusan pulau kapur kecil dan laguna tertutup, termasuk laguna berbentuk hati berwarna tosca di dalam karst hijau gelap, danau ubur-ubur pedalaman, dan tebing gua lukisan batu."}]},
  banten:{name:"Banten",area:"Anyer \u00b7 Carita \u00b7 Ujung Kulon \u00b7 Sawarna",x:-34,z:8,modes:["open", "private"],
    grad:"linear-gradient(135deg,#0284c7,#2dd4bf)",
-   main:{name:"Pantai Anyer",type:"anyer",soon:1,desc:"Mercusuar Cikoneng putih (1885, dibangun lagi sesudah tsunami Krakatau 1883) titik nol Jalan Raya Pos, menghadap Selat Sunda dengan Krakatau di cakrawala; di selatannya Karang Bolong, batu raksasa berlubang di atas pasir vulkanik abu-cokelat."},
+   main:{name:"Pantai Anyer",type:"anyer",desc:"Bukan satu gerbang: pita jalan pesisir Cilegon-Anyer Kidul-Sambolo-Bandulu-Karang Bolong-Cinangka, loket sendiri tiap pantai/hotel Rp10-20rb+ kendaraan, mercusuar Cikoneng 1885 terkunci + titik nol Anyer-Panarukan, Anyer Wonderland Rp30/45rb, Sambolo watersport, Marbella laguna, Aston foam party, Sirih pucat, Karang Bolong Rp15rb tebing berlubang jangan renang di batu, The Nice, camping Cibeureum, perahu Sangiang; harga/jam konflik bawa tunai."},
    subs:[
-     {name:"Pantai Carita",type:"carita",soon:1,desc:"Kota pantai barat di selatan Anyer, titik berangkat perahu ke Krakatau & Ujung Kulon; ikonnya di pedalaman: Curug Putri \u2014 Little Green Canyon Banten, sungai zamrud sempit di antara dinding batu cokelat berlapis, air terjun kecil \u00b13 m ke kolam."},
+     {name:"Pantai Carita",type:"carita",desc:"Bukan satu gerbang: pasir putih landai Pandeglang dibagi Pasir Putih Rp10rb incl asuransi Jasa Raharja (inspeksi 24 Des 2025), Lagundi tenang, Pandan cafe rasa Bali Rp20/40rb tutup Kamis, watersport keramba jet ski Rp380rb/15mnt, seafood-villa, Bengkung alami, Kodok cek air, sunset Anak Krakatau Level III jangan mendarat, hutan Tahura 1.595,9 ha, Curug Gendang-Tebing-Putri Little Green Canyon Rp35rb 07.00-17.00; harga per operator bawa uang kecil minta karcis."},
      {name:"Tanjung Lesung",type:"tanjunglesung",soon:1,desc:"Semenanjung berbentuk lesung menjorok ke Selat Sunda, garis pantai pasir putih \u00b115 km terputih di Banten: resor cottage, beach club, dermaga layar, golf dan laguna tenang di dalam lengkungnya."},
      {name:"Pantai Sawarna",type:"sawarna",soon:1,desc:"Pantai selatan Samudra Hindia di Bayah, Lebak: dua batu karang Tanjung Layar berbentuk layar (tinggi \u00b110\u201320 m, sumber berbeda) di ombak gelap, tebing koral berundak, Goa Lalay dan break surfing Ciantir."},
      {name:"Ujung Kulon",type:"ujungkulon",soon:1,desc:"Ujung barat daya Jawa, situs UNESCO dan hutan hujan dataran rendah terbesar tersisa di Jawa, rumah terakhir badak Jawa liar: hutan rapat tanpa jalan masuk, Pulau Peucang dan pos ranger hanya bisa dicapai perahu."},
@@ -488,30 +488,33 @@ var REGIONS={
      {name:"Danau Tondano",type:"tondano",soon:1,desc:"Danau terbesar Sulawesi Utara, memanjang 12,8 km utara\u2013selatan di ketinggian \u00b1600 m: pita air biru-hijau, pulau kecil Likri di tepi timur, sawah tambal sulam di tepi barat, punggungan Lembean di timur, restoran apung dan kota Tondano di ujung utara."},
      {name:"Bukit Kasih",type:"bukitkasih",soon:1,desc:"Bukit toleransi di Kanonang, Kawangkoan, selatan Tomohon: lima rumah ibadah berdiri di satu bukit hijau, dihubungkan tangga panjang menaiki lerengnya menghadap dataran tinggi Minahasa."}
 ]},
- cirebon:{name:"Cirebon",area:"Jawa Barat",x:-18.5,z:5,modes:["ziarah"],
+ cirebon:{name:"Cirebon \u00b7 Gunung Jati",pin:"Cirebon",area:"Rute Wali 9 \u00b7 Astana Gunung Sembung \u00b7 Sang Cipta Rasa",x:-18.5,z:5,modes:["ziarah"],
    grad:"linear-gradient(135deg,#0a6b3c,#12b76a)",
-   main:{name:"Sunan Gunung Jati",type:"tomb",desc:"Makam Syarif Hidayatullah, penyebar Islam di Jawa Barat."},subs:[]},
- demak:{name:"Demak",area:"Jawa Tengah",x:-1.5,z:4.2,modes:["ziarah"],
+   main:{name:"Sunan Gunung Jati",type:"gunungjati",desc:"Rute 9 (ujung barat): Astana Gunung Sembung \u2014 bukit kembar, sembilan gapura Lawang Sanga menanjak selatan ke utara di teras bata merah berhias piring porselen Tiongkok, cungkup di puncak."},
+   subs:[{name:"Masjid Agung Sang Cipta Rasa",type:"sangciptarasa",desc:"Satelit kota: masjid bata merah berdinding pola belah ketupat, atap tumpang piramida tanpa menara dan tanpa kubah, sembilan pintu rendah."}]},
+ demak:{name:"Demak \u00b7 Kalijaga",pin:"Demak",area:"Rute Wali 6 \u00b7 Kadilangu \u00b7 Masjid Agung Demak",x:-1.5,z:4.2,modes:["ziarah"],
    grad:"linear-gradient(135deg,#0a6b3c,#f59e0b)",
-   main:{name:"Sunan Kalijaga",type:"tomb",desc:"Makam Sunan Kalijaga di Kadilangu, Demak."},
-   subs:[{name:"Masjid Agung Demak",type:"demakmosque",desc:"Masjid tertua di Jawa, peninggalan Kesultanan Demak."}]},
- kudus:{name:"Kudus",area:"Jawa Tengah",x:1.8,z:3.4,modes:["ziarah"],
+   main:{name:"Sunan Kalijaga",type:"kalijaga",desc:"Rute 6: makam Kadilangu \u2014 cungkup ber-mustaka bersayap dan masjid kecil beratap tumpang, di dataran tambak bekas selat Demak."},
+   subs:[{name:"Masjid Agung Demak",type:"demakmosque",desc:"Satelit ikonik: atap sirap piramida tiga tingkat raksasa tanpa kubah, serambi terbuka lebar bertiang saka guru, mustaka di puncak, alun-alun dan beringin kembar di depan."}]},
+ kudus:{name:"Kudus \u00b7 Muria",pin:"Kudus",area:"Rute Wali 7\u20138 \u00b7 Menara Kudus \u00b7 Colo, Gunung Muria",x:1.8,z:3.4,modes:["ziarah"],
    grad:"linear-gradient(135deg,#92400e,#12b76a)",
-   main:{name:"Sunan Kudus",type:"kudustower",desc:"Menara Kudus yang ikonik, makam Sunan Kudus."},
-   subs:[{name:"Sunan Muria",type:"muria",desc:"Makam Sunan Muria di lereng Gunung Muria."}]},
- tuban:{name:"Tuban",area:"Jawa Timur",x:6.2,z:3.6,modes:["ziarah"],
+   main:{name:"Sunan Kudus",type:"kudustower",desc:"Rute 7: Menara Kudus \u2014 menara bata merah gaya Majapahit \u00b118\u201320 m, piring porselen biru-putih tertanam di bata, paviliun kayu dan bedug di puncak; makam ber-kelambu putih di belakang masjid."},
+   subs:[{name:"Sunan Muria",type:"muria",desc:"Rute 8: makam di bahu Gunung Muria di atas Colo (bukan puncak) \u2014 tangga panjang berkelok \u00b1430 anak tangga, cungkup dan masjid beratap sirap dua tingkat, kabut di kerucut hijau belakangnya."}]},
+ tuban:{name:"Tuban \u00b7 Bonang",pin:"Tuban",area:"Rute Wali 5 \u00b7 Astana Bonang \u00b7 Masjid Agung Tuban",x:6.2,z:3.6,modes:["ziarah"],
    grad:"linear-gradient(135deg,#0a6b3c,#0e7c8c)",
-   main:{name:"Sunan Bonang",type:"tomb",desc:"Makam Sunan Bonang di Tuban, guru para wali."},subs:[]},
- lamongan:{name:"Lamongan",area:"Jawa Timur",x:9,z:3.8,modes:["ziarah"],
+   main:{name:"Sunan Bonang",type:"sunanbonang",desc:"Rute 5: Astana Bonang \u2014 tiga halaman berdinding selatan ke utara, cungkup joglo ber-kelambu putih, gapura paduraksa berhias piring porselen Tiongkok, pendopo dan Sumur Qur'an."},
+   subs:[{name:"Masjid Agung Tuban",type:"tubanmosque",desc:"Satelit masa kini di tepi alun-alun: kubah modern warna-warni biru-emas dan menara kembar \u2014 penanda Tuban hari ini, sengaja sekunder dari cungkup Bonang."}]},
+ lamongan:{name:"Lamongan \u00b7 Drajat",pin:"Lamongan",area:"Rute Wali 4 \u00b7 Paciran, pesisir utara",x:9,z:3.8,modes:["ziarah"],
    grad:"linear-gradient(135deg,#0e7c8c,#12b76a)",
-   main:{name:"Sunan Drajat",type:"tomb",desc:"Makam Sunan Drajat di Paciran, Lamongan."},subs:[]},
- gresik:{name:"Gresik",area:"Jawa Timur",x:11.8,z:4.2,modes:["ziarah"],
+   main:{name:"Sunan Drajat",type:"drajat",desc:"Rute 4: makam berteras menanjak di bukit pesisir Paciran \u2014 tujuh anak teras dalam tiga tingkat utama, teras atas bata seperti candi mini, gapura Kori Agung dan reruntuhan Supit Urang, Laut Jawa di belakang."},
+   subs:[{name:"Museum Sunan Drajat",type:"museum",desc:"Gedung museum di timur cungkup: gamelan peninggalan Sunan Drajat dan papan Catur Piwulang."}]},
+ gresik:{name:"Gresik \u00b7 Malik Ibrahim & Giri",pin:"Gresik",area:"Rute Wali 2\u20133 \u00b7 kota Gresik \u00b7 bukit Giri",x:11.8,z:4.2,modes:["ziarah"],
    grad:"linear-gradient(135deg,#0a6b3c,#84cc16)",
-   main:{name:"Sunan Gresik",type:"tomb",desc:"Makam Maulana Malik Ibrahim, wali pertama."},
-   subs:[{name:"Sunan Giri",type:"giri",desc:"Makam Sunan Giri di perbukitan Gresik."}]},
- surabaya:{name:"Surabaya",area:"Jawa Timur",x:13.8,z:6.2,modes:["ziarah"],
+   main:{name:"Maulana Malik Ibrahim",type:"malikibrahim",desc:"Rute 2: cungkup persegi bertiang kayu, atap genting dua tingkat berujung melengkung ke atas, gapura paduraksa putih, dan nisan marmer putih gaya Gujarat/Cambay berprofil lunas kapal \u2014 penanda uniknya, di antara kamboja."},
+   subs:[{name:"Sunan Giri",type:"sunangiri",desc:"Rute 3: kompleks puncak bukit kapur tiga teras \u2014 gapura candi bentar berkepala naga kembar, cungkup gebyok ukir beratap sirap tiga tingkat ber-mustaka, pintu kecil untuk membungkuk masuk."}]},
+ surabaya:{name:"Surabaya \u00b7 Ampel",pin:"Surabaya",area:"Rute Wali 1 \u00b7 Ampel, delta Surabaya",x:13.8,z:4.6,modes:["ziarah"],
    grad:"linear-gradient(135deg,#065f46,#f59e0b)",
-   main:{name:"Sunan Ampel",type:"ampel",desc:"Makam Sunan Ampel dan Masjid Ampel, Surabaya."},subs:[]},
+   main:{name:"Sunan Ampel",type:"ampelmasjid",desc:"Rute 1 (awal timur): Masjid Ampel beratap tajug tiga tingkat bertiang putih tinggi, menara putih seperti mercusuar, lima gapura berurutan, makam sederhana tanpa kubah ber-kain hijau di halaman berdinding, kampung Arab\u2013Tionghoa rapat di sekeliling."},subs:[]},
  bangkalan:{name:"Bangkalan",area:"Madura, Jawa Timur",x:16.2,z:2.8,modes:["ziarah"],
    grad:"linear-gradient(135deg,#0a6b3c,#db2777)",
    main:{name:"Syaikhona Kholil",type:"tomb",desc:"Makam Syaikhona Kholil Bangkalan, guru para kiai Nusantara."},subs:[]},
@@ -610,7 +613,7 @@ var state={menu:"open",mode:"open",expanded:null,at:null,booking:null,people:2};
    avatar, camera travel, pins). Tours, data, panels and the render loop sit outside and are untouched.
    v2 adds: plan data fixes applied at runtime, merged meshes (fewer draw calls), chibi traveller avatar,
    and the Jogja sample: real regency outline, all 47 places pinned, detailed landmarks with 3 detail levels. */
-var SF={version:"5.0.0-karimunjawa-menjangan-cemara-kemujan-models",stats:{}};
+var SF={version:"5.5.0-pantai-carita",stats:{}};
 /* --- plan decisions 3-6: data fixes, applied here so the data block outside stays byte-identical --- */
 (function sfDataPatch(){
   var SOON="Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip.";
@@ -1484,9 +1487,28 @@ ORDER.forEach(function(id){
   regionObjs[id]={root:root,main:main,disc:disc,platWrap:platWrap,subGroup:subGroup,subObjs:subObjs,
     pop:0,target:0,from:0,start:0,dur:750,expand:0,expandTarget:0,expandFrom:0,expandStart:0};
 });
+/* Ziarah Wali Songo: pita rute emas Pantura, timur (1 Ampel) ke barat (9 Gunung Jati),
+   Laut Jawa di belakang (utara), panah chevron mengarah ke barat. */
+var waliRoute=new THREE.Group();waliRoute.visible=false;scene.add(waliRoute);
+(function(){
+  var pts=[["surabaya",1],["gresik",2],["gresik",3],["lamongan",4],["tuban",5],["demak",6],["kudus",7],["kudus",8],["cirebon",9]]
+    .map(function(a,i){var r=REGIONS[a[0]];
+      var off=i===2?[-0.9,1.1]:i===7?[0.9,-1.3]:[0,0];
+      return new THREE.Vector3(r.x+off[0],1.05,r.z+off[1]);});
+  var gold=new THREE.MeshStandardMaterial({color:0xf5b921,roughness:0.35,metalness:0.25,emissive:0x7a4d00,emissiveIntensity:0.35});
+  for(var i=0;i<pts.length-1;i++){var a=pts[i],b=pts[i+1],d=b.clone().sub(a),L=d.length();
+    var seg=new THREE.Mesh(new THREE.CylinderGeometry(0.09,0.09,L,8),gold);
+    seg.position.copy(a).add(b).multiplyScalar(0.5);
+    seg.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());waliRoute.add(seg);
+    var mid=a.clone().add(b).multiplyScalar(0.5);
+    var ch=new THREE.Mesh(new THREE.ConeGeometry(0.34,0.8,4),gold);
+    ch.position.copy(mid);ch.position.y=1.25;ch.rotation.z=Math.PI/2;ch.rotation.y=Math.PI/4;waliRoute.add(ch);}
+  pts.forEach(function(p){var s=new THREE.Mesh(new THREE.SphereGeometry(0.3,14,10),gold);
+    s.position.copy(p);s.position.y=1.2;waliRoute.add(s);});
+})();
 function easeOutBack(t){var c=1.70158,u=t-1;return 1+(c+1)*u*u*u+c*u*u;}
 function applyMode(mode){
-  state.mode=mode;
+  state.mode=mode;waliRoute.visible=(mode==="ziarah");
   var shown=0,now=performance.now();
   ORDER.forEach(function(id){
     var o=regionObjs[id];
@@ -2160,7 +2182,7 @@ function tripToggle(active){
     '<p class="mode-note">'+
     (active==="open"?"Hanya destinasi Open Trip yang muncul dari tanah — Private & Ziarah disembunyikan. Ketuk pin ber-badge untuk membuka wilayahnya.":
      active==="private"?"Hanya destinasi Private Trip yang muncul dari tanah — Open Trip & Ziarah disembunyikan. Ketuk pin ber-badge untuk membuka wilayahnya.":
-     "Hanya destinasi ziarah yang muncul dari tanah — makam para wali di Jawa. Ketuk pin ber-badge untuk membuka wilayahnya.")+'</p>';
+     "Pita pesisir Pantura: Laut Jawa di belakang, rute ziarah emas 1\u20139 berjalan timur ke barat \u2014 Ampel \u2192 Malik Ibrahim \u2192 Giri \u2192 Drajat \u2192 Bonang \u2192 Kalijaga \u2192 Kudus \u2192 Muria \u2192 Gunung Jati. Ketuk pin untuk membuka kompleksnya.")+'</p>';
 }
 function pkgCard(p,idx){
   var r=REGIONS[p.region];
@@ -2193,7 +2215,7 @@ function renderMode(mode){
       p:"Ceritakan bentuk trip yang kamu mau. Tim Simba menegosiasikan hotel, makanan, kendaraan, dan pemandu langsung untuk grupmu — keluarga, komunitas, atau perusahaan."},
     ziarah:{k:"Ziarah · Wali Songo & para ulama",
       h:'Ziarah khusyuk, perjalanan <span class="hl">terurus.</span>',
-      p:"Rombongan ziarah ke makam Wali Songo dan para ulama Jawa, didampingi tour leader dan ustadz. Bus, penginapan, dan makan diatur Simba."}
+      p:"Rute Wali Songo menyusuri pita pesisir utara Jawa dari timur ke barat: 1 Ampel, 2 Malik Ibrahim, 3 Giri, 4 Drajat, 5 Bonang, 6 Kalijaga, 7 Kudus, 8 Muria, 9 Gunung Jati \u2014 masjid beratap tajug tanpa kubah bawang, gapura, dan cungkup di tiap kompleks. Didampingi tour leader dan ustadz; bus, penginapan, dan makan diatur Simba."}
   }[mode];
   var pkgs=PACKAGES.map(function(p,i){return{p:p,i:i};}).filter(function(x){return x.p.mode===mode;});
   panel.innerHTML=
@@ -2226,7 +2248,10 @@ function renderRegion(id){
       .concat(r.subs.map(function(s,i){
         return '<button type="button" class="chip" data-sub="'+id+':'+i+'">'+esc(s.name)+'</button>';
       })).join("")+'</div><h3>Virtual Tour 3D</h3>':"")+
-    (id==="malang"
+    (id==="banten"
+      ?'<button type="button" class="vt-cta" data-virtual-tour="anyer"><span class="play">▶</span><span>Mulai Virtual Tour Pantai Anyer<small>Jalan pesisir utara-selatan loket tiap spot, mercusuar 1885, Wonderland, Sambolo, Marbella-Aston, Karang Bolong, Sangiang</small></span></button>'+
+       '<button type="button" class="vt-cta" data-virtual-tour="carita"><span class="play">▶</span><span>Mulai Virtual Tour Pantai Carita<small>Pasir Putih Rp10rb berasuransi, Pandan rasa Bali tutup Kamis, watersport keramba, Curug Putri Little Green Canyon, sunset Krakatau</small></span></button>'
+      :id==="malang"
       ?'<button type="button" class="vt-cta" data-virtual-tour="jatim2"><span class="play">▶</span><span>Mulai Virtual Tour Jatim Park 2<small>Parkir 150 bus tarif konfirmasi, mulut harimau, loket Rp150.000 weekday bundle Eco/Drive Rp175-200rb 08.30-16.30, aquarium-reptil-nocturnal bawah tanah, savana koridor kaca, feeding pelikan Rp10.000, Giant Pendulum 13.00-16.00, Tiger Land, Drive Thru, Museum Satwa, Eco Active</small></span></button>'+
        '<button type="button" class="vt-cta" data-virtual-tour="angkut"><span class="play">▶</span><span>Mulai Virtual Tour Museum Angkut<small>Parkir bus tarif belum terpublikasi, Pasar Apung depan, loket Rp110.000 flat 12.00-20.00, Main Hall, Runway 27, Pecinan, Batavia, Gangster Town, Eropa, Buckingham, Vegas, Hollywood, Rollover, Barbieland, Sinema 9D, parade 16.30</small></span></button>'+
        '<button type="button" class="vt-cta" data-virtual-tour="jatim1"><span class="play">▶</span><span>Mulai Virtual Tour Jatim Park 1<small>Parkir bus luas tarif konfirmasi, fasad ungu rusa emas-gong, loket Rp110.000 satu harga +Museum Tubuh Rp120rb +Mega Science Rp150rb 08.30-16.30, kepala Bagong, Kampung Nusantara, Science Center Tesla Coil, Ulat-Crazy Donut, Superman-Himalaya-Sky Swinger, Waterboom, pasar oleh-oleh</small></span></button>'+'<button type="button" class="vt-cta" data-virtual-tour="santerra"><span class="play">▶</span><span>Mulai Virtual Tour Santerra de Laponte<small>Bus parkir di dalam Rp30/40rb, kubah pintu masuk, loket reguler Rp30/35rb terusan 21 wahana Rp70/85rb 08.00-17.00, Rabbit Town, Little Korea-Amsterdam, taman bunga, Rainbow Slide, Bianglala 45 m, Dino World, go-kart</small></span></button>'+
@@ -2291,7 +2316,7 @@ function renderRegion(id){
       ?'<button type="button" class="vt-cta" data-virtual-tour="kawahputih"><span class="play">▶</span><span>Mulai Virtual Tour Kawah Putih Ciwidey<small>Bus parkir bawah Rp48rb tidak naik, loket paket Rp63rb WNI/Rp122rb WNA jam konflik cek loket, ontang-anting oranye 5 km, plaza atas tanpa warung, Skywalk Cantigi, sunrise Sunan Ibu, danau toska surut akhir 2026, Jembatan Apung baru 2025, Gua Belanda</small></span></button>'+
        '<button type="button" class="vt-cta" data-virtual-tour="farmhouse"><span class="play">▶</span><span>Mulai Virtual Tour Farmhouse Susu Lembang<small>Parkir depan seberang Great Asia Afrika tarif/kapasitas bus konfirmasi, loket scan belok kiri tiket Rp35/40rb vs Rp40rb flat cek loket 09.00-18.00/08.00-19.00, Gembok Cinta, koi-merpati, Hobbit lumut, plaza Eropa kincir merah kostum Rp85rb/jam, gelato, Pabrik Kue, arkade atas, Paris Train Rp25rb, balkon balon Rp20rb, playground gratis, slide tutup perbaikan, petting zoo, tukar susu</small></span></button>'+
        '<button type="button" class="vt-cta" data-virtual-tour="greatasia"><span class="play">▶</span><span>Mulai Virtual Tour Great Asia Afrika Lembang<small>Seberang Farmhouse, parkir punggungan tarif bus konfirmasi, loket Rp50rb flat+voucher 09.00-18.00/08.00-19.00 weekend cek loket, Museum LOTUS 2025, Korea kimchi, Thailand, Turki kubah, gondola Rp10rb, Jaipur-Taj, Indonesia taman bunga, Jepang torii, Skyride Rp30rb 250 m, Afrika lereng atas, River Train Rp25rb, food court tukar voucher</small></span></button>'+'<button type="button" class="vt-cta" data-virtual-tour="floating"><span class="play">▶</span><span>Mulai Virtual Tour Floating Market Lembang<small>Jl. Grand Hotel 33E danau Situ Umar, parkir atas-bawah motor Rp5rb mobil Rp10rb tarif bus belum terverifikasi, loket Rp40.000 tukar minuman jam weekday 09-18 vs 08-19 Nataru cek loket Sabtu s.d. 21.00, Kota Mini Eropa tiket terpisah, Kolam Hijab, Rainbow Garden, Rainbow Slide puncak dewasa Rp30rb anak Rp15rb, adventure Rp65rb, sawah Tajug, Rabbit House, dermaga Royal Cruise Rp35rb, Kereta Danau Rp35rb ke Pasar Apung koin kuning Rp5rb biru Rp10rb, Kyotoku terapung bergoyang, kasih makan ikan, gokart Rp60rb</small></span></button>'+'<button type="button" class="vt-cta" data-virtual-tour="tangkuban"><span class="play">▶</span><span>Mulai Virtual Tour Tangkuban Perahu<small>Lembang Cikole loket WNI Rp30/40rb bus Rp120/135rb jam buka konflik tutup 17.00, bus parkir bawah shuttle naik, rim Kawah Ratu Tugu Macan Bukit Sangkuriang, masjid kubah emas, Upas Hill ditutup, Domas berpemandu kolam mint rebus telur</small></span></button>'+
-        '<button type="button" class="vt-cta" data-virtual-tour="orchid"><span class="play">▶</span><span>Mulai Virtual Tour Orchid Forest Cikole<small>Parkir A/B bus Rp50rb, gerbang Rp40rb jam Sen/Jum konflik, Golden Pine biru, Orchid House segitiga, Rabbit Forest, Castle Rp40rb, Wood Bridge maks 5 di atas Garden of Light, shuttle gratis</small></span></button>'+'<button type="button" class="vt-cta" data-virtual-tour="dusun"><span class="play">▶</span><span>Mulai Virtual Tour Dusun Bambu Lembang<small>Parkir bawah bus bisa masuk tarif konfirmasi, gelang Rp25/30/40rb jam musiman cek resmi, shuttle gratis naik, Pasar Khatulistiwa, Path of Water dinding oval, Arimbi, Water Coaster, Lembur Urang, Purbasari, malam Mystical Forest</small></span></button>'
+        '<button type="button" class="vt-cta" data-virtual-tour="orchid"><span class="play">▶</span><span>Mulai Virtual Tour Orchid Forest Cikole<small>Parkir A/B bus Rp50rb, gerbang Rp40rb jam Sen/Jum konflik, Golden Pine biru, Orchid House segitiga, Rabbit Forest, Castle Rp40rb, Wood Bridge maks 5 di atas Garden of Light, shuttle gratis</small></span></button>'+'<button type="button" class="vt-cta" data-virtual-tour="dusun"><span class="play">▶</span><span>Mulai Virtual Tour Dusun Bambu Lembang<small>Parkir bawah bus bisa masuk tarif konfirmasi, gelang Rp25/30/40rb jam musiman cek resmi, shuttle gratis naik, Pasar Khatulistiwa, Path of Water dinding oval, Arimbi, Water Coaster, Lembur Urang, Purbasari, malam Mystical Forest</small></span></button>'+'<button type="button" class="vt-cta" data-virtual-tour="angklung"><span class="play">▶</span><span>Mulai Virtual Tour Saung Angklung Udjo<small>Jl. Padasuka 118, loket Rp85rb kalung angklung, snack sambutan, workshop, Bale Karesmen 9 segmen interaktif 15.30</small></span></button>'
       :'<button type="button" class="vt-soon" disabled>Virtual Tour segera hadir</button>')+
     '<button type="button" class="subrow main" data-sub="'+id+':-1"><span class="n">★</span>'+
     '<span><b>'+esc(r.main.name)+(r.main.soon?' <span class="avail ziarah">segera hadir</span>':'')+'</b><small>'+esc(r.main.desc)+'</small></span><span class="go">›</span></button>'+
@@ -2477,6 +2502,14 @@ function renderSub(id,idx){
       ?'<button type="button" class="vt-cta" data-virtual-tour="floating"><span class="play">▶</span><span>Mulai Virtual Tour Floating Market Lembang<small>Jl. Grand Hotel No.33E Lembang danau Situ Umar, parkir atas+bawah dua pintu motor Rp5.000 mobil Rp10.000 Jul 2026 tarif-kapasitas-titik turun bus 2025-2026 belum terverifikasi konfirmasi pengelola, loket Rp40.000/orang usia 2+ tukar 1 minuman tanpa kenaikan Nataru PR 22 Des 2026, jam reguler Sen-Jum 09.00-18.00 Sab 08.00-21.00 Min 08.00-19.00 vs weekday 08.00-19.00 konteks Nataru permanensi cek IG/loket, Kota Mini Eropa role-play pemadam-Academy-Sweet Factory-Barbie polisi putih-biru permainan Rp15-45rb tiket+paket gabungan belum terverifikasi, Kolam Hijab kanopi kursi sarang, Rainbow Garden teras bunga, Rainbow Slide titik tertinggi dua seluncuran dewasa Rp30.000 anak Rp15.000 dibuka 2022 bukan baru, adventure all-in Rp65.000 flying fox mancing Rp30.000, sawah Tajug saung lumbung, Rabbit House poni, dermaga Royal Cruise Rp35.000 donat Rp25.000 kayuh 30 menit, Kereta Danau terbaru Rp35.000 ke Pasar Apung pulang +Rp15.000 Sabtu ramai berhenti-berhenti, miniatur kereta, Pasar Apung perahu kuliner koin kuning Rp5.000 biru Rp10.000 bakso-cuanki Rp25.000, food court VR Korea, Kyotoku platform terapung bergoyang kostum Jepang-Korea harga sewa cek lokasi, kasih makan ikan pakan Rp5rb vs Rp10rb konflik, angsa-bebek-merpati-kakatua kolam berlumut Sep 2026, gokart Rp60.000, luas 7 vs 12 ha konflik</small></span></button>'
       :(id==="bandung"&&idx===5)
       ?'<button type="button" class="vt-cta" data-virtual-tour="dusun"><span class="play">▶</span><span>Mulai Virtual Tour Dusun Bambu Lembang<small>Jl. Kolonel Masturi KM 11 Kertawangi Cisarua +-15 ha kaki Burangrang menanjak, jalan bambu kuning parkir bawah bus/elf panjang bisa masuk luas bayar awal non-tunai tarif bus belum terverifikasi historis Rp25rb konfirmasi pengelola, lobi gelang barcode Sen-Kam Rp25.000 Jum-Min Rp30.000 peak Rp40.000 anak <80 cm gratis bundel Mystical Rp55rb konflik Rp20/40rb, jam musiman konflik 09.00-21.00 vs Faktora Sen-Kam 09-20 Jum-Sab 08-22 Min 08-21 Mystical 18-20 cek resmi, shuttle terbuka gratis naik 2-3 menit atau jalan sawah berpatung lampion kuning, pendopo maskot badut Burangrang, jembatan estetik motor mini, Pasar Khatulistiwa kayu dua lantai, terowongan warna hydrangea, Path of Water kabut piano-shouting fountain jembatan kaca +-Rp40-45rb malam Mystical Rp50rb proyeksi, dinding air terjun melengkung rumput oval, Taman Arimbi patung anyaman bunga merah-kuning, terowongan bambu, Water Coaster Rp60-70rb mountain coaster tidak berjalan Sep 2026, bumper boat +-Rp35rb, go-kart atas Rp75-80rb/5 menit min 140 cm playground bawah Rainbow Rp85-90rb seharian, e-bike Vespa +-Rp100rb/20 menit shooting panahan, Lembur Urang saung sawah Cepot amfiteater, Purbasari dermaga Sampan koi Rp25-50rb konflik, Lutung sarang burung Little Zoo posisi skematik, Kampung Layung Cabin Family tarif konfirmasi, keluar sawah jembatan bambu</small></span></button>'
+      :(id==="bandung"&&idx===6)
+      ?'<button type="button" class="vt-cta" data-virtual-tour="angklung"><span class="play">▶</span><span>Mulai Virtual Tour Saung Angklung Udjo<small>Jl. Padasuka 118 Pasirlayung Bandung kawasan bambu +-1,2 ha sejak 1966 Mang Udjo UNESCO 2010, parkir depan bus-mobil-motor terpisah tarif konfirmasi, penyambut berpangsi, loket resmi WNI Rp85.000 pelajar Rp60.000 WNA Rp120/85rb kalung angklung mini snack sambutan laporan pengunjung, toko cinderamata, papan Mang Udjo, rumpun bambu hitam-apus-gombong, workshop potong-raut-stem-ikat, Dapoer Angklung, Buruan Sari Asih sumur tua, Saung Walini skematik, guest house-studio-perpustakaan, Bale Karesmen bangku U 6 tingkat kapasitas 500 show harian 15.30-17.00 Sab +13.00 Min +10.00, 9 segmen Wayang-Helaran-Topeng-Mini-Arumba-Masal-Interaktif satu nada-Trio Toel-Menari Bersama, jam gerbang konflik cek resmi</small></span></button>'
+      :(id==="banten"&&idx===0)
+      ?'<button type="button" class="vt-cta" data-virtual-tour="carita"><span class="play">▶</span><span>Mulai Virtual Tour Pantai Carita<small>Bukan satu gerbang: tiba Jl. Raya Carita Km 10 pilih operator, Pasir Putih Rp10rb incl Jasa Raharja Balawista, watersport paket keramba jet ski Rp380rb/15mnt, Lagundi tenang, Pandan Rp20/40rb voucher 10.00-22.00 tutup Kamis kafe-kolam Bali camping Rp50rb les surf, seafood-villa, Bengkung alami, Kodok cek air dugaan pencemaran, sunset Anak Krakatau Level III jangan mendarat, Tahura 1.595,9 ha, loket 3 curug Rp35rb 07.00-17.00 Gendang-Tebing-Putri sungai zamrud, jalur evakuasi tsunami</small></span></button>'
+      :(id==="banten"&&idx<0)
+      ?'<button type="button" class="vt-cta" data-virtual-tour="anyer"><span class="play">▶</span><span>Mulai Virtual Tour Pantai Anyer<small>Pita pesisir bukan satu gerbang: tiba Cilegon-Masjid At-Taubah-Pasar 04.00-17.00, mercusuar Cikoneng 75,5 m 1885 halaman boleh naik tidak + titik nol Anyer-Panarukan, Anyer Wonderland Rp30/45rb wahana bayar lagi jam konflik, Sambolo banana-ATV-jetski, gerbang Marbella apartemen/hotel-lobi Santorini 1 unit-laguna-pantai publik pedagang sunset, Aston infinity-foam party tamu, Sirih/Florida pucat, loket Karang Bolong Rp15rb tebing berlubang gazebo puncak jangan renang di batu, The Nice mini zoo, camping Cibeureum/Pantai Adem, Dermaga Paku-Sangiang harga konflik, Bukit Sawah lesehan; pantai umum Rp10-20rb+kendaraan bawa tunai</small></span></button>'
+      :(id==="bandung"&&idx===7)
+      ?'<button type="button" class="vt-cta" data-virtual-tour="trans"><span class="play">▶</span><span>Mulai Virtual Tour Trans Studio Bandung<small>Trans Studio Mall lantai 2 Jl. Gatot Subroto 289A indoor 4,2 ha resmi 20 wahana 3 zona, setiap hari 10.00-17.00 tukar tiket maks 15.30 Sen-Jum Rp200rb Sab-Min/peak Rp300rb usia 1+ scan QR loker berbayar, Trans Square-Eiffel pink-Studio Central Racing Coaster 120 km/jam-Pemburu Badai-Vertigo-Giant Swing-Theater Cadabra/Repertoire-CNN-Dunia Anak, Lost City Kong Climb-Jelajah terjunan 13 m basah-Sky Pirates-Amphitheatre, Magic Corner Black Heart-Dragon Riders-Special Effect-Dunia Lain horor legenda Bandung-Negeri Raksasa, kuliner tenant & Pulau Liliput verifikasi lokasi</small></span></button>'
       :'<button type="button" class="vt-soon" disabled>Virtual Tour '+esc(item.name)+' segera hadir</button>')+
     '<p>Destinasi ini termasuk dalam paket '+esc(r.name)+' berikut:</p>'+
     (pkgs.length?pkgs.map(function(x){return pkgCard(x.p,x.i);}).join("")
@@ -2653,7 +2686,7 @@ function startVirtualTour(placeId){
     "Mengunduh dunia 3D-nya sekali saja. Sebentar ya.";
   document.getElementById("tourLoading").classList.add("show");
   var el=document.createElement("script");
-  el.src="assets/tours.js";
+  el.src="assets/tours.js?v="+SF.version;
   el.onload=function(){
     _toursLoading=false;
     document.getElementById("tourLoading").classList.remove("show");
