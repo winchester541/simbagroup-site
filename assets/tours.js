@@ -2231,7 +2231,7 @@ function setTourTime(mode){
     tour.hemi.intensity=0.95;
   }
   if(tour.floodlights)tour.floodlights.forEach(function(f){
-    var lit=tour.place==="cibodas"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="situgunung"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="tamanbunga"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="cilember"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="cimoryriverside"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="attaawun"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="gunungmas"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="curugnangka"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="tugukujang"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="istanabogor"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="kebunraya"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="tamansafari"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="tanjungpriok"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="halim"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="setubabakan"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="velodrome"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="tebet"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="jis"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="sundakelapa"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="pantjoran"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="blokm"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="museumgajah"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="glodok"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="gbk"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="bundaranhi"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="ragunan"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="seribu"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="istiqlal"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="dufan"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="tmii"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="monas"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="kotatua"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="krakatau"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="baduy"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="sawarna"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="tanjunglesung"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="carita"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="anyer"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="trans"?true:tour.place==="angklung"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="dusun"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="orchid"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="tangkuban"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="floating"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="greatasia"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="kawahputih"?(f.isPointLight?mode!=="day":mode!=="day"):tour.place==="farmhouse"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="petik"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="madaka"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="prigen"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="balekambang"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="jodipan"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="cobanrais"?(f.isPointLight?true:mode!=="day"):tour.place==="jatim3"?(f.isPointLight?true:mode==="sunset"):tour.place==="cobanrondo"?(f.isPointLight?true:mode==="sunset"):tour.place==="selecta"?(f.isPointLight?true:mode==="sunset"):tour.place==="bns"?true:tour.place==="jatim1"?(f.isPointLight?true:mode==="sunset"):tour.place==="santerra"?(f.isPointLight?true:mode==="sunset"):tour.place==="jatim2"?(f.isPointLight?true:mode==="sunset"):tour.place==="angkut"?mode!=="sunrise":tour.place==="tumpak"?mode!=="day":tour.place==="bromo"?mode==="sunrise":tour.place==="silancur"?mode!=="day":tour.place==="menjer"?mode!=="day":tour.place==="nepal"?mode==="sunrise":tour.place==="dieng"?mode==="sunrise":tour.place==="sari"?(f.isPointLight?true:mode==="sunset"):tour.place==="kalasan"?(f.isPointLight?true:mode==="sunset"):tour.place==="sambisari"?(f.isPointLight?true:mode==="sunset"):tour.place==="jogjabay"?(f.isPointLight?true:mode==="sunset"):tour.place==="tamanpintar"?(f.isPointLight?true:mode==="sunset"):tour.place==="vredeburg"?(f.isPointLight?true:mode==="sunset"):tour.place==="sonobudoyo"?(f.isPointLight?true:mode==="sunset"):tour.place==="kiskendo"?true:tour.place==="waduksermo"?mode!=="day":tour.place==="pulepayung"?mode==="sunset":tour.place==="kalibiru"?mode==="sunset":tour.place==="puncaksegoro"?mode==="sunset":tour.place==="srigethuk"?mode==="sunset":tour.place==="ngobaran"?mode==="sunset":tour.place==="siung"?mode==="sunset":tour.place==="nglambor"?mode==="sunset":tour.place==="sadranan"?mode==="sunset":tour.place==="wediombo"?mode==="sunset":tour.place==="drini"?mode==="sunset":tour.place==="indrayanti"?mode==="sunset":tour.place==="candiijo"?mode==="sunset":tour.place==="ratuboko"?mode==="sunset":tour.place==="ledok"?mode==="sunset":tour.place==="suraloka"?(f.isPointLight?true:mode==="sunset"):tour.place==="ibarbo"?mode==="sunset":tour.place==="bhumi"?mode==="sunset":tour.place==="ullen"?(f.isPointLight?true:mode==="sunset"):tour.place==="beringharjo"?true:(tour.place==="bintang"||tour.place==="alkid")?mode!=="sunrise":tour.place==="pindul"?mode==="sunset":tour.place==="timang"?mode==="sunset":tour.place==="parangtritis"?mode!=="sunrise":tour.place==="mangunan"?mode==="sunrise":(tour.place==="breksi"||tour.place==="heha"||tour.place==="obelix"||tour.place==="seaview"||tour.place==="pengger")?mode!=="sunrise":mode!=="day";
+    var lit=tour.place==="cibeureum"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="cibodas"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="situgunung"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="tamanbunga"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="cilember"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="cimoryriverside"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="attaawun"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="gunungmas"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="curugnangka"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="tugukujang"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="istanabogor"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="kebunraya"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="tamansafari"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="tanjungpriok"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="halim"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="setubabakan"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="velodrome"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="tebet"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="jis"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="sundakelapa"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="pantjoran"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="blokm"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="museumgajah"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="glodok"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="gbk"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="bundaranhi"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="ragunan"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="seribu"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="istiqlal"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="dufan"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="tmii"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="monas"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="kotatua"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="krakatau"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="baduy"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="sawarna"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="tanjunglesung"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="carita"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="anyer"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="trans"?true:tour.place==="angklung"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="dusun"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="orchid"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="tangkuban"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="floating"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="greatasia"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="kawahputih"?(f.isPointLight?mode!=="day":mode!=="day"):tour.place==="farmhouse"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="petik"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="madaka"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="prigen"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="balekambang"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="jodipan"?(f.isPointLight?mode==="sunset":mode==="sunset"):tour.place==="cobanrais"?(f.isPointLight?true:mode!=="day"):tour.place==="jatim3"?(f.isPointLight?true:mode==="sunset"):tour.place==="cobanrondo"?(f.isPointLight?true:mode==="sunset"):tour.place==="selecta"?(f.isPointLight?true:mode==="sunset"):tour.place==="bns"?true:tour.place==="jatim1"?(f.isPointLight?true:mode==="sunset"):tour.place==="santerra"?(f.isPointLight?true:mode==="sunset"):tour.place==="jatim2"?(f.isPointLight?true:mode==="sunset"):tour.place==="angkut"?mode!=="sunrise":tour.place==="tumpak"?mode!=="day":tour.place==="bromo"?mode==="sunrise":tour.place==="silancur"?mode!=="day":tour.place==="menjer"?mode!=="day":tour.place==="nepal"?mode==="sunrise":tour.place==="dieng"?mode==="sunrise":tour.place==="sari"?(f.isPointLight?true:mode==="sunset"):tour.place==="kalasan"?(f.isPointLight?true:mode==="sunset"):tour.place==="sambisari"?(f.isPointLight?true:mode==="sunset"):tour.place==="jogjabay"?(f.isPointLight?true:mode==="sunset"):tour.place==="tamanpintar"?(f.isPointLight?true:mode==="sunset"):tour.place==="vredeburg"?(f.isPointLight?true:mode==="sunset"):tour.place==="sonobudoyo"?(f.isPointLight?true:mode==="sunset"):tour.place==="kiskendo"?true:tour.place==="waduksermo"?mode!=="day":tour.place==="pulepayung"?mode==="sunset":tour.place==="kalibiru"?mode==="sunset":tour.place==="puncaksegoro"?mode==="sunset":tour.place==="srigethuk"?mode==="sunset":tour.place==="ngobaran"?mode==="sunset":tour.place==="siung"?mode==="sunset":tour.place==="nglambor"?mode==="sunset":tour.place==="sadranan"?mode==="sunset":tour.place==="wediombo"?mode==="sunset":tour.place==="drini"?mode==="sunset":tour.place==="indrayanti"?mode==="sunset":tour.place==="candiijo"?mode==="sunset":tour.place==="ratuboko"?mode==="sunset":tour.place==="ledok"?mode==="sunset":tour.place==="suraloka"?(f.isPointLight?true:mode==="sunset"):tour.place==="ibarbo"?mode==="sunset":tour.place==="bhumi"?mode==="sunset":tour.place==="ullen"?(f.isPointLight?true:mode==="sunset"):tour.place==="beringharjo"?true:(tour.place==="bintang"||tour.place==="alkid")?mode!=="sunrise":tour.place==="pindul"?mode==="sunset":tour.place==="timang"?mode==="sunset":tour.place==="parangtritis"?mode!=="sunrise":tour.place==="mangunan"?mode==="sunrise":(tour.place==="breksi"||tour.place==="heha"||tour.place==="obelix"||tour.place==="seaview"||tour.place==="pengger")?mode!=="sunrise":mode!=="day";
     f.visible=lit;
     if(f.isSpotLight||f.isPointLight)f.intensity=lit?(f.userData.intensity||900):0;
   });
@@ -2420,6 +2420,7 @@ function loadTourPlace(placeId){
     else if(placeId==="cilember")buildCilemberScene();
     else if(placeId==="tamanbunga")buildTamanbungaScene();
     else if(placeId==="cibodas")buildCibodasScene();
+    else if(placeId==="cibeureum")buildCibeureumScene();
     else if(placeId==="situgunung")buildSitugunungScene();
     else if(placeId==="cimoryriverside")buildCimoryriversideScene();
     else if(placeId==="attaawun")buildAttaawunScene();
@@ -2438,7 +2439,7 @@ function loadTourPlace(placeId){
       placeId==="merapi"?MERAPI_GRAPH:
       placeId==="breksi"?BREKSI_GRAPH:
       placeId==="heha"?HEHA_GRAPH:
-      placeId==="obelix"?OBELIX_GRAPH:placeId==="seaview"?SEAVIEW_GRAPH:placeId==="pengger"?PENGER_GRAPH:placeId==="mangunan"?MANGUNAN_GRAPH:placeId==="parangtritis"?PARANGTRITIS_GRAPH:placeId==="timang"?TIMANG_GRAPH:placeId==="jomblang"?JOMBLANG_GRAPH:placeId==="pindul"?PINDUL_GRAPH:placeId==="bintang"?BINTANG_GRAPH:placeId==="alkid"?ALKID_GRAPH:placeId==="beringharjo"?BERINGHARJO_GRAPH:placeId==="ullen"?ULLEN_GRAPH:placeId==="bhumi"?BHUMI_GRAPH:placeId==="ibarbo"?IBARBO_GRAPH:placeId==="suraloka"?SURALOKA_GRAPH:placeId==="ledok"?LEDOK_GRAPH:placeId==="ratuboko"?RATUBOKO_GRAPH:placeId==="candiijo"?CANDIIJO_GRAPH:placeId==="indrayanti"?INDRAYANTI_GRAPH:placeId==="drini"?DRINI_GRAPH:placeId==="wediombo"?WEDIOMBO_GRAPH:placeId==="sadranan"?SADRANAN_GRAPH:placeId==="nglambor"?NGLAMBOR_GRAPH:placeId==="siung"?SIUNG_GRAPH:placeId==="ngobaran"?NGOBARAN_GRAPH:placeId==="srigethuk"?SRIGETHUK_GRAPH:placeId==="puncaksegoro"?PUNCAKSEGORO_GRAPH:placeId==="kalibiru"?KALIBIRU_GRAPH:placeId==="pulepayung"?PULEPAYUNG_GRAPH:placeId==="waduksermo"?WADUKSERMO_GRAPH:placeId==="kiskendo"?KISKENDO_GRAPH:placeId==="sonobudoyo"?SONOBUDOYO_GRAPH:placeId==="vredeburg"?VREDEBURG_GRAPH:placeId==="tamanpintar"?TAMANPINTAR_GRAPH:placeId==="jogjabay"?JOGJABAY_GRAPH:placeId==="sambisari"?SAMBISARI_GRAPH:placeId==="kalasan"?KALASAN_GRAPH:placeId==="sari"?SARI_GRAPH:placeId==="hehaocean"?HEHAOCEAN_GRAPH:placeId==="dieng"?DIENG_GRAPH:placeId==="nepal"?NEPAL_GRAPH:placeId==="menjer"?MENJER_GRAPH:placeId==="silancur"?SILANCUR_GRAPH:placeId==="bromo"?BROMO_GRAPH:placeId==="tumpak"?TUMPAK_GRAPH:placeId==="angkut"?ANGKUT_GRAPH:placeId==="jatim2"?JATIM2_GRAPH:placeId==="santerra"?SANTERRA_GRAPH:placeId==="jatim1"?JATIM1_GRAPH:placeId==="bns"?BNS_GRAPH:placeId==="selecta"?SELECTA_GRAPH:placeId==="cobanrondo"?COBANRONDO_GRAPH:placeId==="jatim3"?JATIM3_GRAPH:placeId==="cobanrais"?COBANRAIS_GRAPH:placeId==="jodipan"?JODIPAN_GRAPH:placeId==="balekambang"?BALEKAMBANG_GRAPH:placeId==="prigen"?PRIGEN_GRAPH:placeId==="farmhouse"?FARM_GRAPH:placeId==="kawahputih"?KP_GRAPH:placeId==="greatasia"?GAA_GRAPH:placeId==="floating"?FLOAT_GRAPH:placeId==="petik"?PETIK_GRAPH:placeId==="madaka"?MADAKA_GRAPH:placeId==="tangkuban"?TP_GRAPH:placeId==="orchid"?ORCHID_GRAPH:placeId==="dusun"?DUSUN_GRAPH:placeId==="anyer"?ANYER_GRAPH:placeId==="carita"?CARITA_GRAPH:placeId==="tanjunglesung"?TL_GRAPH:placeId==="sawarna"?SW_GRAPH:placeId==="ujungkulon"?UK_GRAPH:placeId==="baduy"?BD_GRAPH:placeId==="krakatau"?KK_GRAPH:placeId==="kotatua"?KT_GRAPH:placeId==="monas"?MN_GRAPH:placeId==="tmii"?TM_GRAPH:placeId==="dufan"?DF_GRAPH:placeId==="istiqlal"?IK_GRAPH:placeId==="seribu"?SR_GRAPH:placeId==="ragunan"?RG_GRAPH:placeId==="bundaranhi"?BH_GRAPH:placeId==="gbk"?GB_GRAPH:placeId==="glodok"?GL_GRAPH:placeId==="museumgajah"?MG_GRAPH:placeId==="blokm"?BM_GRAPH:placeId==="pantjoran"?PJ_GRAPH:placeId==="sundakelapa"?SK_GRAPH:placeId==="jis"?JIS_GRAPH:placeId==="tebet"?TEBET_GRAPH:placeId==="velodrome"?VELODROME_GRAPH:placeId==="setubabakan"?SETUBABAKAN_GRAPH:placeId==="halim"?HALIM_GRAPH:placeId==="tanjungpriok"?TANJUNGPRIOK_GRAPH:placeId==="tamansafari"?TAMANSFARI_GRAPH:placeId==="kebunraya"?KEBUNRAYA_GRAPH:placeId==="istanabogor"?ISTANABOGOR_GRAPH:placeId==="tugukujang"?TUGUKUJANG_GRAPH:placeId==="curugnangka"?CURUGNANGKA_GRAPH:placeId==="gunungmas"?GUNUNGMAS_GRAPH:placeId==="cilember"?CILEMBER_GRAPH:placeId==="tamanbunga"?TAMANBUNGA_GRAPH:placeId==="cibodas"?CIBODAS_GRAPH:placeId==="situgunung"?SITUGUNUNG_GRAPH:placeId==="cimoryriverside"?CIMORYRIVERSIDE_GRAPH:placeId==="attaawun"?ATTAAWUN_GRAPH:placeId==="trans"?TRANS_GRAPH:placeId==="angklung"?SAU_GRAPH:BOROBUDUR_GRAPH);
+      placeId==="obelix"?OBELIX_GRAPH:placeId==="seaview"?SEAVIEW_GRAPH:placeId==="pengger"?PENGER_GRAPH:placeId==="mangunan"?MANGUNAN_GRAPH:placeId==="parangtritis"?PARANGTRITIS_GRAPH:placeId==="timang"?TIMANG_GRAPH:placeId==="jomblang"?JOMBLANG_GRAPH:placeId==="pindul"?PINDUL_GRAPH:placeId==="bintang"?BINTANG_GRAPH:placeId==="alkid"?ALKID_GRAPH:placeId==="beringharjo"?BERINGHARJO_GRAPH:placeId==="ullen"?ULLEN_GRAPH:placeId==="bhumi"?BHUMI_GRAPH:placeId==="ibarbo"?IBARBO_GRAPH:placeId==="suraloka"?SURALOKA_GRAPH:placeId==="ledok"?LEDOK_GRAPH:placeId==="ratuboko"?RATUBOKO_GRAPH:placeId==="candiijo"?CANDIIJO_GRAPH:placeId==="indrayanti"?INDRAYANTI_GRAPH:placeId==="drini"?DRINI_GRAPH:placeId==="wediombo"?WEDIOMBO_GRAPH:placeId==="sadranan"?SADRANAN_GRAPH:placeId==="nglambor"?NGLAMBOR_GRAPH:placeId==="siung"?SIUNG_GRAPH:placeId==="ngobaran"?NGOBARAN_GRAPH:placeId==="srigethuk"?SRIGETHUK_GRAPH:placeId==="puncaksegoro"?PUNCAKSEGORO_GRAPH:placeId==="kalibiru"?KALIBIRU_GRAPH:placeId==="pulepayung"?PULEPAYUNG_GRAPH:placeId==="waduksermo"?WADUKSERMO_GRAPH:placeId==="kiskendo"?KISKENDO_GRAPH:placeId==="sonobudoyo"?SONOBUDOYO_GRAPH:placeId==="vredeburg"?VREDEBURG_GRAPH:placeId==="tamanpintar"?TAMANPINTAR_GRAPH:placeId==="jogjabay"?JOGJABAY_GRAPH:placeId==="sambisari"?SAMBISARI_GRAPH:placeId==="kalasan"?KALASAN_GRAPH:placeId==="sari"?SARI_GRAPH:placeId==="hehaocean"?HEHAOCEAN_GRAPH:placeId==="dieng"?DIENG_GRAPH:placeId==="nepal"?NEPAL_GRAPH:placeId==="menjer"?MENJER_GRAPH:placeId==="silancur"?SILANCUR_GRAPH:placeId==="bromo"?BROMO_GRAPH:placeId==="tumpak"?TUMPAK_GRAPH:placeId==="angkut"?ANGKUT_GRAPH:placeId==="jatim2"?JATIM2_GRAPH:placeId==="santerra"?SANTERRA_GRAPH:placeId==="jatim1"?JATIM1_GRAPH:placeId==="bns"?BNS_GRAPH:placeId==="selecta"?SELECTA_GRAPH:placeId==="cobanrondo"?COBANRONDO_GRAPH:placeId==="jatim3"?JATIM3_GRAPH:placeId==="cobanrais"?COBANRAIS_GRAPH:placeId==="jodipan"?JODIPAN_GRAPH:placeId==="balekambang"?BALEKAMBANG_GRAPH:placeId==="prigen"?PRIGEN_GRAPH:placeId==="farmhouse"?FARM_GRAPH:placeId==="kawahputih"?KP_GRAPH:placeId==="greatasia"?GAA_GRAPH:placeId==="floating"?FLOAT_GRAPH:placeId==="petik"?PETIK_GRAPH:placeId==="madaka"?MADAKA_GRAPH:placeId==="tangkuban"?TP_GRAPH:placeId==="orchid"?ORCHID_GRAPH:placeId==="dusun"?DUSUN_GRAPH:placeId==="anyer"?ANYER_GRAPH:placeId==="carita"?CARITA_GRAPH:placeId==="tanjunglesung"?TL_GRAPH:placeId==="sawarna"?SW_GRAPH:placeId==="ujungkulon"?UK_GRAPH:placeId==="baduy"?BD_GRAPH:placeId==="krakatau"?KK_GRAPH:placeId==="kotatua"?KT_GRAPH:placeId==="monas"?MN_GRAPH:placeId==="tmii"?TM_GRAPH:placeId==="dufan"?DF_GRAPH:placeId==="istiqlal"?IK_GRAPH:placeId==="seribu"?SR_GRAPH:placeId==="ragunan"?RG_GRAPH:placeId==="bundaranhi"?BH_GRAPH:placeId==="gbk"?GB_GRAPH:placeId==="glodok"?GL_GRAPH:placeId==="museumgajah"?MG_GRAPH:placeId==="blokm"?BM_GRAPH:placeId==="pantjoran"?PJ_GRAPH:placeId==="sundakelapa"?SK_GRAPH:placeId==="jis"?JIS_GRAPH:placeId==="tebet"?TEBET_GRAPH:placeId==="velodrome"?VELODROME_GRAPH:placeId==="setubabakan"?SETUBABAKAN_GRAPH:placeId==="halim"?HALIM_GRAPH:placeId==="tanjungpriok"?TANJUNGPRIOK_GRAPH:placeId==="tamansafari"?TAMANSFARI_GRAPH:placeId==="kebunraya"?KEBUNRAYA_GRAPH:placeId==="istanabogor"?ISTANABOGOR_GRAPH:placeId==="tugukujang"?TUGUKUJANG_GRAPH:placeId==="curugnangka"?CURUGNANGKA_GRAPH:placeId==="gunungmas"?GUNUNGMAS_GRAPH:placeId==="cilember"?CILEMBER_GRAPH:placeId==="tamanbunga"?TAMANBUNGA_GRAPH:placeId==="cibodas"?CIBODAS_GRAPH:placeId==="cibeureum"?CIBEUREUM_GRAPH:placeId==="situgunung"?SITUGUNUNG_GRAPH:placeId==="cimoryriverside"?CIMORYRIVERSIDE_GRAPH:placeId==="attaawun"?ATTAAWUN_GRAPH:placeId==="trans"?TRANS_GRAPH:placeId==="angklung"?SAU_GRAPH:BOROBUDUR_GRAPH);
     tour.beacon=makeBeacon(tour.scene);
     tour.built=true;
     cacheTourPlace();
@@ -2452,7 +2453,7 @@ function showTourLoading(title,text){
 function hideTourLoading(){
   document.getElementById("tourLoading").classList.remove("show");
 }
-var TOUR_PLACE_NAMES={borobudur:"Borobudur",prambanan:"Prambanan",keraton:"Keraton Jogja",tamansari:"Taman Sari",malioboro:"Malioboro",merapi:"Lava Tour Merapi",breksi:"Tebing Breksi",heha:"HeHa Sky View",obelix:"Obelix Hills",seaview:"Obelix Sea View",pengger:"Pinus Pengger",mangunan:"Hutan Pinus Mangunan",parangtritis:"Pantai Parangtritis",timang:"Pantai Timang",jomblang:"Goa Jomblang",pindul:"Goa Pindul & Sungai Oyo",bintang:"Bukit Bintang",alkid:"Alun-alun Kidul",beringharjo:"Pasar Beringharjo",ullen:"Museum Ullen Sentalu",bhumi:"Bhumi Merapi",ibarbo:"Ibarbo Park",suraloka:"Suraloka Interactive Zoo",ledok:"Ledok Sambi",ratuboko:"Ratu Boko",candiijo:"Candi Ijo",indrayanti:"Pantai Indrayanti",drini:"Pantai Drini",wediombo:"Pantai Wediombo",sadranan:"Pantai Sadranan",nglambor:"Pantai Nglambor",siung:"Pantai Siung",ngobaran:"Pantai Ngobaran",srigethuk:"Air Terjun Sri Gethuk",puncaksegoro:"Puncak Segoro",kalibiru:"Kalibiru",pulepayung:"Pule Payung",waduksermo:"Waduk Sermo",kiskendo:"Goa Kiskendo",sonobudoyo:"Museum Sonobudoyo",vredeburg:"Benteng Vredeburg",tamanpintar:"Taman Pintar",jogjabay:"Jogja Bay",sambisari:"Candi Sambisari",kalasan:"Candi Kalasan",sari:"Candi Sari",hehaocean:"HeHa Ocean View",dieng:"Dieng Plateau",nepal:"Nepal van Java",menjer:"Telaga Menjer",silancur:"Silancur Highland",bromo:"Bromo Tengger Semeru",tumpak:"Tumpak Sewu",angkut:"Museum Angkut",jatim2:"Jatim Park 2",santerra:"Santerra de Laponte",jatim1:"Jatim Park 1",bns:"Batu Night Spectacular",selecta:"Taman Rekreasi Selecta",cobanrondo:"Coban Rondo",jatim3:"Jatim Park 3",cobanrais:"Coban Rais",jodipan:"Kampung Warna-Warni Jodipan",balekambang:"Pantai Balekambang",prigen:"Taman Safari Prigen",madaka:"Air Terjun Madakaripura",petik:"Petik Apel Batu",farmhouse:"Farmhouse Susu Lembang",kawahputih:"Kawah Putih Ciwidey",greatasia:"Great Asia Afrika Lembang",floating:"Floating Market Lembang",tangkuban:"Tangkuban Perahu",orchid:"Orchid Forest Cikole",dusun:"Dusun Bambu Lembang",angklung:"Saung Angklung Udjo",trans:"Trans Studio Bandung",anyer:"Pantai Anyer",carita:"Pantai Carita",tanjunglesung:"Tanjung Lesung",sawarna:"Pantai Sawarna",ujungkulon:"Ujung Kulon",baduy:"Baduy · Saba Budaya",krakatau:"Krakatau (Virtual Saja)",kotatua:"Kota Tua Jakarta",monas:"Monas Jakarta",tmii:"TMII Jakarta",dufan:"Ancol & Dufan Jakarta",istiqlal:"Istiqlal & Katedral Jakarta",seribu:"Kepulauan Seribu Jakarta",ragunan:"Ragunan Jakarta",bundaranhi:"Bundaran HI Jakarta",gbk:"GBK Senayan Jakarta",glodok:"Glodok Jakarta",museumgajah:"Museum Nasional Jakarta",blokm:"Blok M Jakarta",pantjoran:"Pantjoran PIK Jakarta",sundakelapa:"Sunda Kelapa Jakarta",jis:"Jakarta International Stadium Jakarta",tebet:"Tebet Eco Park Jakarta",velodrome:"Velodrome Rawamangun Jakarta",setubabakan:"Setu Babakan Jakarta",halim:"Halim Perdanakusuma Jakarta",tanjungpriok:"Tanjung Priok Jakarta",tamansafari:"Taman Safari Bogor",kebunraya:"Kebun Raya Bogor",istanabogor:"Istana Bogor",tugukujang:"Tugu Kujang Bogor",curugnangka:"Curug Nangka Bogor",gunungmas:"Kebun Teh Gunung Mas Puncak",attaawun:"Masjid Atta'awun Puncak",cilember:"Curug Cilember Puncak Bogor",cimoryriverside:"Cimory Riverside · Dairyland Riverside Puncak",tamanbunga:"Taman Bunga Nusantara Cianjur",situgunung:"Situ Gunung Sukabumi",cibodas:"Kebun Raya Cibodas Cianjur"};
+var TOUR_PLACE_NAMES={borobudur:"Borobudur",prambanan:"Prambanan",keraton:"Keraton Jogja",tamansari:"Taman Sari",malioboro:"Malioboro",merapi:"Lava Tour Merapi",breksi:"Tebing Breksi",heha:"HeHa Sky View",obelix:"Obelix Hills",seaview:"Obelix Sea View",pengger:"Pinus Pengger",mangunan:"Hutan Pinus Mangunan",parangtritis:"Pantai Parangtritis",timang:"Pantai Timang",jomblang:"Goa Jomblang",pindul:"Goa Pindul & Sungai Oyo",bintang:"Bukit Bintang",alkid:"Alun-alun Kidul",beringharjo:"Pasar Beringharjo",ullen:"Museum Ullen Sentalu",bhumi:"Bhumi Merapi",ibarbo:"Ibarbo Park",suraloka:"Suraloka Interactive Zoo",ledok:"Ledok Sambi",ratuboko:"Ratu Boko",candiijo:"Candi Ijo",indrayanti:"Pantai Indrayanti",drini:"Pantai Drini",wediombo:"Pantai Wediombo",sadranan:"Pantai Sadranan",nglambor:"Pantai Nglambor",siung:"Pantai Siung",ngobaran:"Pantai Ngobaran",srigethuk:"Air Terjun Sri Gethuk",puncaksegoro:"Puncak Segoro",kalibiru:"Kalibiru",pulepayung:"Pule Payung",waduksermo:"Waduk Sermo",kiskendo:"Goa Kiskendo",sonobudoyo:"Museum Sonobudoyo",vredeburg:"Benteng Vredeburg",tamanpintar:"Taman Pintar",jogjabay:"Jogja Bay",sambisari:"Candi Sambisari",kalasan:"Candi Kalasan",sari:"Candi Sari",hehaocean:"HeHa Ocean View",dieng:"Dieng Plateau",nepal:"Nepal van Java",menjer:"Telaga Menjer",silancur:"Silancur Highland",bromo:"Bromo Tengger Semeru",tumpak:"Tumpak Sewu",angkut:"Museum Angkut",jatim2:"Jatim Park 2",santerra:"Santerra de Laponte",jatim1:"Jatim Park 1",bns:"Batu Night Spectacular",selecta:"Taman Rekreasi Selecta",cobanrondo:"Coban Rondo",jatim3:"Jatim Park 3",cobanrais:"Coban Rais",jodipan:"Kampung Warna-Warni Jodipan",balekambang:"Pantai Balekambang",prigen:"Taman Safari Prigen",madaka:"Air Terjun Madakaripura",petik:"Petik Apel Batu",farmhouse:"Farmhouse Susu Lembang",kawahputih:"Kawah Putih Ciwidey",greatasia:"Great Asia Afrika Lembang",floating:"Floating Market Lembang",tangkuban:"Tangkuban Perahu",orchid:"Orchid Forest Cikole",dusun:"Dusun Bambu Lembang",angklung:"Saung Angklung Udjo",trans:"Trans Studio Bandung",anyer:"Pantai Anyer",carita:"Pantai Carita",tanjunglesung:"Tanjung Lesung",sawarna:"Pantai Sawarna",ujungkulon:"Ujung Kulon",baduy:"Baduy · Saba Budaya",krakatau:"Krakatau (Virtual Saja)",kotatua:"Kota Tua Jakarta",monas:"Monas Jakarta",tmii:"TMII Jakarta",dufan:"Ancol & Dufan Jakarta",istiqlal:"Istiqlal & Katedral Jakarta",seribu:"Kepulauan Seribu Jakarta",ragunan:"Ragunan Jakarta",bundaranhi:"Bundaran HI Jakarta",gbk:"GBK Senayan Jakarta",glodok:"Glodok Jakarta",museumgajah:"Museum Nasional Jakarta",blokm:"Blok M Jakarta",pantjoran:"Pantjoran PIK Jakarta",sundakelapa:"Sunda Kelapa Jakarta",jis:"Jakarta International Stadium Jakarta",tebet:"Tebet Eco Park Jakarta",velodrome:"Velodrome Rawamangun Jakarta",setubabakan:"Setu Babakan Jakarta",halim:"Halim Perdanakusuma Jakarta",tanjungpriok:"Tanjung Priok Jakarta",tamansafari:"Taman Safari Bogor",kebunraya:"Kebun Raya Bogor",istanabogor:"Istana Bogor",tugukujang:"Tugu Kujang Bogor",curugnangka:"Curug Nangka Bogor",gunungmas:"Kebun Teh Gunung Mas Puncak",attaawun:"Masjid Atta'awun Puncak",cilember:"Curug Cilember Puncak Bogor",cimoryriverside:"Cimory Riverside · Dairyland Riverside Puncak",tamanbunga:"Taman Bunga Nusantara Cianjur",situgunung:"Situ Gunung Sukabumi",cibodas:"Kebun Raya Cibodas Cianjur",cibeureum:"Curug Cibeureum Cibodas Cianjur"};
 function startVirtualTour(placeId){
   placeId=TOUR_PLACE_NAMES[placeId]?placeId:"borobudur";
   if(tour.loading)return;
@@ -2965,6 +2966,11 @@ function enterVirtualTour(placeId){
       objective:"Tiba Pintu 1 dua tiket \u2014 Visitor Center, Sakura musiman, Jalan Air, Cibogo dekat, Kolam 1901, Araucaria 1866, Rhododendron, Obat, Liana, Gesneriaceae, Amorphophallus bonus, Paku, Lumut baru 2026, Nepenthes, Konservatori, Mawar Batu, Wornojiwo, kafe villa shuttle, trek Ciismun, finis aturan kendaraan dan 360",
       intro:{fromX:0,fromZ:116,toX:0,toZ:100,yawFrom:3.14,yawTo:3.14,
         camX:-36,camY:38,camZ:146,rotY:0.55}},
+    cibeureum:{spots:CIBEUREUM_SPOTS,name:"Curug Cibeureum Cibodas Cianjur",title:"Curug Cibeureum Cibodas \u00b7 Telaga Biru, Jembatan Gayonggong Baru & Tiga Curug",
+      note:"Ikuti riset 24 Des 2026: Curug Cibeureum Cibodas di Taman Nasional Gunung Gede Pangrango, Desa Sindangjaya Cipanas Cianjur, bukan Cibeureum Selabintana Sukabumi, Gunung Putri, atau Sukamakmur Bogor yang namanya sama. Jalur linear pulang-pergi 2,8 km dari gerbang TNGGP Cibodas menurut resmi TNGGP, sekitar 1-1,5 jam sekali jalan, pulang-pergi 5,6 km sediakan 2,5-3 jam dengan berhenti foto, klaim vlog 4,2 km tampaknya dari parkir atau basecamp. Urutan: gerbang loket parkir warung musala, jalur batu hutan Pos 1 sekitar 0,7-1 km, Telaga Biru sekitar 1,4-1,5 km 0,25 ha biru-hijau karena alga, boardwalk Rawa Gayonggong baru sekitar 300 m dibangun ulang kayu-plastik komposit 2026, persimpangan Panyangcangan atau Panyancangan Kuda Pos 3 sekitar 2,4 km kiri air panas Kandang Badak puncak Gede kanan turun curug sekitar 15 menit 300 m, jalur batu tepi sungai, lalu tiga curug Cibeureum utama terlebar dekat shelter lumut merah Sphagnum gedeanum, Cidendeng ramping tinggi di tengah, Cikundul tersembunyi di sisi tebing. Tinggi sekitar 40-50 m sebagian sumber 60 m, ketinggian sekitar 1.625-1.675 mdpl, nama ci air beureum merah dari lumut merah. Tiket jangan kunci satu harga: basis PP 36/2024 WNI wisata alam 1 hari Cibodas Rp22.000 hari kerja Rp32.000 libur termasuk asuransi, pelajar rombongan minimal 5 Rp12.000/17.000, parkir motor Rp5.000 mobil Rp10.000 sepeda Rp2.000, drone Rp2.000.000 per unit, plus retribusi kawasan wisata Cibodas Rp7.000 per orang sejak 14 Mei 2026 bisa menumpuk dan belum satu tiket, angka lama Rp16.000/18.500 dan angka pendakian Rp29.000/34.000 masih beredar, WNA belum terverifikasi rentang Rp200-470 ribu, konfirmasi gerbang atau BBTNGGP. Jam berselisih 06.00-18.00 lawan 07.00-16.00 loket 07.00-14.00, datang 07.00-09.00 masuk terakhir umumnya sekitar 14.00 verifikasi hari yang sama. Status cair: wisata air TNGGP dibuka lagi 21 Okt 2026 SE 25/2026, pendakian puncak dilaporkan masih tutup 3 Des 2026 memo 30 Nov menyetujui buka lagi belum terverifikasi formal 24 Des, jembatan Gayonggong 2 Des belum dinilai untuk ribuan pelari GP100 digeser 25-27 Des tetapi klip pertengahan Des menunjukkan pengunjung harian memakainya, status puncak bukan status curug. Mandalawangi camping sekitar 1 km terpisah tiket izin sendiri jarak sumber bervariasi. Keselamatan: batu dan boardwalk basah licin, kolam dingin arus kuat dekat jatuhan, lumut merah jangan disentuh dipanjat, monyet jangan diberi makan, sampah bawa pulang, ikuti petugas dan cuaca debit. Open trip Des 2026 dari Jakarta dilaporkan Rp425-475 ribu. Tidak ada tur virtual 360 resmi ditemukan, Street View jalur belum terverifikasi, klip YouTube semat saja jangan unduh ulang. Denah skematik jalur linear 0-2,8 km bukan GIS.",
+      objective:"Tiba gerbang TNGGP Cibodas bukan kebun raya \u2014 loket tiket PP 36/2024 plus retribusi kawasan cek gerbang, status wisata air buka puncak beda aturan, jalur batu Pos 1, Telaga Biru 1,4 km, boardwalk Gayonggong baru 300 m licin basah, persimpangan Panyangcangan kiri puncak berizin kanan curug, jalur sungai, tiga curug Cibeureum lumut merah Cidendeng Cikundul, Mandalawangi terpisah, finis keselamatan dan 360 resmi tidak ada",
+      intro:{fromX:0,fromZ:118,toX:0,toZ:102,yawFrom:3.14,yawTo:3.14,
+        camX:-36,camY:38,camZ:148,rotY:0.55}},
     situgunung:{spots:SITUGUNUNG_SPOTS,name:"Situ Gunung Sukabumi",title:"Situ Gunung Sukabumi \u00b7 Jembatan 243 M, Danau & Curug Sawer",
       note:"Ikuti riset 24 Des 2026: Situ Gunung Kadudampit Sukabumi, TWA sekitar 100 ha zona pemanfaatan intensif TNGGP, dua lapis tiket gerbang TNGGP plus paket jalur operator, jam 07.00-16.00 hari kerja 07.00-17.00 akhir pekan musim ramai, operator indeks diperbarui 8 Des 2025 bukan live karena bot-check. Gerbang berselisih Rp22.000 weekday Rp32.000 weekend PP 36/2024 dan bayar libur Jun 2026 lawan Rp16.000/18.500 masih dicetak Jun 2026, parkir mobil sekitar 10rb laporan, WNA anak belum verifikasi. Jalur Merah 50rb 3,7 km pulang Jembatan Anggrek curam berkelok status termasuk jembatan utama dipertentangkan, Kuning 75rb 2,5 km trek berbatu welcome drink jembatan Balcony Resto Curug Sawer amphitheater Jembatan Merah Valley Resto tanpa shuttle tanpa Keranjang Sultan, Hijau VIP mulai 100rb sebagian 100-150rb 1,5 km shuttle welcome drink makanan jembatan Sawer Sultan Merah, bundel pemula 150rb Keranjang Langit jembatan Sultan Merah laporan blog, Ekspedisi Lembah Purba 300rb sebagian 350-400rb 6 km 3-5 jam tiket TNGGP jembatan pemandu min 4 makan siang shuttle welcome drink asuransi, flying fox 733 m klip 733-753 m sekitar 150rb terpisah. Layout loop plus cabang danau bukan garis: gerbang loket kiri menanjak ojek, danau menurun floating lodge hutan damar rakit piknik glamping camping tarif daftar 950rb-2,3jt belum operator, shuttle resto welcome teh rebusan, Keranjang Langit baru akhir 2025 dua orang harness 523 m sekitar 160 m laporan 160-180 m harga mandiri belum bundel saja insiden kontak 14 Jun 2026 tanpa cedera kontrol diputar pengunjung jangan sentuh, Suspension Bridge 243x1,8 m tinggi 121 lawan 161 m salah ketik lebar 18 m harness scan gelang kelompok diatur, amphitheater resto kedua musik tradisional, warung tunai, Curug Sawer 35 m jembatan pandang kayu tubing 10-15 menit sesudah jembatan, Keranjang Sultan rendah 3-5 m atas sungai 100 m operator lawan diperpanjang 200 m 2024 termasuk Hijau add-on 40-50rb, Jembatan Merah sekitar 196 m Visit Sukabumi TNGGP sempit goyangan intens lalu menanjak 10-15 menit parkir, Valley Resto Spider Web urutan beda daftar, Jembatan Lembah Purba klaim 535 m sebagian 414 m Pangrango Resto Posko Ekspedisi kapasitas 90 historis ekspedisi liputan Jun 2026 loop normal penamaan ulang belum selesai jangan campur 243 m, rantai ekspedisi Tarzan Ki Haji Tanjakan Lumut Tebing Malawangi Ki Enteh Walen Tebe Batu Dermaha Curug Kembar Orange Bangkok urutan terbitan bukan survei, Curug Kembar tujuan 6 km 7-8 jembatan. Keselamatan takut tinggi harness kontrol jangan disentuh jalur licin hujan sore tunai warung ojek datang sebelum 10.00, 360 resmi Street View tidak ditemukan klip YouTube WYiz1_iNNLw lK5r83ZLhRY kFa_CITgNBE Y6qav89-CqU shorts 10FzC4xStRg semat saja tanpa cap waktu karangan, denah skematik bukan GIS tanpa utara karangan.",
       objective:"Tiba gerbang TNGGP dua lapis \u2014 loket jalur dan gerbang berselisih, cabang danau floating lodge, flying fox, welcome drink, Keranjang Langit jangan sentuh kontrol, jembatan 243 m tinggi berselisih, amphitheater, warung, Curug Sawer, Keranjang Sultan rendah, Jembatan Merah, Valley Spider Web, Anggrek Merah, Lembah Purba 535 m klaim, ekspedisi, Curug Kembar, finis 360",
@@ -3841,6 +3847,14 @@ function updateTour(dt,t){
     if(cb9.butterflies)cb9.butterflies.forEach(function(bf,i){bf.position.x=bf.userData.x0+Math.sin(t*0.9+i*2.1)*5;bf.position.z=bf.userData.z0+Math.cos(t*0.7+i*1.7)*4;bf.position.y=3.4+Math.abs(Math.sin(t*2.4+i))*1.6;bf.rotation.y=Math.sin(t*1.3+i)*1.2;});
     if(cb9.ducks)cb9.ducks.forEach(function(dk){var u=dk.userData,da=t*u.sp+u.ph;dk.position.set(u.cx+Math.cos(da)*u.r,0.8+Math.sin(t*2+u.ph)*0.1,u.cz+Math.sin(da)*u.r*0.62);dk.rotation.y=-da;});
     if(cb9.shuttle){var shu=(Math.sin(t*0.11)+1)/2;cb9.shuttle.position.set(-6+shu*40,0,88);cb9.shuttle.rotation.y=Math.cos(t*0.11)<0?Math.PI:0;}
+  }
+  if(tour.extras&&tour.place==="cibeureum"&&!REDUCED){ var cu9=tour.extras;
+    if(cu9.flags)cu9.flags.forEach(function(fl,i){fl.rotation.y=Math.sin(t*2.6+i*1.6)*0.3;});
+    if(cu9.bulbs)cu9.bulbs.forEach(function(b,i){var bs=0.8+Math.abs(Math.sin(t*3.1+i*1.1))*0.6;b.scale.set(bs,bs,bs);});
+    if(cu9.falls)cu9.falls.forEach(function(f,i){f.scale.y=1+Math.sin(t*5+i*1.3)*0.03;});
+    if(cu9.foams)cu9.foams.forEach(function(f,i){var fs=1+Math.sin(t*3.4+i*2.1)*0.04;f.scale.x=fs;});
+    if(cu9.mists)cu9.mists.forEach(function(ms,i){ms.position.x=ms.userData.x0+Math.sin(t*0.5+i*1.7)*3;ms.position.y=ms.userData.y0+Math.sin(t*0.8+i)*1.2;});
+    if(cu9.butterflies)cu9.butterflies.forEach(function(bf,i){bf.position.x=bf.userData.x0+Math.sin(t*0.9+i*2.1)*5;bf.position.z=bf.userData.z0+Math.cos(t*0.7+i*1.7)*4;bf.position.y=3.4+Math.abs(Math.sin(t*2.4+i))*1.6;bf.rotation.y=Math.sin(t*1.3+i)*1.2;});
   }
   if(tour.extras&&tour.place==="situgunung"&&!REDUCED){ var sg9=tour.extras;
     if(sg9.flags)sg9.flags.forEach(function(fl,i){fl.rotation.y=Math.sin(t*2.6+i*1.6)*0.3;});
@@ -5535,6 +5549,7 @@ if(tour.place==="istiqlal")return ikGround(x,z); if(tour.place==="seribu")return
   if(tour.place==="cilember")return cilemberGround(x,z);
   if(tour.place==="tamanbunga")return tamanbungaGround(x,z);
   if(tour.place==="cibodas")return cibodasGround(x,z);
+  if(tour.place==="cibeureum")return cibeureumGround(x,z);
   if(tour.place==="situgunung")return situgunungGround(x,z);
   if(tour.place==="cimoryriverside")return cimoryriversideGround(x,z);
   if(tour.place==="attaawun")return attaawunGround(x,z);
@@ -5631,6 +5646,7 @@ if(tour.place==="istiqlal")return ikBlocked(x,z,curH); if(tour.place==="seribu")
   if(tour.place==="cilember")return cilemberBlocked(x,z,curH);
   if(tour.place==="tamanbunga")return tamanbungaBlocked(x,z,curH);
   if(tour.place==="cibodas")return cibodasBlocked(x,z,curH);
+  if(tour.place==="cibeureum")return cibeureumBlocked(x,z,curH);
   if(tour.place==="situgunung")return situgunungBlocked(x,z,curH);
   if(tour.place==="cimoryriverside")return cimoryriversideBlocked(x,z,curH);
   if(tour.place==="attaawun")return attaawunBlocked(x,z,curH);
@@ -5778,6 +5794,7 @@ if(tour.place==="istiqlal")return drawIkMap(); if(tour.place==="seribu")return d
   if(tour.place==="cilember")return drawCilemberMap();
   if(tour.place==="tamanbunga")return drawTamanbungaMap();
   if(tour.place==="cibodas")return drawCibodasMap();
+  if(tour.place==="cibeureum")return drawCibeureumMap();
   if(tour.place==="situgunung")return drawSitugunungMap();
   if(tour.place==="cimoryriverside")return drawCimoryriversideMap();
   if(tour.place==="attaawun")return drawAttaawunMap();
@@ -28275,6 +28292,13 @@ var SPOT_MEDIA={
     cbTicket:{id:"MrAVr_x2AcY",label:"Kebun Raya Cibodas Bayar Rp7.000 Cuma Dapat Kumuh DotCo 14:55, nada kritis soal retribusi kawasan, referensi sentimen bukan promo",date:"YouTube terverifikasi live 24 Des 2026, 1 hari sebelumnya, 13 rb tontonan"},
     cbCafeVilla:{id:"cJCFLbs_Y-U",label:"Explore Kebun Raya Cibodas keliling sepeda listrik sampai staycation villa Boy_suka_jalan sekitar 15 menit 4K, rute e-bike dan villa",date:"YouTube terverifikasi live 24 Des 2026, sekitar 1 bulan sebelumnya, 1,5 rb tontonan"},
     cbFinish:{id:"AV3jqjPx2OA",label:"Terbaru gratis tiket masuk Cibodas 2025 gratis retribusi pintu utama Achmad Danial 15:31, rezim retribusi lama sebelum Mei 2026, harga di klip sudah kedaluwarsa",date:"YouTube terverifikasi live 24 Des 2026, sekitar 1 tahun sebelumnya, 11 rb tontonan"}
+  },
+  cibeureum:{
+    cuArrival:{id:"AvmvErHDjf0",label:"Informasi lengkap Curug Cibeureum Gunung Gede Pangrango viral MUDA BERKELANA 17 menit, cek kondisi paling segar",date:"YouTube terverifikasi live 24 Des 2026, sekitar 1 hari sebelumnya"},
+    cuGate:{id:"YQGoN9_tK-Q",label:"Curug Cibeureum Cibodas harga tiket spot favorit dan kondisi trek robbyalzn 9:03, ringkas terbaik untuk kartu tiket, harga yang diucapkan belum ditranskrip",date:"YouTube terverifikasi live 24 Des 2026, sekitar 2 bulan sebelumnya, sekitar 7 rb tontonan"},
+    cuBoardwalk:{id:"8NmkWS3XpJQ",label:"Update jembatan baru Gayonggong Cheppy Explorer 38:37 4K, referensi boardwalk baru 2026 bukan jembatan lama lapuk",date:"YouTube terverifikasi live 24 Des 2026, sekitar 9 hari sebelumnya, 18 rb tontonan"},
+    cuMain:{id:"ItsFHtrOXTU",label:"Satu pintu dapat 3 curug Curug Cibeureum di Puncak Dolan dolan Channel 19 menit, bingkai tiga curug Cibeureum Cidendeng Cikundul",date:"YouTube terverifikasi live 24 Des 2026, sekitar 11 hari sebelumnya"},
+    cuFinish:{id:"V4VsN5oSBcc",label:"Surga tersembunyi Gunung Gede Pangrango Lucky Subianto 46 menit, jalur penuh dan bukti keramaian pertengahan Des 2026",date:"YouTube terverifikasi live 24 Des 2026, sekitar 9 hari sebelumnya, 164 rb tontonan"}
   },
   situgunung:{
     sgTicket:{id:"WYiz1_iNNLw",label:"INFO TERBARU 2026 Situ Gunung Sukabumi Bang edhy ompong, jembatan 535 m diklaim, gerbang 16-32rb, Hijau 100-150rb, Ekspedisi 300-350rb, jam kunjungan, harga di klip bertanggal cek loket",date:"indeks YouTube 24 Des 2026"},
@@ -81769,6 +81793,429 @@ function drawCibodasDenah(g,W,H,big,zoom){
   m.label("DENAH SKEMATIK NOMOR PETA 2024, BUKAN GIS",0,-104,7,"#33565f");
   CIBODAS_GRAPH.lines.forEach(function(line){
     m.path(line.map(function(id){return CIBODAS_GRAPH.nodes[id];}),"#ff5a3c",3);
+  });
+  drawMapSpots(m,big);
+}
+var CIBEUREUM_SPOTS=[
+ {id:"cuArrival",x:0,z:102,npc:1,kicker:"Kedatangan · Gerbang TNGGP Cibodas",title:"Curug Cibeureum, Jalur Linear 2,8 Km Tiga Curug",
+  body:"Selamat datang di Curug Cibeureum Cibodas, di Taman Nasional Gunung Gede Pangrango, Desa Sindangjaya, Cipanas, Cianjur. Ini bukan Cibeureum Selabintana Sukabumi, Gunung Putri, atau Sukamakmur Bogor yang namanya sama dan sering tercampur di pencarian. Menurut TNGGP resmi, curugnya sekitar 2,8 km dari gerbang Cibodas, sekitar 50 m, tiga aliran Cibeureum utama, Cidendeng, dan Cikundul, lewat jalur batu dan jembatan kayu, 1 sampai 1,5 jam sekali jalan. Pulang-pergi sekitar 5,6 km, sediakan 2,5 sampai 3 jam dengan berhenti foto. Klip informasi lengkap paling segar di spot ini dari MUDA BERKELANA.",
+  facts:["TNGGP Cibodas, Sindangjaya Cipanas Cianjur","2,8 km dari gerbang, 1-1,5 jam sekali jalan","Tiga curug: Cibeureum, Cidendeng, Cikundul"],
+  warn:"Klaim vlog 4,2 km tampaknya dihitung dari parkir atau basecamp, bukan gerbang TNGGP. Selalu sebut titik awalnya supaya rombongan tidak salah perkiraan waktu. Kebun Raya Cibodas di sebelah adalah tiket terpisah.",
+  src:"Sumber: gedepangrango.org/destination-item/curug resmi TNGGP dan youtube.com/watch?v=AvmvErHDjf0 MUDA BERKELANA, indeks dan terverifikasi live 24 Des 2026."},
+ {id:"cuGate",x:-30,z:86,npc:1,kicker:"Loket · Tiket Bertanggal, Cek Gerbang",title:"Basis PP 36/2024 Rp22/32 Ribu, Bisa Menumpuk",
+  body:"Basis tiket paling bisa dipertahankan adalah PP 36/2024: WNI wisata alam 1 hari di Cibodas Rp22.000 hari kerja dan Rp32.000 akhir pekan atau libur, termasuk asuransi. Pelajar rombongan minimal 5 orang Rp12.000 dan Rp17.000. Parkir motor Rp5.000, mobil Rp10.000, sepeda Rp2.000 per hari, drone Rp2.000.000 per unit. Di atas itu ada retribusi kawasan wisata Cibodas Rp7.000 per orang sejak 14 Mei 2026 yang bisa menumpuk dan belum jadi satu tiket dengan atraksi. Klip robbyalzn di spot ini ringkas soal tiket, spot, dan trek, tetapi harga yang diucapkan di klip belum ditranskrip riset ini.",
+  facts:["WNI 1 hari Rp22.000 / Rp32.000 PP 36/2024","Pelajar rombongan 5+ Rp12.000 / Rp17.000","Retribusi kawasan Rp7.000 sejak 14 Mei 2026"],
+  warn:"Angka lama Rp16.000/18.500 dan angka Rp29.000/34.000 yang tampaknya tarif pendakian masih beredar, dan tarif WNA belum terverifikasi dengan rentang laporan Rp200 sampai 470 ribu. Tampilkan tiket dengan tanggalnya dan konfirmasi di gerbang atau BBTNGGP. Jam juga berselisih, datang 07.00 sampai 09.00, masuk terakhir umumnya sekitar 14.00, verifikasi hari yang sama.",
+  src:"Sumber: mounture.com rincian tarif TNGGP PP 36/2024 terbit 2 Nov 2024, jawawa.id retribusi kawasan Cibodas diperbarui 4 Jun 2026, youtube.com/watch?v=YQGoN9_tK-Q terverifikasi live 24 Des 2026."},
+ {id:"cuStatus",x:34,z:86,npc:1,kicker:"Status Terkini · Wisata Air Lawan Puncak",title:"Curug Buka Bukan Berarti Puncak Buka",
+  body:"Status kawasan ini cair dan harus dicek hari kunjungan. Wisata air di TNGGP dibuka lagi 21 Okt 2026 lewat SE 25/2026, dengan arahan ikuti petugas dan waspadai cuaca serta debit air. Sebaliknya pendakian puncak dilaporkan masih tutup pada 3 Des 2026, memo menteri 30 Nov menyetujui pembukaan lagi, tetapi apakah sudah resmi dibuka per 24 Des belum terverifikasi riset ini. Wisata harian Cibodas ke Curug Cibeureum, Telaga Biru, dan Rawa Gayonggong dilaporkan tetap buka saat puncak tutup. Pendaftaran puncak, bila buka, hanya online lewat booking.gedepangrango.org.",
+  facts:["Wisata air dibuka lagi 21 Okt 2026 SE 25/2026","Puncak dilaporkan tutup 3 Des 2026","Call centre 0811 915 5 815, IG @bbtn_gn_gedepangrango"],
+  warn:"Jangan jadikan status curug sebagai janji status puncak, dan sebaliknya. Cek kanal resmi BBTNGGP sebelum berangkat, terutama sesudah hujan deras karena debit sungai bisa berubah cepat.",
+  src:"Sumber: mounture.com wisata air TNGGP dibuka kembali terbit 24 Okt 2026, mahidara.co dan restindo.com laporan Des 2026, indeks 24 Des 2026."},
+ {id:"cuPath",x:-18,z:62,kicker:"Jalur Batu · Pos 1 Hutan Pegunungan",title:"Masuk Hutan, Batu Basah Licin Sejak Awal",
+  body:"Dari gerbang, jalur batu masuk hutan pegunungan menuju Pos 1 dan shelter istirahat sekitar 0,7 sampai 1 km, dengan info dan toilet dilaporkan sekitar 30 menit perjalanan. Ini jalur gunung sungguhan, bukan jalan taman: batu basah licin, akar dan tanah becek sesudah hujan, dan tanjakan terasa untuk anak kecil dan lansia. Monyet dan burung hutan bisa muncul di segmen ini, amankan makanan di tas tertutup dan jangan memberi makan satwa.",
+  facts:["Pos 1 sekitar 0,7-1 km dari gerbang","Shelter istirahat, toilet sekitar 30 menit","Alas anti selip sejak segmen pertama"],
+  warn:"Jarak persis Pos 1 tidak dikunci riset ini, hanya kisaran. Jangan janjikan menit-ke-menit ke rombongan, nilai kondisi jalur dan cuaca di loket pada hari kunjungan.",
+  src:"Sumber: gedepangrango.org jalur batu dan shelter, sintesis layout riset 24 Des 2026, indeks hari yang sama."},
+ {id:"cuSafety",x:30,z:58,npc:1,kicker:"Keselamatan · Baca Sebelum Naik",title:"Licin, Dingin, Arus Kuat: Tiga Risiko Utama",
+  body:"Keselamatan jalur ini bertumpu pada tiga hal: batu dan boardwalk basah sangat licin, air kolam dingin bisa membuat kram, dan arus dekat jatuhan curug kuat. Jangan masuk kolam saat debit tinggi atau air keruh, jangan mendekat ke titik jatuhan, dan batalkan atau putar balik saat hujan deras dan petir. Lumut merah langka di tebing jangan disentuh atau dipanjat, sampah dibawa pulang, dan drone hanya dengan izin serta tarif resmi Rp2.000.000 per unit menurut basis PP 36/2024.",
+  facts:["Batu dan boardwalk basah: licin","Kolam dingin, arus kuat dekat jatuhan","Hujan deras atau petir: berhenti, putar balik"],
+  warn:"Jangan jual jalur ini sebagai jalan santai keluarga tanpa catatan. Anak dan lansia yang tidak siap 5,6 km pulang-pergi lebih aman berhenti di Telaga Biru atau boardwalk lalu berbalik.",
+  src:"Sumber: sintesis keselamatan riset 24 Des 2026 dari arahan SE 25/2026 dan mounture.com tarif drone PP 36/2024, indeks hari yang sama."},
+ {id:"cuTelaga",x:-34,z:34,npc:1,kicker:"Telaga Biru · Sekitar 1,4 Km",title:"Danau Biru-Hijau 0,25 Hektare, Spot Istirahat",
+  body:"Telaga Biru di area Pos 2, sekitar 1,4 sampai 1,5 km atau sekitar 30 menit dari gerbang, adalah danau kecil sekitar 0,25 hektare yang airnya biru-hijau karena alga. Ada saung dan area istirahat, dan ini spot foto serta titik balik paling masuk akal untuk rombongan santai sebelum boardwalk. Warna airnya berubah mengikuti alga dan cuaca, jadi foto promosi biru pekat tidak selalu sama dengan kondisi hari kunjungan.",
+  facts:["Sekitar 1,4-1,5 km, 0,25 hektare","Biru-hijau karena alga, berubah cuaca","Saung istirahat, titik balik rombongan santai"],
+  warn:"Jangan janjikan warna biru tertentu. Sampaikan Telaga Biru sebagai danau hutan yang warnanya hidup mengikuti musim dan cahaya, bukan kolam renang buatan.",
+  src:"Sumber: mahidara.co TNGGP Cibodas 15 Des 2026 dan sintesis layout riset 24 Des 2026, indeks hari yang sama."},
+ {id:"cuBoardwalk",x:6,z:6,npc:1,kicker:"Rawa Gayonggong · Boardwalk Baru 2026",title:"Jembatan Baru Sekitar 300 M, Hero Visual 2026",
+  body:"Sesudah Telaga Biru, jalur menyeberangi Rawa Gayonggong lewat boardwalk yang dibangun ulang sekitar 300 m dengan kayu-plastik komposit pada 2026. Ini pembaruan visual terpenting kawasan ini, jangan gambarkan jembatan kayu lapuk lama. Pada 2 Des 2026 jembatan dilaporkan belum cukup kokoh untuk ribuan pelari sehingga lomba GP100 digeser ke 25 sampai 27 Des 2026, tetapi klip pertengahan Des, termasuk Cheppy Explorer di spot ini, menunjukkan pengunjung harian sudah memakainya dan ramai. Tendernya dilaporkan HPS Rp6,1 miliar APBN 2026 oleh BBTNGGP.",
+  facts:["Boardwalk baru sekitar 300 m, kayu-plastik komposit","GP100 digeser 25-27 Des 2026 soal jembatan","Klip pertengahan Des: pengunjung harian memakainya"],
+  warn:"Apakah jembatan sudah tersertifikasi penuh atau hanya dibuka untuk pengunjung harian belum terverifikasi riset ini. Permukaannya licin saat basah, jalan satu-satu, jangan berlari dan jangan memanjat railing untuk foto.",
+  src:"Sumber: oorbanwalk.com GP100 diundur jembatan Gayonggong 3 Des 2026 dan youtube.com/watch?v=8NmkWS3XpJQ Cheppy Explorer terverifikasi live 24 Des 2026."},
+ {id:"cuFork",x:-20,z:-24,npc:1,kicker:"Persimpangan · Panyangcangan Kuda Pos 3",title:"Kiri Puncak Berizin, Kanan Turun ke Curug",
+  body:"Sekitar 2,4 km dari gerbang ada persimpangan Panyangcangan, juga ditulis Panyancangan Kuda, area Pos 3. Kiri menuju sumber air panas, Kandang Badak, dan puncak Gede dengan aturan izin dan penutupan pendakian. Kanan atau turun menuju Curug Cibeureum di sisi Pangrango, sekitar 15 menit atau sekitar 300 m lagi ke air terjun. Papan penunjuk di titik ini adalah hotspot terpenting jalur, karena salah belok berarti masuk rute pendakian tanpa izin.",
+  facts:["Sekitar 2,4 km, Pos 3","Kiri: air panas, Kandang Badak, puncak Gede","Kanan turun: curug sekitar 15 menit / 300 m"],
+  warn:"Pengunjung curug harian jangan belok kiri mengikuti pendaki. Status dan izin puncak berbeda total dari tiket wisata air, dan pendaftaran puncak hanya online bila dibuka.",
+  src:"Sumber: sintesis layout riset 24 Des 2026 dari TNGGP resmi dan mahidara.co, indeks hari yang sama."},
+ {id:"cuRiver",x:16,z:-42,kicker:"Jalur Sungai · Segmen Terakhir",title:"Suara Air Makin Keras, Turunan Terakhir",
+  body:"Segmen terakhir sekitar 2,5 sampai 2,8 km adalah jalur batu di tepi sungai dengan suara air yang makin keras dan turunan akhir menuju kompleks curug. Batu di sini paling sering basah oleh cipratan dan embun hutan, jadi segmen pendek ini justru yang paling licin. Jalan perlahan, pegang railing atau tongkat bila ada, dan jangan berhenti berkelompok di titik sempit saat rombongan lain turun.",
+  facts:["Sekitar 2,5-2,8 km tepi sungai","Turunan akhir ke kompleks curug","Batu paling basah dan licin di segmen ini"],
+  warn:"Debit sungai sesudah hujan bisa naik cepat. Bila air berubah keruh dan deras di segmen ini, jangan lanjut ke kolam, putar balik ke persimpangan.",
+  src:"Sumber: sintesis layout dan keselamatan riset 24 Des 2026, indeks hari yang sama."},
+ {id:"cuMain",x:-28,z:-72,npc:1,kicker:"Curug Cibeureum · Utama, Lumut Merah",title:"Tirai Terlebar, Nama dari Lumut Merah Tebing",
+  body:"Curug Cibeureum utama adalah yang terlebar dan paling terbuka, paling dekat shelter dan batu-batu kolam. Namanya dari bahasa Sunda ci berarti air dan beureum berarti merah, dari lumut merah langka Sphagnum gedeanum di tebingnya. Tinggi tiga curug dilaporkan sekitar 40 sampai 50 m, sebagian sumber menyebut 60 m, di ketinggian sekitar 1.625 sampai 1.675 mdpl, jadi sampaikan sebagai kisaran. Klip Dolan dolan di spot ini membingkai satu pintu dapat tiga curug. Kolamnya dingin dan arus dekat jatuhan kuat.",
+  facts:["Terlebar, terdekat shelter dan kolam","Lumut merah Sphagnum gedeanum langka","Tinggi sekitar 40-50 m, sumber lain 60 m"],
+  warn:"Jangan sentuh atau panjat tebing berlumut merah, dan jangan berenang mendekati titik jatuhan. Tinggi dan ketinggian persis berselisih antar sumber, jangan kunci satu angka di materi rombongan.",
+  src:"Sumber: gedepangrango.org curug resmi, id.wikipedia.org/wiki/Curug_Cibeureum, youtube.com/watch?v=ItsFHtrOXTU terverifikasi live 24 Des 2026."},
+ {id:"cuCidendeng",x:6,z:-80,npc:1,kicker:"Curug Cidendeng · Tengah",title:"Pita Air Ramping dan Tinggi di Tengah",
+  body:"Curug Cidendeng adalah aliran tengah dari tiga curug, bentuknya lebih ramping dan tinggi seperti pita dibanding Cibeureum utama yang terlebar. Ketiganya berdekatan dalam satu kompleks di ujung jalur 2,8 km, jadi rombongan melihatnya dalam satu pemberhentian, bukan tiga tujuan terpisah. Batu-batu di sekitar kolam bersama licin dan dingin, awasi anak di tepi air.",
+  facts:["Aliran tengah, ramping seperti pita","Satu kompleks dengan Cibeureum dan Cikundul","Batu kolam licin, air dingin"],
+  warn:"Tinggi persis Cidendeng sendiri tidak dikunci riset ini, hanya kisaran kompleks sekitar 40 sampai 50 m. Jangan karang angka per curug.",
+  src:"Sumber: gedepangrango.org tiga aliran resmi dan sintesis layout riset 24 Des 2026, indeks hari yang sama."},
+ {id:"cuCikundul",x:38,z:-68,npc:1,kicker:"Curug Cikundul · Sisi Tebing",title:"Paling Tersembunyi, Berbingkai Tebing",
+  body:"Curug Cikundul adalah aliran ketiga, paling tersembunyi dan berbingkai tebing di sisi kompleks. Karena posisinya menyamping, akses mendekatinya bergantung kondisi batu dan debit hari itu, jadi perlakukan sebagai bonus pandangan dari area kolam bersama, bukan janji bisa berdiri tepat di bawahnya. Tetap di jalur dan batu yang aman, jangan memanjat tebing basah demi sudut foto.",
+  facts:["Aliran ketiga, paling tersembunyi","Berbingkai tebing di sisi kompleks","Dekatnya bergantung kondisi hari itu"],
+  warn:"Bila petugas menutup sisi Cikundul karena debit atau longsor kecil, ikuti arahan itu. Akses aman per hari tidak bisa dijanjikan dari materi promosi.",
+  src:"Sumber: gedepangrango.org tiga aliran resmi dan sintesis layout riset 24 Des 2026, indeks hari yang sama."},
+ {id:"cuMandalawangi",x:56,z:-34,kicker:"Ekstensi Opsional · Mandalawangi",title:"Camping Terpisah, Bukan Bagian Tiket Curug",
+  body:"Mandalawangi adalah area camping di sekitar jalur ini, dilaporkan sekitar 1 km lebih jauh atau di dekatnya dengan sumber yang bervariasi. Camping adalah tiket dan izin terpisah, bukan termasuk tiket wisata air harian ke curug. Rombongan harian yang hanya membeli tiket curug jangan menganggap bisa bermalam di sini, dan pendaki yang camping tetap tunduk aturan kawasan dan status pendakian.",
+  facts:["Camping sekitar 1 km, sumber bervariasi","Tiket dan izin camping terpisah","Bukan bagian tiket curug harian"],
+  warn:"Jarak persis Mandalawangi belum terverifikasi riset ini. Konfirmasi lokasi, izin, dan statusnya ke BBTNGGP sebelum menjual paket menginap.",
+  src:"Sumber: sintesis layout riset 24 Des 2026, indeks hari yang sama."},
+ {id:"cuFinish",x:58,z:-78,npc:1,kicker:"Status Virtual · Finis dan Pulang",title:"360 Resmi Belum Ada, Pulang Jalur yang Sama",
+  body:"Finis tur: tidak ditemukan tur virtual 360 resmi Curug Cibeureum Cibodas dan cakupan Street View jalurnya belum terverifikasi, jadi referensi geraknya klip YouTube yang tersemat di spot kedatangan, loket, boardwalk, dan curug utama, termasuk jalur penuh Lucky Subianto di spot ini. Open trip Des 2026 dari Jakarta dilaporkan Rp425.000 sampai Rp475.000 per orang. Pulangnya jalur yang sama 2,8 km, berangkat pagi supaya tidak turun gelap, dan cek lagi status wisata air serta cuaca sebelum hari kunjungan. Denah tur ini skematik jalur linear 0 sampai 2,8 km, bukan GIS.",
+  facts:["360 resmi tidak ditemukan, Street View belum terverifikasi","Open trip Jakarta Des 2026 Rp425-475 ribu laporan","Pulang jalur sama 2,8 km, berangkat pagi"],
+  warn:"Jangan unduh dan unggah ulang video kreator untuk materi jualan, semat saja dengan kredit kanal. Harga open trip adalah laporan satu operator Des 2026, bukan tarif resmi TNGGP.",
+  src:"Sumber: pencarian riset 24 Des 2026, tournesia.com open trip Curug Cibeureum, youtube.com/watch?v=V4VsN5oSBcc terverifikasi live hari yang sama."}
+];
+var CIBEUREUM_GRAPH={
+ nodes:{cuArrival:[0,102,0],cuGate:[-30,86,0],cuStatus:[34,86,0],cuPath:[-18,62,0],
+  cuSafety:[30,58,0],cuTelaga:[-34,34,0],cuBoardwalk:[6,6,0],cuFork:[-20,-24,0],
+  cuRiver:[16,-42,0],cuMain:[-28,-72,0],cuCidendeng:[6,-80,0],cuCikundul:[38,-68,0],
+  cuMandalawangi:[56,-34,0],cuFinish:[58,-78,0],
+  wA:[-8,74,0],wB:[-26,48,0],wC:[-14,20,0],wD:[-8,-10,0],wE:[-2,-34,0],wF:[-12,-58,0]},
+ lines:[["cuArrival","wA","cuPath","wB","cuTelaga","wC","cuBoardwalk","wD","cuFork","wE","cuRiver","wF","cuMain"],
+  ["cuArrival","cuGate"],["cuArrival","cuStatus"],["cuPath","cuSafety"],
+  ["cuMain","cuCidendeng","cuCikundul"],["cuRiver","cuMandalawangi"],
+  ["cuCikundul","cuFinish"],["cuMandalawangi","cuFinish"]]
+};
+function cibeureumGround(x,z){return 0;}
+function cibeureumBlocked(x,z,curH){
+  if(Math.abs(x)>108||Math.abs(z)>112)return true;
+  for(var j=0;j<tour.colliders.length;j++){
+    var c=tour.colliders[j];
+    if(Math.abs(x-c.x)<c.hw+0.45&&Math.abs(z-c.z)<c.hd+0.45)return true;
+  }
+  return false;
+}
+function drawCibeureumMap(){
+  var cv=document.getElementById("tourMap");
+  drawCibeureumDenah(cv.getContext("2d"),cv.width,cv.height,false,1);
+}
+function buildCibeureumScene(){
+  var sc=new THREE.Scene();
+  sc.background=new THREE.Color(0x9fdcef);
+  sc.fog=new THREE.Fog(0xd8f2fa,460,1500);
+  tour.scene=sc;
+  tour.camera=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,0.1,2600);
+  tour.hemi=new THREE.HemisphereLight(0xd8f4ff,0x2e4a34,0.95);sc.add(tour.hemi);
+  tour.sun=new THREE.DirectionalLight(0xfff2d8,2.3);
+  tour.sun.position.set(-170,250,150);tour.sun.castShadow=true;
+  tour.sun.shadow.mapSize.set(innerWidth<760?1024:2048,innerWidth<760?1024:2048);
+  tour.sun.shadow.camera.left=-350;tour.sun.shadow.camera.right=350;
+  tour.sun.shadow.camera.top=350;tour.sun.shadow.camera.bottom=-350;
+  tour.sun.shadow.camera.far=1400;tour.sun.shadow.bias=-0.0007;
+  sc.add(tour.sun);
+  tour.floodlights=[];tour.clouds=[];
+  var WHITE=0xffffff,CREAM=0xf5efe0,WOOD=0x8a6642,TRUNK=0x5d4630,BLACK=0x22222c,
+      RED=0xc22e24,DRED=0x8f1d16,ORANGE=0xf26d21,YELLOW=0xffc531,TEAL=0x0e7c8c,
+      GREEN=0x2e7d4f,LEAF=0x3f8a4d,DLEAF=0x1e6b3c,STONE=0x8d8378,GREY=0x9aa3ab,
+      PINK=0xf9a8c9,GOLD=0xd9a441,BLUE=0x2b6cb0,ASPH=0x3c4148,PAVE=0xe8dcc0,
+      GLASS=0x9adcf2,BROWN=0x6b4a2c,NAVY=0x14324a,GRASS=0x5da856,DGRASS=0x35704a,
+      WATER=0x2fa8c9,FOAM=0xeafcff,SAND=0xf2e3b3,CLIFF=0x6f7d6a,DARK=0x24402e,
+      REDMOSS=0xb03a2e,SWAMP=0x7a9a5b,BOARD=0xb08968;
+  var seedC=202612116;
+  function crnd(){seedC=(seedC*16807)%2147483647;return (seedC-1)/2147483646;}
+  var flags=[],bulbs=[],falls=[],foams=[],mists=[],butterflies=[];
+  function point(x,y,z,inten,dist,color){
+    var pl=new THREE.PointLight(color||0xffc98a,0,dist||64,1.6);
+    pl.position.set(x,y,z);pl.userData.intensity=inten||380;pl.visible=false;
+    sc.add(pl);tour.floodlights.push(pl);return pl;
+  }
+  function flat(w,d,c,x,y,z,ry){
+    var m=tBox(sc,w,0.18,d,c,x,y,z,ry||0);m.castShadow=false;return m;
+  }
+  function collider(x,z,hw,hd){tour.colliders.push({x:x,z:z,hw:hw,hd:hd});}
+  function signPost(lines,w,h,x,z,ry,bg,fg,accent){
+    tCyl(sc,0.09,0.11,3.4,TRUNK,x-Math.cos(ry||0)*w*0.32,1.7,z+Math.sin(ry||0)*w*0.32,6);
+    tCyl(sc,0.09,0.11,3.4,TRUNK,x+Math.cos(ry||0)*w*0.32,1.7,z-Math.sin(ry||0)*w*0.32,6);
+    placeSign(sc,lines,w,h,x,3.7,z,ry||0,bg,fg,accent);
+  }
+  function pine(x,z,s){
+    tCyl(sc,0.28*s,0.45*s,4.2*s,TRUNK,x,2.1*s,z,7);
+    tCone(sc,2.6*s,DLEAF,x,6.4*s,z,8);
+    tCone(sc,1.9*s,LEAF,x,9.2*s,z,8);
+    collider(x,z,0.8*s,0.8*s);
+  }
+  function tree(x,z,s){
+    tCyl(sc,0.3*s,0.48*s,4.6*s,TRUNK,x,2.3*s,z,7);
+    var c1=tSph(sc,3.1*s,LEAF,x,6.6*s,z);c1.scale.y=0.85;
+    var c2=tSph(sc,2.2*s,GREEN,x+1.9*s,5.2*s,z+0.8*s);c2.scale.y=0.8;
+    collider(x,z,0.9*s,0.9*s);
+  }
+  function shrub(x,z,s,c){
+    var b=tSph(sc,1.6*s,c||GREEN,x,1.2*s,z);b.scale.y=0.72;
+    var b2=tSph(sc,1.1*s,LEAF,x+1.2*s,0.9*s,z+0.5*s);b2.scale.y=0.7;
+  }
+  function lampPost(x,z){
+    tCyl(sc,0.09,0.12,5.8,BLACK,x,2.9,z,7);
+    var bulb=tSph(sc,0.36,0xffe9a8,x,6,z);bulb.castShadow=false;bulbs.push(bulb);
+  }
+  function building(x,z,w,d,h,wall,roof,sign,sub){
+    tBox(sc,w,h,d,wall,x,h/2,z);
+    var rf=tCone(sc,Math.max(w,d)*0.72,3.6,roof,x,h+1.8,z,4);
+    rf.rotation.y=Math.PI/4;rf.scale.z=d/w;
+    if(sign)placeSign(sc,[sign,sub||""],Math.min(48,w*2.6),3.4,x,h-1.2,z+d/2+0.3,0,"#14324a","#ffffff","#ffc531");
+    collider(x,z,w/2+0.3,d/2+0.3);
+  }
+  function shelter(x,z,ry){
+    [[-4,-3],[4,-3],[-4,3],[4,3]].forEach(function(p){
+      tCyl(sc,0.16,0.2,4.4,WOOD,x+p[0],2.2,z+p[1],7);});
+    var rf=tCone(sc,7.4,2.6,0x7a4a2c,x,5.7,z,4);rf.rotation.y=Math.PI/4+(ry||0);rf.scale.z=0.78;
+    tBox(sc,7,0.5,1.6,WOOD,x,1.1,z);
+    collider(x,z,4.6,3.6);
+  }
+  function waterfall(x,z,h,w,ry,redMoss){
+    var cliff=tBox(sc,w+12,h,8,CLIFF,x,h/2,z,ry||0);
+    for(var i=0;i<7;i++){
+      var rock=tSph(sc,2.2+crnd()*2.4,0x5f6f5a,
+        x+(crnd()-0.5)*(w+8),2+crnd()*h*0.7,z+3.4+crnd()*1.4);
+      rock.scale.y=1.25;rock.castShadow=false;
+    }
+    if(redMoss)for(var mI=0;mI<9;mI++){
+      var moss=tBox(sc,1.6+crnd()*2.6,2.4+crnd()*4.5,0.5,mI%2?REDMOSS:0xc8553d,
+        x+(crnd()-0.5)*(w+6),3+crnd()*h*0.75,z+4.3,ry||0);
+      moss.castShadow=false;
+    }
+    var fall=tBox(sc,w,h*0.94,0.6,0xcdf2ff,x+Math.sin(ry||0)*4.6,h*0.47,z+Math.cos(ry||0)*4.6,ry||0);
+    fall.castShadow=false;falls.push(fall);
+    var fall2=tBox(sc,w*0.45,h*0.9,0.5,0xeafcff,x-w*0.22,h*0.45,z+5.1,ry||0);
+    fall2.castShadow=false;falls.push(fall2);
+    var pool=tCyl(sc,w*0.8,w*0.9,0.7,WATER,x+Math.sin(ry||0)*10,0.35,z+Math.cos(ry||0)*10,20);
+    pool.scale.z=0.62;pool.castShadow=false;foams.push(pool);
+    for(var fI=0;fI<5;fI++){
+      var mist=tSph(sc,2.4+crnd()*2,WHITE,x+(crnd()-0.5)*w,2.6+crnd()*3,z+9+crnd()*3);
+      mist.scale.y=0.55;mist.castShadow=false;
+      mist.material=new THREE.MeshStandardMaterial({color:WHITE,transparent:true,opacity:0.4,roughness:1});
+      mist.userData={x0:mist.position.x,y0:mist.position.y};
+      mists.push(mist);
+    }
+    collider(x,z,w/2+5,5.5);
+    return pool;
+  }
+  /* ===== tanah hutan pegunungan, latar Gede-Pangrango ===== */
+  flat(236,240,DARK,0,-0.14,0);
+  flat(220,224,0x3f7d4a,0,-0.05,0);
+  flat(110,100,0x4c8a52,-52,0.01,48);
+  flat(110,110,0x45824e,54,0.01,-44);
+  var gede=tCone(sc,165,142,0x2c5a3e,-76,68,-248,9);gede.castShadow=false;
+  var pang=tCone(sc,142,118,0x35704a,92,56,-240,9);pang.castShadow=false;
+  placeSign(sc,["GEDE - PANGRANGO","Curug sekitar 1.625-1.675 mdpl di lerengnya"],56,4.2,0,27,-120,0,"#14324a","#ffffff","#ffc531");
+  /* jalur batu linear 0-2,8 km */
+  flat(8,34,STONE,-4,0.06,88,0.22);
+  flat(7,34,0x9a9184,-14,0.06,60,-0.18);
+  flat(7,32,STONE,-26,0.06,36,0.35);
+  flat(7,30,0x9a9184,-12,0.06,12,-0.45);
+  flat(7,30,STONE,-14,0.06,-14,0.2);
+  flat(7,28,0x9a9184,2,0.06,-36,-0.5);
+  flat(8,26,STONE,-8,0.06,-60,0.5);
+  flat(46,7,0x9a9184,8,0.06,-70);
+  for(var stI=0;stI<46;stI++){
+    var sx=-30+crnd()*70,sz=96-crnd()*186;
+    var stp=tCyl(sc,0.9+crnd()*1.1,1.1+crnd()*1.2,0.5,STONE,sx,0.25,sz,8);
+    stp.castShadow=false;
+  }
+  /* ===== kedatangan gerbang TNGGP + parkir + warung ===== */
+  flat(17,34,ASPH,0,0.06,100);
+  for(var dz=86;dz<=114;dz+=9)flat(0.7,5,WHITE,0,0.16,dz);
+  flat(46,22,ASPH,52,0.07,100);
+  flat(40,20,PAVE,-52,0.07,100);
+  signPost(["GERBANG TNGGP CIBODAS","Curug Cibeureum 2,8 km, 1-1,5 jam"],40,4,34,110,0.08,"#0a6b3c","#ffffff","#ffc531");
+  signPost(["KEBUN RAYA TIKET TERPISAH","Cibeureum bukan di dalam kebun"],40,3.6,-36,110,-0.08,"#8f1d16","#ffffff","#ffc531");
+  [[38,102,BLUE],[52,102,RED],[66,102,WHITE],[-58,102,YELLOW],[-44,102,TEAL]].forEach(function(p){
+    tBox(sc,7,2.2,3.6,p[2],p[0],1.5,p[1]);
+    tBox(sc,4,1.8,3.4,GLASS,p[0]-0.3,3.2,p[1]).castShadow=false;
+    collider(p[0],p[1],3.8,2.1);
+  });
+  tCyl(sc,0.7,0.9,11,WOOD,-8,5.5,94,9);tCyl(sc,0.7,0.9,11,WOOD,8,5.5,94,9);
+  tBox(sc,19,1.4,1.6,BROWN,0,10.6,94);
+  placeSign(sc,["TNGGP · CURUG CIBEUREUM","Telaga Biru - Gayonggong - Tiga Curug"],52,4.2,0,8.6,95,0,"#0a6b3c","#ffffff","#ffc531");
+  collider(-8,94,1.2,1.2);collider(8,94,1.2,1.2);
+  point(0,14,92,420,95,0xffc98a);
+  building(-34,74,20,11,8,CREAM,TEAL,"LOKET TNGGP CIBODAS","SIMAKSI wisata air, cek status hari ini");
+  signPost(["WNI 22RB / 32RB PP 36/2024","Hari kerja / libur, termasuk asuransi"],44,3.8,-30,86,0.1,"#0a6b3c","#ffffff","#ffc531");
+  signPost(["+ RETRIBUSI KAWASAN 7RB","Sejak 14 Mei 2026, bisa menumpuk"],42,3.8,-52,86,-0.1,"#8f1d16","#ffffff","#ffc531");
+  signPost(["PELAJAR 5+ 12RB / 17RB","Parkir motor 5rb mobil 10rb"],40,3.6,-14,84,0.12,"#14324a","#ffffff","#ffc531");
+  building(40,74,17,10,7,CREAM,0x7a4a2c,"WARUNG · MUSALA · TOILET","Bekal dan air sebelum naik 2,8 km");
+  signPost(["WISATA AIR BUKA 21 OKT 2026","SE 25/2026, ikuti petugas dan cuaca"],46,3.8,34,86,0.1,"#0e7c8c","#ffffff","#ffc531");
+  signPost(["PUNCAK BEDA ATURAN","Dilaporkan tutup 3 Des 2026, cek BBTNGGP"],46,3.8,56,86,-0.1,"#8f1d16","#ffffff","#ffc531");
+  signPost(["DATANG 07.00-09.00","Masuk terakhir umumnya sekitar 14.00"],42,3.6,18,84,0,"#14324a","#ffffff","#ffc531");
+  /* ===== jalur batu Pos 1 + keselamatan ===== */
+  shelter(-26,54,0.2);
+  signPost(["POS 1 · SHELTER ISTIRAHAT","Sekitar 0,7-1 km, toilet sekitar 30 menit"],44,3.8,-18,64,0.1,"#0a6b3c","#ffffff","#ffc531");
+  signPost(["BATU BASAH LICIN","Alas anti selip, jalan perlahan"],38,3.6,-4,56,-0.12,"#8f1d16","#ffffff","#ffc531");
+  signPost(["MONYET JANGAN DIBERI MAKAN","Amankan makanan di tas tertutup"],42,3.6,30,66,0.1,"#14324a","#ffffff","#ffc531");
+  signPost(["HUJAN DERAS: PUTAR BALIK","Debit sungai bisa naik cepat"],42,3.6,44,52,-0.1,"#8f1d16","#ffffff","#ffc531");
+  point(-18,15,58,380,90,0xbfe8ff);
+  /* ===== Telaga Biru ===== */
+  (function(){
+    var shore=tCyl(sc,26,27,0.5,SAND,-40,0.2,30,36);shore.scale.z=0.68;shore.castShadow=false;
+    var lake=tCyl(sc,23,24,0.7,0x1f9e9a,-40,0.38,30,36);lake.scale.z=0.68;lake.castShadow=false;foams.push(lake);
+    var lake2=tCyl(sc,15,16,0.75,0x2bb3a3,-44,0.42,27,28);lake2.scale.z=0.62;lake2.castShadow=false;foams.push(lake2);
+    collider(-40,30,20,12);
+    shelter(-14,22,-0.2);
+    signPost(["TELAGA BIRU · 1,4 KM","0,25 ha, biru-hijau karena alga"],44,3.8,-34,46,0,"#0e7c8c","#ffffff","#ffc531");
+    signPost(["WARNA BERUBAH CUACA","Titik balik rombongan santai"],40,3.6,-58,44,0.12,"#14324a","#ffffff","#ffc531");
+    point(-36,16,36,400,95,0xbfe8ff);
+  })();
+  /* ===== boardwalk Rawa Gayonggong baru ===== */
+  (function(){
+    flat(96,44,SWAMP,10,0.04,-2);
+    flat(80,30,0x5f8a6b,10,0.08,-2);
+    for(var rI=0;rI<16;rI++){
+      var reed=tCone(sc,0.7,3.4+crnd()*2,0x6fae5a,-30+crnd()*84,1.8,-18+crnd()*32,6);
+      reed.castShadow=false;
+    }
+    var bw=flat(7,52,BOARD,6,1.15,2,-0.32);bw.castShadow=true;
+    for(var pI=0;pI<18;pI++){
+      var pz=24-pI*2.7,px=6+(24-pz)*0.33;
+      flat(7.4,0.55,0xc4a17e,px,1.32,pz,-0.32);
+      tCyl(sc,0.14,0.16,2.4,WOOD,px-3.2,2.2,pz,6);
+      tCyl(sc,0.14,0.16,2.4,WOOD,px+3.2,2.2,pz,6);
+    }
+    var railL=tBox(sc,0.28,0.28,52,WOOD,-4.6,3.3,2,-0.32);railL.castShadow=false;
+    var railR=tBox(sc,0.28,0.28,52,WOOD,16.6,3.3,2,-0.32);railR.castShadow=false;
+    shelter(30,14,0.3);
+    signPost(["RAWA GAYONGGONG","Boardwalk baru sekitar 300 m, 2026"],46,3.8,6,18,0,"#0a6b3c","#ffffff","#ffc531");
+    signPost(["KAYU-PLASTIK KOMPOSIT","Basah licin, jangan berlari"],40,3.6,28,-8,-0.15,"#8f1d16","#ffffff","#ffc531");
+    signPost(["GP100 DIGESER 25-27 DES","Jembatan belum untuk ribuan pelari"],44,3.6,-24,2,0.12,"#14324a","#ffffff","#ffc531");
+    point(8,16,4,420,95,0xbfe8ff);
+  })();
+  /* ===== persimpangan Panyangcangan ===== */
+  (function(){
+    flat(7,36,0x9a9184,-44,0.06,-34,0.85);
+    tCyl(sc,0.22,0.28,7,WOOD,-20,3.5,-28,8);
+    placeSign(sc,["KIRI: AIR PANAS - KANDANG BADAK","Puncak Gede, izin dan status pendakian"],50,3.8,-34,6.4,-30,0.5,"#8f1d16","#ffffff","#ffc531");
+    placeSign(sc,["KANAN TURUN: CURUG CIBEUREUM","Sekitar 15 menit / 300 m lagi"],48,3.8,-4,6.4,-30,-0.35,"#0a6b3c","#ffffff","#ffc531");
+    shelter(-34,-16,0.2);
+    signPost(["PANYANGCANGAN KUDA · POS 3","Sekitar 2,4 km dari gerbang"],44,3.8,-20,-14,0,"#14324a","#ffffff","#ffc531");
+    signPost(["WISATA CURUG JANGAN KIRI","Puncak daftar online bila dibuka"],42,3.6,-2,-18,-0.1,"#8f1d16","#ffffff","#ffc531");
+    point(-20,15,-24,380,90,0xffc98a);
+  })();
+  /* ===== jalur sungai ===== */
+  (function(){
+    var river=flat(9,44,WATER,30,0.1,-44,0.35);river.castShadow=false;foams.push(river);
+    var river2=flat(6,30,0x63c7e0,24,0.14,-50,0.5);river2.castShadow=false;foams.push(river2);
+    for(var i=0;i<9;i++){
+      var rk=tSph(sc,1.4+crnd()*1.6,STONE,20+crnd()*16,0.7,-30-crnd()*30);
+      rk.scale.y=0.7;rk.castShadow=false;
+    }
+    signPost(["JALUR TEPI SUNGAI","Turunan terakhir, batu paling licin"],42,3.6,16,-32,0.1,"#0e7c8c","#ffffff","#ffc531");
+    signPost(["AIR KERUH DERAS: BALIK","Jangan lanjut ke kolam"],38,3.6,34,-52,-0.12,"#8f1d16","#ffffff","#ffc531");
+  })();
+  /* ===== Mandalawangi camping terpisah ===== */
+  (function(){
+    flat(34,26,0x6abe63,62,0.05,-30);
+    [[54,-36,ORANGE],[64,-28,TEAL],[72,-38,YELLOW]].forEach(function(p){
+      var tent=tCone(sc,4.6,4.2,p[2],p[0],2.1,p[1],4);tent.rotation.y=Math.PI/4;
+      collider(p[0],p[1],3.4,3.4);
+    });
+    signPost(["MANDALAWANGI CAMPING","Izin terpisah, bukan tiket curug"],42,3.6,56,-20,0,"#14324a","#ffffff","#ffc531");
+  })();
+  /* ===== tiga curug ===== */
+  waterfall(-34,-88,42,17,0,true);
+  waterfall(6,-92,38,9,0,false);
+  waterfall(42,-84,34,8,0.25,true);
+  shelter(-12,-64,0.1);
+  signPost(["CURUG CIBEUREUM UTAMA","Terlebar, lumut merah Sphagnum langka"],48,4,-28,-60,0,"#0e7c8c","#ffffff","#ffc531");
+  signPost(["CI AIR, BEUREUM MERAH","Tinggi sekitar 40-50 m, sumber lain 60 m"],46,3.6,-52,-62,0.12,"#8f1d16","#ffffff","#ffc531");
+  signPost(["CURUG CIDENDENG","Pita ramping tinggi di tengah"],40,3.6,8,-66,0,"#0a6b3c","#ffffff","#ffc531");
+  signPost(["CURUG CIKUNDUL","Paling tersembunyi, bingkai tebing"],40,3.6,40,-58,-0.1,"#14324a","#ffffff","#ffc531");
+  signPost(["KOLAM DINGIN ARUS KUAT","Jangan dekati titik jatuhan"],40,3.6,22,-60,0.1,"#8f1d16","#ffffff","#ffc531");
+  signPost(["LUMUT MERAH JANGAN DISENTUH","Jangan panjat tebing basah"],42,3.6,-6,-56,-0.1,"#8f1d16","#ffffff","#ffc531");
+  signPost(["360 RESMI BELUM ADA","Klip YouTube semat, kredit kanal"],42,3.6,58,-66,0,"#33565f","#ffffff","#ffc531");
+  signPost(["OPEN TRIP JAKARTA 425-475RB","Laporan Des 2026, bukan tarif TNGGP"],44,3.6,66,-86,-0.12,"#14324a","#ffffff","#ffc531");
+  point(-24,20,-68,460,105,0xbfe8ff);
+  point(30,18,-64,420,95,0xbfe8ff);
+  /* hutan keliling, lampu, bendera, awan, kupu-kupu */
+  [[-100,60],[-100,100],[100,80],[100,36],[98,-16],[-100,-40],[-100,-92],[84,-64],
+   [-72,84],[72,58],[-78,10],[78,6],[-70,-58],[90,-34],[-56,-84],[18,72],
+   [-88,-70],[58,-96],[-30,-100],[96,104]].forEach(function(p,i){
+    if(i%2)pine(p[0],p[1],1.1+crnd()*0.4);
+    else tree(p[0],p[1],1.05+crnd()*0.35);
+  });
+  for(var fI2=0;fI2<26;fI2++){
+    var fx2=-96+crnd()*192,fz2=104-crnd()*200;
+    if(Math.abs(fx2)<16&&fz2>70)continue;
+    if(fI2%2)pine(fx2,fz2,0.85+crnd()*0.4);
+    else shrub(fx2,fz2,1+crnd()*0.5);
+  }
+  [[-12,80],[16,80],[-28,44],[24,40],[-16,16],[30,-16],[-30,-36],[24,-56],[-14,-66],[48,-62]].forEach(function(p){lampPost(p[0],p[1]);});
+  for(var fi2=0;fi2<6;fi2++){
+    var fx=28+fi2*9;
+    tCyl(sc,0.09,0.11,11,GREY,fx,5.5,108,7);
+    var fl=tBox(sc,3.4,1.1,0.08,RED,fx+1.75,10.2,108);fl.castShadow=false;
+    var fl3=tBox(sc,3.4,1.1,0.08,WHITE,fx+1.75,9.1,108);fl3.castShadow=false;
+    flags.push(fl);flags.push(fl3);
+  }
+  for(var ci3=0;ci3<7;ci3++){
+    var cg2=new THREE.Group();
+    cg2.position.set(-150+crnd()*300,88+crnd()*26,-150+crnd()*240);
+    for(var cj=0;cj<4;cj++){
+      var cm=tSph(cg2,7+crnd()*7,WHITE,cj*8-12,crnd()*2.4,crnd()*5);
+      cm.scale.y=0.42;cm.castShadow=false;
+    }
+    sc.add(cg2);tour.clouds.push(cg2);
+  }
+  for(var bf=0;bf<6;bf++){
+    var bfg=new THREE.Group();
+    var bx=-60+crnd()*120,bz=-60+crnd()*130;
+    bfg.position.set(bx,3.4,bz);
+    var w1=tBox(bfg,0.9,0.06,0.6,bf%2?PINK:YELLOW,-0.5,0,0);w1.castShadow=false;
+    var w2=tBox(bfg,0.9,0.06,0.6,bf%2?YELLOW:PINK,0.5,0,0);w2.castShadow=false;
+    bfg.userData={x0:bx,z0:bz};
+    sc.add(bfg);butterflies.push(bfg);
+  }
+  addAmbient(sc,{type:"queue",x:-22,z:90,ry:3.14,shirt:0xffc531,pants:0x334155,say:"Tiket PP 36/2024 plus retribusi kawasan"});
+  addAmbient(sc,{type:"photo",x:-24,z:42,ry:-2.6,shirt:0xf472b6,pants:0xffffff,say:"Telaga Biru warnanya berubah cuaca"});
+  addAmbient(sc,{type:"selfie",x:8,z:8,ry:2.8,shirt:0x0e7c8c,pants:0x334155,say:"Boardwalk Gayonggong baru 2026"});
+  addAmbient(sc,{type:"walk",path:[[0,104],[-16,84],[-18,62],[-30,44],[-14,22],[4,8],[-10,-14],[-18,-28],[8,-40],[14,-56],[-20,-64],[6,-68],[36,-62],[14,-56],[8,-40],[-18,-28],[-10,-14],[4,8],[-14,22],[-30,44],[-18,62],[0,104]],
+    shirt:0x0a6b3c,pants:0x334155,speed:2.6,say:"2,8 km: Telaga Biru, Gayonggong, tiga curug"});
+  addAmbient(sc,{type:"pose",x:-24,z:-62,ry:0.6,shirt:0x9b5de5,pants:0xffffff,say:"Lumut merah, jangan disentuh"});
+  addAmbient(sc,{type:"sit",x:-14,z:26,ry:-1.8,shirt:0x2e7d4f,pants:0xffffff,say:"Istirahat dulu di Telaga Biru"});
+  tour.player=makePerson(0x0a6b3c,0x334155,0xffc531);
+  tBox(tour.player.userData.body,0.52,0.68,0.3,0xc22e24,0,0.46,-0.42);
+  tBox(tour.player.userData.body,0.54,0.2,0.32,0xffc531,0,0.78,-0.42);
+  tour.legL=tour.player.userData.legL;tour.legR=tour.player.userData.legR;
+  tour.armL=tour.player.userData.armL;tour.armR=tour.player.userData.armR;
+  tour.body=tour.player.userData.body;
+  sc.add(tour.player);
+  tour.extras={flags:flags,bulbs:bulbs,falls:falls,foams:foams,mists:mists,butterflies:butterflies};
+}
+function drawCibeureumDenah(g,W,H,big,zoom){
+  var m=mapHelper(g,W,H,zoom);
+  g.fillStyle="#dff3e2";g.fillRect(0,0,W,H);
+  m.rect(-52,52,104,100,"#b9e2ae");
+  m.rect(52,52,104,100,"#cdeeb4");
+  m.rect(-52,-52,104,104,"#a8dcb0");
+  m.rect(52,-52,104,104,"#9fd3ae");
+  m.circ(-40,30,24,"#bfe3f2","#1f9e9a");
+  m.rect(10,-2,92,42,"#cfe0b8");
+  m.rect(30,-44,14,48,"#bfe3f2");
+  m.rect(52,100,52,24,"#d8d2c4");
+  m.rect(-52,100,44,22,"#e8dcc0");
+  m.rect(62,-30,36,28,"#cdeeb4");
+  m.path([[0,104],[-16,80],[-18,58],[-30,42],[-14,20],[6,6],[-12,-14],[-20,-26],[6,-40],[14,-56],[-24,-66]],"#e8dcc0",7);
+  m.path([[-20,-26],[-52,-44]],"#f2b8c6",5);
+  m.path([[-24,-66],[6,-70],[38,-64],[58,-74]],"#e8dcc0",6);
+  m.path([[16,-42],[52,-34],[58,-74]],"#e8dcc0",5);
+  m.label("GERBANG TNGGP 0 KM",0,96,7.5,"#0a6b3c");
+  m.label("LOKET 22/32RB + 7RB",-34,80,6.5,"#8f1d16");
+  m.label("STATUS AIR LAWAN PUNCAK",40,80,6.5,"#0e7c8c");
+  m.label("POS 1 JALUR BATU",-24,54,6.5,"#0a6b3c");
+  m.label("TELAGA BIRU 1,4 KM",-40,24,7,"#0e7c8c");
+  m.label("GAYONGGONG BARU 300 M",10,2,7,"#0a6b3c");
+  m.label("PANYANGCANGAN 2,4 KM",-22,-20,6.5,"#14324a");
+  m.label("KIRI PUNCAK BERIZIN",-56,-42,6.5,"#8f1d16");
+  m.label("JALUR SUNGAI",26,-38,6.5,"#0e7c8c");
+  m.label("MANDALAWANGI TERPISAH",62,-24,6.5,"#14324a");
+  m.label("CIBEUREUM LUMUT MERAH",-30,-76,7,"#8f1d16");
+  m.label("CIDENDENG",6,-78,6.5,"#0a6b3c");
+  m.label("CIKUNDUL",40,-72,6.5,"#14324a");
+  m.label("2,8 KM PULANG JALUR SAMA",58,-84,6.5,"#33565f");
+  m.label("DENAH SKEMATIK JALUR LINEAR 0-2,8 KM, BUKAN GIS",0,-104,7,"#33565f");
+  CIBEUREUM_GRAPH.lines.forEach(function(line){
+    m.path(line.map(function(id){return CIBEUREUM_GRAPH.nodes[id];}),"#ff5a3c",3);
   });
   drawMapSpots(m,big);
 }
