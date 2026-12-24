@@ -5,7 +5,7 @@ window.SimbaFrontRegions=function(ctx){
   "use strict";
   var THREE=ctx.THREE,REGIONS=ctx.REGIONS,regionObjs=ctx.regionObjs,sfBake=ctx.sfBake,LOWFX=ctx.LOWFX,renderer=ctx.renderer,state=ctx.state,
       camLook=ctx.camLook,avatar=ctx.avatar,subPinEls=ctx.subPinEls,placePin=ctx.placePin,buildLandmark=ctx.buildLandmark,ORDER=ctx.ORDER,SF=ctx.SF,KIT=ctx.KIT;
-  var DATA={"dieng":{"f":[800,468],"km":120,"u":[["Banjarnegara",1,["gh1q3d736d576h19l14bch1339l10di191n1i1ea8e743g1f33a668m1l160i193b631143376187304d0540ek1eo2b85m1885c4e5ab68i14i2l129e6k112dl2fg1b6h1m1j1ar1m134d"]],["Magelang",1,["ih2qbbh15p19319n175g1n1e95b63a05b3h26n139q16c5a3s18i1k11aq1cem11o1465621k16ag1p1o2r1eh1g19h2do1d6f"]],["Wonosobo",1,["gcub4i16af6182ecei16696209m1j1138487i122463a21g16881288119a51b824p1695bap1j2j21p1j2j27i1l149s1l1k15i1fcm2g11ej12d51a"]],["Temanggung",0,["qh1u3k4q5m48m3t10l1p1l19t1l3p1q1r1p26l5m3"]]],"p":[[414,119],[408,103],[402,95],[400,104],[539,270],[443,154],[523,262],[406,101]],"n":["Bukit Sikunir","Telaga Warna","Candi Arjuna","Kawah Sikidang","Nepal van Java","Telaga Menjer","Silancur Highland","Batu Pandang Ratapan Angin"]},"bandung":{"f":[800,675],"km":83,"u":[["Bandung",1,["kp1q5f15g19477n12p1o16i141462384a71681ee6d402a8584h1i22af6t45f7bl191321c849a06bc911g1746c3o1j15f6542a9a0e98l11b7n102i2r2u108k31eo1o12g2em10436283e4o13a483g1i1c46i1a06584cbek1a5m146d53cfj1b1dg1b59cl1k1229c483ad1p1g174h1s19i226915d41v1b787a129d058t14b316h2bh104p2bf1d6t1"]],["Bandung Barat",1,["kfma9f6f4115a3154b800aa61c86i1v14g18746452660g1h1o1188c72h1b7d4bft1079b02h153b07a8m151b2f99bj15p1p1h10b796f53ah110e966650ce60f3a67104447346332432556015b46531582953463a48724016k1c2a34422k18447645o1d07cb4bcp2a06j1e3c46328i19q1u1207k10o1q16443444co10c8m12a70da91963g15k164n15b832fa2m1r1732b"]],["Kota Bandung",1,["uj1o795783f5e981a26d0ae3ed0cg1g18u46g1519i1h2737619305edd722598731435325h145"]],["Kota Cimahi",0,["kg1qac65v1e0l1p2n1g3q1k1"]]],"p":[[235,513],[465,79],[465,133],[463,149],[496,96],[465,133],[424,109],[505,226],[485,254],[414,528],[456,246]],"n":["Kawah Putih Ciwidey","Tangkuban Parahu","Farmhouse Lembang","Great Asia Africa","Orchid Forest Cikole","Floating Market Lembang","Dusun Bambu","Saung Angklung Udjo","Trans Studio Bandung","Pangalengan","Jalan Braga"]},"karimunjawa":{"f":[561,800],"km":13,"u":[["Jepara",1,["mk1251t1q1j3o5p1m1j18fg2485em18cb4h155a14r1632m17m148g12i1h20a84fk1cau11693n1n1j263i1i1cu10efi2l3q1h12n1k1p2k1p21l28n1cp11l186am16i4m49cg1i37o2k17g1a2a47m1eeg14n1fj2et1bl147q1em2da405623b49adk11aa6b8219fd4j1a0975j1l1t1g3aq1e29fh1ab3h1g25k1h13bt1h18h19n1b29ff0dj16h2q1p1ah2a9b3"]]],"p":[[150,734],[230,589],[-36,643]],"n":["Pantai & Snorkeling","Penangkaran Hiu","Pulau-Pulau Kecil"]},"malang":{"f":[800,539],"km":149,"u":[["Kota Batu",1,["g7s4f3be928s17q2e7q1163bb0p1ah15b"]],["Kota Malang",1,["o8i9945128b0a448524470a42a41148aa0ep1d74517b5"]],["Malang",1,["s1gk16a6124a0a8s20k18466188m1di126d88818b46230c6346a3076883ad9947917f44495j28j1075137eh117655523l25b5bn1d71b94j17r1f9i10q1cc54p12d88p27r176d598h1976f18c0e404e7m1o1cu1h1eo19i21i2d89094884e540q17i1"]],["Pasuruan",1,["m7o5g3o1a32ce8co1c6m26851dm2h24t1i1h150l1l1j149d7k1f635235009c3bf9159v18917930b61cda0k1j1s16c"]],["Probolinggo",1,["ug2ma556b7r129554305bfa9r27j1g1h1433ded176951b34310q13138559227736l19635d11752bg13u1l2i22e9aa8g1960k1i149e044c5o1j10bg14634cm12co10ea525m1ac129i1acbi1346c773"]],["Kota Pasuruan",0,["mg1u1v120ek16cl1"]],["Lumajang",0,["mq1gcbl2p1dv4s2j1h1p18h1g2ai19u3g1s1m3j1q584t1q1r17j3"]]],"p":[[137,199],[142,204],[97,179],[142,170],[392,237],[143,204],[155,209],[141,163],[112,202],[129,220],[206,261],[149,512],[224,89],[435,182]],"n":["Museum Angkut","Jatim Park 2","Santera de Laponte","Petik Apel","Bromo (dari Malang)","Jatim Park 1","Jatim Park 3","Selecta","Coban Rondo","Coban Rais","Kampung Jodipan","Pantai Balekambang","Taman Safari Prigen","Madakaripura"]},"bromo":{"f":[800,611],"km":118,"u":[["Lumajang",1,["qo1kf1h1ft1p115h176j130et1s1519855f05ebdd7519af03a3048h1m14a842cbm18g35c33ak1a20ea8adg3j1o12g33q2c8j13j1a9a18917851b572f9f8b"]],["Pasuruan",1,["6g78268g3k1c32ea406804i1cce8i38871h1i3r24j2m1l171dh1d9h16719fbo1h185525700d21e1735ff33bp2cb19d50f83c24h1c4i138n1i26g1"]],["Probolinggo",1,["sg2id556fbj26b976317dj1cdl37n1i1p1433h1i1927398b93d36532i2515857149029952b6319585155f33752fk13k2h3s22i1bccac1a962e8ce6dg1066a762u1r10dk14856i1q12g1u12i1c7278881a8i130bo1cg1fk11668781333415"]]],"p":[[283,300],[299,272],[274,312],[281,329],[257,519],[281,329]],"n":["Gunung Bromo","Penanjakan","Pasir Berbisik","Savana Teletubbies","Tumpak Sewu","Savana Lembah Watangan"]},"bali":{"f":[800,586],"km":153,"u":[["Bali",1,["ao2m1fg2cg66q54g55m56g4o1m2g2au1l1o2j2g2l3u1l3g2fg16m19g2l1g2v18v176n1g1faf5l1fn1p2fp4n1r4l2p2n3l1l3"]],["Nusa Penida",1,["mp1gj1g2dq26g1o1l1s1v24p1j1","mo1ih1k136g1l14"]]],"p":[[456,152],[408,393],[408,539],[456,522],[464,545],[480,545],[448,510],[456,463],[488,516],[512,434],[488,428],[512,322],[520,264],[544,252],[624,223],[560,141],[728,234],[744,193],[376,76],[432,223],[464,88],[48,64],[640,469]],"n":["Ulun Danu Beratan","Tanah Lot","Uluwatu","GWK","Pantai Melasti","Pantai Pandawa","Jimbaran","Kuta","Nusa Dua","Sanur","Denpasar & Bajra Sandhi","Ubud Monkey Forest","Tegalalang","Tirta Empul","Besakih","Kintamani & Batur","Lempuyang","Amed","Lovina","Jatiluwih","Sekumpul","Menjangan & Gilimanuk","Nusa Penida"]},"bajo":{"f":[800,462],"km":113,"u":[["Manggarai Barat",1,["ut10f2n1e717m150560a700570353o1687cd11585916bj1acffc05b11g172acba773025315824d2daf7877029b22cae0a5eh18dg10836640i27c483a6454865426a414602a6524600643c438066238g143f64cbk21m4h182g2s1653745o175da1abal19b727d43372dg178b66a05n1c54d400d605h1l10j1ebf4p4","o7obd43a339608418a3dc566630d","o8qa92eq10a7264894g13413145374aab0a8d34852860g1m1b880ca0cb33c571038057f9ad078208a06h1m134h175j1236d31i113b3ca169855185f2n1f3","s2u4302cd5142ccah16cc722c7056310876685g1c308641m1921c526436g17k1ee5941563716951277003cfa205401387f65be0eh1a63au11750h15b676a0l13378299a37965754532d9b"]]],"p":[[164,295],[100,228],[116,251],[302,168]],"n":["Pulau Padar","Pulau Komodo","Pink Beach","Pulau Kanawa"]},"rajaampat":{"f":[800,382],"km":126,"u":[["Raja Ampat",1,["gcgc332a91h1828h1a5d9354148474534cm12p1a26g2784870b63a22860942g1d046o2d8751g1h177521773d1","sci345b251215047a8e9g109ae1cq1a6a1680q14ak12c5g1i12e80ck1k186139a26a698289e728k26aa1643k1a433fe2ej1g13l1p117a7037h1f3179635f107j1fn39a31dj1cd34894257714h2dn1053h2806g1026h10d6ab13j2a147114j19189b6i1f7687017d38ab006d12471583b3840185136512ff064710486089859431b562an1926726a3008a20ck1640bl1g1829ag11584817h1a22g1n1686g15caj1608h1603607d9414j222175f2g18i10ee1ac9a0ac41758146g154a52a28d82k17487g148a10k241265i180en117b2af35g1343048324k19a64af6626a2m1cg1k1021844564i19e227o1979a023515l1d6b1h1b744434l1df265l1l2h1l1h15036459c3"]]],"p":[[44,393],[44,397],[263,292],[342,330],[440,228]],"n":["Piaynemo","Telaga Bintang","Teluk Kabui","Friwen Wall","Kali Biru"]},"banten":{"f":[620,800],"km":204,"u":[["Kota Cilegon",1,["uegg1c28015e23a62cd295319752fde2g1l1k1"]],["Lampung Selatan",1,["o4m6i1u1i18ee478018aa1m1a8q142g141k1t11l1an2507c795875743d710fd30bb2564j2359b56d209c009f543d05859765db1h18384e939ek16caa746811461ai13aai132","u5ih1413306"]],["Lebak",1,["go1ol175l12b952335435f218523q15275b8bk10cdi12o17a531g1566c16601581g20m1k1m2e28g1624o110p1c92dq1dh159j10p17l10h1a0477l1"]],["Pandeglang",1,["mj1mk129b29730dc9059905cbh136d04i17i3bcf6b729729m10i15a7206h1e289k1903fb7459l1b608h1k1f38e0ca26ba0m184663c8g12o29u14u11255b652f64890b37g1l10bi1p1k124p16169","s2ms1262331","g3qo1d21673n1o14144ad406c7c46ad826h2"]],["Kota Serang",0,["kk1mfj12n1u2u241j3"]],["Serang",0,["uegg1r1o3u3ai1bk2m1k36h1t4k1b5bp237g3a6fk1l2do1n2l1r25o3l27"]]],"p":[[339,389],[317,494],[244,573],[526,792],[70,686],[491,616],[140,407]],"n":["Pantai Anyer","Pantai Carita","Tanjung Lesung","Pantai Sawarna","Ujung Kulon","Baduy","Krakatau"]},"jakarta":{"f":[657,800],"km":95,"u":[["Kota Jakarta Barat",1,["oegj1f288520k2m1c3k1m222b80ab7fi103f337206f2p1ddh1"]],["Kota Jakarta Pusat",1,["qh1mn14ec945k123383814h1b7b203d54g1h108g1bc"]],["Kota Jakarta Timur",1,["qo1ml1h1415b62er1b1g1f64a402e7e28548k1d62c812aa06am132l2513n1a5e02fcb4v1"]],["Kota Jakarta Utara",1,["oo1ui1t18531615700615160718091c155c49j1cd5363h15a29313cb7j103594ei1q1eg11058124808604c1m1i1g141dc526i131n2"]],["Kota Bekasi",0,["qo1gm1h1i3n16ci2dk3s1h1cp2i1o2u1j2fj1g1j15t1l2f"]],["Kota Depok",0,["om1su1b0ah1j12h1j1j2g18t1h125o1v16cu2m3eg1fk1cm1l2"]],["Kota Jakarta Selatan",0,["oj1qs1et4t44o1q3k109u1u1d"]],["Kota Tangerang",0,["odij1v14j3s3o5i18g1q13h1f4j1l1b1t2"]],["Kota Tangerang Selatan",0,["uemt1g25dv3l4b8k5s21"]],["Tangerang",0,["icot17h5l3r1k3j3m37dp2h2dj2i1v1dn1m1j3bt2o1i2o3h1m2s1i5k2p16u1q124h1q2o1k20"]]],"p":[[443,494],[456,531],[520,651],[460,483],[459,526],[258,234],[155,177],[223,40]],"n":["Kota Tua","Monas","TMII","Ancol & Dufan","Masjid Istiqlal","Pulau Pari","Pulau Tidung","Pulau Harapan"]},"bogor":{"f":[736,800],"km":134,"u":[["Bogor",1,["ih1s15059402b557u1b81c963cb017ba07d415l107h2n3059r156a743314914b77h1k14i18a34627af04e3eci20o2g1u1q16m1j16ck14a127e6k1bi1g1u3ec9c26f441d6759q13k26g1d42g136ff95b5h12bh3j1194533b8dj1"]],["Cianjur",1,["up1mm11793dft146f592bedq15k1f81271714515n1d5179i14l1a150155605a07119e2fb632j1ff5g1f431fej25p146a582a309i1ce6k1cc18880e8a71566e3g1d1d9dq11m1ca388a348c18786c3cb218751c737a135403d4dg15206600ao23i6cu3eg42e61j16h1i174j1bt18fl12h299dv1205s1h11j1"]],["Sukabumi",1,["k4scbcr1e1i1fi14a584g1k1bu16c82g2l2g23a8a36n10185624544c584814aa4m147c0k16g1eg14m6a09500561efe304632489842b8627c14b5b87277b4379479519ah267o1c830b5d6582790d7727df3ffh1925892j3fh1fj1cd51892j135bl1k1"]],["Kota Bogor",0,["kbs5j1o1o1s17cg2a1t2p1r1"]],["Kota Sukabumi",0,["gfmg1h1k2k271l1f5"]]],"p":[[384,278],[283,196],[334,234],[365,352],[53,630],[453,460]],"n":["Taman Safari Bogor","Kebun Raya Bogor","Cimory Dairyland","Situ Gunung","Geopark Ciletuh","Situs Gunung Padang"]},"garut":{"f":[800,526],"km":171,"u":[["Garut",1,["u4q97cao13ed81u1g1446q2co1k16eo26864ak12ah13v18337652r11l1fbg1b7di15edg116l13ba7841d67bb3df6r2h10876640e8016p12de3k1j145a469428a65g1f259h1617dbr12"]],["Pangandaran",1,["mp1gf33321590dc1ca40s14638d46674401m1aci20i174b3dg19i216418642357a7u14048305l1j18h1dv13415h124a3en1a9356398133f4h1b"]],["Tasikmalaya",1,["um1ob70344296645g1b198310h1bj1453980650j2af0b9592bb1q173984c5m1f2deh168efcg1c2m11s15648744g27g1k9s1792l1308355e347350r1932beba026c1710l1736b15l1095"]],["Bandung",0,["sa0r2i1o2c7m1t20h1fh1i3h10bm1r13j1i2iak26h3k13ev1g27dj1a9n301h3"]],["Ciamis",0,["mo1q5p43i1abs3s4i24s2q2i13cg258t1k146fh1r1h2u1h2j1q1dcp2j4j3"]],["Kota Banjar",0,["mu1sbl29t1i1k2m1g2t1"]],["Kota Tasikmalaya",0,["kk1gad6g1o3m15i1v1p2n1"]]],"p":[[723,462],[248,263],[255,212],[636,482],[664,436],[383,286]],"n":["Pantai Pangandaran","Gunung Papandayan","Darajat Pass","Green Canyon","Citumang","Kampung Naga"]},"cirebonvac":{"f":[800,678],"km":89,"u":[["Cirebon",1,["st1oh159ab33804da4k1v12j1413j1en1f226d82a7ct1g1d5b2h155n1f95a74h135bf29a0c58972f9da7801j144873j149bj21h3d4h1g13850ba511r195t2o15efe3g1g123i2c46c5a8c784ae4cg1a3m102aa0056645i125k1643g1c418a016c2g2e83g1ac58a9a2284ab06m186c3m1c86da50r1"]],["Kota Cirebon",1,["um1q9dn112237b78332k17098ae1g1a8ap1m15"]],["Kuningan",1,["qt1oj1725eb74l15bl17059c7311a979b6f974v1db1259027b34f536j1h113655069039j10542a7i14q23s19g11g26a3i2k1c1280cg1o10a8a04a3a604832eae00bc587s17g1ac2e3k1n1s11aj25f2580077dd5"]],["Majalengka",1,["kekn14h2592v1af4j23h28p113710575h178d7b675db34h2f1375ab912420470574br2bfo171b4771n19045799el1a0q1f638622aa206e4i1o1e0g1c9k144604g19c444i103a20c600a643a84631c413868v1s13k1j1s1i1m18335g104645e1c8k37ca4981c46a"]]],"p":[[527,210],[498,221],[463,185],[477,397],[295,385],[371,479]],"n":["Keraton Kasepuhan","Goa Sunyaragi","Batik Trusmi","Telaga Biru Cicerem","Terasering Panyaweuyan","Waduk Darma"]},"tegal":{"f":[800,438],"km":150,"u":[["Batang",1,["gu1uao1r21j1g15ed0f736353h14p21v3j17o174cc286026814s17c26a06k1k1a43c443c6"]],["Kota Pekalongan",1,["gp1s2h151a520g18026838n1"]],["Kota Tegal",1,["m9k3m1403606fn11781a"]],["Tegal",1,["ocic43533j2a1al1e78n1g1d3beh137t14v13b55g15004l130q237d62658287056706g118924aa5q168d4ebeacc0ecc13ae7"]],["Brebes",0,["qbqc49v2j18t17en27u1n3i12ar3bh2n3s1j2p1v1g4ak4v1s1k8q4k3h2"]],["Pekalongan",0,["ir1kan1p14p2p2v1ap1r13r2q4k1m5q2r1i2as1b"]],["Pemalang",0,["gdicm5h2i2s1h1v4u2n4t1t1j4k25m2p3m4es2"]],["Purbalingga",0,["sk1icl2h2dg1n4g1s2q45m1q4d1di139v1o1bh1h1"]]],"p":[[274,263],[264,56],[175,27],[577,76],[669,93]],"n":["Guci","Pantai Alam Indah","Mangrove Pandansari","Museum Batik Pekalongan","Pantai Ujungnegoro"]},"purwokerto":{"f":[800,570],"km":105,"u":[["Banyumas",1,["og1ob7338952942655f99h2p4fj1f2h1c91f444b464h169i190585d54r109q1762c3c78d26ea5q143c8ei161am18a14am32410bg12o2k11g1m3cce6b84m1h1h1r1ab07f4l1d1h1"]],["Kebumen",1,["gj1kd089ci1s1h1g1d03a6478a63g2c826438223g13i12k4ag7s1636r15h2f1156f5da90h17870f59f1l1k197b0f35980470j1e959277bcd8f378p170398n1634"]],["Purbalingga",0,["sm1g3v1dl1h2h1m1n6m1s3s65u1o6j11j1q15br2k16cn1p1p1"]]],"p":[[287,128],[456,432],[441,518],[529,373]],"n":["Baturraden","Goa Jatijajar","Pantai Menganti","Benteng Van Der Wijck"]},"semarang":{"f":[576,800],"km":63,"u":[["Kota Semarang",1,["mc0h1618333424bb4c51465b96b3041156059682d0f0l2fb25a681871148cb46a521466b43g2o166a4i2c6e7468709ak1c26d2ei146304g178bm1129m16m1h1df163161576d808d3771a92v1159225h1599"]],["Semarang",1,["gm1gh1d30f53j18db14b506703f67408p1b159n1215d545716515t1fb01al127cf80354h131d5e5372544a1i2k190461k1g1h283448d35g105p20b5269204l136k1800e621g1c2o2o226d6g1416g3e1a4880ccag3o1i2m1p2k1506c2a10484346g1o13a83644611h1a51e404717628k1a216f916604e93k1i1326008u104483a6407b89l1175i1fn1637c54939412b3d75et10b6555p18bh12l1i1133601f42a5br14d"]],["Hutan",0,["q5gdh10een1cm1k1k1n1i27v2d"]],["Kota Salatiga",0,["udkl1h148q4u1c6n1g13bt3t10"]]],"p":[[222,74],[246,52],[206,91],[254,436],[289,494],[127,394],[246,454],[273,74],[214,472],[264,508]],"n":["Lawang Sewu","Kota Lama Semarang","Sam Poo Kong","Dusun Semilir","Saloka Theme Park","Candi Gedong Songo","Eling Bening","Masjid Agung Jawa Tengah","Museum Kereta Api Ambarawa","Rawa Pening"]},"solo":{"f":[800,317],"km":108,"u":[["Karanganyar",1,["mk1k2u1e3cs183g1m140s188563o1a3440i165c485828c2dg1582a706edo156j10h2bb9f1j1977ab0710d7138704e30r17r1dj2337l19b26i2","gh1g3s242993h11l1646"]],["Klaten",1,["qg1s473p10l191ad1da0e5024db63h1b7ff56ei1s6a4cec145c43am2766894236k12cn160g1n10h161196013400343j1325b309l11"]],["Kota Surakarta",1,["uj1q21ad1028816c18cc1eh12575l1776"]],["Kota Yogyakarta",0,["i6mbn1b0i2s143p1"]],["Sleman",0,["mauceh1t1h1n1p7t7s6aq2s1h12s1i2l2m2c4s1i33"]],["Sukoharjo",0,["qg1s4k3q1v2k5o1i1s1j1o1eel2g2i1ej37j2l134fr17n1eh3t1bu1"]]],"p":[[500,101],[496,91],[436,64],[748,141],[769,115],[746,171],[342,129],[236,235],[226,238]],"n":["Keraton Solo","Pura Mangkunegaran","De Tjolomadoe","Candi Sukuh","Candi Cetho","Grojogan Sewu","Umbul Ponggok","Candi Plaosan","Candi Sewu"]},"lamonganvac":{"f":[800,518],"km":109,"u":[["Lamongan",1,["mh1ol1e0o3h1m18q2b44cbs1b2h193ch181cbq170dh134h1a049i1515cj1529714b967f025h1807b0j19d44h1s150l1cb37b5fad79455h185598r11p1c6ac46g35aa41i104f4530cb606617o131bi11ch1a2o2563aae3e"]],["Tuban",1,["s1g8g164m1k1816cao21g141261i1g12823o18c10ecfc84a6p1a83b6353810b668316m192ck10162645c23460c50b64g13032h193699j37059n14n29l1r1h1h295n2i1p14n2fp11d77c157a2i1d8933c2k1784414d2160ei188c"]]],"p":[[644,93],[643,94],[396,119],[195,251]],"n":["Wisata Bahari Lamongan","Maharani Zoo","Goa Akbar","Air Terjun Nglirip"]},"surabayavac":{"f":[508,800],"km":229,"u":[["Bangkalan",1,["scgj1n13j38dm1dc911a863g186k23u2c6317a105631h1634bb019612b"]],["Gresik",1,["k5un143379761508h1dn1076039343951766476h173i1d21am120483843464803cf8088208l1a584a9662m171k168o2b0b5329b905i11","g6453h1abe2ac20447e6a72h11551"]],["Kota Surabaya",1,["k5oq1c5u126fj1l1d2165053453603h124c841a642a"]],["Pamekasan",1,["gl1ui1n22v1m30e611g12528s1228c54h1ef7925518507af17"]],["Mojokerto",0,["q2mr13r1l2i10m1i129m1o1s3u1bo1t2l3r1a9"]],["Sampang",0,["mbio1q527t1g2l3r501q3j1o1"]],["Sidoarjo",0,["q2mr19am3s1o36h1p16l2n5k1"]]],"p":[[156,593],[155,587],[156,612],[154,575],[169,529],[662,575],[126,29],[161,600],[172,564],[462,550]],"n":["Tugu Pahlawan","House of Sampoerna","Kebun Binatang Surabaya","Surabaya North Quay","Bukit Jaddih","Gili Labak","Pulau Bawean","Monumen Kapal Selam","Jembatan Suramadu","Api Tak Kunjung Padam"]},"blitar":{"f":[710,800],"km":85,"u":[["Blitar",1,["mo1ih28p1830r2897d29b505g19e04405a0g192b1h38h12t18bn1p2j3g2j1bn1554h5q1t2213900e30p10n16r111cd9eg2ea3e6ao3i1a5k1a3o190fk1j2d3q26o13e6a3g1q12i13a243e8858a8123k240ao1264g1bk168768802863"]],["Kediri",1,["im1ueen2570f700r1dj1u14e9c4aca0i1bh16h4h2v10r1r127l1l1dl1t137b7m2fo10g1bel123q1935j1713r1j13h1u1fal3k372bk14g1k18m1m1es1g2aa5au1cc2bs12o15q10400da024u21i5p163"]],["Kota Blitar",0,["ug1mk1j2k1g1k2u1t19p1"]],["Kota Kediri",0,["u8u7v1i12i1u4m28n1n3h3"]]],"p":[[395,518],[390,595],[429,447],[532,356],[278,238]],"n":["Makam Bung Karno","Kampung Coklat","Candi Penataran","Gunung Kelud","Simpang Lima Gumul"]},"pacitan":{"f":[800,597],"km":126,"u":[["Pacitan",1,["qg1sbb6db9859d2342g1b26m13m153940f71342ef8j10j17j1s13q14eu1e418a8364m130b608656k1814a6a5a2a744g198428633161c865a44348a0477ba939a107j130bf9635j1ad752j1d53dj10"]],["Ponorogo",1,["sl1i7p46es194bk2k104ee81i1869e6k150g1e0c6166e3e6414t1i102b8533i158bi17c80h143b3256562c54h1k11680563493369dfp169h173r14bet11h1b92"]],["Sukoharjo",0,["0q1u2o1p2m4k1g1o1fk1aev1q1g1ct2l1t2n17j1cr2p19q1"]],["Trenggalek",0,["mk1ql1m116q1q402ek2ec5h1fal1i1q1g17h2l4ah1m3fr2j21h4h3u16g2t10v1o2h103u1h2a0m2"]],["Wonogiri",0,["s3oj1k240n2k1r1o28i1p18i1g10ch4m38o1p2dj3v3bh3g2j253h1bm1h2b5s1r17fs6k2i5"]]],"p":[[169,484],[180,432],[189,494],[207,453],[641,178]],"n":["Pantai Klayar","Goa Gong","Pantai Watu Karung","Sungai Maron","Telaga Ngebel"]},"banyuwangi":{"f":[800,708],"km":148,"u":[["Banyuwangi",1,["us1k852p2l132r1o2ao1ba1abad7r1a51j2q1582cb83k128786g1a6dg17bd85q16a7eg10ca87808a047246e5240581cm147a245i3c4fc1q1ai1i12ebeo24m2ci176dbp1l13dd9a53bn10n17p13g254518j1535j1ap3af3d8j10bcn11j3"]],["Jember",1,["mj1kddn1r2l1b8754ah1034b79a7ff35h1f45635h14bcj190a72j1355h1m18e1c6g19i1fa2g15g1m1i1ck1i17g104es18636863g182g1g112669421g183248127e3641m1426d2c8d596p1e78cef955f87174j1e939i2t1","g1il1d818c8q23895057h21"]],["Situbondo",1,["us1k805g1b3f459fp1h1h14d3l1j1b853j12f3p1n2p1i17c313ap17d4fg1b4h1bj1cp199aci1063268188u15c66m2h28j2k1666c167k1465628bg1667m10646q28e6i2i19k18aj1k1l1s2m161"]],["Bondowoso",0,["un1q9l22p1t5l6o1p1b7k2l2i2i3q2s3j1o3u2k4dej19n1"]]],"p":[[584,273],[664,145],[551,475],[454,598],[677,608],[173,499],[355,516]],"n":["Kawah Ijen","Baluran","De Djawatan","Pulau Merah","Alas Purwo","Pantai Papuma","Meru Betiri"]},"cirebon":{"f":[800,754],"km":58,"u":[["Cirebon",1,["ur1uq17d89178155a10ba017e6q1t2632t16137475fan1abl144an1a4i1bg1n1i1n16j19h16r197f0l1f39b9i1b69776957h1n14fg10i19e37b56p151bj1i1515e22j1520d46g197h26dh1n32t15t2j1606909e943eb038d6713p2f9p1g1d03c715ab07k1n1o12a7em142e7k2k18ag1069ack1bc6g1m14ea1a4024g15c6m132g1e02b8c89e4c10m17a863o146c00ec11ck12o1a26e066e704q1ci19ag1be26c40522ed08o16a60aaa3s134i1c850bg13252f3215651h1"]],["Kota Cirebon",0,["kh1sev1n3j144g2t1as1u3g1p2i29"]]],"p":[[328,264]],"n":["Sunan Gunung Jati"]},"demak":{"f":[688,800],"km":48,"u":[["Demak",1,["qm1q6l16p19j165j15327b114773693455567396h179h11l2b26j1g1n14babj15a5554cg2547b3855168g1816c8327400aa2b6bu142r1u1h186828927s1t2g4facco163ae1264m15k1bea46a523g1903i1306a520441256cc8r1m1q1e487882320884a206868564c38cc2s2j119f57bd7058h185c146852fs1p251cf0f5b43a405a38485o1238c64c9ei18489g1da1ea3el1420b820553s2i1o2d53806957e113b2431781555207e353259085821f4353820762134193674j18349e52h1m1f17e52973d67ff2j1l2h15bb"]]],"p":[[338,352],[319,348]],"n":["Sunan Kalijaga","Masjid Agung Demak"]},"kudus":{"f":[475,800],"km":41,"u":[["Kudus",1,["m1su1c1u1g22c612f3h15027842h183a448k1337g193fen137e047q105l2s30i5v21r2510d9n11j149t107n1j1143532n1416c8j1552b959r1979f3j19752a951a515p13085f5032627004b8530i2h186i1b4dg28k1j12568i11m1i149o1l17p1e77j2o1bg2g1ec286m1m228i13cm1g17a41ah1a28p1k11k1h183c765o178e652447118716634"]]],"p":[[159,414],[266,89]],"n":["Sunan Kudus","Sunan Muria"]},"tuban":{"f":[800,508],"km":72,"u":[["Tuban",1,["s2gco1a6i2a028g1418i1eq31a6e00483q1o14c23a66380c8k130m183ah1i1a2e42an248845h1a575c33d438ac518i2d2i1g22564a69a88336626147a0477149a8a7c0051j163f5ah1bj32j135d07dl24f5r101514b3h2r21bh1j13h1f9t3q1j28r17h2h1n21j1b5e74199g14c582858d2d55k14e564aba6638j12384e5426eac2g1g1"]]],"p":[[588,176]],"n":["Sunan Bonang"]},"lamongan":{"f":[728,800],"km":58,"u":[["Lamongan",1,["akh2o10i19u17g17q29o14i1cm17g12o2d6250068113a1eh1s1567g174v1f9ah1620767g13i1j1i3f2p1h276h2k126l1g12i1b39g1l16f7136h1d38n1j123c305j157409j1636720fl12b9h10779493360f8h1u12k190p2g196d7dd75203baj16f33751h18b9v1eb3819023h1e332613j1257n1416v18b88g1i12681m1ek4bk1k18764o118d0da5125513c8258b23a720ac3dq270dq1743q1bc943558485408443648629k16g1d82c58g1q10a5g1"]]],"p":[[486,55]],"n":["Sunan Drajat"]},"gresik":{"f":[438,800],"km":63,"u":[["Gresik",1,["mh1ok149a1553d5025ddd19f27m1213l128b194f69a14d998bv1p1j1r20r1caabbj2b868b1bh12j13156559106h147ck1618j1k192v1705v1h14a3efa2k2j1ar107g10g16582a168i10a8m111ec7i130881i14069414m1i147g1e45845efk168h1cd15k1h115g2u180o1t2eh1k1d4560a519g1g183g2j1ch168104e647m1713601465c46bcag158g27c0s18g1602as15i12o170744a96bs372h1550j1h13390l1610bd319b02db9254625504357k16u2f"]]],"p":[[412,447],[375,464]],"n":["Sunan Gresik","Sunan Giri"]},"surabaya":{"f":[800,526],"km":28,"u":[["Kota Surabaya",1,["o8ul1c9u11m2fk1do1804o1cc085a029m144bo142663e448a0a1a4o20u15el2i1h18d2v29n15323dr1l13d9ba155407505j1975h1991dfl1703bj1d90f8d545h3824e1146616767b2cbn1328o157b26ed826363259j2ch1b18b1fp1s1t1a407775644t1u133ah1195136j38r2k1r2d0aca76e47a7d3g1c22aea18689ca4g1008821ag281s1b46s15m1622m1q2638663u1ee1u140"]]],"p":[[475,122]],"n":["Sunan Ampel"]},"bangkalan":{"f":[800,566],"km":52,"u":[["Bangkalan",1,["sv1e71049015l10r17b4h1594n11363534t4674p237835d2b60c78503b50388a18fs1p1m126j1m1l2o1j1m1d2p1b527g11g2cc2ci1144fg4eem1c65q10s1do20m28m13s1i1i128661k3i1u1466i11u18cj1c005d58b2be18bm165p1e94j1aa3b479l1e20f771d621j1m140bab39872ff7dah124d7h165d98dg142j2a01d"]]],"p":[[106,269]],"n":["Syaikhona Kholil"]},"jombang":{"f":[716,800],"km":48,"u":[["Jombang",1,["8i42a9em1q25a4g1i13696203a665842dcck1006436k1600c6038h1a0g276d0p1m24g13k1cem38k1o12eo2o21g1o1g116q1o1g1015q26k1cm2eeg1i12q1g1u1ba6858cg149h10r1bb9n2l1v11h27b0fj1j13d707d6029554991255309853h180176p13bc9624fe12593n33b6972740476225704h1613d2bbn11b29893563b02692076051v2i1h11p18v1fv22p2i1j28j1cl227g1"]]],"p":[[318,486]],"n":["Gus Dur Tebuireng"]},"bantenz":{"f":[800,631],"km":65,"u":[["Kota Serang",1,["km1g892d32694t150q15a485058l1ado1h18386i17e0a86a7e088852766i1346fe0ak1604a006q111du151d69a0aj1d9255415d0cf5367750h1314l1619n1"]],["Serang",1,["o5s914h2i11i2l1u11m1dm1bg3s10e5468h1ee16g164i188631t1c34as134ceg1k20s1fan18483ai1a1a8c5q103k2m20883a42a1258227c25a60g176ca128c28ci10i15o221d51697j1417325556f33275b5455834957g1b2b374003dl170ff2fbh1098003g1h141288do104597bh2h15380b73deb6h1dh2335j180o1n1m1ao1523m1420i1865864bg1e026631640ae9g1905a1g1b1d62ep12059003j1509g1d35h1455187677d09897al13l1k1ben1m196760376l10dr19h1n1c093a23161710b617741116329l2p2h10951k16cbk1s1k13g14g1ea803g2f81a743eb4d11bal1h1056h191868d01358b15956d3"]]],"p":[[448,218],[447,217],[760,186]],"n":["Sultan Hasanuddin","Sultan Ageng Tirtayasa","Syekh Nawawi al-Bantani"]},"pamijahan":{"f":[616,800],"km":209,"u":[["Garut",1,["u6mn15a8i11eb61m1k3k1i1g16cg24aeg128f3p183358r11fbbc77bg15cbc16f39876409479919d4j2d0654442c4106l12bc1g1h123a24548c3cd237f405b9n12"]],["Karawang",1,["o1q92k1aaa3g1n1o1439g11k1fa2cr10fi1b57n11h17l2j3f1v18j1d3e2ac826u18a80621366a742efe2a584a546ad6"]],["Tasikmalaya",1,["ql1uo1502694623eb196br280450t18b09f3991m153784a5g1b2bcf68cb8cc2g17s146744q15eq7o1591h16135a1473p17329c98024a1501h1532dp15"]],["Bandung",0,["sbofj2eg2a5i1j3bfo2n1i1l13fs1k8u14p2o3j23n1t201n2"]],["Bandung Barat",0,["s7mh14n1aeq2l1j2l1ber1l1v104g1h16eu1p2o11q1q3i1o1h1en2"]],["Indramayu",0,["ul1ick1p1g1co1fp2t27r1j39aen1i1p3n1bq3ci1h1i1g3s1q1n2cm1ebg2e"]],["Kota Bandung",0,["q9kg1j1a0i1s226h1t1b"]],["Kota Cimahi",0,["i8oh10p19i1a8"]],["Kota Tasikmalaya",0,["oj1qn1b6eu2g2v1h2j1"]],["Majalengka",0,["gn1ik16v4h1v2l2ddcbl1l1s1i2o1g1q3n1i2o48"]],["Purwakarta",0,["g9ge7j4h1n1v1s1r10j1o1o1m2u19u2q16d"]],["Subang",0,["sbofo197r1g2t2bh1en29l2r4cr1q3m1g6q2e"]],["Sumedang",0,["qegi1i38ci1m1r2dv2l5n2ds18s1p1e2k2u20"]],["Waduk Cirata",0,["g5odv141q189ce5l1a8aj1"]]],"p":[[423,694],[163,116],[366,520]],"n":["Syekh Abdul Muhyi Pamijahan","Syekh Quro Karawang","Godog Garut"]},"jatengz":{"f":[800,743],"km":216,"u":[["Grobogan",1,["ut1s8beh2273383598929f3k194935a695bd20afk1a8943g1i1026k164537ed088412625eo1b245216k1ai2784e5i14g134j19p12ddbf12f"]],["Klaten",1,["um1mk1r1716b438fl171cs3aae104m102504c2o1t2915990"]],["Kota Pekalongan",1,["g6u7d33i1c26f"]],["Pati",1,["mg2q71341791t1r1bh1h23p1j131g1f80s13cag11aa64k1fa9006723c721c44a1a7464784i21af8203g118d6441"]],["Banjarnegara",0,["m9odr45p1k1cch1e8g1h3g2u7h1j1fs2l3"]],["Bantul",0,["qh1qn11g19j1dg13bb68s1h1k1k2c4di201t1e7h2d"]],["Batang",0,["m9odk2r4p5dbi1m1i11u1u2o1"]],["Boyolali",0,["gp1me89p1a7r1j2o2g1o3v2p1r1g2q2g2i1h1s182h1q12bp4i15"]],["Demak",0,["sn1q6p1l1t126et1s2ck3o1097i1t1c10m1q19k1v2l1d"]],["Gunung Kidul",0,["qg1sr1k6g3k21l1t24r3p35n1m12u1h203e"]],["Hutan",0,["sg1sc1eg19d3"]],["Karanganyar",0,["so1ij1k2q16q2q3fdn3n18r3l11i1"]],["Kebumen",0,["k1mj12m1h1i1aq1i7cl1j6l5m1"]],["Kendal",0,["q9mdm4t19i1k3e2t1j19ah2j2n1n2k16i1l1g1bq2"]],["Kota Semarang",0,["si1g9r222s2k399j2"]],["Kota Surakarta",0,["oo1kj14i1e9h17"]],["Kota Yogyakarta",0,["qh1qn1b50i1e21d"]],["Kudus",0,["go1k9a8k1t1q19j1p3j2q2i1k1h1s1"]],["Kulon Progo",0,["ueio18t2h201s1j2m2q3q1g1j19p1"]],["Magelang",0,["mi1uh1t1j2v1m1l237q2s1u1g202g1g3r2h19g1f"]],["Pekalongan",0,["o7idh1j14r1t1l16h1h13t1k3es3s1j1s20"]],["Purworejo",0,["s7mo1q3i1s1p27v2j197g17ft10fg24i3"]],["Semarang",0,["ol1udp2l2v18cg1fan11k3m4i1bo2o11r2b56p1"]],["Sleman",0,["sj1mo1j1t4v3m3k1q1i1j1m1k1o11"]],["Sragen",0,["qo1gi1s5i10n4l528ef37u1ac"]],["Sukoharjo",0,["um1mk1q1cn1q2m266h1g185l3h3b5g1"]],["Temanggung",0,["s9qdm2i3m24u1fj1p2t1defl4i2"]],["Wadung Kedungombo",0,["mo1ueci14j1f2"]],["Wonogiri",0,["gp1su1m12cn2m16cfea6l2g24en17t1l27t1k1l1d7ch153g1h137u3k1g3"]],["Wonosobo",0,["q6ii14m2k2l1s1i1k1n3p2l3t2o3k1g1j14"]]],"p":[[533,562],[661,271],[670,204],[126,198],[126,198]],"n":["Sunan Bayat","Ki Ageng Selo","Syekh Jangkung","Habib Luthfi Pekalongan","Kanzus Sholawat Pekalongan"]},"jogjaz":{"f":[800,666],"km":35,"u":[["Bantul",1,["kk1m22m1821s14234600c169029914i1711819706137f40bb6d5d20h19317al12r2do2501ab41an111o1400899561c3594083336701j137300h1856f077143f05cb6719a05519g1b2be3o1h1ek1e8ci2o1q1q22g27u1b077f8r1m3r1g2h18k7s2g7g2bh13n169u136505728d79o1e4fo1eq11453bq26i1fi140p1a7a87g18a410dg1338a6b866i1077635h1851bk1409811l1ap23fv119l163bdq1r2c584k23a5b9521bt12b125713ed3383972159216d008b13g1702b712b9123314j23f5015305c5774083934"]],["Kota Yogyakarta",1,["kk1m25339f0997239147554973g39m128a40i1e1e6c50c4245a22652800845823h1a21aa01j3711l1"]]],"p":[[482,399],[492,141],[372,51],[372,51]],"n":["Makam Raja Imogiri","Kotagede Panembahan Senopati","Makam Diponegoro","Museum Sasana Wiratama (Tegalrejo)"]},"pasuruan":{"f":[800,416],"km":152,"u":[["Jombang",1,["m8k2388m1g1303c46c541ade4g1g14k2s2i10k2k1g1384h1n21j1bb3f4p1c9r13655p149j2895f2t1cb014"]],["Kediri",1,["iemf6l11d300f79g1285i18a594j2j1h10j2r2f335ds258d20e715d1db19g1r2k25c28o1g18g1g16834i18605s2127g20i3f"]],["Kota Pasuruan",1,["st1s754n110e401466a3cl1"]],["Mojokerto",1,["qi1q25b0r1n1298b19g16k15cs14ba3q14g1cc2k1i1o2g15edg12i1p10j1e71567l2v1r2bed"]],["Kota Batu",0,["qk1oal2e1k4u2d994p3"]],["Kota Kediri",0,["q6obfk1s2k14bv1r1"]],["Nganjuk",0,["s1u3k1i1v2o6q1o1u3r3s1g2o3p6h1ff8dt1v5q1"]],["Pasuruan",0,["uk1mbo3k1s1q2k3cg4j6p3v1l1q19j1c3p1r1v18l19r1q1ds3"]],["Sidoarjo",0,["qi1q2des2ck2g2k58p1l2a00r3l8g2"]]],"p":[[687,200],[300,152],[381,160],[167,302]],"n":["KH Abdul Hamid Pasuruan","Sirkuit Jombang\u2013Kediri","Troloyo Trowulan","Makam Setono Gedong"]},"madura":{"f":[800,410],"km":85,"u":[["Pamekasan",1,["kcg1r665a2ab81ad89g11k1j1g12q17618b6681i17ag112k15e482da81co46ea04b36ak1da16d35656n1k1l18h1601dh1f8bd13529m133p1c56j1cd912j1"]],["Sumenep",1,["qaqbm1384s1du4ac6m301j1d54bm1l1a1ea4305h1947c6348214a0i1l1m21k2h1m11dp177v3t1n2bt13p4g1t43t141k1a2be5k1b64q1l141a46e27ca4ag10a507i1"]]],"p":[[510,143],[76,279]],"n":["Asta Tinggi Sumenep","Batu Ampar Pamekasan"]},"pesantren":{"f":[800,670],"km":225,"u":[["Jombang",1,["sfqa2k1c5cafk14aa2o1u1c0q1ee0n1r34f87j11430n1n14h11t1c"]],["Kediri",1,["qj1mj14f9p1c243e66554p1db0n1t1d57u156700a991951p2q2o1s1g128g103u1105m12i2b"]],["Lamongan",1,["ufmai29c4m11i1b273347m19077127g174b705523519423l1327c14l1n20t18864m29206540ch1k11o2"]],["Pasuruan",1,["ko1qg1g2g161i1s1i284109q1n12h1abh1fd4595e745d81h1j1l16f7h1k10cbi148"]],["Ponorogo",1,["q5ug1p248g1525k1a0cc1a44584a32a608m124fa14ba147a3644b55c547a1448j197b2bbd476v15"]],["Bangkalan",0,["gh2k2t44l2i22g2s5ei1n14r3"]],["Blitar",0,["ok1kq12t2o1b3p3v7o1ao1i2abg1d50o2o58"]],["Blora",0,["o2q1n2s1u1i11q3g4i25r1o2l18l3r1n1h49"]],["Bojonegoro",0,["s5gau13k3g2u4h1o1p4l2d7q1d0p3l1n1n17k3n2m16o1"]],["Kota Batu",0,["go1ig1p1a0u2u193t2"]],["Kota Kediri",0,["qesg1beu1eh1r1"]],["Kota Madiun",0,["q6uecfd22e"]],["Kota Malang",0,["uo1ij1f6m1u1ah1fh1"]],["Kota Surabaya",0,["kp1u9u214h1j1l1t22g1o2"]],["Madiun",0,["k9san3o36ck1h1p1i3s443h1u1r3t2p1"]],["Magetan",0,["k1sfs181es23g1j4h5q13o1"]],["Malang",0,["ok1kq1s4q1u2j1s140h7p5h30m2t1a0t2h306q2k258g15u2l181u2"]],["Mojokerto",0,["qm1sa3p1j2g11m1k12bo1o1s3g2bo1t2n3t1a9"]],["Nganjuk",0,["mbqbccv1m4i1i1q2p2i1m1m2n4n137l1v3i1"]],["Ngawi",0,["s1i8f47o2i1m3m4r1q18s1v1l7t2"]],["Sidoarjo",0,["qm1sa9am3u1q36h1p16n2p5k1"]],["Trenggalek",0,["u4gp1u4u12n1i18h1l2k2j1n1j11j2p5u40m1"]],["Tuban",0,["o8u3g5u2e08p1k2cg1b3n2l25n1h2v1ar29p1q2ei1"]],["Tulungagung",0,["udok1t2p25i3o1k1j2k1cs1o461l2e6cfh299n1"]]],"p":[[348,419],[687,334],[443,338],[438,119],[154,464],[331,429]],"n":["Pesantren Lirboyo","Pesantren Sidogiri","Pesantren Tebuireng","Pesantren Langitan","Pondok Modern Gontor","Pesantren Ploso"]}};
+  var DATA={"dieng":{"f":[800,468],"km":120,"u":[["Banjarnegara",1,["gh1q3d736d576h19l14bch1339l10di191n1i1ea8e743g1f33a668m1l160i193b631143376187304d0540ek1eo2b85m1885c4e5ab68i14i2l129e6k112dl2fg1b6h1m1j1ar1m134d"]],["Magelang",1,["ih2qbbh15p19319n175g1n1e95b63a05b3h26n139q16c5a3s18i1k11aq1cem11o1465621k16ag1p1o2r1eh1g19h2do1d6f"]],["Wonosobo",1,["gcub4i16af6182ecei16696209m1j1138487i122463a21g16881288119a51b824p1695bap1j2j21p1j2j27i1l149s1l1k15i1fcm2g11ej12d51a"]],["Temanggung",0,["qh1u3k4q5m48m3t10l1p1l19t1l3p1q1r1p26l5m3"]]],"p":[[414,119],[408,103],[402,95],[400,104],[539,270],[443,154],[523,262],[406,101]],"n":["Bukit Sikunir","Telaga Warna","Candi Arjuna","Kawah Sikidang","Nepal van Java","Telaga Menjer","Silancur Highland","Batu Pandang Ratapan Angin"]},"bandung":{"f":[800,675],"km":83,"u":[["Bandung",1,["kp1q5f15g19477n12p1o16i141462384a71681ee6d402a8584h1i22af6t45f7bl191321c849a06bc911g1746c3o1j15f6542a9a0e98l11b7n102i2r2u108k31eo1o12g2em10436283e4o13a483g1i1c46i1a06584cbek1a5m146d53cfj1b1dg1b59cl1k1229c483ad1p1g174h1s19i226915d41v1b787a129d058t14b316h2bh104p2bf1d6t1"]],["Bandung Barat",1,["kfma9f6f4115a3154b800aa61c86i1v14g18746452660g1h1o1188c72h1b7d4bft1079b02h153b07a8m151b2f99bj15p1p1h10b796f53ah110e966650ce60f3a67104447346332432556015b46531582953463a48724016k1c2a34422k18447645o1d07cb4bcp2a06j1e3c46328i19q1u1207k10o1q16443444co10c8m12a70da91963g15k164n15b832fa2m1r1732b"]],["Kota Bandung",1,["uj1o795783f5e981a26d0ae3ed0cg1g18u46g1519i1h2737619305edd722598731435325h145"]],["Kota Cimahi",0,["kg1qac65v1e0l1p2n1g3q1k1"]]],"p":[[235,513],[465,79],[465,133],[463,149],[496,96],[465,133],[424,109],[505,226],[485,254],[414,528],[456,246]],"n":["Kawah Putih Ciwidey","Tangkuban Parahu","Farmhouse Lembang","Great Asia Africa","Orchid Forest Cikole","Floating Market Lembang","Dusun Bambu","Saung Angklung Udjo","Trans Studio Bandung","Pangalengan","Jalan Braga"]},"karimunjawa":{"f":[800,600],"km":30,"u":[["Pulau Karimunjawa",1,["qaucg2n2g3j1m33s28q2k1q1m2h1q2v1s2t1m2l1k1fp1p1l2n2l2n2p1"]],["Pulau Kemujan",1,["mm1q8dn1m15fr1o155t1o1n1k20o1g23s2j1g2v1e"]],["Pulau Menjangan Besar",1,["oj1sm11i15g19ab4b3997f1h12h18da9c3c4aa6e"]],["Pulau Menjangan Kecil",1,["megn11g15e789493975d1f2d6da7a3a4886e"]],["Pulau Cemara Besar",1,["q7o53e9ch1ah12j11f9bb3d4fcbg17k13i14i18ac"]],["Pulau Cemara Kecil",1,["s7ka1c9ad8f2f1d7993b4ba9e7g11g12e8aa"]],["Pulau Sintok",0,["kh2o61a78b6b0d0b577192987c5e1c2c688"]],["Pulau Cilik",0,["qh2od185874b2919357172767a3a1c28468"]]],"p":[[422,547],[484,445],[420,368],[291,304],[306,553],[107,131],[123,246],[537,175],[625,103]],"n":["Penangkaran Hiu Menjangan Besar","Pulau Karimunjawa & Kota Pelabuhan","Bukit Love & Joko Tuo","Pantai Tanjung Gelam","Pulau Menjangan Kecil","Pulau Cemara Besar","Pulau Cemara Kecil & Gosong Cemara","Kemujan & Hutan Mangrove","Bandara Dewadaru"]},"malang":{"f":[800,539],"km":149,"u":[["Kota Batu",1,["g7s4f3be928s17q2e7q1163bb0p1ah15b"]],["Kota Malang",1,["o8i9945128b0a448524470a42a41148aa0ep1d74517b5"]],["Malang",1,["s1gk16a6124a0a8s20k18466188m1di126d88818b46230c6346a3076883ad9947917f44495j28j1075137eh117655523l25b5bn1d71b94j17r1f9i10q1cc54p12d88p27r176d598h1976f18c0e404e7m1o1cu1h1eo19i21i2d89094884e540q17i1"]],["Pasuruan",1,["m7o5g3o1a32ce8co1c6m26851dm2h24t1i1h150l1l1j149d7k1f635235009c3bf9159v18917930b61cda0k1j1s16c"]],["Probolinggo",1,["ug2ma556b7r129554305bfa9r27j1g1h1433ded176951b34310q13138559227736l19635d11752bg13u1l2i22e9aa8g1960k1i149e044c5o1j10bg14634cm12co10ea525m1ac129i1acbi1346c773"]],["Kota Pasuruan",0,["mg1u1v120ek16cl1"]],["Lumajang",0,["mq1gcbl2p1dv4s2j1h1p18h1g2ai19u3g1s1m3j1q584t1q1r17j3"]]],"p":[[137,199],[142,204],[97,179],[142,170],[392,237],[143,204],[155,209],[141,163],[112,202],[129,220],[206,261],[149,512],[224,89],[435,182]],"n":["Museum Angkut","Jatim Park 2","Santera de Laponte","Petik Apel","Bromo (dari Malang)","Jatim Park 1","Jatim Park 3","Selecta","Coban Rondo","Coban Rais","Kampung Jodipan","Pantai Balekambang","Taman Safari Prigen","Madakaripura"]},"bromo":{"f":[800,611],"km":118,"u":[["Lumajang",1,["qo1kf1h1ft1p115h176j130et1s1519855f05ebdd7519af03a3048h1m14a842cbm18g35c33ak1a20ea8adg3j1o12g33q2c8j13j1a9a18917851b572f9f8b"]],["Pasuruan",1,["6g78268g3k1c32ea406804i1cce8i38871h1i3r24j2m1l171dh1d9h16719fbo1h185525700d21e1735ff33bp2cb19d50f83c24h1c4i138n1i26g1"]],["Probolinggo",1,["sg2id556fbj26b976317dj1cdl37n1i1p1433h1i1927398b93d36532i2515857149029952b6319585155f33752fk13k2h3s22i1bccac1a962e8ce6dg1066a762u1r10dk14856i1q12g1u12i1c7278881a8i130bo1cg1fk11668781333415"]]],"p":[[283,300],[299,272],[274,312],[281,329],[257,519],[281,329]],"n":["Gunung Bromo","Penanjakan","Pasir Berbisik","Savana Teletubbies","Tumpak Sewu","Savana Lembah Watangan"]},"bali":{"f":[800,586],"km":153,"u":[["Bali",1,["ao2m1fg2cg66q54g55m56g4o1m2g2au1l1o2j2g2l3u1l3g2fg16m19g2l1g2v18v176n1g1faf5l1fn1p2fp4n1r4l2p2n3l1l3"]],["Nusa Penida",1,["mp1gj1g2dq26g1o1l1s1v24p1j1","mo1ih1k136g1l14"]]],"p":[[456,152],[408,393],[408,539],[456,522],[464,545],[480,545],[448,510],[456,463],[488,516],[512,434],[488,428],[512,322],[520,264],[544,252],[624,223],[560,141],[728,234],[744,193],[376,76],[432,223],[464,88],[48,64],[640,469]],"n":["Ulun Danu Beratan","Tanah Lot","Uluwatu","GWK","Pantai Melasti","Pantai Pandawa","Jimbaran","Kuta","Nusa Dua","Sanur","Denpasar & Bajra Sandhi","Ubud Monkey Forest","Tegalalang","Tirta Empul","Besakih","Kintamani & Batur","Lempuyang","Amed","Lovina","Jatiluwih","Sekumpul","Menjangan & Gilimanuk","Nusa Penida"]},"bajo":{"f":[800,520],"km":113,"u":[["Pulau Komodo",1,["2k4u1bg2eck29g2g1k2h1g2ao2p1o2h29p1t2eh3h1l38l2"]],["Pulau Padar",1,["o8keq17k1g1u1b8o1h1o1cq1r1ar1dn187h2i1h1"]],["Pulau Rinca",1,["seufo2du26o2ceu1n1u1t2ar25t1r1"]],["Flores Barat",1,["iu11o700ul1n60j1r3er3k2h35n2l1t1fn29h2"]],["Gili Lawa",1,["o6m25cd4b4f0b72b2989g11c6a6"]],["Pulau Kelor",1,["ss1ka7a9698d15b190b89e0a4c6"]],["Pulau Kanawa",1,["gr1k47a78d6d577590be5e0e0e6"]],["Pulau Kalong",1,["io1mc3a5ad2b5759949e5c1e0a8"]],["Pulau Siaba",1,["ij1q30a7af0b3d55989c3c5g106a"]],["Pulau Sebayur",1,["um1o10ab6d0d1d3198985e5e468"]]],"p":[[264,387],[54,216],[159,321],[444,411],[762,171],[822,291],[648,246],[603,102],[309,162],[543,297],[423,87],[510,36],[108,57]],"n":["Pulau Padar","Pulau Komodo","Pink Beach","Pulau Rinca","Pelabuhan Labuan Bajo","Puncak Waringin","Pulau Kelor","Pulau Kanawa","Taka Makassar & Manta Point","Pulau Kalong","Pulau Siaba","Pulau Sebayur","Gili Lawa"]},"rajaampat":{"f":[700,800],"km":240,"u":[["Waigeo",1,["kem6m1l2k2n1g37k36s2m1k1i27s2p1i2l2g1l25j14bp2bp25l1do18u2ag2v15l1n1fp1"]],["Misool",1,["m1gv1o1p1u27m34k36s2i1eu1fq1v2cp31r37r2j1","qg1mv1c5a64a38d4b507","mh1gh2c81c58d2973bc7","qg1qj20ab8d35509a7e4","mdil2d2d07b8ba1e08c","o8ql2935ba7c3c62a3a","g4mk22965e1a81a56d2","s1oi285c2462ab6b335"]],["Wayag",1,["o253ad8f5355bcbe2e2","i41h12d37d8dc3e1g1c3e","u4a755bc9c1c44a0cb6","cs14da3e3g1c1c58f8b7","q3o1a5e6482ad8b1735b","k62c8181ab493976965","u440edef3b37d8dg13g10"]],["Pianemo",1,["o5if555bc9c1c44a0cd6","q6ud4da3e3g1c1c58f8b7","g9gea5c64828bab17559","i7gg1e60a3ab6d3794987","iaug10a98b171596bc0c1","g9mg1f4f2bd4b87g15g1a4c"]],["Batanta",0,["sg1mj1u1l1g33o2cco1j2i1j31v17"]],["Salawati",0,["uk1mq1s1r1g33m2i18u1h2g1h31t17"]]],"p":[[192,375],[84,21],[534,156],[553,270],[210,762]],"n":["Pianemo (Piaynemo)","Wayag","Waigeo & Teluk Mayalibit","Waisai","Misool"]},"banten":{"f":[620,800],"km":204,"u":[["Kota Cilegon",1,["uegg1c28015e23a62cd295319752fde2g1l1k1"]],["Lampung Selatan",1,["o4m6i1u1i18ee478018aa1m1a8q142g141k1t11l1an2507c795875743d710fd30bb2564j2359b56d209c009f543d05859765db1h18384e939ek16caa746811461ai13aai132","u5ih1413306"]],["Lebak",1,["go1ol175l12b952335435f218523q15275b8bk10cdi12o17a531g1566c16601581g20m1k1m2e28g1624o110p1c92dq1dh159j10p17l10h1a0477l1"]],["Pandeglang",1,["mj1mk129b29730dc9059905cbh136d04i17i3bcf6b729729m10i15a7206h1e289k1903fb7459l1b608h1k1f38e0ca26ba0m184663c8g12o29u14u11255b652f64890b37g1l10bi1p1k124p16169","s2ms1262331","g3qo1d21673n1o14144ad406c7c46ad826h2"]],["Kota Serang",0,["kk1mfj12n1u2u241j3"]],["Serang",0,["uegg1r1o3u3ai1bk2m1k36h1t4k1b5bp237g3a6fk1l2do1n2l1r25o3l27"]]],"p":[[339,389],[317,494],[244,573],[526,792],[70,686],[491,616],[140,407]],"n":["Pantai Anyer","Pantai Carita","Tanjung Lesung","Pantai Sawarna","Ujung Kulon","Baduy","Krakatau"]},"jakarta":{"f":[657,800],"km":95,"u":[["Kota Jakarta Barat",1,["oegj1f288520k2m1c3k1m222b80ab7fi103f337206f2p1ddh1"]],["Kota Jakarta Pusat",1,["qh1mn14ec945k123383814h1b7b203d54g1h108g1bc"]],["Kota Jakarta Timur",1,["qo1ml1h1415b62er1b1g1f64a402e7e28548k1d62c812aa06am132l2513n1a5e02fcb4v1"]],["Kota Jakarta Utara",1,["oo1ui1t18531615700615160718091c155c49j1cd5363h15a29313cb7j103594ei1q1eg11058124808604c1m1i1g141dc526i131n2"]],["Kota Bekasi",0,["qo1gm1h1i3n16ci2dk3s1h1cp2i1o2u1j2fj1g1j15t1l2f"]],["Kota Depok",0,["om1su1b0ah1j12h1j1j2g18t1h125o1v16cu2m3eg1fk1cm1l2"]],["Kota Jakarta Selatan",0,["oj1qs1et4t44o1q3k109u1u1d"]],["Kota Tangerang",0,["odij1v14j3s3o5i18g1q13h1f4j1l1b1t2"]],["Kota Tangerang Selatan",0,["uemt1g25dv3l4b8k5s21"]],["Tangerang",0,["icot17h5l3r1k3j3m37dp2h2dj2i1v1dn1m1j3bt2o1i2o3h1m2s1i5k2p16u1q124h1q2o1k20"]]],"p":[[443,494],[456,531],[520,651],[460,483],[459,526],[258,234],[155,177],[223,40]],"n":["Kota Tua","Monas","TMII","Ancol & Dufan","Masjid Istiqlal","Pulau Pari","Pulau Tidung","Pulau Harapan"]},"bogor":{"f":[736,800],"km":134,"u":[["Bogor",1,["ih1s15059402b557u1b81c963cb017ba07d415l107h2n3059r156a743314914b77h1k14i18a34627af04e3eci20o2g1u1q16m1j16ck14a127e6k1bi1g1u3ec9c26f441d6759q13k26g1d42g136ff95b5h12bh3j1194533b8dj1"]],["Cianjur",1,["up1mm11793dft146f592bedq15k1f81271714515n1d5179i14l1a150155605a07119e2fb632j1ff5g1f431fej25p146a582a309i1ce6k1cc18880e8a71566e3g1d1d9dq11m1ca388a348c18786c3cb218751c737a135403d4dg15206600ao23i6cu3eg42e61j16h1i174j1bt18fl12h299dv1205s1h11j1"]],["Sukabumi",1,["k4scbcr1e1i1fi14a584g1k1bu16c82g2l2g23a8a36n10185624544c584814aa4m147c0k16g1eg14m6a09500561efe304632489842b8627c14b5b87277b4379479519ah267o1c830b5d6582790d7727df3ffh1925892j3fh1fj1cd51892j135bl1k1"]],["Kota Bogor",0,["kbs5j1o1o1s17cg2a1t2p1r1"]],["Kota Sukabumi",0,["gfmg1h1k2k271l1f5"]]],"p":[[384,278],[283,196],[334,234],[365,352],[53,630],[453,460]],"n":["Taman Safari Bogor","Kebun Raya Bogor","Cimory Dairyland","Situ Gunung","Geopark Ciletuh","Situs Gunung Padang"]},"garut":{"f":[800,526],"km":171,"u":[["Garut",1,["u4q97cao13ed81u1g1446q2co1k16eo26864ak12ah13v18337652r11l1fbg1b7di15edg116l13ba7841d67bb3df6r2h10876640e8016p12de3k1j145a469428a65g1f259h1617dbr12"]],["Pangandaran",1,["mp1gf33321590dc1ca40s14638d46674401m1aci20i174b3dg19i216418642357a7u14048305l1j18h1dv13415h124a3en1a9356398133f4h1b"]],["Tasikmalaya",1,["um1ob70344296645g1b198310h1bj1453980650j2af0b9592bb1q173984c5m1f2deh168efcg1c2m11s15648744g27g1k9s1792l1308355e347350r1932beba026c1710l1736b15l1095"]],["Bandung",0,["sa0r2i1o2c7m1t20h1fh1i3h10bm1r13j1i2iak26h3k13ev1g27dj1a9n301h3"]],["Ciamis",0,["mo1q5p43i1abs3s4i24s2q2i13cg258t1k146fh1r1h2u1h2j1q1dcp2j4j3"]],["Kota Banjar",0,["mu1sbl29t1i1k2m1g2t1"]],["Kota Tasikmalaya",0,["kk1gad6g1o3m15i1v1p2n1"]]],"p":[[723,462],[248,263],[255,212],[636,482],[664,436],[383,286]],"n":["Pantai Pangandaran","Gunung Papandayan","Darajat Pass","Green Canyon","Citumang","Kampung Naga"]},"cirebonvac":{"f":[800,678],"km":89,"u":[["Cirebon",1,["st1oh159ab33804da4k1v12j1413j1en1f226d82a7ct1g1d5b2h155n1f95a74h135bf29a0c58972f9da7801j144873j149bj21h3d4h1g13850ba511r195t2o15efe3g1g123i2c46c5a8c784ae4cg1a3m102aa0056645i125k1643g1c418a016c2g2e83g1ac58a9a2284ab06m186c3m1c86da50r1"]],["Kota Cirebon",1,["um1q9dn112237b78332k17098ae1g1a8ap1m15"]],["Kuningan",1,["qt1oj1725eb74l15bl17059c7311a979b6f974v1db1259027b34f536j1h113655069039j10542a7i14q23s19g11g26a3i2k1c1280cg1o10a8a04a3a604832eae00bc587s17g1ac2e3k1n1s11aj25f2580077dd5"]],["Majalengka",1,["kekn14h2592v1af4j23h28p113710575h178d7b675db34h2f1375ab912420470574br2bfo171b4771n19045799el1a0q1f638622aa206e4i1o1e0g1c9k144604g19c444i103a20c600a643a84631c413868v1s13k1j1s1i1m18335g104645e1c8k37ca4981c46a"]]],"p":[[527,210],[498,221],[463,185],[477,397],[295,385],[371,479]],"n":["Keraton Kasepuhan","Goa Sunyaragi","Batik Trusmi","Telaga Biru Cicerem","Terasering Panyaweuyan","Waduk Darma"]},"tegal":{"f":[800,438],"km":150,"u":[["Batang",1,["gu1uao1r21j1g15ed0f736353h14p21v3j17o174cc286026814s17c26a06k1k1a43c443c6"]],["Kota Pekalongan",1,["gp1s2h151a520g18026838n1"]],["Kota Tegal",1,["m9k3m1403606fn11781a"]],["Tegal",1,["ocic43533j2a1al1e78n1g1d3beh137t14v13b55g15004l130q237d62658287056706g118924aa5q168d4ebeacc0ecc13ae7"]],["Brebes",0,["qbqc49v2j18t17en27u1n3i12ar3bh2n3s1j2p1v1g4ak4v1s1k8q4k3h2"]],["Pekalongan",0,["ir1kan1p14p2p2v1ap1r13r2q4k1m5q2r1i2as1b"]],["Pemalang",0,["gdicm5h2i2s1h1v4u2n4t1t1j4k25m2p3m4es2"]],["Purbalingga",0,["sk1icl2h2dg1n4g1s2q45m1q4d1di139v1o1bh1h1"]]],"p":[[274,263],[264,56],[175,27],[577,76],[669,93]],"n":["Guci","Pantai Alam Indah","Mangrove Pandansari","Museum Batik Pekalongan","Pantai Ujungnegoro"]},"purwokerto":{"f":[800,570],"km":105,"u":[["Banyumas",1,["og1ob7338952942655f99h2p4fj1f2h1c91f444b464h169i190585d54r109q1762c3c78d26ea5q143c8ei161am18a14am32410bg12o2k11g1m3cce6b84m1h1h1r1ab07f4l1d1h1"]],["Kebumen",1,["gj1kd089ci1s1h1g1d03a6478a63g2c826438223g13i12k4ag7s1636r15h2f1156f5da90h17870f59f1l1k197b0f35980470j1e959277bcd8f378p170398n1634"]],["Purbalingga",0,["sm1g3v1dl1h2h1m1n6m1s3s65u1o6j11j1q15br2k16cn1p1p1"]]],"p":[[287,128],[456,432],[441,518],[529,373]],"n":["Baturraden","Goa Jatijajar","Pantai Menganti","Benteng Van Der Wijck"]},"semarang":{"f":[576,800],"km":63,"u":[["Kota Semarang",1,["mc0h1618333424bb4c51465b96b3041156059682d0f0l2fb25a681871148cb46a521466b43g2o166a4i2c6e7468709ak1c26d2ei146304g178bm1129m16m1h1df163161576d808d3771a92v1159225h1599"]],["Semarang",1,["gm1gh1d30f53j18db14b506703f67408p1b159n1215d545716515t1fb01al127cf80354h131d5e5372544a1i2k190461k1g1h283448d35g105p20b5269204l136k1800e621g1c2o2o226d6g1416g3e1a4880ccag3o1i2m1p2k1506c2a10484346g1o13a83644611h1a51e404717628k1a216f916604e93k1i1326008u104483a6407b89l1175i1fn1637c54939412b3d75et10b6555p18bh12l1i1133601f42a5br14d"]],["Hutan",0,["q5gdh10een1cm1k1k1n1i27v2d"]],["Kota Salatiga",0,["udkl1h148q4u1c6n1g13bt3t10"]]],"p":[[222,74],[246,52],[206,91],[254,436],[289,494],[127,394],[246,454],[273,74],[214,472],[264,508]],"n":["Lawang Sewu","Kota Lama Semarang","Sam Poo Kong","Dusun Semilir","Saloka Theme Park","Candi Gedong Songo","Eling Bening","Masjid Agung Jawa Tengah","Museum Kereta Api Ambarawa","Rawa Pening"]},"solo":{"f":[800,317],"km":108,"u":[["Karanganyar",1,["mk1k2u1e3cs183g1m140s188563o1a3440i165c485828c2dg1582a706edo156j10h2bb9f1j1977ab0710d7138704e30r17r1dj2337l19b26i2","gh1g3s242993h11l1646"]],["Klaten",1,["qg1s473p10l191ad1da0e5024db63h1b7ff56ei1s6a4cec145c43am2766894236k12cn160g1n10h161196013400343j1325b309l11"]],["Kota Surakarta",1,["uj1q21ad1028816c18cc1eh12575l1776"]],["Kota Yogyakarta",0,["i6mbn1b0i2s143p1"]],["Sleman",0,["mauceh1t1h1n1p7t7s6aq2s1h12s1i2l2m2c4s1i33"]],["Sukoharjo",0,["qg1s4k3q1v2k5o1i1s1j1o1eel2g2i1ej37j2l134fr17n1eh3t1bu1"]]],"p":[[500,101],[496,91],[436,64],[748,141],[769,115],[746,171],[342,129],[236,235],[226,238]],"n":["Keraton Solo","Pura Mangkunegaran","De Tjolomadoe","Candi Sukuh","Candi Cetho","Grojogan Sewu","Umbul Ponggok","Candi Plaosan","Candi Sewu"]},"lamonganvac":{"f":[800,518],"km":109,"u":[["Lamongan",1,["mh1ol1e0o3h1m18q2b44cbs1b2h193ch181cbq170dh134h1a049i1515cj1529714b967f025h1807b0j19d44h1s150l1cb37b5fad79455h185598r11p1c6ac46g35aa41i104f4530cb606617o131bi11ch1a2o2563aae3e"]],["Tuban",1,["s1g8g164m1k1816cao21g141261i1g12823o18c10ecfc84a6p1a83b6353810b668316m192ck10162645c23460c50b64g13032h193699j37059n14n29l1r1h1h295n2i1p14n2fp11d77c157a2i1d8933c2k1784414d2160ei188c"]]],"p":[[644,93],[643,94],[396,119],[195,251]],"n":["Wisata Bahari Lamongan","Maharani Zoo","Goa Akbar","Air Terjun Nglirip"]},"surabayavac":{"f":[508,800],"km":229,"u":[["Bangkalan",1,["scgj1n13j38dm1dc911a863g186k23u2c6317a105631h1634bb019612b"]],["Gresik",1,["k5un143379761508h1dn1076039343951766476h173i1d21am120483843464803cf8088208l1a584a9662m171k168o2b0b5329b905i11","g6453h1abe2ac20447e6a72h11551"]],["Kota Surabaya",1,["k5oq1c5u126fj1l1d2165053453603h124c841a642a"]],["Pamekasan",1,["gl1ui1n22v1m30e611g12528s1228c54h1ef7925518507af17"]],["Mojokerto",0,["q2mr13r1l2i10m1i129m1o1s3u1bo1t2l3r1a9"]],["Sampang",0,["mbio1q527t1g2l3r501q3j1o1"]],["Sidoarjo",0,["q2mr19am3s1o36h1p16l2n5k1"]]],"p":[[156,593],[155,587],[156,612],[154,575],[169,529],[662,575],[126,29],[161,600],[172,564],[462,550]],"n":["Tugu Pahlawan","House of Sampoerna","Kebun Binatang Surabaya","Surabaya North Quay","Bukit Jaddih","Gili Labak","Pulau Bawean","Monumen Kapal Selam","Jembatan Suramadu","Api Tak Kunjung Padam"]},"blitar":{"f":[710,800],"km":85,"u":[["Blitar",1,["mo1ih28p1830r2897d29b505g19e04405a0g192b1h38h12t18bn1p2j3g2j1bn1554h5q1t2213900e30p10n16r111cd9eg2ea3e6ao3i1a5k1a3o190fk1j2d3q26o13e6a3g1q12i13a243e8858a8123k240ao1264g1bk168768802863"]],["Kediri",1,["im1ueen2570f700r1dj1u14e9c4aca0i1bh16h4h2v10r1r127l1l1dl1t137b7m2fo10g1bel123q1935j1713r1j13h1u1fal3k372bk14g1k18m1m1es1g2aa5au1cc2bs12o15q10400da024u21i5p163"]],["Kota Blitar",0,["ug1mk1j2k1g1k2u1t19p1"]],["Kota Kediri",0,["u8u7v1i12i1u4m28n1n3h3"]]],"p":[[395,518],[390,595],[429,447],[532,356],[278,238]],"n":["Makam Bung Karno","Kampung Coklat","Candi Penataran","Gunung Kelud","Simpang Lima Gumul"]},"pacitan":{"f":[800,597],"km":126,"u":[["Pacitan",1,["qg1sbb6db9859d2342g1b26m13m153940f71342ef8j10j17j1s13q14eu1e418a8364m130b608656k1814a6a5a2a744g198428633161c865a44348a0477ba939a107j130bf9635j1ad752j1d53dj10"]],["Ponorogo",1,["sl1i7p46es194bk2k104ee81i1869e6k150g1e0c6166e3e6414t1i102b8533i158bi17c80h143b3256562c54h1k11680563493369dfp169h173r14bet11h1b92"]],["Sukoharjo",0,["0q1u2o1p2m4k1g1o1fk1aev1q1g1ct2l1t2n17j1cr2p19q1"]],["Trenggalek",0,["mk1ql1m116q1q402ek2ec5h1fal1i1q1g17h2l4ah1m3fr2j21h4h3u16g2t10v1o2h103u1h2a0m2"]],["Wonogiri",0,["s3oj1k240n2k1r1o28i1p18i1g10ch4m38o1p2dj3v3bh3g2j253h1bm1h2b5s1r17fs6k2i5"]]],"p":[[169,484],[180,432],[189,494],[207,453],[641,178]],"n":["Pantai Klayar","Goa Gong","Pantai Watu Karung","Sungai Maron","Telaga Ngebel"]},"banyuwangi":{"f":[800,708],"km":148,"u":[["Banyuwangi",1,["us1k852p2l132r1o2ao1ba1abad7r1a51j2q1582cb83k128786g1a6dg17bd85q16a7eg10ca87808a047246e5240581cm147a245i3c4fc1q1ai1i12ebeo24m2ci176dbp1l13dd9a53bn10n17p13g254518j1535j1ap3af3d8j10bcn11j3"]],["Jember",1,["mj1kddn1r2l1b8754ah1034b79a7ff35h1f45635h14bcj190a72j1355h1m18e1c6g19i1fa2g15g1m1i1ck1i17g104es18636863g182g1g112669421g183248127e3641m1426d2c8d596p1e78cef955f87174j1e939i2t1","g1il1d818c8q23895057h21"]],["Situbondo",1,["us1k805g1b3f459fp1h1h14d3l1j1b853j12f3p1n2p1i17c313ap17d4fg1b4h1bj1cp199aci1063268188u15c66m2h28j2k1666c167k1465628bg1667m10646q28e6i2i19k18aj1k1l1s2m161"]],["Bondowoso",0,["un1q9l22p1t5l6o1p1b7k2l2i2i3q2s3j1o3u2k4dej19n1"]]],"p":[[584,273],[664,145],[551,475],[454,598],[677,608],[173,499],[355,516]],"n":["Kawah Ijen","Baluran","De Djawatan","Pulau Merah","Alas Purwo","Pantai Papuma","Meru Betiri"]},"lombok":{"f":[800,760],"km":85,"u":[["Lombok",1,["g9u5s4n1s53i5i1o3q2q1q45m5j2u4p3k2n3fh3k1n3dr2g1t2m2r2q19j2u1h3ev36r46t4"]],["Gili Trawangan",1,["q2s43cb8f4f3b73b4bc9g11g12ca"]],["Gili Meno",1,["g7u33a78d2d177394987e1e288"]],["Gili Air",1,["ubk43a98d4d397394ba7e1e2a8"]]],"p":[[482,191],[14,113],[129,93],[244,101],[166,323],[338,597],[478,602],[396,491]],"n":["Gunung Rinjani","Gili Trawangan","Gili Meno","Gili Air","Senggigi & Batu Bolong","Kuta\u2013Mandalika","Bukit Merese & Tanjung Aan","Lumbung Sasak"]},"makassar":{"f":[620,800],"km":330,"u":[["Sulawesi Selatan",1,["oco2o59s3o1q1u29i4cq4fq4eo4r1q4t2u2h4g1v39n2v1dl38h45p48n4aj4o1r3"]],["Pulau Samalona",1,["o5gp13cb8f0b73b4bc7g10c8"]]],"p":[[200,625],[225,565],[330,455],[440,490],[400,150],[210,695],[96,600],[320,705]],"n":["Pantai Losari","Benteng Rotterdam","Rammang-Rammang","Bantimurung","Tana Toraja \u2014 Ke'te Kesu","Masjid 99 Kubah","Pulau Samalona","Trans Studio Makassar"]},"manado":{"f":[560,800],"km":80,"u":[["Sulawesi Utara",1,["q1sv1ep4o1p4k2l3s2n2k2l1u2r1m3l1o2bs130qk1"]],["Pulau Bunaken",1,["u8s97i1l1cn10l1b7h18h1m1bo10m1c"]],["Pulau Manado Tua",1,["k4i95m1h1cl10fb7l18j1g1bm10i1c"]],["Pulau Siladen",1,["ocu85edaj10d95d6de9k10ea"]],["Pulau Mantehage",1,["iaq59i1l1cp10l1b7h18j1m1bq10m1c"]],["Pulau Nain",1,["m9i25i1faj10h195h16h1i19k10g1a"]]],"p":[[150,234],[50,220],[255,213],[176,134],[176,51],[273,382],[201,447],[338,339],[518,429],[183,526],[294,526],[219,620],[320,602],[114,627],[230,713],[392,702],[150,748]],"n":["Pulau Bunaken","Pulau Manado Tua","Pulau Siladen","Pulau Mantehage","Pulau Nain","Kota Manado & Boulevard","Patung Yesus Memberkati","Klenteng Ban Hin Kiong","Gunung Klabat","Gunung Lokon","Gunung Mahawu","Kota Tomohon","Pagoda Ekayana","Desa Woloan","Danau Linow","Danau Tondano","Bukit Kasih"]},"medan":{"f":[560,800],"km":170,"u":[["Sumatera Utara",1,["as8i3r3g5h2m5fu4k1s3i3aq40om1ln100pj1"]]],"p":[[328,640],[328,139],[431,129],[239,101],[146,146],[349,22],[40,208],[153,376],[170,276],[36,355],[263,383],[94,465],[167,527],[249,568],[373,579],[445,637],[428,702],[538,651],[143,706],[235,768]],"n":["Danau Toba","Istana Maimun","Masjid Raya Al-Mashun","Tjong A Fie & Kesawan","Sri Mariamman","Pelabuhan Belawan","Bukit Lawang","Berastagi & Pasar Buah","Gunung Sibayak","Gunung Sinabung","Taman Alam Lumbini","Desa Lingga","Air Terjun Sipiso-piso","Simanindo","Ambarita Huta Siallagan","Tuktuk Samosir","Tomok & Rumah Bolon","Parapat","Pusuk Buhit & Pangururan","Sibea-bea & Bukit Holbung"]},"padang":{"f":[560,800],"km":210,"u":[["Sumatera Barat",1,["m4t3om108gp2pb0h2v6p1n5p1l6r1h7t1h7n1t4"]],["Pulau Siberut",1,["m2ui17q1h1k1j10dbbb7l14r1i1j1i19i1bk108k11q1"]],["Pulau Sipora",1,["k3ip15i1dad3b3b75f6h1cbc9e7e46g10g1"]],["Pulau Pagai Utara",1,["k5qt19ed492d0971h16d8bade3a86c4c"]],["Pulau Pagai Selatan",1,["m7ii2dcb8d6f07f2f2f4h1ebg12a8a88e"]]],"p":[[341,114],[303,598],[246,175],[524,53],[188,99],[448,358],[5,434],[36,587],[82,694],[127,801],[410,225],[547,301]],"n":["Jam Gadang Bukittinggi","Masjid Raya Sumatera Barat","Ngarai Sianok","Lembah Harau","Danau Maninjau & Kelok 44","Danau Singkarak","Pulau Siberut","Pulau Sipora","Pagai Utara","Pagai Selatan","Gunung Marapi & Singgalang","Istana Pagaruyung"]},"cirebon":{"f":[800,754],"km":58,"u":[["Cirebon",1,["ur1uq17d89178155a10ba017e6q1t2632t16137475fan1abl144an1a4i1bg1n1i1n16j19h16r197f0l1f39b9i1b69776957h1n14fg10i19e37b56p151bj1i1515e22j1520d46g197h26dh1n32t15t2j1606909e943eb038d6713p2f9p1g1d03c715ab07k1n1o12a7em142e7k2k18ag1069ack1bc6g1m14ea1a4024g15c6m132g1e02b8c89e4c10m17a863o146c00ec11ck12o1a26e066e704q1ci19ag1be26c40522ed08o16a60aaa3s134i1c850bg13252f3215651h1"]],["Kota Cirebon",0,["kh1sev1n3j144g2t1as1u3g1p2i29"]]],"p":[[328,264]],"n":["Sunan Gunung Jati"]},"demak":{"f":[688,800],"km":48,"u":[["Demak",1,["qm1q6l16p19j165j15327b114773693455567396h179h11l2b26j1g1n14babj15a5554cg2547b3855168g1816c8327400aa2b6bu142r1u1h186828927s1t2g4facco163ae1264m15k1bea46a523g1903i1306a520441256cc8r1m1q1e487882320884a206868564c38cc2s2j119f57bd7058h185c146852fs1p251cf0f5b43a405a38485o1238c64c9ei18489g1da1ea3el1420b820553s2i1o2d53806957e113b2431781555207e353259085821f4353820762134193674j18349e52h1m1f17e52973d67ff2j1l2h15bb"]]],"p":[[338,352],[319,348]],"n":["Sunan Kalijaga","Masjid Agung Demak"]},"kudus":{"f":[475,800],"km":41,"u":[["Kudus",1,["m1su1c1u1g22c612f3h15027842h183a448k1337g193fen137e047q105l2s30i5v21r2510d9n11j149t107n1j1143532n1416c8j1552b959r1979f3j19752a951a515p13085f5032627004b8530i2h186i1b4dg28k1j12568i11m1i149o1l17p1e77j2o1bg2g1ec286m1m228i13cm1g17a41ah1a28p1k11k1h183c765o178e652447118716634"]]],"p":[[159,414],[266,89]],"n":["Sunan Kudus","Sunan Muria"]},"tuban":{"f":[800,508],"km":72,"u":[["Tuban",1,["s2gco1a6i2a028g1418i1eq31a6e00483q1o14c23a66380c8k130m183ah1i1a2e42an248845h1a575c33d438ac518i2d2i1g22564a69a88336626147a0477149a8a7c0051j163f5ah1bj32j135d07dl24f5r101514b3h2r21bh1j13h1f9t3q1j28r17h2h1n21j1b5e74199g14c582858d2d55k14e564aba6638j12384e5426eac2g1g1"]]],"p":[[588,176]],"n":["Sunan Bonang"]},"lamongan":{"f":[728,800],"km":58,"u":[["Lamongan",1,["akh2o10i19u17g17q29o14i1cm17g12o2d6250068113a1eh1s1567g174v1f9ah1620767g13i1j1i3f2p1h276h2k126l1g12i1b39g1l16f7136h1d38n1j123c305j157409j1636720fl12b9h10779493360f8h1u12k190p2g196d7dd75203baj16f33751h18b9v1eb3819023h1e332613j1257n1416v18b88g1i12681m1ek4bk1k18764o118d0da5125513c8258b23a720ac3dq270dq1743q1bc943558485408443648629k16g1d82c58g1q10a5g1"]]],"p":[[486,55]],"n":["Sunan Drajat"]},"gresik":{"f":[438,800],"km":63,"u":[["Gresik",1,["mh1ok149a1553d5025ddd19f27m1213l128b194f69a14d998bv1p1j1r20r1caabbj2b868b1bh12j13156559106h147ck1618j1k192v1705v1h14a3efa2k2j1ar107g10g16582a168i10a8m111ec7i130881i14069414m1i147g1e45845efk168h1cd15k1h115g2u180o1t2eh1k1d4560a519g1g183g2j1ch168104e647m1713601465c46bcag158g27c0s18g1602as15i12o170744a96bs372h1550j1h13390l1610bd319b02db9254625504357k16u2f"]]],"p":[[412,447],[375,464]],"n":["Sunan Gresik","Sunan Giri"]},"surabaya":{"f":[800,526],"km":28,"u":[["Kota Surabaya",1,["o8ul1c9u11m2fk1do1804o1cc085a029m144bo142663e448a0a1a4o20u15el2i1h18d2v29n15323dr1l13d9ba155407505j1975h1991dfl1703bj1d90f8d545h3824e1146616767b2cbn1328o157b26ed826363259j2ch1b18b1fp1s1t1a407775644t1u133ah1195136j38r2k1r2d0aca76e47a7d3g1c22aea18689ca4g1008821ag281s1b46s15m1622m1q2638663u1ee1u140"]]],"p":[[475,122]],"n":["Sunan Ampel"]},"bangkalan":{"f":[800,566],"km":52,"u":[["Bangkalan",1,["sv1e71049015l10r17b4h1594n11363534t4674p237835d2b60c78503b50388a18fs1p1m126j1m1l2o1j1m1d2p1b527g11g2cc2ci1144fg4eem1c65q10s1do20m28m13s1i1i128661k3i1u1466i11u18cj1c005d58b2be18bm165p1e94j1aa3b479l1e20f771d621j1m140bab39872ff7dah124d7h165d98dg142j2a01d"]]],"p":[[106,269]],"n":["Syaikhona Kholil"]},"jombang":{"f":[716,800],"km":48,"u":[["Jombang",1,["8i42a9em1q25a4g1i13696203a665842dcck1006436k1600c6038h1a0g276d0p1m24g13k1cem38k1o12eo2o21g1o1g116q1o1g1015q26k1cm2eeg1i12q1g1u1ba6858cg149h10r1bb9n2l1v11h27b0fj1j13d707d6029554991255309853h180176p13bc9624fe12593n33b6972740476225704h1613d2bbn11b29893563b02692076051v2i1h11p18v1fv22p2i1j28j1cl227g1"]]],"p":[[318,486]],"n":["Gus Dur Tebuireng"]},"bantenz":{"f":[800,631],"km":65,"u":[["Kota Serang",1,["km1g892d32694t150q15a485058l1ado1h18386i17e0a86a7e088852766i1346fe0ak1604a006q111du151d69a0aj1d9255415d0cf5367750h1314l1619n1"]],["Serang",1,["o5s914h2i11i2l1u11m1dm1bg3s10e5468h1ee16g164i188631t1c34as134ceg1k20s1fan18483ai1a1a8c5q103k2m20883a42a1258227c25a60g176ca128c28ci10i15o221d51697j1417325556f33275b5455834957g1b2b374003dl170ff2fbh1098003g1h141288do104597bh2h15380b73deb6h1dh2335j180o1n1m1ao1523m1420i1865864bg1e026631640ae9g1905a1g1b1d62ep12059003j1509g1d35h1455187677d09897al13l1k1ben1m196760376l10dr19h1n1c093a23161710b617741116329l2p2h10951k16cbk1s1k13g14g1ea803g2f81a743eb4d11bal1h1056h191868d01358b15956d3"]]],"p":[[448,218],[447,217],[760,186]],"n":["Sultan Hasanuddin","Sultan Ageng Tirtayasa","Syekh Nawawi al-Bantani"]},"pamijahan":{"f":[616,800],"km":209,"u":[["Garut",1,["u6mn15a8i11eb61m1k3k1i1g16cg24aeg128f3p183358r11fbbc77bg15cbc16f39876409479919d4j2d0654442c4106l12bc1g1h123a24548c3cd237f405b9n12"]],["Karawang",1,["o1q92k1aaa3g1n1o1439g11k1fa2cr10fi1b57n11h17l2j3f1v18j1d3e2ac826u18a80621366a742efe2a584a546ad6"]],["Tasikmalaya",1,["ql1uo1502694623eb196br280450t18b09f3991m153784a5g1b2bcf68cb8cc2g17s146744q15eq7o1591h16135a1473p17329c98024a1501h1532dp15"]],["Bandung",0,["sbofj2eg2a5i1j3bfo2n1i1l13fs1k8u14p2o3j23n1t201n2"]],["Bandung Barat",0,["s7mh14n1aeq2l1j2l1ber1l1v104g1h16eu1p2o11q1q3i1o1h1en2"]],["Indramayu",0,["ul1ick1p1g1co1fp2t27r1j39aen1i1p3n1bq3ci1h1i1g3s1q1n2cm1ebg2e"]],["Kota Bandung",0,["q9kg1j1a0i1s226h1t1b"]],["Kota Cimahi",0,["i8oh10p19i1a8"]],["Kota Tasikmalaya",0,["oj1qn1b6eu2g2v1h2j1"]],["Majalengka",0,["gn1ik16v4h1v2l2ddcbl1l1s1i2o1g1q3n1i2o48"]],["Purwakarta",0,["g9ge7j4h1n1v1s1r10j1o1o1m2u19u2q16d"]],["Subang",0,["sbofo197r1g2t2bh1en29l2r4cr1q3m1g6q2e"]],["Sumedang",0,["qegi1i38ci1m1r2dv2l5n2ds18s1p1e2k2u20"]],["Waduk Cirata",0,["g5odv141q189ce5l1a8aj1"]]],"p":[[423,694],[163,116],[366,520]],"n":["Syekh Abdul Muhyi Pamijahan","Syekh Quro Karawang","Godog Garut"]},"jatengz":{"f":[800,743],"km":216,"u":[["Grobogan",1,["ut1s8beh2273383598929f3k194935a695bd20afk1a8943g1i1026k164537ed088412625eo1b245216k1ai2784e5i14g134j19p12ddbf12f"]],["Klaten",1,["um1mk1r1716b438fl171cs3aae104m102504c2o1t2915990"]],["Kota Pekalongan",1,["g6u7d33i1c26f"]],["Pati",1,["mg2q71341791t1r1bh1h23p1j131g1f80s13cag11aa64k1fa9006723c721c44a1a7464784i21af8203g118d6441"]],["Banjarnegara",0,["m9odr45p1k1cch1e8g1h3g2u7h1j1fs2l3"]],["Bantul",0,["qh1qn11g19j1dg13bb68s1h1k1k2c4di201t1e7h2d"]],["Batang",0,["m9odk2r4p5dbi1m1i11u1u2o1"]],["Boyolali",0,["gp1me89p1a7r1j2o2g1o3v2p1r1g2q2g2i1h1s182h1q12bp4i15"]],["Demak",0,["sn1q6p1l1t126et1s2ck3o1097i1t1c10m1q19k1v2l1d"]],["Gunung Kidul",0,["qg1sr1k6g3k21l1t24r3p35n1m12u1h203e"]],["Hutan",0,["sg1sc1eg19d3"]],["Karanganyar",0,["so1ij1k2q16q2q3fdn3n18r3l11i1"]],["Kebumen",0,["k1mj12m1h1i1aq1i7cl1j6l5m1"]],["Kendal",0,["q9mdm4t19i1k3e2t1j19ah2j2n1n2k16i1l1g1bq2"]],["Kota Semarang",0,["si1g9r222s2k399j2"]],["Kota Surakarta",0,["oo1kj14i1e9h17"]],["Kota Yogyakarta",0,["qh1qn1b50i1e21d"]],["Kudus",0,["go1k9a8k1t1q19j1p3j2q2i1k1h1s1"]],["Kulon Progo",0,["ueio18t2h201s1j2m2q3q1g1j19p1"]],["Magelang",0,["mi1uh1t1j2v1m1l237q2s1u1g202g1g3r2h19g1f"]],["Pekalongan",0,["o7idh1j14r1t1l16h1h13t1k3es3s1j1s20"]],["Purworejo",0,["s7mo1q3i1s1p27v2j197g17ft10fg24i3"]],["Semarang",0,["ol1udp2l2v18cg1fan11k3m4i1bo2o11r2b56p1"]],["Sleman",0,["sj1mo1j1t4v3m3k1q1i1j1m1k1o11"]],["Sragen",0,["qo1gi1s5i10n4l528ef37u1ac"]],["Sukoharjo",0,["um1mk1q1cn1q2m266h1g185l3h3b5g1"]],["Temanggung",0,["s9qdm2i3m24u1fj1p2t1defl4i2"]],["Wadung Kedungombo",0,["mo1ueci14j1f2"]],["Wonogiri",0,["gp1su1m12cn2m16cfea6l2g24en17t1l27t1k1l1d7ch153g1h137u3k1g3"]],["Wonosobo",0,["q6ii14m2k2l1s1i1k1n3p2l3t2o3k1g1j14"]]],"p":[[533,562],[661,271],[670,204],[126,198],[126,198]],"n":["Sunan Bayat","Ki Ageng Selo","Syekh Jangkung","Habib Luthfi Pekalongan","Kanzus Sholawat Pekalongan"]},"jogjaz":{"f":[800,666],"km":35,"u":[["Bantul",1,["kk1m22m1821s14234600c169029914i1711819706137f40bb6d5d20h19317al12r2do2501ab41an111o1400899561c3594083336701j137300h1856f077143f05cb6719a05519g1b2be3o1h1ek1e8ci2o1q1q22g27u1b077f8r1m3r1g2h18k7s2g7g2bh13n169u136505728d79o1e4fo1eq11453bq26i1fi140p1a7a87g18a410dg1338a6b866i1077635h1851bk1409811l1ap23fv119l163bdq1r2c584k23a5b9521bt12b125713ed3383972159216d008b13g1702b712b9123314j23f5015305c5774083934"]],["Kota Yogyakarta",1,["kk1m25339f0997239147554973g39m128a40i1e1e6c50c4245a22652800845823h1a21aa01j3711l1"]]],"p":[[482,399],[492,141],[372,51],[372,51]],"n":["Makam Raja Imogiri","Kotagede Panembahan Senopati","Makam Diponegoro","Museum Sasana Wiratama (Tegalrejo)"]},"pasuruan":{"f":[800,416],"km":152,"u":[["Jombang",1,["m8k2388m1g1303c46c541ade4g1g14k2s2i10k2k1g1384h1n21j1bb3f4p1c9r13655p149j2895f2t1cb014"]],["Kediri",1,["iemf6l11d300f79g1285i18a594j2j1h10j2r2f335ds258d20e715d1db19g1r2k25c28o1g18g1g16834i18605s2127g20i3f"]],["Kota Pasuruan",1,["st1s754n110e401466a3cl1"]],["Mojokerto",1,["qi1q25b0r1n1298b19g16k15cs14ba3q14g1cc2k1i1o2g15edg12i1p10j1e71567l2v1r2bed"]],["Kota Batu",0,["qk1oal2e1k4u2d994p3"]],["Kota Kediri",0,["q6obfk1s2k14bv1r1"]],["Nganjuk",0,["s1u3k1i1v2o6q1o1u3r3s1g2o3p6h1ff8dt1v5q1"]],["Pasuruan",0,["uk1mbo3k1s1q2k3cg4j6p3v1l1q19j1c3p1r1v18l19r1q1ds3"]],["Sidoarjo",0,["qi1q2des2ck2g2k58p1l2a00r3l8g2"]]],"p":[[687,200],[300,152],[381,160],[167,302]],"n":["KH Abdul Hamid Pasuruan","Sirkuit Jombang\u2013Kediri","Troloyo Trowulan","Makam Setono Gedong"]},"madura":{"f":[800,410],"km":85,"u":[["Pamekasan",1,["kcg1r665a2ab81ad89g11k1j1g12q17618b6681i17ag112k15e482da81co46ea04b36ak1da16d35656n1k1l18h1601dh1f8bd13529m133p1c56j1cd912j1"]],["Sumenep",1,["qaqbm1384s1du4ac6m301j1d54bm1l1a1ea4305h1947c6348214a0i1l1m21k2h1m11dp177v3t1n2bt13p4g1t43t141k1a2be5k1b64q1l141a46e27ca4ag10a507i1"]]],"p":[[510,143],[76,279]],"n":["Asta Tinggi Sumenep","Batu Ampar Pamekasan"]},"pesantren":{"f":[800,670],"km":225,"u":[["Jombang",1,["sfqa2k1c5cafk14aa2o1u1c0q1ee0n1r34f87j11430n1n14h11t1c"]],["Kediri",1,["qj1mj14f9p1c243e66554p1db0n1t1d57u156700a991951p2q2o1s1g128g103u1105m12i2b"]],["Lamongan",1,["ufmai29c4m11i1b273347m19077127g174b705523519423l1327c14l1n20t18864m29206540ch1k11o2"]],["Pasuruan",1,["ko1qg1g2g161i1s1i284109q1n12h1abh1fd4595e745d81h1j1l16f7h1k10cbi148"]],["Ponorogo",1,["q5ug1p248g1525k1a0cc1a44584a32a608m124fa14ba147a3644b55c547a1448j197b2bbd476v15"]],["Bangkalan",0,["gh2k2t44l2i22g2s5ei1n14r3"]],["Blitar",0,["ok1kq12t2o1b3p3v7o1ao1i2abg1d50o2o58"]],["Blora",0,["o2q1n2s1u1i11q3g4i25r1o2l18l3r1n1h49"]],["Bojonegoro",0,["s5gau13k3g2u4h1o1p4l2d7q1d0p3l1n1n17k3n2m16o1"]],["Kota Batu",0,["go1ig1p1a0u2u193t2"]],["Kota Kediri",0,["qesg1beu1eh1r1"]],["Kota Madiun",0,["q6uecfd22e"]],["Kota Malang",0,["uo1ij1f6m1u1ah1fh1"]],["Kota Surabaya",0,["kp1u9u214h1j1l1t22g1o2"]],["Madiun",0,["k9san3o36ck1h1p1i3s443h1u1r3t2p1"]],["Magetan",0,["k1sfs181es23g1j4h5q13o1"]],["Malang",0,["ok1kq1s4q1u2j1s140h7p5h30m2t1a0t2h306q2k258g15u2l181u2"]],["Mojokerto",0,["qm1sa3p1j2g11m1k12bo1o1s3g2bo1t2n3t1a9"]],["Nganjuk",0,["mbqbccv1m4i1i1q2p2i1m1m2n4n137l1v3i1"]],["Ngawi",0,["s1i8f47o2i1m3m4r1q18s1v1l7t2"]],["Sidoarjo",0,["qm1sa9am3u1q36h1p16n2p5k1"]],["Trenggalek",0,["u4gp1u4u12n1i18h1l2k2j1n1j11j2p5u40m1"]],["Tuban",0,["o8u3g5u2e08p1k2cg1b3n2l25n1h2v1ar29p1q2ei1"]],["Tulungagung",0,["udok1t2p25i3o1k1j2k1cs1o461l2e6cfh299n1"]]],"p":[[348,419],[687,334],[443,338],[438,119],[154,464],[331,429]],"n":["Pesantren Lirboyo","Pesantren Sidogiri","Pesantren Tebuireng","Pesantren Langitan","Pondok Modern Gontor","Pesantren Ploso"]},"palembang":{"f":[800,600],"km":320,"u":[["Sumatera Selatan",1,["gfo1g57g58s3o1g3k2g1o3p1s3g1s3v2k3j4k2j5i1h55p4h1v3t1h3r2fv3g1h4s2j3i4j2"]]],"p":[[534,208],[425,149],[760,149],[383,57],[291,107],[710,371],[81,463]],"n":["Jembatan Ampera","Benteng Kuto Besak","Pulau Kemaro","Masjid Agung Palembang","Museum Sultan Mahmud Badaruddin II","Jakabaring Sport City","Gunung Dempo & Pagar Alam"]}};
   var T16="0123456789abcdef",C16="ghijklmnopqrstuv";
   function dec(s){var vals=[],z=0,sh=0;for(var i=0;i<s.length;i++){var ch=s[i],k=C16.indexOf(ch);if(k>=0){z|=k<<sh;sh+=4;}else{z|=T16.indexOf(ch)<<sh;vals.push(z&1?-((z+1)>>1):z>>1);z=0;sh=0;}}
     var pts=[],x=0,y=0;for(var j=0;j<vals.length;j+=2){if(j===0){x=vals[0];y=vals[1];}else{x+=vals[j];y+=vals[j+1];}pts.push([x*3,y*3]);}return pts;}
@@ -160,7 +160,19 @@ window.SimbaFrontRegions=function(ctx){
     if(id==="garut"){FR=1.85;FRM=2.3;}
     if(id==="cirebonvac"){FR=1.42;FRM=1.85;}
     if(id==="purwokerto"){FR=1.42;FRM=1.85;} /* 23 heroes, Slamet tallest */
-    if(id==="tegal"){FR=1.42;FRM=1.85;} /* 21 heroes panorama, Guci main */ /* 23 heroes, Ciremai tallest */ /* 9 heroes, Papandayan tallest */ /* 21 heroes, twin volcano terrain tallest */ /* 8 heroes, lighthouse tallest */ /* 23 heroes on one island, Agung terrain tallest */ /* dense centre cluster, Monas tallest */ /* shallow board: still popped, fits depth */
+    if(id==="tegal"){FR=1.42;FRM=1.85;}
+    if(id==="blitar"){FR=1.42;FRM=1.85;} /* 17 heroes, Kelud tallest */
+    if(id==="pacitan"){FR=1.55;FRM=2.0;}
+    if(id==="banyuwangi"){FR=1.55;FRM=2.0;} /* 9 heroes, Papuma far SW in Jember */
+    if(id==="makassar"){FR=1.7;FRM=2.25;} /* 8 heroes, Toraja/Rammang tallest, portrait plate */
+    if(id==="manado"){FR=1.5;FRM=1.95;}
+    if(id==="medan"){FR=1.42;FRM=1.9;}
+    if(id==="padang"){FR=1.5;FRM=1.95;}
+    if(id==="palembang"){FR=1.85;FRM=2.3;} /* 7 heroes landscape: Ampera main, Dempo tallest SW, Kemaro in river ENE */ /* 12 heroes portrait NW-SE: Jam Gadang main, Marapi tallest */ /* 20 heroes portrait NW-SE diagonal: Toba main, Sinabung tallest */ /* 16 heroes portrait: islands NW, Klabat tallest E */
+    if(id==="lombok"){FR=1.7;FRM=2.3;}
+    if(id==="rajaampat"){FR=2.0;FRM=2.45;} /* 5 heroes portrait compressed-sea: Pianemo main, Wayag NW, Misool far S */
+    if(id==="karimunjawa"){FR=1.8;FRM=2.25;} /* 9 heroes landscape compressed-sea: shark pool main, Cemara NW */
+    if(id==="bajo"){FR=1.5;FRM=2.0;} /* 13 heroes landscape sea-slab: Padar main, Komodo W, harbour E */ /* 8 heroes on one island, Rinjani tallest, Gilis small NW */ /* 9 heroes + ghost belt E */ /* 21 heroes panorama, Guci main */ /* 23 heroes, Ciremai tallest */ /* 9 heroes, Papandayan tallest */ /* 21 heroes, twin volcano terrain tallest */ /* 8 heroes, lighthouse tallest */ /* 23 heroes on one island, Agung terrain tallest */ /* dense centre cluster, Monas tallest */ /* shallow board: still popped, fits depth */
     function footR(i){return i===0?FRM:FR;} /* every destination full-size recognizable model, soon or not */
     var place=[],islets=[],missing=[];names.forEach(function(nm,i){var c=coordOf(nm),p;if(c)p=loc(c);else{missing.push(nm);p=[cx+(rnd()-0.5)*4,cz+(rnd()-0.5)*4];}place.push(p);});
     if(id==="malang"){/* Batu cluster sits within ~4 km true scale: popped models are
@@ -378,6 +390,154 @@ window.SimbaFrontRegions=function(ctx){
         "Linggoasri Kajen":[6.3,2.7],"Pantai Sigandu & Alas Roban":[11.5,-4.9],
         "Mangrove Pandansari":[-10.5,-5.1],"Pantai Ujungnegoro":[9.8,-3.1]};
       names.forEach(function(nm,i){if(TG[nm])place[i]=TG[nm].slice();});}
+    if(id==="blitar"){/* research 2026-12-24 cartogram: north up, Kelud NE
+        hero, Penataran SW slope, Blitar centre-east, Kediri centre-north
+        split by Brantas, Wilis NW massif, Tulungagung SW, Indian Ocean
+        bottom with limestone coast. */
+      var BL={"Makam Bung Karno":[7.4,0.6],"Candi Penataran":[6.6,-2.4],
+        "Istana Gebang":[5.0,1.6],"Pantai Tambakrejo":[7.8,5.6],
+        "Gunung Kelud":[9.6,-4.8],"Simpang Lima Gumul":[2.4,-4.9],
+        "Gereja Puhsarang & Gua Maria":[-2.8,-3.6],
+        "Candi Tegowangi":[0.0,-6.2],"Candi Surowono":[5.0,-6.0],
+        "Goa Selomangleng & Gunung Klotok":[-1.4,-1.4],
+        "Air Terjun Dolo":[-5.2,-0.4],
+        "Pantai Kedung Tumpang":[1.8,5.9],"Pantai Popoh":[-8.0,5.4],
+        "Pantai Gemah":[-3.4,5.9],"Waduk Wonorejo":[-6.0,2.0],
+        "Marmer Campurdarat":[-2.8,3.2],"Candi Dadi":[0.8,4.0],
+        "Kampung Coklat":[4.4,3.4]};
+      names.forEach(function(nm,i){if(BL[nm])place[i]=BL[nm].slice();});}
+    if(id==="pacitan"){/* research 2026-12-24 cartogram: north up, karst
+        cave interior NW, coast W->E Banyu Tibo/Klayar/Buyutan/Srau/
+        Watu Karung/Teleng Ria, Maron inland-to-coast, muted ghost belt
+        Trenggalek-Ponorogo E (Pacitan does not touch Tulungagung). */
+      var PC={"Pantai Klayar":[-8.2,5.0],"Goa Gong":[-6.8,-0.8],
+        "Goa Tabuhan":[-4.2,-2.0],"Pantai Banyu Tibo":[-10.6,3.2],
+        "Pantai Buyutan":[-5.7,5.5],"Pantai Watu Karung & Kasap":[-0.4,5.3],
+        "Pantai Srau":[-3.0,5.8],"Sungai Maron":[0.9,1.7],
+        "Pantai Teleng Ria & Kota Pacitan":[3.4,4.6]};
+      names.forEach(function(nm,i){if(PC[nm])place[i]=PC[nm].slice();});}
+    if(id==="banyuwangi"){/* research 2026-12-24 cartogram: north up, Java east
+        tip. Baluran gold NE, Ijen inland NW of Banyuwangi town, Raung bigger
+        + duller W, Ketapang pinch on Bali Strait E, Djawatan S inland,
+        Alas Purwo SE peninsula, south coast W: Pulau Merah, Meru Betiri,
+        Papuma far SW in Jember (not near Banyuwangi). */
+      var BW={"Kawah Ijen":[3.8,-2.7],"Baluran":[6.5,-6.1],
+        "Gunung Raung":[0.1,-2.0],
+        "Kota Banyuwangi & Feri Ketapang":[6.9,-0.9],
+        "De Djawatan":[3.6,2.7],"Alas Purwo & G-Land":[8.2,7.2],
+        "Pulau Merah":[0.6,5.6],"Meru Betiri & Sukamade":[-4.2,4.4],
+        "Pantai Papuma \u00b7 Jember":[-9.0,4.2]};
+      names.forEach(function(nm,i){if(BW[nm])place[i]=BW[nm].slice();});}
+    if(id==="lombok"){/* research 2026-12-24 cartogram: north up, round
+        island + Sekotong tail SW. Rinjani north (caldera W of summit),
+        Gilis NW offshore west->east Trawangan-Meno-Air (Air closest),
+        Senggigi linear strip W coast, Kuta-Mandalika south coast
+        slightly W of centre, Merese/Tanjung Aan E of it, lumbung inland. */
+      var LB={"Gunung Rinjani":[2.0,-4.6],"Gili Trawangan":[-9.4,-6.5],
+        "Gili Meno":[-6.6,-7.0],"Gili Air":[-3.8,-6.8],
+        "Senggigi & Batu Bolong":[-5.7,-1.4],"Kuta\u2013Mandalika":[-1.5,5.3],
+        "Bukit Merese & Tanjung Aan":[1.9,5.4],"Lumbung Sasak":[-0.1,2.7]};
+      names.forEach(function(nm,i){if(LB[nm])place[i]=LB[nm].slice();});}
+    if(id==="makassar"){/* research 2026-12-24 cartogram: north up, sea WEST,
+        Makassar cluster bottom-left (fort N of Losari, 99 domes S end,
+        Samalona offshore W), Rammang NE inland, Bantimurung E/SE slightly
+        lower, Toraja elevated top inland. Distances compressed, not to scale. */
+      var MK={"Pantai Losari":[-4.6,4.6],"Benteng Rotterdam":[-3.3,2.1],
+        "Rammang-Rammang":[-0.7,-0.7],"Bantimurung":[2.9,0.1],
+        "Tana Toraja \u2014 Ke'te Kesu":[1.7,-7.7],"Masjid 99 Kubah":[-4.4,7.5],
+        "Pulau Samalona":[-8.3,3.3],"Trans Studio Makassar":[0.3,7.7]};
+      names.forEach(function(nm,i){if(MK[nm])place[i]=MK[nm].slice();});}
+    if(id==="manado"){/* research 2026-12-24 cartogram: north up, portrait,
+        sea NW half, mainland SE half. Offshore W->E Manado Tua cone,
+        Bunaken crescent, Siladen cay; Mantehage+Nain further north.
+        Manado centre on bay, Klabat far east edge (not behind Tomohon),
+        Lokon west / Mahawu east same latitude, Tomohon south between,
+        Linow south of Tomohon, Tondano long N-S lower-right. */
+      var MD={"Pulau Bunaken":[-3.6,-4.6],"Pulau Manado Tua":[-6.4,-5.0],
+        "Pulau Siladen":[-0.7,-5.2],"Pulau Mantehage":[-2.9,-7.4],
+        "Pulau Nain":[-2.9,-9.7],"Kota Manado & Boulevard":[-0.2,-0.5],
+        "Patung Yesus Memberkati":[-2.2,1.3],"Klenteng Ban Hin Kiong":[1.6,-1.7],
+        "Gunung Klabat":[6.6,0.8],"Gunung Lokon":[-2.7,3.5],
+        "Gunung Mahawu":[0.4,3.5],"Kota Tomohon":[-1.7,6.1],
+        "Pagoda Ekayana":[1.1,5.6],"Desa Woloan":[-4.6,6.3],
+        "Danau Linow":[-1.4,8.7],"Danau Tondano":[3.1,8.4],"Bukit Kasih":[-3.6,10.0]};
+      names.forEach(function(nm,i){if(MD[nm])place[i]=MD[nm].slice();});}
+    if(id==="medan"){/* research 2026-12-24 cartogram: north up, portrait,
+        NW-SE diagonal. Strait of Malacca top/right, Belawan on coast,
+        Medan cluster inland below it (not on beach), Bukit Lawang NW
+        jungle, Sibayak N of Berastagi, Sinabung W taller/greyer,
+        Lumbini E, Lingga SW, Sipiso-piso at Toba north tip, lake
+        diagonal NW->SE with Samosir inside, Parapat east shore. */
+      var MDN={"Danau Toba": [1.4, 7.0], "Istana Maimun": [1.4, -7.6], "Masjid Raya Al-Mashun": [4.4, -7.9], "Tjong A Fie & Kesawan": [-1.2, -8.7], "Sri Mariamman": [-3.9, -7.4], "Pelabuhan Belawan": [2.0, -11.0], "Bukit Lawang": [-7.0, -5.6], "Berastagi & Pasar Buah": [-3.7, -0.7], "Gunung Sibayak": [-3.2, -3.6], "Gunung Sinabung": [-7.1, -1.3], "Taman Alam Lumbini": [-0.5, -0.5], "Desa Lingga": [-5.4, 1.9], "Air Terjun Sipiso-piso": [-3.3, 3.7], "Simanindo": [-0.9, 4.9], "Ambarita Huta Siallagan": [2.7, 5.2], "Tuktuk Samosir": [4.8, 6.9], "Tomok & Rumah Bolon": [4.3, 8.8], "Parapat": [7.5, 7.3], "Pusuk Buhit & Pangururan": [-4.0, 8.9], "Sibea-bea & Bukit Holbung": [-1.3, 10.7]};
+      names.forEach(function(nm,i){if(MDN[nm])place[i]=MDN[nm].slice();});}
+    if(id==="padang"){/* research 2026-12-24 cartogram: north up, portrait,
+        Indian Ocean west, coastline + Barisan spine NW-SE diagonal,
+        Mentawai compressed offshore chain parallel to coast stepping SE
+        (Siberut biggest), Padang on SW coast, Bukittinggi highland
+        centre-north, Maninjau west of it, Harau NE, Singkarak SE. */
+      var PD={"Jam Gadang Bukittinggi":[1.6,-7.5],
+        "Masjid Raya Sumatera Barat":[0.6,5.2],"Ngarai Sianok":[-0.9,-5.9],
+        "Lembah Harau":[6.4,-9.1],"Danau Maninjau & Kelok 44":[-2.4,-7.9],
+        "Danau Singkarak":[4.4,-1.1],"Pulau Siberut":[-7.2,0.9],
+        "Pulau Sipora":[-6.4,4.9],"Pagai Utara":[-5.2,7.7],
+        "Pagai Selatan":[-4.0,10.5],"Gunung Marapi & Singgalang":[3.4,-4.6],
+        "Istana Pagaruyung":[7.0,-2.6]};
+      names.forEach(function(nm,i){if(PD[nm])place[i]=PD[nm].slice();});}
+    if(id==="bajo"){/* research 2026-12-24 cartogram: north up,
+        landscape, most of the board is sea. Komodo fills the west,
+        Gili Lawa off its north tip, Padar south-central between
+        Komodo and Rinca, Pink Beach on Komodo's east coast south
+        of Loh Liang, Rinca south close to Flores, Kalong mangrove
+        off Rinca's north coast, Kelor/Kanawa/Siaba/Sebayur gateway
+        islets, Taka Makassar mid-sea, harbour east on West Flores
+        with Puncak Waringin behind it. Crossing compressed. */
+      var BJ={"Pulau Padar":[-3.6,3.4],"Pulau Komodo":[-9.2,-1.2],
+        "Pink Beach":[-6.4,1.6],"Pulau Rinca":[1.2,4.0],
+        "Pelabuhan Labuan Bajo":[9.6,-2.4],"Puncak Waringin":[11.2,0.8],
+        "Pulau Kelor":[6.6,-0.4],"Pulau Kanawa":[5.4,-4.2],
+        "Taka Makassar & Manta Point":[-2.4,-2.6],
+        "Pulau Kalong":[3.8,1.0],"Pulau Siaba":[0.6,-4.6],
+        "Pulau Sebayur":[2.9,-6.0],"Gili Lawa":[-7.8,-5.4]};
+      names.forEach(function(nm,i){if(BJ[nm])place[i]=BJ[nm].slice();});}
+    if(id==="palembang"){/* research 2026-12-24 cartogram: north up,
+        landscape, broken scale. Dempo SW + Pagar Alam east foot, brown
+        Musi SW->NE, Palembang inset NE magnified: Ampera centre deck
+        N-S, fort/mosque/museum on Ilir north bank west, Kemaro in the
+        river ENE, Jakabaring SE on Ulu south bank. */
+      var PL={"Jembatan Ampera":[3.2,-2.2],"Benteng Kuto Besak":[0.6,-3.6],
+        "Pulau Kemaro":[8.6,-3.6],"Masjid Agung Palembang":[-0.4,-5.8],
+        "Museum Sultan Mahmud Badaruddin II":[-2.6,-4.6],
+        "Jakabaring Sport City":[7.4,1.7],
+        "Gunung Dempo & Pagar Alam":[-7.6,3.9]};
+      names.forEach(function(nm,i){if(PL[nm])place[i]=PL[nm].slice();});}
+    if(id==="rajaampat"){/* research 2026-12-24 cartogram: north up,
+        portrait compressed-sea. Wayag far NW, Waigeo big NE with
+        Mayalibit slit, Waisai on Waigeo south coast (not an island),
+        Pianemo mid-west in the Fam Islands, Misool second big island
+        far south-west across an empty sea gap. Bearings/order exact,
+        Waigeo->Misool sea shortened, marked in terrain. */
+      var RA={"Pianemo (Piaynemo)":[-3.6,-0.6],"Wayag":[-6.0,-8.6],
+        "Waigeo & Teluk Mayalibit":[4.2,-5.5],"Waisai":[4.6,-2.95],
+        "Misool":[-3.2,8.2]};
+      names.forEach(function(nm,i){if(RA[nm])place[i]=RA[nm].slice();});}
+    if(id==="karimunjawa"){/* research 2026-12-24 cartogram: north up,
+        landscape, destination-compressed (Cemara pulled in, small
+        islands enlarged, bearings/order true). Karimunjawa +
+        Kemujan rabbit twins centre-east joined by mangrove
+        channel/bridge, town+harbour SW coast, Menjangan Besar
+        immediately south of town, Menjangan Kecil SW of it,
+        Cemara Besar/Kecil far NW (Besar north), Gosong between,
+        Sintok/Cilik low east, Jepara off-board SE inset. */
+      var KJ={"Penangkaran Hiu Menjangan Besar":[0.55,6.15],
+        "Pulau Karimunjawa & Kota Pelabuhan":[2.1,3.6],
+        "Bukit Love & Joko Tuo":[0.5,1.7],
+        "Pantai Tanjung Gelam":[-2.7,0.1],
+        "Pulau Menjangan Kecil":[-2.35,6.3],
+        "Pulau Cemara Besar":[-7.3,-4.2],
+        "Pulau Cemara Kecil & Gosong Cemara":[-6.9,-1.35],
+        "Kemujan & Hutan Mangrove":[3.4,-3.1],
+        "Bandara Dewadaru":[5.6,-4.9]};
+      names.forEach(function(nm,i){if(KJ[nm])place[i]=KJ[nm].slice();});}
     /* places at sea or on islands too small for the outline get an islet of their own */
     place.forEach(function(p,i){if(!onLand(p[0],p[1]))islets.push({x:p[0],z:p[1],r:footR(i)*1.25+0.25,i:i});});
     function inside(x,z){if(onLand(x,z))return true;for(var i=0;i<islets.length;i++){var q=islets[i];if((x-q.x)*(x-q.x)+(z-q.z)*(z-q.z)<q.r*q.r)return true;}return false;}
@@ -401,7 +561,19 @@ window.SimbaFrontRegions=function(ctx){
     if(id==="garut"){HX=12.4;HZ=9.2;}
     if(id==="cirebonvac"){HX=11.4;HZ=10.6;}
     if(id==="purwokerto"){HX=13.6;HZ=10.8;} /* Cilacap W lobe, ocean S */
-    if(id==="tegal"){HX=13.9;HZ=10.4;} /* Pantura panorama, sea N */ /* NE sea diagonal, Cipasung SW */ /* wide 3:2 board, ocean S */ /* square board, Ciletuh S, Cianjur E */ /* strait+Sumatra ghost W, Sawarna S */ /* whole island + Penida + Bukit lobe */ /* panorama cartogram wider than outline frame */
+    if(id==="tegal"){HX=13.9;HZ=10.4;}
+    if(id==="blitar"){HX=13.9;HZ=10.2;} /* Kelud NE, ocean S */
+    if(id==="pacitan"){HX=13.6;HZ=10.0;}
+    if(id==="banyuwangi"){HX=13.9;HZ=10.6;} /* Bali sliver E, Papuma W, ocean S */
+    if(id==="makassar"){HX=11.0;HZ=11.6;} /* Samalona offshore W, Toraja top, sea W */
+    if(id==="manado"){HX=9.6;HZ=12.4;}
+    if(id==="medan"){HX=10.4;HZ=12.9;}
+    if(id==="padang"){HX=10.2;HZ=12.9;}
+    if(id==="palembang"){HX=12.6;HZ=8.9;} /* Dempo SW, Kemaro ENE in river, strait NE */ /* Harau top-right, Pagai Selatan bottom-left, ocean W */ /* Belawan top, Sibea-bea bottom, strait NE */ /* Nain top, Tondano bottom, sea NW */
+    if(id==="lombok"){HX=12.2;HZ=10.8;}
+    if(id==="rajaampat"){HX=9.9;HZ=12.3;} /* portrait sea board: Wayag top-left, Misool bottom */
+    if(id==="karimunjawa"){HX=11.6;HZ=9.0;} /* landscape sea board: Cemara NW, Jepara inset SE */
+    if(id==="bajo"){HX=13.6;HZ=8.8;} /* sea-slab landscape: Komodo W edge, Flores slice E, ocean S */ /* Gilis NW offshore, Sekotong tail SW, ocean all round */ /* ghost belt E, ocean S */ /* Pantura panorama, sea N */ /* NE sea diagonal, Cipasung SW */ /* wide 3:2 board, ocean S */ /* square board, Ciletuh S, Cianjur E */ /* strait+Sumatra ghost W, Sawarna S */ /* whole island + Penida + Bukit lobe */ /* panorama cartogram wider than outline frame */
 
     function model(type,lod,i){var m=KIT&&KIT.has(type)?KIT.build(type,lod,i*7+3):null;
       if(!m){m=buildLandmark(type);var bb=new THREE.Box3().setFromObject(m),sz=bb.getSize(new THREE.Vector3());m.userData.r=Math.max(sz.x,sz.z)/2||1;m.userData.h=sz.y;m.userData.tris=0;m.userData.old=true;}
@@ -425,12 +597,12 @@ window.SimbaFrontRegions=function(ctx){
       jakarta:{coast:"N",city:1},bogor:{farm:1},bandung:{farm:1,city:1},
       banten:{farm:1},solo:{farm:1},surabayavac:{coast:"N",city:1,farm:1},
       malang:{coast:"S",farm:1},bromo:{},dieng:{farm:1},
-      bali:{farm:1},lombok:{coast:"S",hills:"N"},makassar:{coast:"W",city:1},
-      manado:{coast:"N",city:1,hills:"S"},medan:{city:1,hills:"W",farm:1},
-      padang:{coast:"W",hills:"E"},palembang:{city:1,farm:1},lamonganvac:{coast:"N",farm:1},
+      bali:{farm:1},lombok:{farm:1},makassar:{farm:1} /* sea/city custom: strait W, no sand */,
+      manado:{farm:1} /* sea/city custom: Celebes NW, bay centre */,medan:{farm:1} /* sea/city/lake custom: Malacca NE, Toba diagonal S */,
+      padang:{farm:1} /* sea/city custom: Indian Ocean W diagonal, plateau E */,palembang:{farm:1},bajo:{farm:1} /* sea custom: gold savanna islands W, Flores green E, no paddies on park */,rajaampat:{} /* sea custom: deep-blue board, jungle karst, no fields */,karimunjawa:{} /* sea custom: Java Sea board, reef halos, no fields */ /* river/city custom: brown Musi SW-NE, Ilir/Ulu banks, Dempo SW */,lamonganvac:{coast:"N",farm:1},
       tegal:{coast:"N",farm:1},cirebonvac:{farm:1},purwokerto:{coast:"S",hills:"N",farm:1},
-      garut:{coast:"S",hills:"N",farm:1},pacitan:{coast:"S",hills:"N"},
-      blitar:{hills:"N",farm:1},banyuwangi:{coast:"E",hills:"W"}};
+      garut:{coast:"S",hills:"N",farm:1},pacitan:{coast:"S"},
+      blitar:{coast:"S",farm:1},banyuwangi:{farm:1}}; /* seas custom: Java Sea N, Bali Strait E, Indian Ocean S */
     var TP=TERRAIN[id]||{farm:1};
     function buildTerrain(w){
       var minX=1e9,maxX=-1e9,minZ=1e9,maxZ=-1e9;
@@ -2149,6 +2321,1276 @@ window.SimbaFrontRegions=function(ctx){
             cm(cn5%3?0x1f6b3a:0x2f8f4e));
           cone10.position.set(cx9,TOP+0.45,cz9);bg.add(cone10);}
       }
+      if(id==="blitar"){/* city 16 south system, research 2026-12-24:
+          Indian Ocean bottom, limestone cliff coast, Brantas arc
+          E->W->N splitting Kediri, Wilis broad green NW, Kelud NE
+          hero (model), rice plain centre, town speckle. */
+        var P0=function(nm){var i=names.indexOf(nm);return i>=0?place[i]:[(minX+maxX)/2,(minZ+maxZ)/2];};
+        var mak=P0("Makam Bung Karno"),kel=P0("Gunung Kelud"),slg=P0("Simpang Lima Gumul"),
+            pop=P0("Pantai Popoh"),ked=P0("Pantai Kedung Tumpang"),tam=P0("Pantai Tambakrejo"),
+            won=P0("Waduk Wonorejo"),mar=P0("Marmer Campurdarat");
+        function bx2(c,w2,h2,d2,x,y,z,ry){var m=new THREE.Mesh(new THREE.BoxGeometry(w2,h2,d2),cm(c));
+          m.position.set(x,y,z);m.rotation.y=ry||0;m.receiveShadow=true;bg.add(m);return m;}
+        function seg2(c,w2,a,b,y){var dx=b[0]-a[0],dz=b[1]-a[1],L=Math.hypot(dx,dz);
+          return bx2(c,L,0.05,w2,(a[0]+b[0])/2,y,(a[1]+b[1])/2,-Math.atan2(dz,dx));}
+        function blob2(c,rx,ry,rz,x,y,z){var m=new THREE.Mesh(
+          new THREE.SphereGeometry(1,LOWFX?12:20,LOWFX?8:12,0,Math.PI*2,0,Math.PI/2),cm(c));
+          m.scale.set(rx,ry,rz);m.position.set(x,y,z);m.receiveShadow=true;bg.add(m);return m;}
+        /* Indian Ocean across bottom, deep teal south band, foam lines */
+        flatBox(44,26,0x0e8aa8,0,TOP-0.62,2.0);
+        flatBox(44,8,0x0a5f86,0,TOP-0.58,11.8);
+        var coast=[[-13.5,6.2],[-9,6.5],[-4.5,6.7],[0,6.9],[4.5,6.8],[8,6.6],[13,6.3]];
+        for(var ci6=0;ci6<coast.length-1;ci6++){
+          seg2(ci6===4?0xffffff:0xf6dc9f,0.65,coast[ci6],coast[ci6+1],TOP+0.01);
+          seg2(0xffffff,0.2,[coast[ci6][0],coast[ci6][1]+0.65],
+            [coast[ci6+1][0],coast[ci6+1][1]+0.65],TOP-0.44);
+          seg2(0xe9fbff,0.13,[coast[ci6][0],coast[ci6][1]+1.25],
+            [coast[ci6+1][0],coast[ci6+1][1]+1.25],TOP-0.46);}
+        /* limestone cliff teeth + teak hills above south coast */
+        for(var ct=0;ct<(LOWFX?16:30);ct++){
+          var ctx2=-12.4+ct*0.86,ctz=5.55+Math.sin(ct*1.7)*0.28;
+          if(place.some(function(q){return Math.hypot(ctx2-q[0],ctz-q[1])<1.9;}))continue;
+          var tooth=new THREE.Mesh(new THREE.ConeGeometry(0.42,0.95,LOWFX?6:8),
+            cm(ct%3?0xb8b0a0:0x8a9a6a));
+          tooth.position.set(ctx2,TOP+0.42,ctz);bg.add(tooth);}
+        blob2(0x7a9a5e,4.6,0.8,2.0,-7.6,TOP-0.3,4.2);
+        blob2(0x86a866,4.2,0.75,1.9,3.4,TOP-0.3,4.6);
+        blob2(0x7a9a5e,3.8,0.7,1.8,9.6,TOP-0.3,4.3);
+        /* Wilis: broad, lower, greener massif NW (Kelud stays hero) */
+        blob2(0x3f8f46,4.8,1.5,3.4,-7.4,TOP-0.35,-3.6);
+        blob2(0x4f9e4a,3.6,1.15,2.7,-5.2,TOP-0.32,-5.2);
+        blob2(0x57a84e,3.2,1.0,2.4,-9.6,TOP-0.32,-1.4);
+        blob2(0x66b552,3.4,0.8,2.2,-4.6,TOP-0.3,-1.8);
+        /* Kelud skirt + lahar gullies SW (model carries crater/lake) */
+        blob2(0x57b84a,4.4,0.95,3.2,kel[0]-0.6,TOP-0.34,kel[1]+1.4);
+        seg2(0xd8d2c4,0.34,[kel[0]-0.8,kel[1]+0.9],[4.6,-0.6],TOP+0.045);
+        seg2(0xcfc8b8,0.26,[kel[0]-1.4,kel[1]+1.2],[5.6,0.9],TOP+0.045);
+        var anchors=place.slice();
+        /* Brantas spine: E edge -> S of Blitar -> W past Ngunut ->
+           N splitting Kediri -> exit top toward Jombang. Never south. */
+        var brantas=[[13.5,-0.8],[10.5,0.9],[7.6,2.3],[4.2,2.0],[1.2,1.5],
+          [-2.2,0.7],[-1.2,-1.2],[0.1,-3.4],[0.5,-5.8],[0.9,-8.2]];
+        for(var bi6=0;bi6<brantas.length-1;bi6++){
+          seg2(0xe8dcc0,0.62,brantas[bi6],brantas[bi6+1],TOP+0.03);
+          seg2(0x1d9fb8,0.44,brantas[bi6],brantas[bi6+1],TOP+0.055);}
+        /* bridges at Kediri + Ngunut */
+        [[0.1,-3.2,0],[3.4,1.95,1.35]].forEach(function(br){
+          bx2(0xd9d2c3,1.7,0.12,0.4,br[0],TOP+0.16,br[1],br[2]);
+          bx2(0xff5a3c,1.7,0.07,0.09,br[0],TOP+0.3,br[1]-0.18,br[2]);
+          bx2(0xff5a3c,1.7,0.07,0.09,br[0],TOP+0.3,br[1]+0.18,br[2]);});
+        /* rice patchwork Brantas plain */
+        var padC6=[0xa8c256,0xd9c25a,0x9fd9f2,0x8fd14f];
+        for(var gx6=0;gx6<15;gx6++)for(var gz6=0;gz6<4;gz6++){
+          var px7=-4.2+gx6*1.35,pz7=-1.6+gz6*1.3;
+          if(anchors.some(function(q){return Math.hypot(px7-q[0],pz7-q[1])<2.0;}))continue;
+          if(brantas.some(function(q){return Math.hypot(px7-q[0],pz7-q[1])<1.1;}))continue;
+          bx2(padC6[(gx6+gz6*2)%4],1.18,0.06,1.12,px7,TOP+0.04,pz7);}
+        /* town speckle: Kediri (both banks), Blitar, Tulungagung */
+        var blockC6=[0xfff3e0,0xffe0b2,0xf3e5cf,0xe8dcc4];
+        [[1.1,-3.3],[6.9,1.9],[-3.1,1.6]].forEach(function(tc){
+          for(var bi8=0;bi8<(LOWFX?14:28);bi8++){
+            var bx9=tc[0]+(rnd()-0.5)*4.4,bz9=tc[1]+(rnd()-0.5)*3.0;
+            if(anchors.some(function(q){return Math.hypot(bx9-q[0],bz9-q[1])<1.9;}))continue;
+            if(brantas.some(function(q){return Math.hypot(bx9-q[0],bz9-q[1])<0.75;}))continue;
+            var bh7=0.2+rnd()*rnd()*0.6;
+            bx2(blockC6[bi8%4],0.42,bh7,0.38,bx9,TOP+bh7/2,bz9,Math.round(rnd()*2)*Math.PI/2);
+            bx2(0xb5532f,0.47,0.07,0.43,bx9,TOP+bh7+0.035,bz9);}});
+        /* roads: Kediri-Blitar, south to Tulungagung, Pansela coast */
+        function road(pts,c,w2){for(var i=0;i<pts.length-1;i++){
+          seg2(c||0xe8d9b0,w2||0.32,pts[i],pts[i+1],TOP+0.05);
+          seg2(0xffffff,0.06,pts[i],pts[i+1],TOP+0.08);}}
+        road([slg,[3.6,-2.2],[5.4,-0.4],mak]);
+        road([[1.1,-3.0],[-0.8,-0.6],[-2.6,1.2],mar]);
+        road([mar,[0.4,4.6],ked]);
+        road([[pop[0]+0.8,pop[1]-0.9],[-4.4,4.9],[0.6,5.0],[4.6,5.0],[tam[0]-0.8,tam[1]-0.9]]);
+        road([won,[-4.4,0.4],[-3.1,1.4]]);
+        /* pine cones on Wilis + Kelud lower flanks, anchors clear */
+        for(var cn4=0;cn4<(LOWFX?34:68);cn4++){
+          var onW=cn4%2===0,cx8=(onW?-7.4:kel[0]-0.8)+(rnd()-0.5)*7.6,
+              cz8=(onW?-3.2:kel[1]+1.6)+(rnd()-0.5)*4.4;
+          if(anchors.some(function(q){return Math.hypot(cx8-q[0],cz8-q[1])<2.0;}))continue;
+          var cone6=new THREE.Mesh(new THREE.ConeGeometry(0.3,0.9,LOWFX?6:8),
+            cm(cn4%3?0x1f6b3a:0x2f8f4e));
+          cone6.position.set(cx8,TOP+0.45,cz8);bg.add(cone6);}
+      }
+      if(id==="pacitan"){/* city 16 west system, research 2026-12-24:
+          Gunung Sewu karst cone interior, cave cutaways, pocket-cove
+          limestone coast W->E, Indian Ocean bottom, muted ghost belt
+          Trenggalek-Ponorogo E (terrain only, no landmarks). */
+        var P0=function(nm){var i=names.indexOf(nm);return i>=0?place[i]:[(minX+maxX)/2,(minZ+maxZ)/2];};
+        var kla=P0("Pantai Klayar"),gon=P0("Goa Gong"),mar2=P0("Sungai Maron"),
+            tel=P0("Pantai Teleng Ria & Kota Pacitan");
+        function bx2(c,w2,h2,d2,x,y,z,ry){var m=new THREE.Mesh(new THREE.BoxGeometry(w2,h2,d2),cm(c));
+          m.position.set(x,y,z);m.rotation.y=ry||0;m.receiveShadow=true;bg.add(m);return m;}
+        function seg2(c,w2,a,b,y){var dx=b[0]-a[0],dz=b[1]-a[1],L=Math.hypot(dx,dz);
+          return bx2(c,L,0.05,w2,(a[0]+b[0])/2,y,(a[1]+b[1])/2,-Math.atan2(dz,dx));}
+        function blob2(c,rx,ry,rz,x,y,z){var m=new THREE.Mesh(
+          new THREE.SphereGeometry(1,LOWFX?12:20,LOWFX?8:12,0,Math.PI*2,0,Math.PI/2),cm(c));
+          m.scale.set(rx,ry,rz);m.position.set(x,y,z);m.receiveShadow=true;bg.add(m);return m;}
+        flatBox(44,26,0x0e8aa8,0,TOP-0.62,2.0);
+        flatBox(44,8,0x0a5f86,0,TOP-0.58,11.8);
+        var coast=[[-13.5,5.6],[-9.5,6.1],[-5.5,6.4],[-1.5,6.6],[2.5,6.5],
+          [6.5,6.6],[10,6.5],[13.5,6.2]];
+        for(var ci6=0;ci6<coast.length-1;ci6++){
+          seg2(0xf6dc9f,0.6,coast[ci6],coast[ci6+1],TOP+0.01);
+          seg2(0xffffff,0.2,[coast[ci6][0],coast[ci6][1]+0.62],
+            [coast[ci6+1][0],coast[ci6+1][1]+0.62],TOP-0.44);
+          seg2(0xe9fbff,0.13,[coast[ci6][0],coast[ci6][1]+1.2],
+            [coast[ci6+1][0],coast[ci6+1][1]+1.2],TOP-0.46);}
+        var anchors=place.slice();
+        /* Gunung Sewu thousand cone hills, dry scrub, anchors clear */
+        for(var kh=0;kh<(LOWFX?36:72);kh++){
+          var kx=-12+rnd()*17.5,kz=-6.4+rnd()*9.6;
+          if(anchors.some(function(q){return Math.hypot(kx-q[0],kz-q[1])<2.05;}))continue;
+          var khh=0.55+rnd()*0.85;
+          var kcone=new THREE.Mesh(new THREE.ConeGeometry(0.55+rnd()*0.5,khh,LOWFX?7:10),
+            cm(kh%4===0?0xb8b0a0:kh%3?0x6f9a52:0x7fae5e));
+          kcone.position.set(kx,TOP+khh/2-0.06,kz);bg.add(kcone);}
+        /* ghost belt E: desaturated terrain + coast run, no models */
+        blob2(0xaebf9e,4.6,0.85,3.6,8.6,TOP-0.28,-2.6);
+        blob2(0xb8c6a8,4.2,0.7,2.8,9.4,TOP-0.26,1.8);
+        blob2(0xa4b894,3.6,0.65,2.2,7.4,TOP-0.26,4.4);
+        for(var gh=0;gh<(LOWFX?12:24);gh++){
+          var gx9=5.6+rnd()*7.2,gz9=-6+rnd()*10.4;
+          if(gz9>5.2)continue;
+          var ghh=0.5+rnd()*0.7;
+          var gcone=new THREE.Mesh(new THREE.ConeGeometry(0.5+rnd()*0.45,ghh,LOWFX?7:10),
+            cm(gh%3?0xaebf9e:0x9fb08e));
+          gcone.position.set(gx9,TOP+ghh/2-0.06,gz9);bg.add(gcone);}
+        /* Sungai Maron emerald corridor inland -> Ngiroboyo spit */
+        var maron=[[1.9,-2.6],[1.2,-0.6],[mar2[0],mar2[1]],[0.2,3.6],[-0.9,5.6]];
+        for(var mi6=0;mi6<maron.length-1;mi6++){
+          seg2(0x2e7d46,0.85,maron[mi6],maron[mi6+1],TOP+0.03);
+          seg2(0x12a594,0.42,maron[mi6],maron[mi6+1],TOP+0.055);}
+        /* Pacitan town speckle in bay valley */
+        var blockC6=[0xfff3e0,0xffe0b2,0xf3e5cf,0xe8dcc4];
+        for(var bi8=0;bi8<(LOWFX?12:24);bi8++){
+          var bx9=tel[0]+(rnd()-0.5)*4.2,bz9=tel[1]-1.5+(rnd()-0.5)*2.6;
+          if(anchors.some(function(q){return Math.hypot(bx9-q[0],bz9-q[1])<1.95;}))continue;
+          var bh7=0.2+rnd()*rnd()*0.55;
+          bx2(blockC6[bi8%4],0.42,bh7,0.38,bx9,TOP+bh7/2,bz9,Math.round(rnd()*2)*Math.PI/2);
+          bx2(0xb5532f,0.47,0.07,0.43,bx9,TOP+bh7+0.035,bz9);}
+        /* coast road + cave road */
+        function road(pts,c,w2){for(var i=0;i<pts.length-1;i++){
+          seg2(c||0xe8d9b0,w2||0.32,pts[i],pts[i+1],TOP+0.05);
+          seg2(0xffffff,0.06,pts[i],pts[i+1],TOP+0.08);}}
+        road([[kla[0]+0.6,kla[1]-1.1],[-4.6,4.4],[-0.6,4.3],[2.6,3.6]]);
+        road([gon,[-4.6,0.6],[-1.6,1.8],[1.4,2.8]]);
+        road([[tel[0]-0.4,tel[1]-1.2],[5.8,3.4],[8.6,3.9]]); /* into ghost belt */
+      }
+
+      if(id==="banyuwangi"){/* city 17 east-tip system, research 2026-12-24:
+          Java Sea N, Bali Strait funnel E (pinched at Ketapang, widening S),
+          cropped Bali hills far E, Baluran gold NE, Ijen/Raung volcanic
+          centre-N, rice lowlands, deep forest Alas Purwo SE + Meru Betiri
+          + Papuma headland SW, Indian Ocean S. */
+        var P0=function(nm){var i=names.indexOf(nm);return i>=0?place[i]:[(minX+maxX)/2,(minZ+maxZ)/2];};
+        var ije=P0("Kawah Ijen"),bal=P0("Baluran"),rau=P0("Gunung Raung"),
+            ket=P0("Kota Banyuwangi & Feri Ketapang"),dja=P0("De Djawatan"),
+            ala=P0("Alas Purwo & G-Land"),pap=P0("Pantai Papuma \u00b7 Jember");
+        function bx2(c,w2,h2,d2,x,y,z,ry){var m=new THREE.Mesh(new THREE.BoxGeometry(w2,h2,d2),cm(c));
+          m.position.set(x,y,z);m.rotation.y=ry||0;m.receiveShadow=true;bg.add(m);return m;}
+        function seg2(c,w2,a,b,y){var dx=b[0]-a[0],dz=b[1]-a[1],L=Math.hypot(dx,dz);
+          return bx2(c,L,0.05,w2,(a[0]+b[0])/2,y,(a[1]+b[1])/2,-Math.atan2(dz,dx));}
+        function blob2(c,rx,ry,rz,x,y,z){var m=new THREE.Mesh(
+          new THREE.SphereGeometry(1,LOWFX?12:20,LOWFX?8:12,0,Math.PI*2,0,Math.PI/2),cm(c));
+          m.scale.set(rx,ry,rz);m.position.set(x,y,z);m.receiveShadow=true;bg.add(m);return m;}
+        var anchors=place.slice();
+        /* seas on three sides: base + deep bands N / S / E */
+        flatBox(52,36,0x1493b8,0,TOP-0.64,0);
+        flatBox(52,7,0x0a5f86,0,TOP-0.6,-12.6);
+        flatBox(52,7,0x0a5f86,0,TOP-0.6,12.8);
+        flatBox(9,36,0x0e7fa8,14.6,TOP-0.61,0);
+        /* Bali Strait funnel: pinched waist at Ketapang, broad wedge S */
+        var strait=[[10.4,-8.6],[10.1,-5.2],[9.9,-2.6],[9.85,-0.9],
+          [10.3,1.8],[11.2,4.6],[12.6,7.6],[14.2,10.4]];
+        var straitW=[2.6,2.0,1.5,1.35,2.2,3.4,4.8,6.2];
+        for(var si=0;si<strait.length-1;si++)
+          seg2(0x1fa8c9,(straitW[si]+straitW[si+1])/2,strait[si],strait[si+1],TOP-0.56);
+        /* cropped West Bali hills far E + Gilimanuk speckle, never whole Bali */
+        blob2(0x4e7d46,1.7,0.72,2.7,13.8,TOP-0.42,-2.2);
+        blob2(0x5d8f52,1.4,0.55,2.0,14.0,TOP-0.4,1.6);
+        blob2(0x6b9a5e,1.1,0.42,1.4,13.6,TOP-0.38,-5.4);
+        for(var gi=0;gi<(LOWFX?6:12);gi++)
+          bx2(gi%2?0xfff3e0:0xffe0b2,0.34,0.24,0.3,
+            11.55+(rnd()-0.5)*0.7,TOP+0.02,-0.9+(rnd()-0.5)*1.7);
+        /* dashed ferry route Ketapang -> Gilimanuk across the pinch */
+        for(var fd=0;fd<6;fd++)
+          seg2(0xffffff,0.13,[8.75+fd*0.48,-0.9],[9.05+fd*0.48,-0.9],TOP-0.42);
+        /* Baluran gold savanna NE: the only gold patch on the map */
+        var gold=new THREE.Mesh(new THREE.CylinderGeometry(3.3,3.5,0.1,LOWFX?24:40),cm(0xd9a94a));
+        gold.position.set(bal[0]-0.3,TOP+0.02,bal[1]+1.15);gold.scale.z=0.72;
+        gold.receiveShadow=true;bg.add(gold);
+        var gold2=new THREE.Mesh(new THREE.CylinderGeometry(2.2,2.35,0.09,LOWFX?20:32),cm(0xc79a3e));
+        gold2.position.set(bal[0]+1.1,TOP+0.035,bal[1]+1.9);gold2.scale.z=0.7;
+        gold2.receiveShadow=true;bg.add(gold2);
+        for(var ac=0;ac<(LOWFX?9:18);ac++){
+          var ax=bal[0]-2.9+rnd()*5.8,az=bal[1]-0.6+rnd()*3.4;
+          if(anchors.some(function(q){return Math.hypot(ax-q[0],az-q[1])<2.0;}))continue;
+          bx2(0x6b4a30,0.09,0.55,0.09,ax,TOP+0.32,az);
+          blob2(ac%2?0x8a9a44:0x7a8a3e,0.52,0.2,0.52,ax,TOP+0.52,az);}
+        /* Bama white crescent + mangrove fringe on Baluran east shore */
+        seg2(0xffffff,0.55,[9.15,-6.6],[9.45,-4.9],TOP-0.1);
+        blob2(0x2f7d4a,0.85,0.4,1.5,8.95,TOP-0.15,-5.7);
+        /* volcanic highlands centre-N: grey-brown Ijen/Raung skirts */
+        blob2(0x8a7f6e,4.9,0.85,3.1,1.9,TOP-0.34,-2.5);
+        blob2(0x7a7264,3.6,0.7,2.5,-1.6,TOP-0.32,-3.4);
+        blob2(0x9a8f7a,3.2,0.6,2.2,4.9,TOP-0.32,-4.3);
+        blob2(0xa8b89a,3.4,0.55,2.4,-4.4,TOP-0.3,-4.6); /* Bondowoso ghost NW */
+        /* rice patchwork: Banyuwangi lowland + Jember plain */
+        var padC7=[0xa8c256,0xd9c25a,0x9fd9f2,0x8fd14f];
+        [[2.2,-0.4,4,4],[-7.4,-1.6,4,3]].forEach(function(rc,ri){
+          for(var gx7=0;gx7<rc[2];gx7++)for(var gz7=0;gz7<rc[3];gz7++){
+            var px8=rc[0]+gx7*1.35,pz8=rc[1]+gz7*1.25;
+            if(anchors.some(function(q){return Math.hypot(px8-q[0],pz8-q[1])<2.0;}))continue;
+            bx2(padC7[(gx7+gz7*2+ri)%4],1.18,0.06,1.08,px8,TOP+0.04,pz8);}});
+        /* deep forest cones: Alas Purwo SE, Meru Betiri, Papuma headland */
+        var forestC=[[7.9,6.6,2.6,2.0],[-4.4,4.0,2.6,1.7],[-8.9,3.4,1.7,1.5]];
+        for(var fc=0;fc<(LOWFX?36:72);fc++){
+          var cl=forestC[fc%3],fx9=cl[0]+(rnd()-0.5)*cl[2]*2,fz9=cl[1]+(rnd()-0.5)*cl[3]*2;
+          if(anchors.some(function(q){return Math.hypot(fx9-q[0],fz9-q[1])<2.0;}))continue;
+          var fh=0.7+rnd()*0.65;
+          var fcone=new THREE.Mesh(new THREE.ConeGeometry(0.34+rnd()*0.22,fh,LOWFX?7:10),
+            cm(fc%3?0x26532e:0x3c7a3a));
+          fcone.position.set(fx9,TOP+fh/2-0.05,fz9);bg.add(fcone);}
+        /* surf foam: Indian Ocean S coast + Java Sea N coast */
+        var scoast=[[-11.5,5.6],[-8.6,5.9],[-5.5,6.3],[-2.5,6.6],[0.6,6.9],
+          [3.4,6.5],[5.6,7.2],[7.6,8.6],[9.6,9.3]];
+        for(var sci=0;sci<scoast.length-1;sci++){
+          seg2(0xffffff,0.2,scoast[sci],scoast[sci+1],TOP-0.44);
+          seg2(0xe9fbff,0.13,[scoast[sci][0],scoast[sci][1]+0.6],
+            [scoast[sci+1][0],scoast[sci+1][1]+0.6],TOP-0.46);}
+        seg2(0xffffff,0.18,[-7.5,-8.9],[3.5,-9.2],TOP-0.44);
+        seg2(0xffffff,0.18,[3.5,-9.2],[9.2,-8.2],TOP-0.44);
+        /* town speckle: Banyuwangi, Jember (label only), Situbondo */
+        var blockC7=[0xfff3e0,0xffe0b2,0xf3e5cf,0xe8dcc4];
+        [[6.1,1.1],[-6.8,-0.6],[2.4,-7.5]].forEach(function(tc,ti){
+          for(var bi9=0;bi9<(LOWFX?12:24);bi9++){
+            var bx10=tc[0]+(rnd()-0.5)*3.8,bz10=tc[1]+(rnd()-0.5)*2.4;
+            if(anchors.some(function(q){return Math.hypot(bx10-q[0],bz10-q[1])<1.95;}))continue;
+            var bh8=0.2+rnd()*rnd()*0.55;
+            bx2(blockC7[bi9%4],0.42,bh8,0.38,bx10,TOP+bh8/2,bz10,
+              Math.round(rnd()*2)*Math.PI/2);
+            bx2(0xb5532f,0.47,0.07,0.43,bx10,TOP+bh8+0.035,bz10);}});
+        /* roads: east coast, Banyuwangi-Jember, Jember-Papuma, Alas Purwo */
+        function road(pts,c,w2){for(var i=0;i<pts.length-1;i++){
+          seg2(c||0xe8d9b0,w2||0.32,pts[i],pts[i+1],TOP+0.05);
+          seg2(0xffffff,0.06,pts[i],pts[i+1],TOP+0.08);}}
+        road([[bal[0]-0.6,bal[1]+1.2],[7.6,-3.4],ket,[6.2,0.9],[5.0,2.2],dja]);
+        road([dja,[2.4,4.4],[0.9,5.0]]);
+        road([[6.0,0.6],[3.4,0.2],[0.6,0.1],[-3.2,-0.2],[-6.6,-0.6]]);
+        road([[-6.8,-0.2],[-7.8,1.6],[pap[0]+0.7,pap[1]-0.9]]);
+        road([[5.2,2.6],[6.6,4.6],[ala[0]-0.7,ala[1]-0.8]]);
+        road([[2.4,-7.3],[4.6,-6.9],[bal[0]-1.2,bal[1]+0.6]]);
+        /* pine cones on Ijen/Raung lower flanks, anchors clear */
+        for(var cn6=0;cn6<(LOWFX?26:52);cn6++){
+          var onI=cn6%2===0,cx10=(onI?ije[0]:rau[0])+(rnd()-0.5)*6.4,
+              cz10=(onI?ije[1]:rau[1])+(rnd()-0.5)*4.2;
+          if(anchors.some(function(q){return Math.hypot(cx10-q[0],cz10-q[1])<2.05;}))continue;
+          if(cx10>3.4&&cz10<-3.8)continue; /* keep Baluran gold clear */
+          var cone11=new THREE.Mesh(new THREE.ConeGeometry(0.3,0.9,LOWFX?6:8),
+            cm(cn6%3?0x1f6b3a:0x2f8f4e));
+          cone11.position.set(cx10,TOP+0.45,cz10);bg.add(cone11);}
+      }
+      if(id==="lombok"){/* city 18 island system, research 2026-12-24:
+          round island + Sekotong tail SW, Rinjani dominating north,
+          three flat Gilis NW, Senggigi strip W, Kuta-Mandalika bay +
+          circuit S slightly W of centre, dry gold-green south hills,
+          lush north, Lombok Strait W / Alas Strait E, no Bali/Sumbawa
+          landmasses at full scale. */
+        var P0=function(nm){var i=names.indexOf(nm);return i>=0?place[i]:[(minX+maxX)/2,(minZ+maxZ)/2];};
+        var rin=P0("Gunung Rinjani"),sen=P0("Senggigi & Batu Bolong"),
+            kut=P0("Kuta\u2013Mandalika"),mer=P0("Bukit Merese & Tanjung Aan");
+        function bx2(c,w2,h2,d2,x,y,z,ry){var m=new THREE.Mesh(new THREE.BoxGeometry(w2,h2,d2),cm(c));
+          m.position.set(x,y,z);m.rotation.y=ry||0;m.receiveShadow=true;bg.add(m);return m;}
+        function seg2(c,w2,a,b,y){var dx=b[0]-a[0],dz=b[1]-a[1],L=Math.hypot(dx,dz);
+          return bx2(c,L,0.05,w2,(a[0]+b[0])/2,y,(a[1]+b[1])/2,-Math.atan2(dz,dx));}
+        function blob2(c,rx,ry,rz,x,y,z){var m=new THREE.Mesh(
+          new THREE.SphereGeometry(1,LOWFX?12:20,LOWFX?8:12,0,Math.PI*2,0,Math.PI/2),cm(c));
+          m.scale.set(rx,ry,rz);m.position.set(x,y,z);m.receiveShadow=true;bg.add(m);return m;}
+        var anchors=place.slice();
+        /* ocean all round: deep S (Indian), straits W/E, sunset amber W */
+        flatBox(120,90,0x1493b8,0,TOP-0.64,0);
+        flatBox(120,14,0x0a5f86,0,TOP-0.6,17);
+        flatBox(10,90,0x0e7fa8,-16,TOP-0.61,0);
+        flatBox(10,90,0x0e7fa8,15.5,TOP-0.61,0);
+        /* reef shallows halo under each Gili + NW coast shelf */
+        [[-9.4,-6.5,2.15],[-6.6,-7.0,1.85],[-3.8,-6.8,1.95]].forEach(function(q){
+          var rf=new THREE.Mesh(new THREE.CylinderGeometry(q[2],q[2]+0.25,0.07,LOWFX?24:40),cm(0x6fe3e8));
+          rf.position.set(q[0],TOP-0.52,q[1]);rf.scale.z=0.82;rf.receiveShadow=true;bg.add(rf);});
+        seg2(0x6fe3e8,1.5,[-4.9,-5.6],[-2.2,-6.2],TOP-0.53);
+        /* Rinjani foothill apron + lush north, east hills drier */
+        blob2(0x4f8f46,4.9,0.85,3.5,rin[0],TOP-0.38,rin[1]+0.3);
+        blob2(0x5aa64d,3.6,0.65,2.6,rin[0]-3.4,TOP-0.34,rin[1]+1.2);
+        blob2(0x6b9a5e,3.2,0.7,2.7,6.1,TOP-0.36,-3.4);
+        blob2(0x7a9a58,2.9,0.6,2.9,6.7,TOP-0.34,0.4);
+        blob2(0x8aa054,2.7,0.55,2.4,5.6,TOP-0.32,3.4);
+        [[6.4,-1.8,1.15],[5.9,1.9,0.95],[4.7,4.1,0.8]].forEach(function(q,i){
+          var eh=new THREE.Mesh(new THREE.ConeGeometry(q[2],1.15,LOWFX?9:14),
+            cm(i%2?0x7a9a58:0x6b9a5e));
+          eh.position.set(q[0],TOP+0.42,q[1]);bg.add(eh);}); /* east hills */
+        blob2(0x5d9a52,2.6,0.5,2.0,-3.9,TOP-0.32,-3.6); /* NW hills above Senggigi */
+        /* dry gold-green south headlands between horseshoe bays */
+        [[-3.6,5.3],[-0.1,5.9],[3.6,5.5],[5.6,4.4]].forEach(function(q,i){
+          blob2(i%2?0xa8b45e:0x97a854,1.55,0.42,1.05,q[0],TOP-0.24,q[1]);});
+        /* Sekotong tail hills + tiny SW islets */
+        blob2(0x6b9a5e,1.7,0.55,1.5,-5.1,TOP-0.3,6.3);
+        blob2(0x7aa85e,1.35,0.48,1.25,-6.3,TOP-0.28,7.3);
+        [[-8.7,8.7,0.55],[-7.3,9.5,0.42],[-9.6,7.6,0.36]].forEach(function(q){
+          var isl=new THREE.Mesh(new THREE.CylinderGeometry(q[2],q[2]+0.18,0.32,20),cm(0xf6dc9f));
+          isl.position.set(q[0],TOP-0.42,q[1]);bg.add(isl);
+          blob2(0x5aa64d,q[2]*0.85,0.3,q[2]*0.85,q[0],TOP-0.3,q[1]);});
+        /* central rice patchwork, anchors clear */
+        var padC8=[0xa8c256,0xd9c25a,0x9fd9f2,0x8fd14f];
+        [[-1.8,-0.6,4,3],[2.6,0.6,3,3]].forEach(function(rc,ri){
+          for(var gx8=0;gx8<rc[2];gx8++)for(var gz8=0;gz8<rc[3];gz8++){
+            var px9=rc[0]+gx8*1.35,pz9=rc[1]+gz8*1.25;
+            if(anchors.some(function(q){return Math.hypot(px9-q[0],pz9-q[1])<2.0;}))continue;
+            bx2(padC8[(gx8+gz8*2+ri)%4],1.18,0.06,1.08,px9,TOP+0.04,pz9);}});
+        /* Mataram: small west-coast anchor only, south of Senggigi */
+        var blockC8=[0xfff3e0,0xffe0b2,0xf3e5cf,0xe8dcc4];
+        for(var bi10=0;bi10<(LOWFX?12:24);bi10++){
+          var bx11=-4.5+(rnd()-0.5)*2.6,bz11=0.8+(rnd()-0.5)*2.2;
+          if(anchors.some(function(q){return Math.hypot(bx11-q[0],bz11-q[1])<1.95;}))continue;
+          var bh9=0.2+rnd()*rnd()*0.5;
+          bx2(blockC8[bi10%4],0.4,bh9,0.36,bx11,TOP+bh9/2,bz11,
+            Math.round(rnd()*2)*Math.PI/2);
+          bx2(0xb5532f,0.45,0.07,0.41,bx11,TOP+bh9+0.035,bz11);}
+        /* Bangsal Gili harbour jetty on NW coast */
+        seg2(0xd9c9a8,0.3,[-4.7,-5.2],[-4.2,-6.1],TOP-0.3);
+        bx2(0xffffff,0.5,0.22,0.34,-4.85,TOP+0.08,-5.0);
+        /* surf foam: south horseshoe bays + west coast */
+        var scoast8=[[-4.6,6.1],[-3.2,6.3],[-1.6,6.5],[0.2,6.7],[1.9,6.6],
+          [3.8,6.3],[5.4,5.6],[6.6,4.6]];
+        for(var sci8=0;sci8<scoast8.length-1;sci8++){
+          seg2(0xffffff,0.2,scoast8[sci8],scoast8[sci8+1],TOP-0.44);
+          seg2(0xe9fbff,0.13,[scoast8[sci8][0],scoast8[sci8][1]+0.6],
+            [scoast8[sci8+1][0],scoast8[sci8+1][1]+0.6],TOP-0.46);}
+        seg2(0xffffff,0.18,[-6.1,-3.6],[-6.3,-0.6],TOP-0.44);
+        seg2(0xffffff,0.18,[-6.3,-0.6],[-6.0,2.6],TOP-0.44);
+        seg2(0xffffff,0.18,[-3.4,-7.3],[1.5,-7.6],TOP-0.44);
+        /* roads: west coast strip, Mataram-Rinjani, south coast, east */
+        function road(pts,c,w2){for(var i=0;i<pts.length-1;i++){
+          seg2(c||0xe8d9b0,w2||0.32,pts[i],pts[i+1],TOP+0.05);
+          seg2(0xffffff,0.06,pts[i],pts[i+1],TOP+0.08);}}
+        road([[-4.8,-4.9],sen,[-5.0,0.2],[-4.5,0.9],[-3.4,3.2],kut]);
+        road([[-4.5,0.9],[-1.8,-0.8],[0.4,-2.6],[rin[0]-0.8,rin[1]+1.6]]);
+        road([kut,mer,[4.2,4.9],[6.0,3.2]]);
+        road([[-4.5,0.9],[-0.6,1.2],[3.4,1.0],[6.2,0.6]]);
+        /* forest cones: Rinjani lower flanks + east hills, anchors clear */
+        for(var cn7=0;cn7<(LOWFX?30:60);cn7++){
+          var onR=cn7%3!==2,cx11=(onR?rin[0]:6.2)+(rnd()-0.5)*(onR?8.4:3.6),
+              cz11=(onR?rin[1]+0.6:0.2)+(rnd()-0.5)*(onR?5.6:6.4);
+          if(anchors.some(function(q){return Math.hypot(cx11-q[0],cz11-q[1])<2.1;}))continue;
+          if(!onLand(cx11,cz11))continue;
+          var fh8=0.7+rnd()*0.65;
+          var cone12=new THREE.Mesh(new THREE.ConeGeometry(0.3,0.9,LOWFX?6:8),
+            cm(cn7%3?0x1f6b3a:0x2f8f4e));
+          cone12.position.set(cx11,TOP+fh8/2-0.05,cz11);bg.add(cone12);}
+      }
+      if(id==="makassar"){/* city 19 system, research 2026-12-24: SW Sulawesi
+          portrait plate, north up, Makassar Strait down the whole WEST edge,
+          Makassar bottom-left, Maros karst NE inland, compressed broken-scale
+          road Parepare-Enrekang-Makale to Toraja highlands top inland.
+          Sea never east, no full K-shaped Sulawesi. */
+        var P0=function(nm){var i=names.indexOf(nm);return i>=0?place[i]:[(minX+maxX)/2,(minZ+maxZ)/2];};
+        var los=P0("Pantai Losari"),ram=P0("Rammang-Rammang"),
+            ban=P0("Bantimurung"),tor=P0("Tana Toraja \u2014 Ke'te Kesu");
+        function bx2(c,w2,h2,d2,x,y,z,ry){var m=new THREE.Mesh(new THREE.BoxGeometry(w2,h2,d2),cm(c));
+          m.position.set(x,y,z);m.rotation.y=ry||0;m.receiveShadow=true;bg.add(m);return m;}
+        function seg2(c,w2,a,b,y){var dx=b[0]-a[0],dz=b[1]-a[1],L=Math.hypot(dx,dz);
+          return bx2(c,L,0.05,w2,(a[0]+b[0])/2,y,(a[1]+b[1])/2,-Math.atan2(dz,dx));}
+        function blob2(c,rx,ry,rz,x,y,z){var m=new THREE.Mesh(
+          new THREE.SphereGeometry(1,LOWFX?12:20,LOWFX?8:12,0,Math.PI*2,0,Math.PI/2),cm(c));
+          m.scale.set(rx,ry,rz);m.position.set(x,y,z);m.receiveShadow=true;bg.add(m);return m;}
+        var anchors=place.slice();
+        /* Makassar Strait: deep teal west 30%, turquoise shallows at coast,
+           Flores Sea hint curving under the southern tip */
+        flatBox(16,90,0x0e7fa8,-14,TOP-0.62,0);
+        flatBox(7,90,0x17b6c9,-8.2,TOP-0.58,0);
+        flatBox(46,13,0x1493b8,-2,TOP-0.6,16.5);
+        seg2(0xffffff,0.18,[-5.6,-9.5],[-5.9,-4.5],TOP-0.44); /* foam W coast */
+        seg2(0xffffff,0.18,[-5.9,-4.5],[-6.0,1.5],TOP-0.44);
+        seg2(0xffffff,0.18,[-6.0,1.5],[-5.7,6.5],TOP-0.44);
+        seg2(0xffffff,0.18,[-5.7,6.5],[-4.2,9.8],TOP-0.44);
+        /* tiny offshore islets + pinisi schooner off Makassar */
+        [[-9.6,-1.5,0.5],[-10.3,6.8,0.42],[-8.9,-5.8,0.36]].forEach(function(q){
+          var isl=new THREE.Mesh(new THREE.CylinderGeometry(q[2],q[2]+0.16,0.3,18),cm(0xf6dc9f));
+          isl.position.set(q[0],TOP-0.42,q[1]);bg.add(isl);
+          blob2(0x5aa64d,q[2]*0.85,0.28,q[2]*0.85,q[0],TOP-0.3,q[1]);});
+        bx2(0x6b4a30,1.7,0.24,0.42,0,0,0).position.set(-8.6,TOP-0.3,0.6);
+        [[-0.45,1.15],[0.35,0.9]].forEach(function(q){
+          var sail=new THREE.Mesh(new THREE.ConeGeometry(0.5,q[1],4),cm(0xffffff));
+          sail.scale.set(1,1,0.16);sail.position.set(-8.6+q[0]*0.8,TOP+0.25+q[1]/2,0.6-q[0]*0.45);
+          sail.rotation.y=0.5;bg.add(sail);
+          bx2(0x4c3a26,0.06,q[1]+0.25,0.06,-8.6+q[0]*0.8,TOP+0.2+q[1]/2,0.6-q[0]*0.45);});
+        /* coastal urban plain bottom-left around the Makassar cluster */
+        var blockC9=[0xfff3e0,0xffe0b2,0xf3e5cf,0xe8dcc4];
+        for(var bi11=0;bi11<(LOWFX?18:36);bi11++){
+          var bx12=-3.6+(rnd()-0.5)*5.4,bz12=5.4+(rnd()-0.5)*6.4;
+          if(anchors.some(function(q){return Math.hypot(bx12-q[0],bz12-q[1])<2.0;}))continue;
+          if(!onLand(bx12,bz12))continue;
+          var bh10=0.22+rnd()*rnd()*0.75;
+          bx2(blockC9[bi11%4],0.42,bh10,0.38,bx12,TOP+bh10/2,bz12,
+            Math.round(rnd()*2)*Math.PI/2);
+          bx2(0xb5532f,0.47,0.07,0.43,bx12,TOP+bh10+0.035,bz12);}
+        /* Maros rice-paddy checkerboard around karst belt */
+        var padC9=[0xa8c256,0x8fd14f,0x9fd9f2,0xd9c25a];
+        for(var gx9=0;gx9<6;gx9++)for(var gz9=0;gz9<4;gz9++){
+          var px10=-2.6+gx9*1.35,pz10=-2.9+gz9*1.25;
+          if(anchors.some(function(q){return Math.hypot(px10-q[0],pz10-q[1])<2.05;}))continue;
+          bx2(padC9[(gx9+gz9*2)%4],1.18,0.06,1.08,px10,TOP+0.04,pz10);}
+        /* karst belt backdrop: grey-green humps behind Rammang/Bantimurung */
+        [[-1.8,-3.1,1.5],[0.6,-3.5,1.8],[3.1,-2.9,1.6],[4.9,-1.4,1.4],
+         [5.2,1.6,1.5],[-3.1,-1.9,1.2]].forEach(function(q,i){
+          blob2(i%2?0x7d9a72:0x6b9a5e,q[2],0.75,q[2]*0.8,q[0],TOP-0.3,q[1]);});
+        /* folded mountain spine rising north to Toraja plateau */
+        [[-1.6,-5.6,2.2,0.8],[1.8,-5.9,2.5,0.95],[4.4,-5.2,2.1,0.85],
+         [-0.6,-7.3,2.4,1.0],[3.9,-7.6,2.3,1.05],[0.9,-9.3,2.8,1.1],
+         [4.6,-9.2,2.4,1.0]].forEach(function(q,i){
+          blob2(i%2?0x4f8f46:0x3c7a3a,q[2],q[3],q[2]*0.82,q[0],TOP-0.32,q[1]);});
+        /* Toraja terraced slopes under the tongkonan plateau */
+        for(var tr9=0;tr9<4;tr9++)
+          bx2([0x8fd14f,0xa8c256,0x9fd9f2,0x7fbf5a][tr9],
+            4.6-tr9*0.55,0.09,0.5,tor[0]-0.4,TOP+0.05+tr9*0.05,tor[1]+2.15-tr9*0.12);
+        /* broken-scale route: Makassar-Maros-Parepare-Enrekang-Makale-Toraja */
+        function road9(pts){for(var i=0;i<pts.length-1;i++){
+          seg2(0xe8d9b0,0.34,pts[i],pts[i+1],TOP+0.06);
+          seg2(0xffffff,0.07,pts[i],pts[i+1],TOP+0.09);}}
+        road9([[los[0]+1.3,los[1]-0.6],[-2.2,2.6],[ram[0]-0.9,ram[1]+1.15],
+          [ban[0]-1.2,ban[1]+1.0]]);
+        road9([[-3.4,2.2],[-4.7,-1.2],[-4.9,-4.4]]); /* west coast to Parepare */
+        bx2(0xffffff,0.7,0.3,0.55,-4.9,TOP+0.15,-4.7); /* Parepare port hint */
+        seg2(0xd9c9a8,0.3,[-5.1,-4.7],[-5.9,-4.9],TOP-0.3);
+        road9([[-4.9,-4.4],[-3.2,-5.4],[-4.1,-6.4],[-2.3,-7.1],[-3.0,-8.1],
+          [-1.1,-8.7],[tor[0]-1.6,tor[1]+0.9]]); /* Enrekang switchbacks */
+        /* forest cones on spine + karst belt, anchors clear */
+        for(var cn8=0;cn8<(LOWFX?26:52);cn8++){
+          var cx12=-3.4+rnd()*8.6,cz12=-9.6+rnd()*7.4;
+          if(anchors.some(function(q){return Math.hypot(cx12-q[0],cz12-q[1])<2.15;}))continue;
+          if(!onLand(cx12,cz12))continue;
+          var cone13=new THREE.Mesh(new THREE.ConeGeometry(0.3,0.9,LOWFX?6:8),
+            cm(cn8%3?0x1f6b3a:0x2f8f4e));
+          cone13.position.set(cx12,TOP+0.42,cz12);bg.add(cone13);}
+        /* north arrow top-right of plate, clear of heroes */
+        bx2(0x063b4d,0.14,0.1,1.15,6.3,TOP+0.08,-9.2);
+        var nArrow=new THREE.Mesh(new THREE.ConeGeometry(0.34,0.75,4),cm(0xff5a3c));
+        nArrow.rotation.x=-Math.PI/2;nArrow.rotation.y=Math.PI/4;
+        nArrow.position.set(6.3,TOP+0.1,-10.05);bg.add(nArrow);
+      }
+      if(id==="manado"){/* city 20 system, research 2026-12-24: north-up
+          portrait, Celebes Sea NW half, mainland SE half, diagonal
+          Bunaken archipelago -> Manado Bay/city -> Tomohon highlands
+          -> Lake Tondano. Klabat east edge backdrop. Dashed boat route
+          + winding road are the connecting tissue. */
+        var P0=function(nm){var i=names.indexOf(nm);return i>=0?place[i]:[(minX+maxX)/2,(minZ+maxZ)/2];};
+        var bun=P0("Pulau Bunaken"),mtu=P0("Pulau Manado Tua"),sil=P0("Pulau Siladen"),
+            man2=P0("Pulau Mantehage"),nai=P0("Pulau Nain"),cit=P0("Kota Manado & Boulevard"),
+            kla=P0("Gunung Klabat"),lok=P0("Gunung Lokon"),mah=P0("Gunung Mahawu"),
+            tom=P0("Kota Tomohon"),lin=P0("Danau Linow"),ton=P0("Danau Tondano");
+        function bx2(c,w2,h2,d2,x,y,z,ry){var m=new THREE.Mesh(new THREE.BoxGeometry(w2,h2,d2),cm(c));
+          m.position.set(x,y,z);m.rotation.y=ry||0;m.receiveShadow=true;bg.add(m);return m;}
+        function seg2(c,w2,a,b,y){var dx=b[0]-a[0],dz=b[1]-a[1],L=Math.hypot(dx,dz);
+          return bx2(c,L,0.05,w2,(a[0]+b[0])/2,y,(a[1]+b[1])/2,-Math.atan2(dz,dx));}
+        function blob2(c,rx,ry,rz,x,y,z){var m=new THREE.Mesh(
+          new THREE.SphereGeometry(1,LOWFX?12:20,LOWFX?8:12,0,Math.PI*2,0,Math.PI/2),cm(c));
+          m.scale.set(rx,ry,rz);m.position.set(x,y,z);m.receiveShadow=true;bg.add(m);return m;}
+        var anchors=place.slice();
+        /* Celebes Sea: deep NW, turquoise shallows hugging the bay curve */
+        flatBox(110,44,0x0e7fa8,-12,TOP-0.64,-20);
+        flatBox(44,110,0x0e7fa8,-20,TOP-0.64,2);
+        seg2(0x17b6c9,5.5,[-8.5,6.5],[-3.4,0.6],TOP-0.58);
+        seg2(0x17b6c9,5.0,[-3.4,0.6],[1.8,-3.2],TOP-0.58);
+        seg2(0x17b6c9,4.6,[1.8,-3.2],[8.6,-4.6],TOP-0.58);
+        seg2(0x6fe3e8,1.6,[-6.2,4.6],[-2.2,-0.4],TOP-0.52);
+        seg2(0x6fe3e8,1.5,[-2.2,-0.4],[2.6,-3.9],TOP-0.52);
+        seg2(0xffffff,0.18,[-5.4,3.4],[-1.6,-1.2],TOP-0.46); /* foam on bay curve */
+        seg2(0xffffff,0.18,[-1.6,-1.2],[3.2,-4.5],TOP-0.46);
+        seg2(0xffffff,0.16,[3.2,-4.5],[8.4,-5.4],TOP-0.46);
+        /* reef halos under the five park islands only */
+        [bun,mtu,sil,man2,nai].forEach(function(q,i){
+          var rf=new THREE.Mesh(new THREE.CylinderGeometry(2.0-(i===2?0.45:0),
+            2.25-(i===2?0.45:0),0.07,LOWFX?24:40),cm(0x6fe3e8));
+          rf.position.set(q[0],TOP-0.52,q[1]);rf.scale.z=0.82;rf.receiveShadow=true;bg.add(rf);});
+        /* dashed boat route: harbour -> Bunaken -> Siladen, faint branch north */
+        function boatRoute(pts,c){for(var i=0;i<pts.length-1;i++){
+          var a=pts[i],b=pts[i+1],L=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.floor(L/0.62);
+          for(var d=0;d<n;d++){var t=(d+0.5)/n;
+            seg2(c,0.14,[a[0]+(b[0]-a[0])*(t-0.16/n),a[1]+(b[1]-a[1])*(t-0.16/n)],
+              [a[0]+(b[0]-a[0])*(t+0.16/n),a[1]+(b[1]-a[1])*(t+0.16/n)],TOP-0.44);}}}
+        boatRoute([[cit[0]-0.9,cit[1]-1.1],[bun[0]+0.7,bun[1]+1.2],bun,sil],0xffffff);
+        boatRoute([bun,mtu],0xbfe9ff);
+        boatRoute([[bun[0]+0.4,bun[1]-0.8],man2,nai],0xbfe9ff);
+        /* mainland relief: hills behind Manado, highland apron, Klabat foothills */
+        blob2(0x5aa64d,2.4,0.38,1.7,-0.6,TOP-0.34,1.9);
+        blob2(0x4f8f46,2.7,0.45,2.0,-1.4,TOP-0.36,4.6);
+        blob2(0x5d9a52,2.3,0.4,1.8,1.6,TOP-0.34,4.4);
+        blob2(0x3c7a3a,2.6,0.5,2.3,kla[0],TOP-0.38,kla[1]+0.4);
+        blob2(0x4f8f46,2.1,0.42,1.9,5.6,TOP-0.34,4.6);
+        blob2(0x5aa64d,2.4,0.4,2.0,6.2,TOP-0.32,7.6);
+        blob2(0x66b552,2.1,0.36,1.9,-4.4,TOP-0.3,9.6);
+        blob2(0x5d9a52,2.0,0.34,1.7,0.4,TOP-0.28,10.6);
+        /* Lembean/Kaweng ridge east of Tondano, rice patchwork west shore */
+        [[5.3,5.6],[5.6,8.2],[5.3,10.8]].forEach(function(q,i){
+          blob2(i%2?0x4f8f46:0x5d9a52,1.15,0.42,1.5,q[0],TOP-0.3,q[1]);});
+        var padC10=[0xa8c256,0x8fd14f,0x9fd9f2,0xd9c25a];
+        for(var gx10=0;gx10<3;gx10++)for(var gz10=0;gz10<6;gz10++){
+          var px11=-0.4+gx10*1.15,pz11=5.2+gz10*1.2;
+          if(anchors.some(function(q){return Math.hypot(px11-q[0],pz11-q[1])<2.0;}))continue;
+          bx2(padC10[(gx10+gz10*2)%4],1.02,0.06,1.05,px11,TOP+0.04,pz11);}
+        /* Tomohon flower-bed bands + veg plots around the town anchor */
+        for(var fb=0;fb<5;fb++)
+          bx2([0xff4d6d,0xffc531,0xa78bfa,0xff8fab,0xff5a3c][fb],
+            3.4-fb*0.3,0.07,0.36,tom[0]-0.3,TOP+0.05+fb*0.03,tom[1]+1.75+fb*0.4);
+        /* coastal urban fabric around Manado, anchors clear, land only */
+        var blockC10=[0xfff3e0,0xffe0b2,0xf3e5cf,0xe8dcc4];
+        for(var bi12=0;bi12<(LOWFX?16:34);bi12++){
+          var bx13=cit[0]+0.7+(rnd()-0.5)*5.2,bz13=cit[1]+0.4+(rnd()-0.5)*4.4;
+          if(anchors.some(function(q){return Math.hypot(bx13-q[0],bz13-q[1])<2.0;}))continue;
+          if(!onLand(bx13,bz13))continue;
+          var bh11=0.22+rnd()*rnd()*0.8;
+          bx2(blockC10[bi12%4],0.42,bh11,0.38,bx13,TOP+bh11/2,bz13,
+            Math.round(rnd()*2)*Math.PI/2);
+          bx2(0xb5532f,0.47,0.07,0.43,bx13,TOP+bh11+0.035,bz13);}
+        /* Sam Ratulangi runway glyph NE of the city */
+        bx2(0x4a4f55,2.6,0.05,0.4,4.3,TOP+0.03,-2.5,0.35);
+        bx2(0xffffff,0.62,0.26,0.5,3.6,TOP+0.15,-1.95);
+        /* winding road Manado -> Tinoor -> Tomohon -> Linow, branch to Tondano */
+        function road10(pts){for(var i=0;i<pts.length-1;i++){
+          seg2(0xe8d9b0,0.34,pts[i],pts[i+1],TOP+0.06);
+          seg2(0xffffff,0.07,pts[i],pts[i+1],TOP+0.09);}}
+        road10([[cit[0]+0.5,cit[1]+0.9],[-0.9,1.9],[-1.9,3.1],[tom[0]-0.7,tom[1]-1.3],
+          [tom[0]+0.4,tom[1]+0.8],[lin[0]+0.5,lin[1]-0.9]]);
+        road10([[tom[0]+0.8,tom[1]+0.2],[1.9,6.4],[ton[0]-0.6,ton[1]-1.7]]);
+        road10([[cit[0]+1.2,cit[1]-0.3],[3.4,-1.6],[5.2,-0.2],[kla[0]-1.3,kla[1]+0.5]]);
+        /* Tondano River: thin line from lake north end toward Manado */
+        seg2(0x2fb9c9,0.2,[ton[0]-0.5,ton[1]-2.2],[1.7,3.6],TOP+0.05);
+        seg2(0x2fb9c9,0.2,[1.7,3.6],[cit[0]+1.1,cit[1]+0.7],TOP+0.05);
+        /* forest cones on highland apron + east hills, anchors clear */
+        for(var cn9=0;cn9<(LOWFX?26:54);cn9++){
+          var cx13=-5.6+rnd()*12.6,cz13=1.8+rnd()*9.4;
+          if(anchors.some(function(q){return Math.hypot(cx13-q[0],cz13-q[1])<2.1;}))continue;
+          if(!onLand(cx13,cz13))continue;
+          var cone14=new THREE.Mesh(new THREE.ConeGeometry(0.3,0.9,LOWFX?6:8),
+            cm(cn9%3?0x1f6b3a:0x2f8f4e));
+          cone14.position.set(cx13,TOP+0.42,cz13);bg.add(cone14);}
+        /* north arrow + off-board ghost arrows: Sangihe N, Bitung E, Soputan S */
+        bx2(0x063b4d,0.14,0.1,1.15,7.9,TOP+0.08,-9.4);
+        var nArrow2=new THREE.Mesh(new THREE.ConeGeometry(0.34,0.75,4),cm(0xff5a3c));
+        nArrow2.rotation.x=-Math.PI/2;nArrow2.rotation.y=Math.PI/4;
+        nArrow2.position.set(7.9,TOP+0.1,-10.25);bg.add(nArrow2);
+        [[-2.9,-11.3,0],[8.9,0.8,-Math.PI/2],[-1.4,11.6,Math.PI]].forEach(function(q){
+          var ga=new THREE.Mesh(new THREE.ConeGeometry(0.3,0.85,4),cm(0x9fc6cf));
+          ga.rotation.x=-Math.PI/2;ga.rotation.z=q[2];
+          ga.position.set(q[0],TOP-0.3,q[1]);bg.add(ga);});
+      }
+      if(id==="medan"){/* city 21 system, research 2026-12-24: NE Sumatra
+          portrait, north up, NW-SE diagonal. Strait of Malacca across
+          top/right with mangrove fringe + Belawan cranes, Medan on flat
+          Deli plain just inland, plantation grid, land rising SW to
+          Karo patchwork between grey Sinabung (W) and green steaming
+          Sibayak (N), then Toba caldera diagonal with Samosir inside. */
+        var P0=function(nm){var i=names.indexOf(nm);return i>=0?place[i]:[(minX+maxX)/2,(minZ+maxZ)/2];};
+        var tob=P0("Danau Toba"),mai=P0("Istana Maimun"),bel=P0("Pelabuhan Belawan"),
+            ber=P0("Berastagi & Pasar Buah"),sip=P0("Air Terjun Sipiso-piso"),
+            par=P0("Parapat"),tuk=P0("Tuktuk Samosir"),tom=P0("Tomok & Rumah Bolon"),
+            pus=P0("Pusuk Buhit & Pangururan"),sim=P0("Simanindo");
+        var anchors=place.slice();
+        function bx2(c,w2,h2,d2,x,y,z,ry){var m=new THREE.Mesh(new THREE.BoxGeometry(w2,h2,d2),cm(c));
+          m.position.set(x,y,z);m.rotation.y=ry||0;m.receiveShadow=true;bg.add(m);return m;}
+        function seg2(c,w2,a,b,y){var dx=b[0]-a[0],dz=b[1]-a[1],L=Math.hypot(dx,dz);
+          return bx2(c,L,0.05,w2,(a[0]+b[0])/2,y,(a[1]+b[1])/2,-Math.atan2(dz,dx));}
+        function blob2(c,rx,ry,rz,x,y,z){var m=new THREE.Mesh(
+          new THREE.SphereGeometry(1,LOWFX?12:20,LOWFX?8:12,0,Math.PI*2,0,Math.PI/2),cm(c));
+          m.scale.set(rx,ry,rz);m.position.set(x,y,z);m.receiveShadow=true;bg.add(m);return m;}
+        function disc2(c,r,x,y,z,sx,sz,ry){var m=new THREE.Mesh(
+          new THREE.CylinderGeometry(r,r*1.04,0.09,LOWFX?24:40),cm(c));
+          m.position.set(x,y,z);m.scale.set(sx||1,1,sz||1);m.rotation.y=ry||0;
+          m.receiveShadow=true;bg.add(m);return m;}
+        /* Strait of Malacca: teal sea NE corner, pale shallows, mangrove fringe */
+        var sea=bx2(0x1493b8,26,0.06,9,4.5,TOP-0.58,-13.4);sea.rotation.y=0.32;
+        var shal=bx2(0x6fd3e0,24,0.06,2.6,3.4,TOP-0.44,-10.6);shal.rotation.y=0.32;
+        for(var mg=0;mg<(LOWFX?14:28);mg++){var mt=mg/27;
+          blob2(mg%2?0x2f7d4e:0x3a9e57,0.55,0.3,0.42,-6.5+mt*15.5,
+            TOP-0.18,-10.9+Math.sin(mt*9)*0.35+mt*1.6);}
+        /* Deli plain plantation grid: pale yellow-green oil-palm blocks E/NE */
+        for(var pl=0;pl<(LOWFX?16:34);pl++){
+          var px3=2.6+rnd()*6.4,pz3=-6.4+rnd()*7.6;
+          if(anchors.some(function(q){return Math.hypot(px3-q[0],pz3-q[1])<2.0;}))continue;
+          bx2(pl%3?0xd8e86f:0xb9e36a,1.15,0.05,0.85,px3,TOP+0.02,pz3,(pl%2)*0.12);}
+        /* Deli + Babura rivers through Medan to Belawan, muddy green */
+        seg2(0x7fb069,0.34,[mai[0]-2.6,mai[1]+1.8],[mai[0]-0.4,mai[1]+0.4],TOP+0.04);
+        seg2(0x7fb069,0.34,[mai[0]-0.4,mai[1]+0.4],[bel[0]-0.5,bel[1]+1.2],TOP+0.04);
+        seg2(0x8fbf6f,0.26,[mai[0]+2.8,mai[1]+1.6],[mai[0]+1.2,mai[1]-0.2],TOP+0.04);
+        /* Medan low dense city carpet (2-6 storeys, no skyscrapers) */
+        var blockC=[0xfff3e0,0xffe0b2,0xf3e5cf,0xe8dcc4,0xf6cfa5];
+        for(var bi=0;bi<(LOWFX?22:46);bi++){
+          var bx3=0.6+(rnd()-0.5)*8.6,bz3=-8.1+(rnd()-0.5)*3.4;
+          if(anchors.some(function(q){return Math.hypot(bx3-q[0],bz3-q[1])<1.85;}))continue;
+          var bh=0.35+rnd()*0.85;
+          bx2(blockC[bi%5],0.42+rnd()*0.3,bh,0.4+rnd()*0.3,bx3,TOP+bh/2,bz3,rnd()*0.6);
+          bx2(0xb5532f,0.5,0.07,0.48,bx3,TOP+bh+0.03,bz3,rnd()*0.6);}
+        disc2(0x8fd46a,0.85,-0.2,TOP+0.03,-6.6,1.25,0.8,0); /* Lapangan Merdeka green */
+        /* Barisan foothills rising SW + Karo plateau shelf + farm patchwork */
+        blob2(0x4f8f46,4.6,0.85,3.0,-5.6,TOP-0.34,-3.4);
+        blob2(0x5aa64d,4.2,0.75,2.8,-4.4,TOP-0.32,0.6);
+        blob2(0x66b552,3.4,0.6,2.4,-1.6,TOP-0.3,2.2);
+        var patchC=[0x8ccf52,0xa8d86a,0xe6d98a,0x7fbf5a,0xf2b84b,0x69a84f];
+        for(var pa=0;pa<(LOWFX?18:38);pa++){
+          var qx=-7.6+rnd()*8.6,qz=-2.6+rnd()*5.4;
+          if(anchors.some(function(q){return Math.hypot(qx-q[0],qz-q[1])<1.95;}))continue;
+          bx2(patchC[pa%6],0.95,0.06,0.7,qx,TOP+0.05,qz,(pa%3)*0.22);}
+        /* Lake Toba: deep-blue NW-SE diagonal caldera water + Samosir dome */
+        var lake=disc2(0x1177b8,2.55,tob[0],TOP+0.02,tob[1],1.95,0.92,-0.62);
+        var lake2=disc2(0x1d9fd1,2.3,tob[0],TOP+0.05,tob[1],1.85,0.84,-0.62);
+        var sam=disc2(0x7cc96a,1.55,tob[0]-0.5,TOP+0.16,tob[1]+0.25,1.75,0.78,-0.62);
+        blob2(0x5da854,2.2,0.55,1.15,tob[0]-0.7,TOP+0.1,tob[1]+0.1);
+        disc2(0x2fb9c9,0.34,tob[0]-1.1,TOP+0.34,tob[1]-0.15,1.3,0.8,-0.5); /* Lake Sidihoni */
+        /* caldera rim: steep pine east wall, gentler west rim */
+        for(var rm=0;rm<9;rm++){var rt=rm/8;
+          blob2(rm%2?0x3f8f46:0x4f9e4a,1.15,0.62+rt*0.2,0.95,
+            -1.6+rt*8.6,TOP-0.22,3.1+rt*5.4);}
+        for(var rw2=0;rw2<7;rw2++){var wt=rw2/6;
+          blob2(rw2%2?0x5aa64d:0x66b552,1.25,0.45,1.0,
+            -5.4+wt*4.6,TOP-0.26,5.2+wt*6.2);}
+        /* roads: Medan-Berastagi climb, Berastagi-Tongging-Parapat rim,
+           Medan-Pematangsiantar-Parapat, Samosir ring, Pangururan bridge */
+        function roadM(pts){for(var i2=0;i2<pts.length-1;i2++){
+          seg2(0xe8d9b0,0.34,pts[i2],pts[i2+1],TOP+0.07);
+          seg2(0xffffff,0.06,pts[i2],pts[i2+1],TOP+0.1);}}
+        roadM([[mai[0]-1.2,mai[1]+0.8],[-2.2,-5.2],[-3.9,-3.1],[ber[0]+0.6,ber[1]+0.5]]);
+        roadM([[ber[0]+0.8,ber[1]+0.7],[-1.8,1.6],[sip[0]+0.9,sip[1]-0.4],
+          [1.8,3.4],[5.6,4.6],[par[0]-0.6,par[1]-0.8]]);
+        roadM([[mai[0]+2.2,mai[1]+1.0],[6.4,-4.4],[7.6,-0.6],[7.9,3.4],[par[0]+0.4,par[1]-0.7]]);
+        roadM([[sim[0]+0.5,sim[1]+0.4],[2.2,4.6],[tuk[0]-0.5,tuk[1]-0.4],
+          [tom[0]-0.4,tom[1]+0.3],[1.6,9.6],[pus[0]+1.7,pus[1]+0.2]]);
+        seg2(0xd9d2c0,0.42,[pus[0]+0.9,pus[1]-0.2],[pus[0]+2.3,pus[1]-0.5],TOP+0.12);
+        /* ferry dashes Parapat/Ajibata -> Tuktuk/Tomok */
+        for(var fd=0;fd<5;fd++){var ft2=fd/4;
+          bx2(0xffffff,0.42,0.05,0.13,
+            par[0]-0.7+(tuk[0]-par[0]+0.9)*ft2,TOP+0.12,
+            par[1]+(tuk[1]-par[1])*ft2,-0.15);}
+        /* pine cones on rim + Sibayak foothills, palms on plain, anchors clear */
+        for(var cn=0;cn<(LOWFX?26:54);cn++){
+          var cx3=-8.4+rnd()*17.5,cz3=-6.8+rnd()*18.2;
+          if(cz3<-4.4&&cx3>-2.5)continue; /* no pines on plain/city/sea */
+          if(Math.pow((cx3-1.6)/4.9,2)+Math.pow((cz3-7.1)/3.6,2)<1.05)continue;
+          if(anchors.some(function(q){return Math.hypot(cx3-q[0],cz3-q[1])<2.05;}))continue;
+          if(!onLand(cx3,cz3))continue;
+          var cone=new THREE.Mesh(new THREE.ConeGeometry(0.3,0.9,LOWFX?6:8),
+            cm(cn%3?0x1f6b3a:0x2f8f4e));
+          cone.position.set(cx3,TOP+0.42,cz3);bg.add(cone);}
+        for(var pm=0;pm<(LOWFX?12:26);pm++){
+          var px4=1.2+rnd()*7.6,pz4=-6.6+rnd()*8.4;
+          if(anchors.some(function(q){return Math.hypot(px4-q[0],pz4-q[1])<1.9;}))continue;
+          var trunk=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.07,0.85,6),cm(0x8a5a34));
+          trunk.position.set(px4,TOP+0.42,pz4);bg.add(trunk);
+          var crown=new THREE.Mesh(new THREE.ConeGeometry(0.42,0.5,7),cm(0x27ad6c));
+          crown.position.set(px4,TOP+1.0,pz4);crown.scale.z=0.7;bg.add(crown);}
+        /* north arrow + ghost arrows: Aceh NW, Riau SE, Indian Ocean SW */
+        bx2(0x063b4d,0.14,0.1,1.15,9.3,TOP+0.08,-11.6);
+        var nArrow=new THREE.Mesh(new THREE.ConeGeometry(0.34,0.75,4),cm(0xff5a3c));
+        nArrow.rotation.x=-Math.PI/2;nArrow.rotation.y=Math.PI/4;
+        nArrow.position.set(9.3,TOP+0.1,-12.45);bg.add(nArrow);
+        [[-9.6,-8.6,0.7],[9.8,6.4,-Math.PI/2],[-8.8,11.8,2.4]].forEach(function(q){
+          var ga=new THREE.Mesh(new THREE.ConeGeometry(0.3,0.85,4),cm(0x9fc6cf));
+          ga.rotation.x=-Math.PI/2;ga.rotation.z=q[2];
+          ga.position.set(q[0],TOP-0.3,q[1]);bg.add(ga);});
+      }
+
+      if(id==="padang"){/* city 22 system, research 2026-12-24: west
+          Sumatra portrait, north up. Indian Ocean west, coastline and
+          Barisan spine NW-SE diagonal, thin coastal plain with Padang,
+          abrupt green wall then highland plateau (Bukittinggi, lakes,
+          Harau), Mentawai chain offshore parallel to coast. */
+        var P0=function(nm){var i=names.indexOf(nm);return i>=0?place[i]:[(minX+maxX)/2,(minZ+maxZ)/2];};
+        var jam=P0("Jam Gadang Bukittinggi"),mos=P0("Masjid Raya Sumatera Barat"),
+            har=P0("Lembah Harau"),man=P0("Danau Maninjau & Kelok 44"),
+            sin=P0("Danau Singkarak"),sib=P0("Pulau Siberut"),
+            sip=P0("Pulau Sipora"),pag=P0("Istana Pagaruyung");
+        var anchors=place.slice();
+        function bx2(c,w2,h2,d2,x,y,z,ry){var m=new THREE.Mesh(new THREE.BoxGeometry(w2,h2,d2),cm(c));
+          m.position.set(x,y,z);m.rotation.y=ry||0;m.receiveShadow=true;bg.add(m);return m;}
+        function seg2(c,w2,a,b,y){var dx=b[0]-a[0],dz=b[1]-a[1],L=Math.hypot(dx,dz);
+          return bx2(c,L,0.05,w2,(a[0]+b[0])/2,y,(a[1]+b[1])/2,-Math.atan2(dz,dx));}
+        function blob2(c,rx,ry,rz,x,y,z){var m=new THREE.Mesh(
+          new THREE.SphereGeometry(1,LOWFX?12:20,LOWFX?8:12,0,Math.PI*2,0,Math.PI/2),cm(c));
+          m.scale.set(rx,ry,rz);m.position.set(x,y,z);m.receiveShadow=true;bg.add(m);return m;}
+        function disc2(c,r,x,y,z,sx,sz,ry){var m=new THREE.Mesh(
+          new THREE.CylinderGeometry(r,r*1.04,0.09,LOWFX?24:40),cm(c));
+          m.position.set(x,y,z);m.scale.set(sx||1,1,sz||1);m.rotation.y=ry||0;
+          m.receiveShadow=true;bg.add(m);return m;}
+        /* Indian Ocean: deep teal slab west, diagonal edge, pale shallows */
+        var sea=bx2(0x0f7fa8,13,0.06,30,-7.6,TOP-0.58,0);sea.rotation.y=0.27;
+        var shal=bx2(0x6fd3e0,3.2,0.06,29,-2.9,TOP-0.44,0);shal.rotation.y=0.27;
+        /* beach strip along diagonal coast */
+        var beach=bx2(0xf6dc9f,1.0,0.07,28.5,-1.35,TOP-0.2,0);beach.rotation.y=0.27;
+        /* Mentawai reef halos + surf arcs west of each island */
+        anchors.slice(6,10).forEach(function(q){
+          disc2(0x6fd3e0,2.05,q[0],TOP-0.42,q[1],1.05,1.25,0.35);
+          disc2(0xf6dc9f,1.72,q[0],TOP-0.3,q[1],1.0,1.2,0.35);});
+        /* thin pale coastal plain + Padang low city carpet, gonjong roofs */
+        var plain=bx2(0xe9e0b8,3.4,0.06,26,0.7,TOP+0.01,1.5);plain.rotation.y=0.2;
+        var blockC=[0xfff3e0,0xffe0b2,0xf3e5cf,0xe8dcc4,0xf6cfa5];
+        for(var bi=0;bi<(LOWFX?20:42);bi++){
+          var bx3=0.7+(rnd()-0.5)*4.6,bz3=5.4+(rnd()-0.5)*5.2;
+          if(anchors.some(function(q){return Math.hypot(bx3-q[0],bz3-q[1])<1.9;}))continue;
+          if(bx3<0.27*bz3-1.15)continue; /* keep off the sea */
+          var bh=0.32+rnd()*0.75;
+          bx2(blockC[bi%5],0.42+rnd()*0.3,bh,0.4+rnd()*0.3,bx3,TOP+bh/2,bz3,rnd()*0.6);
+          var grf=new THREE.Mesh(new THREE.ConeGeometry(0.34,0.3,4),cm(0x7c2d12));
+          grf.rotation.y=Math.PI/4;grf.scale.set(1.35,1,0.8);
+          grf.position.set(bx3,TOP+bh+0.14,bz3);bg.add(grf);}
+        /* Batang Arau river mouth + Teluk Bayur port cranes south */
+        seg2(0x7fb069,0.32,[mos[0]+2.2,mos[1]+2.6],[mos[0]-0.7,mos[1]+1.5],TOP+0.05);
+        [[1.9,9.6],[2.7,10.4]].forEach(function(q){
+          bx2(0x5a5f66,0.14,1.15,0.14,q[0],TOP+0.55,q[1]);
+          bx2(0xff5a3c,1.15,0.12,0.12,q[0]-0.4,TOP+1.12,q[1],0.3);});
+        /* Barisan wall: abrupt green ridge blobs NW-SE, plateau shelf east */
+        for(var rd=0;rd<9;rd++){var rt=rd/8;
+          blob2(rd%2?0x3f8f46:0x4f9e4a,2.3,0.95,1.9,
+            -1.7+rt*5.2,TOP-0.3,-10.5+rt*19.5);}
+        blob2(0x66b552,5.2,0.62,4.6,4.6,TOP-0.34,-6.4);
+        blob2(0x5aa64d,4.6,0.55,4.2,5.2,TOP-0.32,0.6);
+        blob2(0x71bf5c,4.2,0.48,3.8,5.6,TOP-0.3,7.2);
+        /* highland rice patchwork on plateau, anchors clear */
+        var patchC=[0x8ccf52,0xa8d86a,0xe6d98a,0x7fbf5a,0xb9e36a];
+        for(var pa=0;pa<(LOWFX?18:38);pa++){
+          var qx=0.2+rnd()*8.6,qz=-11+rnd()*20;
+          if(anchors.some(function(q){return Math.hypot(qx-q[0],qz-q[1])<2.0;}))continue;
+          if(qz>3.2&&qx<3.4)continue;
+          bx2(patchC[pa%5],0.95,0.06,0.7,qx,TOP+0.05,qz,(pa%3)*0.24);}
+        /* lakes at terrain scale under heroes: Maninjau bowl, Singkarak ribbon */
+        disc2(0x1177b8,2.0,man[0],TOP+0.02,man[1],1.25,0.78,-0.55);
+        disc2(0x0f6fb8,2.35,sin[0],TOP+0.02,sin[1],1.3,0.55,-0.62);
+        /* roads: Padang-Anai-Padang Panjang-Bukittinggi-Harau spine,
+           Kelok 44 branch, Singkarak east shore, Pagaruyung */
+        function roadP(pts){for(var i2=0;i2<pts.length-1;i2++){
+          seg2(0xe8d9b0,0.34,pts[i2],pts[i2+1],TOP+0.07);
+          seg2(0xffffff,0.06,pts[i2],pts[i2+1],TOP+0.1);}}
+        roadP([[mos[0]+0.9,mos[1]-0.6],[1.9,2.2],[2.5,-0.6],[2.2,-3.4],
+          [jam[0]+0.7,jam[1]+1.1],[4.1,-8.3],[har[0]-0.8,har[1]+0.7]]);
+        /* Anai valley roadside waterfall notch */
+        bx2(0xeaf7ff,0.3,0.85,0.12,2.15,TOP+0.42,0.75,0.4);
+        roadP([[jam[0]-0.8,jam[1]+0.5],[-0.5,-6.9],[man[0]+1.15,man[1]+0.45]]);
+        roadP([[2.5,-0.6],[sin[0]+1.35,sin[1]+0.9],[pag[0]-0.8,pag[1]+0.75]]);
+        roadP([[mos[0]+0.7,mos[1]+0.9],[1.7,8.6],[2.5,11.4]]);
+        /* dashed ferry arcs Padang -> Siberut / Sipora (compressed sea) */
+        [[sib,7],[sip,6]].forEach(function(fr){
+          for(var fd=0;fd<fr[1];fd++){var ft=fd/(fr[1]-1);
+            var fx2=mos[0]-1.1+(fr[0][0]+1.7-mos[0]+1.1)*ft,
+                fz2=mos[1]+0.7+(fr[0][1]-mos[1]-0.7)*ft+Math.sin(ft*Math.PI)*-0.55;
+            bx2(0xffffff,0.44,0.05,0.13,fx2,TOP-0.28,fz2,-0.5);}});
+        /* rainforest cones on Barisan + Mentawai, palms on coast */
+        for(var cn=0;cn<(LOWFX?26:54);cn++){
+          var cx3=-9.4+rnd()*19,cz3=-12+rnd()*24;
+          if(anchors.some(function(q){return Math.hypot(cx3-q[0],cz3-q[1])<2.05;}))continue;
+          if(!onLand(cx3,cz3))continue;
+          if(cz3>3.2&&cx3>-0.5&&cx3<3.4)continue;
+          var cone=new THREE.Mesh(new THREE.ConeGeometry(0.3,0.9,LOWFX?6:8),
+            cm(cn%3?0x1f6b3a:0x2f8f4e));
+          cone.position.set(cx3,TOP+0.42,cz3);bg.add(cone);}
+        for(var pm=0;pm<(LOWFX?10:22);pm++){
+          var pz4=-9+rnd()*20,px4=0.27*pz4-0.75+rnd()*0.8;
+          if(anchors.some(function(q){return Math.hypot(px4-q[0],pz4-q[1])<1.9;}))continue;
+          var trunk=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.07,0.85,6),cm(0x8a5a34));
+          trunk.position.set(px4,TOP+0.42,pz4);bg.add(trunk);
+          var crown=new THREE.Mesh(new THREE.ConeGeometry(0.42,0.5,7),cm(0x27ad6c));
+          crown.position.set(px4,TOP+1.0,pz4);crown.scale.z=0.7;bg.add(crown);}
+        /* north arrow + ghost arrows: Medan NW, Bengkulu SE, ocean SW */
+        bx2(0x063b4d,0.14,0.1,1.15,9.3,TOP+0.08,-11.6);
+        var nArrow=new THREE.Mesh(new THREE.ConeGeometry(0.34,0.75,4),cm(0xff5a3c));
+        nArrow.rotation.x=-Math.PI/2;nArrow.rotation.y=Math.PI/4;
+        nArrow.position.set(9.3,TOP+0.1,-12.45);bg.add(nArrow);
+        [[-5.6,-11.8,0.5],[9.8,8.6,-Math.PI/2],[-9.4,11.6,2.4]].forEach(function(q){
+          var ga=new THREE.Mesh(new THREE.ConeGeometry(0.3,0.85,4),cm(0x9fc6cf));
+          ga.rotation.x=-Math.PI/2;ga.rotation.z=q[2];
+          ga.position.set(q[0],TOP-0.3,q[1]);bg.add(ga);});
+      }
+
+      if(id==="bajo"){/* city 24 system, research 2026-12-24: north up,
+          landscape sea-slab. Komodo fills the west, Padar + Pink
+          Beach centre, Rinca south close to Flores, gateway islets
+          between, Labuan Bajo harbour east on the West Flores slice.
+          Dry gold savanna vs deep-blue channels + turquoise reefs;
+          dashed cream boat route harbour->Kelor->Kalong->Padar->
+          Pink->Komodo->Taka/Manta->Siaba/Sebayur->Kanawa->harbour. */
+        var P0=function(nm){var i=names.indexOf(nm);return i>=0?place[i]:[(minX+maxX)/2,(minZ+maxZ)/2];};
+        var pad2=P0("Pulau Padar"),kom=P0("Pulau Komodo"),
+            pnk=P0("Pink Beach"),rin=P0("Pulau Rinca"),
+            har=P0("Pelabuhan Labuan Bajo"),war=P0("Puncak Waringin"),
+            kel=P0("Pulau Kelor"),kan=P0("Pulau Kanawa"),
+            tak=P0("Taka Makassar & Manta Point"),kal=P0("Pulau Kalong"),
+            sia=P0("Pulau Siaba"),seb=P0("Pulau Sebayur"),
+            gil=P0("Gili Lawa");
+        var anchors=place.slice();
+        function bx2(c,w2,h2,d2,x,y,z,ry){var m=new THREE.Mesh(new THREE.BoxGeometry(w2,h2,d2),cm(c));
+          m.position.set(x,y,z);m.rotation.y=ry||0;m.receiveShadow=true;bg.add(m);return m;}
+        function seg2(c,w2,a,b,y){var dx=b[0]-a[0],dz=b[1]-a[1],L=Math.hypot(dx,dz);
+          return bx2(c,L,0.05,w2,(a[0]+b[0])/2,y,(a[1]+b[1])/2,-Math.atan2(dz,dx));}
+        function blob2(c,rx,ry,rz,x,y,z){var m=new THREE.Mesh(
+          new THREE.SphereGeometry(1,LOWFX?12:20,LOWFX?8:12,0,Math.PI*2,0,Math.PI/2),cm(c));
+          m.scale.set(rx,ry,rz);m.position.set(x,y,z);m.receiveShadow=true;bg.add(m);return m;}
+        function disc2(c,r,x,y,z,sx,sz,ry){var m=new THREE.Mesh(
+          new THREE.CylinderGeometry(r,r*1.04,0.09,LOWFX?24:40),cm(c));
+          m.position.set(x,y,z);m.scale.set(sx||1,1,sz||1);m.rotation.y=ry||0;
+          m.receiveShadow=true;bg.add(m);return m;}
+        /* sea slab: deep channel blue, mid-sea sheet, dark straits */
+        bx2(0x0b5e7a,31,0.06,20,0,TOP-0.56,0);
+        bx2(0x12809c,28.5,0.06,17.5,-0.4,TOP-0.5,-0.2);
+        var strait1=bx2(0x0a4e6e,7.5,0.05,2.0,-5.2,TOP-0.44,3.1);
+        strait1.rotation.y=0.5; /* Komodo-Padar channel */
+        var strait2=bx2(0x0a4e6e,6.5,0.05,1.9,5.6,TOP-0.44,2.6);
+        strait2.rotation.y=-0.65; /* Rinca-Flores channel */
+        bx2(0x0a4e6e,24,0.05,2.6,-1,TOP-0.45,7.6); /* Indian Ocean south */
+        /* turquoise reef halos + foam rims around the islets */
+        [kan,sia,seb,kel,gil,tak,pnk].forEach(function(q){
+          disc2(0xffffff,2.15,q[0],TOP-0.42,q[1],1.12,0.88);
+          disc2(0x2ec4b6,1.95,q[0],TOP-0.38,q[1],1.12,0.88);});
+        disc2(0x9fe8d8,2.5,kal[0],TOP-0.4,kal[1],1.1,0.85);
+        /* savanna gold carpets: Komodo spine, Rinca bowls, Padar */
+        disc2(0xd9b45b,3.1,kom[0],TOP+0.02,kom[1],0.78,1.45);
+        disc2(0xc9a84a,2.5,kom[0]+0.3,TOP+0.05,kom[1]-2.4,0.8,1.1);
+        disc2(0xe0c068,3.2,rin[0],TOP+0.02,rin[1],1.25,0.82);
+        disc2(0xd9b45b,2.2,pad2[0],TOP+0.02,pad2[1],1.1,0.9);
+        disc2(0xc9a84a,1.7,gil[0],TOP+0.02,gil[1],1.15,0.85);
+        /* olive scrub + monsoon valley blobs, clear of the heroes */
+        [[-10.3,-3.4],[-8.1,3.6],[-10.6,1.8],[2.9,5.3],[-0.6,5.4],
+         [3.6,3.6],[-5.0,4.7],[-2.2,2.2]].forEach(function(q,i){
+          if(anchors.some(function(a2){return Math.hypot(q[0]-a2[0],q[1]-a2[1])<2.2;}))return;
+          blob2(i%2?0x6b7f3e:0x3f6b35,1.15,0.42,0.9,q[0],TOP-0.34,q[1]);});
+        /* Flores slice: greener hill wall rising east, harbour hills */
+        for(var fh=0;fh<7;fh++)
+          blob2(fh%2?0x4e7a3a:0x5d8a44,2.3,0.95,2.0,
+            11.9+(fh%2)*0.9,TOP-0.4,-6+fh*2.0);
+        blob2(0x4e7a3a,2.0,0.8,1.8,war[0]+1.2,TOP-0.38,war[1]+2.2);
+        blob2(0x66b552,1.8,0.62,1.6,har[0]+1.6,TOP-0.36,har[1]-2.6);
+        /* harbour crescent water bite + promenade pale ribbon */
+        disc2(0x2ec4b6,1.9,har[0]-1.7,TOP-0.36,har[1],0.85,1.25);
+        var prom=bx2(0xe9e4d8,0.7,0.06,4.6,har[0]-0.9,TOP+0.04,har[1]);
+        prom.rotation.y=0.12;
+        /* dashed cream boat route, on the water, never over islands */
+        var route=[[har[0]-1.6,har[1]+0.4],[kel[0]+0.6,kel[1]+1.5],
+          [kal[0]+0.4,kal[1]+1.7],[rin[0]+2.2,rin[1]-0.6],
+          [pad2[0]+1.8,pad2[1]+1.2],[pnk[0]+0.7,pnk[1]+1.5],
+          [kom[0]+2.5,kom[1]+0.5],[tak[0]+0.4,tak[1]+1.6],
+          [sia[0]+0.3,sia[1]+1.7],[seb[0]-0.4,seb[1]+1.6],
+          [kan[0]-0.5,kan[1]+1.6],[har[0]-2.0,har[1]-0.9]];
+        for(var rs=0;rs<route.length;rs++){
+          var ra3=route[rs],rb3=route[(rs+1)%route.length],
+              rdx=rb3[0]-ra3[0],rdz=rb3[1]-ra3[1],
+              rL=Math.hypot(rdx,rdz),rsteps=Math.max(2,Math.floor(rL/0.85));
+          for(var rd2=0;rd2<rsteps;rd2++){if(rd2%2)continue;
+            var rt2=(rd2+0.5)/rsteps,
+                rx2=ra3[0]+rdx*rt2,rz2=ra3[1]+rdz*rt2;
+            if(anchors.some(function(a2){return Math.hypot(rx2-a2[0],rz2-a2[1])<1.95;}))continue;
+            var dash=bx2(0xfff6dd,0.52,0.05,0.15,rx2,TOP-0.3,rz2);
+            dash.rotation.y=-Math.atan2(rdz,rdx);}}
+        /* hero phinisi under cream sails on the crossing */
+        var phx=-4.9,phz=-0.9;
+        var hull2=bx2(0x7a4a26,1.9,0.3,0.55,phx,TOP-0.18,phz,0.5);
+        bx2(0xf3e5cf,0.7,0.3,0.45,phx-0.25,TOP+0.08,phz+0.12,0.5);
+        [[0.35,1.55],[-0.55,1.2]].forEach(function(q){
+          var mast=new THREE.Mesh(new THREE.CylinderGeometry(0.035,0.05,q[1],6),
+            cm(0x5c3a1e));
+          mast.position.set(phx+q[0]*0.88,TOP+0.1+q[1]/2,phz-q[0]*0.48);
+          bg.add(mast);
+          var sail=new THREE.Mesh(new THREE.ConeGeometry(0.52,q[1]*0.82,10),
+            cm(0xfff6dd));
+          sail.scale.z=0.1;sail.rotation.y=0.5;sail.rotation.z=0.14;
+          sail.position.set(phx+q[0]*0.88-0.2,TOP+0.25+q[1]*0.45,
+            phz-q[0]*0.48+0.1);bg.add(sail);});
+        var wake=bx2(0xffffff,1.7,0.04,0.5,phx-1.35,TOP-0.32,phz+0.72,0.5);
+        /* lontar skyline on the savanna ridges, singly scattered */
+        for(var lt=0;lt<(LOWFX?14:30);lt++){
+          var lx2,lz2,zone=lt%3;
+          if(zone===0){lx2=kom[0]-1.4+rnd()*2.8;lz2=kom[1]-3.6+rnd()*7.2;}
+          else if(zone===1){lx2=rin[0]-2.6+rnd()*5.2;lz2=rin[1]-1.2+rnd()*2.6;}
+          else{lx2=pad2[0]-1.7+rnd()*3.4;lz2=pad2[1]-1.3+rnd()*2.6;}
+          if(anchors.some(function(a2){return Math.hypot(lx2-a2[0],lz2-a2[1])<2.05;}))continue;
+          if(!onLand(lx2,lz2))continue;
+          var trunk=new THREE.Mesh(new THREE.CylinderGeometry(0.045,0.07,0.95,6),
+            cm(0x7d7062));
+          trunk.position.set(lx2,TOP+0.47,lz2);bg.add(trunk);
+          var crown=new THREE.Mesh(new THREE.ConeGeometry(0.46,0.55,8),
+            cm(lt%2?0x3f7d5a:0x4c8a5e));
+          crown.scale.z=0.55;crown.position.set(lx2,TOP+1.12,lz2);
+          bg.add(crown);}
+        /* mangrove fringe: Kalong ring + Loh Buaya inlet */
+        for(var mg2=0;mg2<(LOWFX?10:20);mg2++){
+          var ma2=mg2/20*Math.PI*2,
+              mx2=kal[0]+Math.cos(ma2)*1.85,mz2=kal[1]+Math.sin(ma2)*1.45;
+          if(anchors.some(function(a2){return Math.hypot(mx2-a2[0],mz2-a2[1])<1.9;}))continue;
+          blob2(0x1f5c3a,0.55,0.34,0.5,mx2,TOP-0.3,mz2);}
+        [[3.9,2.9],[4.5,3.6],[3.3,3.3]].forEach(function(q){
+          blob2(0x2a6b42,0.7,0.4,0.6,q[0],TOP-0.32,q[1]);});
+        /* north arrow + ghost arrows: Sumbawa W, Flores E, ocean S */
+        bx2(0x063b4d,0.14,0.1,1.15,-12.3,TOP-0.28,-6.6);
+        var nArrow=new THREE.Mesh(new THREE.ConeGeometry(0.34,0.75,4),cm(0xff5a3c));
+        nArrow.rotation.x=-Math.PI/2;nArrow.rotation.y=Math.PI/4;
+        nArrow.position.set(-12.3,TOP-0.26,-7.45);bg.add(nArrow);
+        [[-12.8,0.5,-Math.PI/2],[13.2,3.4,Math.PI/2],[0,8.6,Math.PI]]
+          .forEach(function(q){
+            var ga=new THREE.Mesh(new THREE.ConeGeometry(0.3,0.85,4),cm(0x9fc6cf));
+            ga.rotation.x=-Math.PI/2;ga.rotation.z=q[2];
+            ga.position.set(q[0],TOP-0.34,q[1]);bg.add(ga);});
+      }
+
+      if(id==="rajaampat"){/* city 25 system, research 2026-12-24: north up,
+          portrait compressed-sea board. Wayag NW karst maze, Waigeo
+          big NE (Mayalibit NW-SE slit + north isthmus), Waisai town
+          patch on Waigeo south coast, Pianemo mid-west, Batanta +
+          Salawati faint unlabelled context, empty sea gap with
+          sea-break mark, Misool far south with E/S karst fringe and
+          heart lagoon. Dotted boat routes out of Waisai. */
+        var P0=function(nm){var i=names.indexOf(nm);return i>=0?place[i]:[(minX+maxX)/2,(minZ+maxZ)/2];};
+        var pia=P0("Pianemo (Piaynemo)"),way=P0("Wayag"),
+            wai=P0("Waigeo & Teluk Mayalibit"),wsa=P0("Waisai"),
+            mis=P0("Misool");
+        var anchors=place.slice();
+        function bx2(c,w2,h2,d2,x,y,z,ry){var m=new THREE.Mesh(new THREE.BoxGeometry(w2,h2,d2),cm(c));
+          m.position.set(x,y,z);m.rotation.y=ry||0;m.receiveShadow=true;bg.add(m);return m;}
+        function seg2(c,w2,a,b,y){var dx=b[0]-a[0],dz=b[1]-a[1],L=Math.hypot(dx,dz);
+          return bx2(c,L,0.05,w2,(a[0]+b[0])/2,y,(a[1]+b[1])/2,-Math.atan2(dz,dx));}
+        function blob2(c,rx,ry,rz,x,y,z){var m=new THREE.Mesh(
+          new THREE.SphereGeometry(1,LOWFX?12:20,LOWFX?8:12,0,Math.PI*2,0,Math.PI/2),cm(c));
+          m.scale.set(rx,ry,rz);m.position.set(x,y,z);m.receiveShadow=true;bg.add(m);return m;}
+        function disc2(c,r,x,y,z,sx,sz,ry){var m=new THREE.Mesh(
+          new THREE.CylinderGeometry(r,r*1.04,0.09,LOWFX?24:40),cm(c));
+          m.position.set(x,y,z);m.scale.set(sx||1,1,sz||1);m.rotation.y=ry||0;
+          m.receiveShadow=true;bg.add(m);return m;}
+        /* sea board: deep blue base, mid sheet, Dampier Strait band */
+        bx2(0x0b5e7a,21,0.06,27,0,TOP-0.56,0);
+        bx2(0x0e7fa8,19,0.06,25,-0.3,TOP-0.5,0);
+        var damp=bx2(0x0a4e6e,11,0.05,1.7,0.6,TOP-0.44,-1.15);
+        damp.rotation.y=0.1; /* strait south of Waigeo */
+        bx2(0x0a4e6e,17,0.05,2.2,-1,TOP-0.45,12.1); /* Seram Sea south */
+        /* turquoise reef halos tight around land, foam rims */
+        [[way,2.6,1.15,0.85],[pia,2.3,1.12,0.88],[wai,3.4,1.25,0.82],
+         [mis,3.6,1.28,0.62]].forEach(function(q){
+          disc2(0xffffff,q[1]+0.22,q[0][0],TOP-0.42,q[0][1],q[2],q[3]);
+          disc2(0x2ec4b6,q[1],q[0][0],TOP-0.38,q[0][1],q[2],q[3]);});
+        disc2(0x9fe8d8,2.2,3.4,TOP-0.42,1.5,1.25,0.55); /* Batanta reef */
+        disc2(0x9fe8d8,2.5,5.5,TOP-0.42,5.3,1.2,0.6); /* Salawati reef */
+        /* Mayalibit Bay: dark teal slit NW-SE into Waigeo, stacks inside,
+           narrow green isthmus left across its northern head */
+        seg2(0x0b6e7a,0.95,[2.72,-2.7],[1.72,-6.3],TOP+0.04);
+        seg2(0x2ec4b6,0.5,[2.72,-2.75],[1.78,-6.15],TOP+0.07);
+        [[2.45,-3.6],[2.15,-4.7],[1.92,-5.7]].forEach(function(q,i){
+          blob2(i%2?0x2f8f4e:0x3f9e4a,0.34,0.42,0.3,q[0],TOP-0.05,q[1]);});
+        blob2(0x4f9e4a,1.15,0.4,0.55,1.85,TOP-0.08,-6.85); /* isthmus */
+        /* Waigeo jungle massif east, lower karst west, clear of heroes */
+        [[6.3,-6.4,1.7,0.85],[5.6,-4.2,1.5,0.7],[0.7,-5.2,1.2,0.5],
+         [1.1,-6.6,1.1,0.48],[6.6,-4.9,1.2,0.62]].forEach(function(q,i){
+          if(anchors.some(function(a2){return Math.hypot(q[0]-a2[0],q[1]-a2[1])<2.3;}))return;
+          blob2(i%2?0x3f8f46:0x2f7d3e,q[2],q[3],q[2]*0.78,q[0],TOP-0.32,q[1]);});
+        /* Waisai coast: pale town patch + pier ribbon south into strait */
+        disc2(0xe9e0b8,1.55,wsa[0],TOP+0.02,wsa[1]+0.25,1.25,0.72);
+        bx2(0xd9c9a8,0.42,0.07,1.9,wsa[0]-0.35,TOP-0.28,wsa[1]+1.55);
+        bx2(0xe9e4d8,1.7,0.06,0.4,wsa[0]+1.15,TOP-0.3,wsa[1]+1.05);
+        /* faint context jungle on Batanta / Salawati, low and unlabelled */
+        [[2.6,1.5],[4.2,1.6],[4.8,5.3],[6.3,5.4]].forEach(function(q,i){
+          blob2(i%2?0x7fae62:0x8fbc70,1.25,0.42,0.72,q[0],TOP-0.42,q[1]);});
+        /* Misool three bands + heart lagoon in the SE fringe */
+        blob2(0x8fbc70,2.2,0.42,1.15,-0.9,TOP-0.3,7.6); /* NE lowland */
+        blob2(0x3f8f46,2.5,0.68,1.3,-3.6,TOP-0.3,8.0); /* karst middle */
+        blob2(0x2f7d3e,3.0,0.6,0.95,-3.4,TOP-0.3,9.35); /* south bund */
+        var heart=disc2(0x2ee6d6,0.62,0.55,TOP-0.3,9.55,1,1.05);
+        disc2(0x2ee6d6,0.42,0.28,TOP-0.28,9.25,1,1);
+        disc2(0x2ee6d6,0.42,0.84,TOP-0.28,9.25,1,1);
+        /* karst fringe dots dissolving SE/S of Misool */
+        for(var fr=0;fr<(LOWFX?12:24);fr++){
+          var fa=-0.5+fr*0.16,fx2=mis[0]+Math.cos(fa)*(4.1+((fr*37)%10)/14),
+              fz2=mis[1]+1.55+Math.sin(fa)*1.15+((fr*29)%10)/22;
+          if(anchors.some(function(a2){return Math.hypot(fx2-a2[0],fz2-a2[1])<2.2;}))continue;
+          blob2(fr%2?0x2f8f4e:0x3f9e4a,0.34,0.5,0.3,fx2,TOP-0.34,fz2);}
+        /* sea-break mark across the compressed gap: paired white zigzags,
+           west/centre only, never over Batanta/Salawati or invented isles */
+        for(var sb=0;sb<9;sb++){
+          var sx2=-7.6+sb*0.95,sz2=3.55+(sb%2?0.28:-0.28);
+          var dash=bx2(0xffffff,0.72,0.05,0.15,sx2,TOP-0.3,sz2);
+          dash.rotation.y=sb%2?-0.55:0.55;
+          var dash2=bx2(0xffffff,0.72,0.05,0.15,sx2,TOP-0.3,sz2+0.62);
+          dash2.rotation.y=sb%2?-0.55:0.55;}
+        /* dotted cream boat routes out of Waisai: Pianemo, Wayag, Misool */
+        var routes=[[[wsa[0]-0.7,wsa[1]+1.2],[0.6,-0.7],[pia[0]+1.9,pia[1]+0.9]],
+          [[wsa[0]-1.4,wsa[1]-0.6],[-0.8,-4.6],[-3.4,-6.9],[way[0]+1.6,way[1]+1.3]],
+          [[wsa[0]-0.9,wsa[1]+1.7],[0.2,2.2],[-1.6,4.9],[mis[0]+2.3,mis[1]-1.2]]];
+        routes.forEach(function(route){
+          for(var rs=0;rs<route.length-1;rs++){
+            var ra3=route[rs],rb3=route[rs+1],
+                rdx=rb3[0]-ra3[0],rdz=rb3[1]-ra3[1],
+                rL=Math.hypot(rdx,rdz),rsteps=Math.max(2,Math.floor(rL/0.85));
+            for(var rd2=0;rd2<rsteps;rd2++){if(rd2%2)continue;
+              var rt2=(rd2+0.5)/rsteps,
+                  rx2=ra3[0]+rdx*rt2,rz2=ra3[1]+rdz*rt2;
+              if(anchors.some(function(a2){return Math.hypot(rx2-a2[0],rz2-a2[1])<2.15;}))continue;
+              var rdash=bx2(0xfff6dd,0.52,0.05,0.15,rx2,TOP-0.3,rz2);
+              rdash.rotation.y=-Math.atan2(rdz,rdx);}}});
+        /* jungle cones on Waigeo/Misool away from heroes and the slit */
+        for(var cn=0;cn<(LOWFX?16:34);cn++){
+          var zone=cn%2,cx3=zone?-6.6+rnd()*7.2:0.2+rnd()*6.8,
+              cz3=zone?6.9+rnd()*2.7:-7.7+rnd()*4.6;
+          if(anchors.some(function(a2){return Math.hypot(cx3-a2[0],cz3-a2[1])<2.25;}))continue;
+          if(!onLand(cx3,cz3))continue;
+          if(Math.abs(cz3+3.6*(cx3-2.72)+2.7)<0.75&&cx3>1.3&&cx3<3.1)continue;
+          var cone=new THREE.Mesh(new THREE.ConeGeometry(0.3,0.9,LOWFX?6:8),
+            cm(cn%3?0x1f6b3a:0x2f8f4e));
+          cone.position.set(cx3,TOP+0.42,cz3);bg.add(cone);}
+        /* north arrow + ghost arrows: Pacific N, Sorong SE, Seram S */
+        bx2(0x063b4d,0.14,0.1,1.15,-8.7,TOP-0.28,-10.9);
+        var nArrow=new THREE.Mesh(new THREE.ConeGeometry(0.34,0.75,4),cm(0xff5a3c));
+        nArrow.rotation.x=-Math.PI/2;nArrow.rotation.y=Math.PI/4;
+        nArrow.position.set(-8.7,TOP-0.26,-11.75);bg.add(nArrow);
+        [[8.9,6.9,-0.8],[0,12.6,Math.PI]].forEach(function(q){
+          var ga=new THREE.Mesh(new THREE.ConeGeometry(0.3,0.85,4),cm(0x9fc6cf));
+          ga.rotation.x=-Math.PI/2;ga.rotation.z=q[2];
+          ga.position.set(q[0],TOP-0.34,q[1]);bg.add(ga);});
+      }
+
+      if(id==="karimunjawa"){/* city 26 system, research 2026-12-24: north up,
+          landscape compressed-sea board. Rabbit twins centre-east
+          (hilly Karimunjawa S, flatter Kemujan NNE) with mangrove
+          channel + bridge waist, town/harbour SW coast, Menjangan
+          Besar S of town, Kecil SW, Cemara pair far NW with Gosong
+          crescent, Sintok/Cilik low east, Jepara inset SE with
+          dashed ferry line, dotted boat circuit. Not to scale. */
+        var P0=function(nm){var i=names.indexOf(nm);return i>=0?place[i]:[(minX+maxX)/2,(minZ+maxZ)/2];};
+        var shk=P0("Penangkaran Hiu Menjangan Besar"),
+            twn=P0("Pulau Karimunjawa & Kota Pelabuhan"),
+            gel=P0("Pantai Tanjung Gelam"),mkc=P0("Pulau Menjangan Kecil"),
+            cbs=P0("Pulau Cemara Besar"),ckc=P0("Pulau Cemara Kecil & Gosong Cemara");
+        var anchors=place.slice();
+        function bx2(c,w2,h2,d2,x,y,z,ry){var m=new THREE.Mesh(new THREE.BoxGeometry(w2,h2,d2),cm(c));
+          m.position.set(x,y,z);m.rotation.y=ry||0;m.receiveShadow=true;bg.add(m);return m;}
+        function seg2(c,w2,a,b,y){var dx=b[0]-a[0],dz=b[1]-a[1],L=Math.hypot(dx,dz);
+          return bx2(c,L,0.05,w2,(a[0]+b[0])/2,y,(a[1]+b[1])/2,-Math.atan2(dz,dx));}
+        function blob2(c,rx,ry,rz,x,y,z){var m=new THREE.Mesh(
+          new THREE.SphereGeometry(1,LOWFX?12:20,LOWFX?8:12,0,Math.PI*2,0,Math.PI/2),cm(c));
+          m.scale.set(rx,ry,rz);m.position.set(x,y,z);m.receiveShadow=true;bg.add(m);return m;}
+        function disc2(c,r,x,y,z,sx,sz,ry){var m=new THREE.Mesh(
+          new THREE.CylinderGeometry(r,r*1.04,0.09,LOWFX?24:40),cm(c));
+          m.position.set(x,y,z);m.scale.set(sx||1,1,sz||1);m.rotation.y=ry||0;
+          m.receiveShadow=true;bg.add(m);return m;}
+        /* Java Sea board: deep edge, mid sheet, darker north water */
+        bx2(0x0b5e7a,23.4,0.06,17.8,0,TOP-0.56,0);
+        bx2(0x12809c,22.2,0.06,16.6,-0.2,TOP-0.5,0);
+        bx2(0x0a4e6e,22.2,0.05,2.0,-0.2,TOP-0.44,-7.6); /* open sea north */
+        /* turquoise reef shelf + white foam halo around every island */
+        [[cbs,2.75,1.1,0.82],[ckc,2.45,1.08,0.85],[mkc,2.3,0.92,1.12],
+         [shk,2.55,0.95,1.15],[1.1,1.2,4.6,0.72],[5.1,-4.5,3.1,0.95]]
+        .forEach(function(q){
+          var cx2=q[0].length?q[0][0]:q[0],cz2=q[0].length?q[0][1]:q[1],
+              rr=q[0].length?q[1]:q[2],sx2=q[0].length?q[2]:q[3],
+              sz2=q[0].length?q[3]:0.8;
+          disc2(0xffffff,rr+0.24,cx2,TOP-0.42,cz2,sx2,sz2);
+          disc2(0x2ec4b6,rr,cx2,TOP-0.38,cz2,sx2,sz2);});
+        disc2(0x9fe8d8,2.0,8.6,TOP-0.42,-3.6,1.15,0.8); /* Sintok reef */
+        disc2(0x9fe8d8,1.8,9.1,TOP-0.42,0.6,1.1,0.8); /* Cilik reef */
+        /* white sand aprons over the small-island plateaus */
+        disc2(0xffffff,2.05,cbs[0],TOP+0.0,cbs[1],1.05,0.8);
+        disc2(0xffffff,1.75,ckc[0],TOP+0.0,ckc[1],1.05,0.82);
+        disc2(0xfff3d6,1.35,shk[0],TOP+0.0,shk[1],0.9,1.3);
+        disc2(0xfff3d6,1.2,mkc[0],TOP+0.0,mkc[1],0.9,1.25);
+        /* Gosong Cemara: treeless white crescent NE of Cemara Kecil */
+        for(var gs=0;gs<7;gs++){var ga=-0.9+gs*0.3;
+          disc2(0xffffff,0.62,-4.55+Math.sin(ga)*1.15,TOP-0.3,
+            -2.75+Math.cos(ga)*0.62,1.25,0.72,ga);}
+        /* mangrove channel between the twins + short bridge */
+        seg2(0x0b6e7a,0.72,[2.55,-2.2],[5.3,-1.8],TOP+0.03);
+        seg2(0x2ec4b6,0.36,[2.55,-2.2],[5.3,-1.8],TOP+0.06);
+        seg2(0xe9e4d8,0.36,[3.75,-2.5],[4.35,-1.45],TOP+0.1); /* bridge */
+        disc2(0x1f5c3a,1.5,3.1,TOP+0.01,-2.85,1.15,0.75); /* mangrove waist */
+        /* main-island hill spine + peak, clear of heroes */
+        [[2.6,0.1,1.55,0.95],[4.6,1.5,1.35,0.72],[1.7,-1.0,1.3,0.6],
+         [4.3,3.1,1.15,0.55],[-0.9,-0.9,1.2,0.5]].forEach(function(q,i){
+          if(anchors.some(function(a2){return Math.hypot(q[0]-a2[0],q[1]-a2[1])<1.95;}))return;
+          blob2(i%2?0x3f8f46:0x2f7d3e,q[2],q[3],q[2]*0.8,q[0],TOP-0.3,q[1]);});
+        /* Kemujan paler scrub, forked west bays kept wet */
+        [[5.9,-6.1,1.2,0.42],[4.3,-5.9,1.0,0.36],[6.2,-3.1,0.95,0.34]]
+        .forEach(function(q,i){
+          if(anchors.some(function(a2){return Math.hypot(q[0]-a2[0],q[1]-a2[1])<2.0;}))return;
+          blob2(i%2?0x8fbc70:0x7fae62,q[2],q[3],q[2]*0.8,q[0],TOP-0.32,q[1]);});
+        seg2(0x2ec4b6,0.5,[2.75,-3.3],[3.65,-3.35],TOP+0.04); /* west bay */
+        seg2(0x2ec4b6,0.5,[2.95,-4.45],[3.95,-4.65],TOP+0.04);
+        /* coast road ribbon SW coast: Tanjung Gelam -> town -> south point */
+        [[-2.2,0.75],[-0.7,2.15],[0.85,3.85],[1.65,5.05]].forEach(function(q,i,arr){
+          if(i<arr.length-1)seg2(0xf3e5cf,0.24,q,arr[i+1],TOP+0.045);});
+        /* Sintok / Cilik low background pops, unlabelled */
+        blob2(0x5da854,1.15,0.5,0.85,8.6,TOP-0.38,-3.6);
+        blob2(0x6fbf58,0.92,0.44,0.7,9.1,TOP-0.38,0.6);
+        /* Jepara inset SE: framed locator, Java north coast, pier,
+           arrow back NW; never a landmass on the south edge */
+        bx2(0xfff6dd,3.9,0.07,2.9,8.8,TOP-0.36,5.95);
+        bx2(0x12809c,3.55,0.07,2.55,8.8,TOP-0.32,5.95);
+        blob2(0x7cc96a,1.75,0.42,0.85,8.8,TOP-0.34,6.75); /* Java coast */
+        bx2(0xe9e4d8,0.34,0.07,1.15,8.15,TOP-0.26,5.75); /* Kartini pier */
+        [[8.35,6.55],[8.85,6.7],[9.35,6.5]].forEach(function(q,i){
+          bx2(i%2?0xffffff:0xffe0b2,0.42,0.3,0.36,q[0],TOP-0.12,q[1]);
+          var rf=new THREE.Mesh(new THREE.ConeGeometry(0.34,0.24,4),
+            cm(0xb65c3d));rf.rotation.y=Math.PI/4;
+          rf.position.set(q[0],TOP+0.15,q[1]);bg.add(rf);});
+        var jArrow=new THREE.Mesh(new THREE.ConeGeometry(0.3,0.85,4),cm(0xff5a3c));
+        jArrow.rotation.x=-Math.PI/2;jArrow.rotation.z=2.35;
+        jArrow.position.set(6.55,TOP-0.3,4.55);bg.add(jArrow);
+        /* dotted cream boat circuit + dashed ferry line to Jepara */
+        var routes=[[[twn[0]-0.4,twn[1]+1.5],[1.35,5.1],[shk[0]+1.15,shk[1]-0.4]],
+          [[shk[0]-1.5,shk[1]+0.5],[-0.95,6.9],[mkc[0]+1.2,mkc[1]+0.35]],
+          [[mkc[0]-0.7,mkc[1]-1.2],[-4.6,3.4],[-5.6,0.6],[ckc[0]+1.15,ckc[1]+0.9]],
+          [[ckc[0]+0.4,ckc[1]-1.35],[-6.1,-2.9],[cbs[0]+1.35,cbs[1]+0.75]],
+          [[gel[0]-1.35,gel[1]+0.8],[-4.9,2.3],[-5.9,-0.2],[ckc[0]-0.5,ckc[1]+1.3]],
+          [[twn[0]+1.35,twn[1]+1.15],[4.6,5.15],[6.35,5.35],[7.35,5.6]]];
+        routes.forEach(function(route){
+          for(var rs=0;rs<route.length-1;rs++){
+            var ra3=route[rs],rb3=route[rs+1],
+                rdx=rb3[0]-ra3[0],rdz=rb3[1]-ra3[1],
+                rL=Math.hypot(rdx,rdz),rsteps=Math.max(2,Math.floor(rL/0.85));
+            for(var rd2=0;rd2<rsteps;rd2++){if(rd2%2)continue;
+              var rt2=(rd2+0.5)/rsteps,
+                  rx2=ra3[0]+rdx*rt2,rz2=ra3[1]+rdz*rt2;
+              if(anchors.some(function(a2){return Math.hypot(rx2-a2[0],rz2-a2[1])<2.05;}))continue;
+              var rdash=bx2(0xfff6dd,0.52,0.05,0.15,rx2,TOP-0.3,rz2);
+              rdash.rotation.y=-Math.atan2(rdz,rdx);}}});
+        /* jungle cones on the twins away from heroes/runway/channel */
+        for(var cn=0;cn<(LOWFX?18:38);cn++){
+          var zone=cn%2,cx3=zone?2.9+rnd()*3.6:-2.9+rnd()*7.6,
+              cz3=zone?-6.4+rnd()*3.4:-1.7+rnd()*6.4;
+          if(anchors.some(function(a2){return Math.hypot(cx3-a2[0],cz3-a2[1])<2.2;}))continue;
+          if(!onLand(cx3,cz3))continue;
+          if(cx3>3.2&&cz3<-3.2)continue; /* runway clearing */
+          if(Math.abs(cz3+2.0)<0.55&&cx3>2.3&&cx3<5.5)continue; /* channel */
+          var cone=new THREE.Mesh(new THREE.ConeGeometry(0.3,0.9,LOWFX?6:8),
+            cm(cn%3?0x1f6b3a:0x2f8f4e));
+          cone.position.set(cx3,TOP+0.42,cz3);bg.add(cone);}
+        /* north arrow NW */
+        bx2(0x063b4d,0.14,0.1,1.15,-9.9,TOP-0.28,-6.7);
+        var nArrow=new THREE.Mesh(new THREE.ConeGeometry(0.34,0.75,4),cm(0xff5a3c));
+        nArrow.rotation.x=-Math.PI/2;nArrow.rotation.y=Math.PI/4;
+        nArrow.position.set(-9.9,TOP-0.26,-7.55);bg.add(nArrow);
+      }
+
+      if(id==="palembang"){/* city 23 system, research 2026-12-24: north up,
+          landscape, broken scale. SW highlands: Dempo + Pagar Alam east
+          foot. Wide BROWN Musi ribbon SW->NE exiting NE toward Bangka
+          Strait. NE Palembang inset magnified: Ampera deck N-S, Kemaro
+          in the river ENE, Jakabaring SE on the south bank. Dashed
+          inset ring marks the scale break. */
+        var P0=function(nm){var i=names.indexOf(nm);return i>=0?place[i]:[(minX+maxX)/2,(minZ+maxZ)/2];};
+        var amp=P0("Jembatan Ampera"),kem=P0("Pulau Kemaro"),
+            jak=P0("Jakabaring Sport City"),dem=P0("Gunung Dempo & Pagar Alam");
+        var anchors=place.slice();
+        function bx2(c,w2,h2,d2,x,y,z,ry){var m=new THREE.Mesh(new THREE.BoxGeometry(w2,h2,d2),cm(c));
+          m.position.set(x,y,z);m.rotation.y=ry||0;m.receiveShadow=true;bg.add(m);return m;}
+        function seg2(c,w2,a,b,y){var dx=b[0]-a[0],dz=b[1]-a[1],L=Math.hypot(dx,dz);
+          return bx2(c,L,0.05,w2,(a[0]+b[0])/2,y,(a[1]+b[1])/2,-Math.atan2(dz,dx));}
+        function blob2(c,rx,ry,rz,x,y,z){var m=new THREE.Mesh(
+          new THREE.SphereGeometry(1,LOWFX?12:20,LOWFX?8:12,0,Math.PI*2,0,Math.PI/2),cm(c));
+          m.scale.set(rx,ry,rz);m.position.set(x,y,z);m.receiveShadow=true;bg.add(m);return m;}
+        function disc2(c,r,x,y,z,sx,sz,ry){var m=new THREE.Mesh(
+          new THREE.CylinderGeometry(r,r*1.04,0.09,LOWFX?24:40),cm(c));
+          m.position.set(x,y,z);m.scale.set(sx||1,1,sz||1);m.rotation.y=ry||0;
+          m.receiveShadow=true;bg.add(m);return m;}
+        /* Bangka Strait water NE corner + swampy delta east */
+        var sea=bx2(0x2a9db8,9,0.06,9,10.6,TOP-0.5,-6.2);sea.rotation.y=0.5;
+        blob2(0x8fd0a0,3.4,0.22,2.2,8.2,TOP-0.32,3.6);
+        blob2(0x7cc98e,2.8,0.2,1.9,5.4,TOP-0.32,5.2);
+        /* highland plinth SW so Dempo corner pops above the lowland */
+        blob2(0x5aa64d,4.6,0.85,3.6,dem[0]-0.6,TOP-0.42,dem[1]+0.4);
+        blob2(0x4f9e4a,3.4,0.7,2.7,dem[0]+2.6,TOP-0.4,dem[1]+2.2);
+        blob2(0x66b552,3.0,0.55,2.4,-3.4,TOP-0.36,4.6);
+        /* Barisan foothill blobs along the south-west edge */
+        for(var rd=0;rd<6;rd++){var rt=rd/5;
+          blob2(rd%2?0x3f8f46:0x4f9e4a,2.1,0.8,1.7,
+            -9.2+rt*7.5,TOP-0.34,5.9-rt*1.6);}
+        /* Musi ribbon: tan banks underlay, brown water, darker flow
+           chevrons pointing NE. Narrow in highlands, widest at Kemaro. */
+        var musi=[[-6.2,1.4],[-3.6,0.2],[-0.8,-1.1],[1.4,-1.85],
+          [amp[0],amp[1]],[5.8,-2.95],[kem[0],kem[1]],[11.2,-4.9]];
+        var mw=[0.85,1.15,1.5,1.8,1.95,2.15,2.7,2.9];
+        for(var mi=0;mi<musi.length-1;mi++){
+          seg2(0xc9b18c,mw[mi]+0.55,musi[mi],musi[mi+1],TOP+0.015);
+          seg2(0x8a6238,mw[mi],musi[mi],musi[mi+1],TOP+0.05);}
+        for(var fc=0;fc<(LOWFX?10:20);fc++){var ft2=fc/19,
+            fseg=Math.min(musi.length-2,Math.floor(ft2*(musi.length-1))),
+            flt=ft2*(musi.length-1)-fseg,
+            fx2=musi[fseg][0]+(musi[fseg+1][0]-musi[fseg][0])*flt,
+            fz2=musi[fseg][1]+(musi[fseg+1][1]-musi[fseg][1])*flt;
+          if(anchors.some(function(q){return Math.hypot(fx2-q[0],fz2-q[1])<1.7;}))continue;
+          var ch=bx2(0x6e4e2a,0.5,0.04,0.12,fx2,TOP+0.1,fz2+(fc%3-1)*0.4);
+          ch.rotation.y=-0.42;}
+        /* tributary stubs: Ogan from south, Komering from south-east */
+        seg2(0xc9b18c,1.0,[0.6,5.6],[1.3,-0.9],TOP+0.015);
+        seg2(0x8a6238,0.65,[0.6,5.6],[1.3,-0.9],TOP+0.05);
+        seg2(0xc9b18c,0.95,[6.8,5.8],[4.6,-1.6],TOP+0.015);
+        seg2(0x8a6238,0.6,[6.8,5.8],[4.6,-1.6],TOP+0.05);
+        /* Palembang city carpets: Ilir north bank, Ulu south bank */
+        var ilir=bx2(0xe9e0b8,9.6,0.06,3.6,1.6,TOP+0.02,-4.9);ilir.rotation.y=-0.06;
+        var ulu=bx2(0xe2d6ae,8.6,0.06,2.6,3.4,TOP+0.02,0.55);ulu.rotation.y=-0.1;
+        var blockC=[0xfff3e0,0xffe0b2,0xf3e5cf,0xe8dcc4,0xf6cfa5];
+        for(var bi=0;bi<(LOWFX?26:56);bi++){
+          var north=bi%3!==2;
+          var bx3=north?-2.6+rnd()*8.6:0.2+rnd()*7.4,
+              bz3=north?-6.4+rnd()*2.9:-0.5+rnd()*1.9;
+          if(anchors.some(function(q){return Math.hypot(bx3-q[0],bz3-q[1])<1.95;}))continue;
+          var bh=0.3+rnd()*0.85;
+          bx2(blockC[bi%5],0.42+rnd()*0.3,bh,0.4+rnd()*0.3,bx3,TOP+bh/2,bz3,rnd()*0.5);
+          var grf=new THREE.Mesh(new THREE.ConeGeometry(0.33,0.28,4),
+            cm(bi%4?0x9a4a26:0x0e7c8c));
+          grf.rotation.y=Math.PI/4;grf.scale.set(1.3,1,0.85);
+          grf.position.set(bx3,TOP+bh+0.13,bz3);bg.add(grf);}
+        /* stilt houses + rumah rakit along the south bank, ketek boats */
+        for(var sh=0;sh<(LOWFX?8:16);sh++){
+          var sx=-1.8+sh*0.62,sz=-0.62+Math.sin(sh*1.3)*0.22;
+          if(anchors.some(function(q){return Math.hypot(sx-q[0],sz-q[1])<2.0;}))continue;
+          bx2(0x6b4423,0.09,0.4,0.09,sx-0.16,TOP+0.2,sz);
+          bx2(0x6b4423,0.09,0.4,0.09,sx+0.16,TOP+0.2,sz);
+          bx2(0xf3e5cf,0.52,0.34,0.42,sx,TOP+0.57,sz);
+          var srf=new THREE.Mesh(new THREE.ConeGeometry(0.44,0.32,4),cm(0x9a4a26));
+          srf.rotation.y=Math.PI/4;srf.scale.z=0.82;
+          srf.position.set(sx,TOP+0.9,sz);bg.add(srf);}
+        [[-2.2,-0.55,0.4],[2.1,-2.5,-0.3],[6.9,-4.35,0.35],[0.2,-1.5,0.2]]
+          .forEach(function(q){
+            var hull=bx2(0x7a4a26,0.85,0.14,0.24,q[0],TOP+0.14,q[1],q[2]);
+            bx2(0xc94f2e,0.38,0.06,0.3,q[0],TOP+0.3,q[1],q[2]);});
+        /* roads: Palembang-Pagar Alam spine SW, Jakabaring avenues SE */
+        function roadP(pts){for(var i2=0;i2<pts.length-1;i2++){
+          seg2(0xe8d9b0,0.34,pts[i2],pts[i2+1],TOP+0.07);
+          seg2(0xffffff,0.06,pts[i2],pts[i2+1],TOP+0.1);}}
+        roadP([[amp[0]-0.6,amp[1]+1.6],[0.4,1.8],[-2.4,3.2],
+          [dem[0]+3.1,dem[1]+1.3],[dem[0]+2.55,dem[1]+0.2]]);
+        roadP([[amp[0]+0.7,amp[1]+1.7],[5.6,0.6],[jak[0]-1.6,jak[1]-0.4]]);
+        roadP([[jak[0]-1.2,jak[1]+2.2],[jak[0]+2.6,jak[1]+2.0]]);
+        /* dashed inset ring around the magnified Palembang cluster */
+        for(var dg=0;dg<44;dg++){if(dg%2)continue;var da2=dg/44*Math.PI*2;
+          var dx2=3.1+Math.cos(da2)*7.6,dz2=-2.35+Math.sin(da2)*4.55;
+          var dash=bx2(0xffffff,0.62,0.05,0.14,dx2,TOP+0.09,dz2);
+          dash.rotation.y=-da2-Math.PI/2;}
+        /* palms on banks + rainforest cones in the SW highlands */
+        for(var pm=0;pm<(LOWFX?10:22);pm++){
+          var px4=-3+rnd()*12.5,pz4=pm%2?-6.6+rnd()*1.4:1.6+rnd()*2.6;
+          if(anchors.some(function(q){return Math.hypot(px4-q[0],pz4-q[1])<1.9;}))continue;
+          var trunk=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.07,0.85,6),cm(0x8a5a34));
+          trunk.position.set(px4,TOP+0.42,pz4);bg.add(trunk);
+          var crown=new THREE.Mesh(new THREE.ConeGeometry(0.42,0.5,7),cm(0x27ad6c));
+          crown.position.set(px4,TOP+1.0,pz4);crown.scale.z=0.7;bg.add(crown);}
+        for(var cn=0;cn<(LOWFX?14:30);cn++){
+          var cx3=-9.6+rnd()*7.5,cz3=0.6+rnd()*6.2;
+          if(anchors.some(function(q){return Math.hypot(cx3-q[0],cz3-q[1])<2.1;}))continue;
+          if(!onLand(cx3,cz3))continue;
+          var cone=new THREE.Mesh(new THREE.ConeGeometry(0.3,0.9,LOWFX?6:8),
+            cm(cn%3?0x1f6b3a:0x2f8f4e));
+          cone.position.set(cx3,TOP+0.42,cz3);bg.add(cone);}
+        /* north arrow + ghost arrows: Jambi NW, Lampung S, Bangka NE */
+        bx2(0x063b4d,0.14,0.1,1.15,-10.6,TOP+0.08,-6.4);
+        var nArrow=new THREE.Mesh(new THREE.ConeGeometry(0.34,0.75,4),cm(0xff5a3c));
+        nArrow.rotation.x=-Math.PI/2;nArrow.rotation.y=Math.PI/4;
+        nArrow.position.set(-10.6,TOP+0.1,-7.25);bg.add(nArrow);
+        [[-10.2,-4.6,0.7],[2.2,7.6,Math.PI],[11.4,-6.6,-0.8]].forEach(function(q){
+          var ga=new THREE.Mesh(new THREE.ConeGeometry(0.3,0.85,4),cm(0x9fc6cf));
+          ga.rotation.x=-Math.PI/2;ga.rotation.z=q[2];
+          ga.position.set(q[0],TOP-0.3,q[1]);bg.add(ga);});
+      }
+
       w.add(sfBake(bg,{cast:false}));
       /* hills + farm patches + city roads, sampled on land away from places */
       var keep=place.map(function(p,i){return[p[0],p[1],footR(i)*1.25];});
@@ -2188,6 +3630,15 @@ window.SimbaFrontRegions=function(ctx){
           if(id==="cirebonvac"&&(fz<0.72*fx-8.8||Math.hypot(fx-0.2,fz-0.8)<3.1))continue;
           if(id==="purwokerto"&&(fz>4.6||fz<-3.4||fx<-7.2&&fz>0.4))continue;
           if(id==="tegal"&&(fz<-3.9||fz>2.6||fx>6.4&&fz>1.2))continue;
+          if(id==="blitar"&&(fz>4.2||fz<-3.2||fx<-4.6))continue;
+          if(id==="banyuwangi"&&(fz>3.4||fz<-3.6&&fx>2.5||fx>7.6))continue; /* no paddies on Baluran gold/south forest/strait */
+          if(id==="makassar"&&(fz<-3.4||fx<-3.6||fz>5.2))continue; /* rice only Maros plain */
+          if(id==="lombok"&&(fz>3.2||fz<-3.0||fx<-4.2))continue;
+          if(id==="manado"&&(fz<2.5||fx>4.6))continue;
+          if(id==="medan"&&!(fz<-4.6||fz>-2.4&&fz<2.6&&fx<-0.8))continue;
+          if(id==="padang"&&(fx<-2.6||fz>3.4&&fx<3.2))continue;
+          if(id==="palembang"&&(fz<-0.4||fx<-3.4||Math.abs(fz+0.42*fx+0.6)<1.5))continue;
+          if(id==="bajo"&&fx<9.4)continue; /* fields only on the Flores slice, never savanna islands/sea */ /* paddies only SE lowland, never Musi/city/Dempo */ /* rice only highland plateau, never Mentawai/Padang city */ /* fields only Deli plain + Karo patchwork, never lake/sea */ /* rice only Tomohon/Tondano west shore */ /* rice only central plain: no paddies on Rinjani/Gilis/dry south */ /* no paddies on coast/Kelud/Wilis/Tulungagung hills */
           if(id==="bogor"&&(fx<-4.2&&fz>0.6||fz<-5.4&&fx<3.6||Math.hypot(fx-4.4,fz+0.9)<4.1||Math.hypot(fx+6.2,fz+4.9)<3.6))continue; /* no paddies on ocean/Bogor city/volcanoes */ /* no paddies on Bukit/west/north coast */
           var fu=unitAt(fx,fz);if(!fu||/^Kota /.test(fu.name))continue;
           if(TP.hills==="S"&&fz>minZ+Ht*0.78)continue;
@@ -2224,7 +3675,7 @@ window.SimbaFrontRegions=function(ctx){
       w.add(sfBake(bg,{cast:false}));buildTerrain(w);
       var ob=new THREE.Object3D(),blocks=[],keep=place.map(function(p,i){return[p[0],p[1],footR(i)*1.1];}),trees=[],N=Math.round((LOWFX?0.5:1)*Math.min(700,landA*1.6));
       for(var i=0;i<N*6&&trees.length<N;i++){var x=-FW*K/2+rnd()*FW*K,z=-FH*K/2+rnd()*FH*K;if(!onLand(x,z)||!onLand(x+0.45,z)||!onLand(x-0.45,z)||!onLand(x,z+0.45)||!onLand(x,z-0.45))continue;
-        if(keep.some(function(q){return(x-q[0])*(x-q[0])+(z-q[1])*(z-q[1])<q[2]*q[2];}))continue;if(id==="malang"&&Math.hypot(x-place[4][0],z-place[4][1])<3.5)continue;if(id==="dieng"&&x>0.4&&x<4.8&&z>-0.9&&z<3.9)continue;if(id==="bromo"&&(Math.pow((x-0.1)/5.6,2)+Math.pow((z+2.3)/4.5,2)<1||Math.hypot(x+1.5,z-1.75)<3.2))continue;if(id==="solo"&&(Math.abs(x-4.35)<0.75&&z>-2.4||Math.hypot(x+9.7,z+3.05)<2.6||x>9.6))continue;if(id==="surabayavac"&&(z<0.6||x>0.2&&z>5.6))continue;if(id==="lamonganvac"&&z<-3.9)continue;if(id==="jakarta"&&(z<1.9||Math.abs(x-3.55)<0.8&&z>5.4&&z<10.8))continue;if(id==="banten"&&(z<-2.0&&x>0.2))continue;if(id==="bogor"&&(x<-4.2&&z>0.6||z<-5.6&&x<3.4))continue;if(id==="garut"&&z>5.6)continue;if(id==="cirebonvac"&&(z<0.72*x-8.8||Math.hypot(x-0.2,z-0.8)<3.0))continue;if(id==="purwokerto"&&(z>5.6||z<-4.2))continue;if(id==="tegal"&&(z<-4.4||z>6.4))continue;var uu=null;for(var ui=0;ui<units.length&&!uu;ui++)if(units[ui].rings.some(function(r){return pip([x,z],r);}))uu=units[ui];
+        if(keep.some(function(q){return(x-q[0])*(x-q[0])+(z-q[1])*(z-q[1])<q[2]*q[2];}))continue;if(id==="malang"&&Math.hypot(x-place[4][0],z-place[4][1])<3.5)continue;if(id==="dieng"&&x>0.4&&x<4.8&&z>-0.9&&z<3.9)continue;if(id==="bromo"&&(Math.pow((x-0.1)/5.6,2)+Math.pow((z+2.3)/4.5,2)<1||Math.hypot(x+1.5,z-1.75)<3.2))continue;if(id==="solo"&&(Math.abs(x-4.35)<0.75&&z>-2.4||Math.hypot(x+9.7,z+3.05)<2.6||x>9.6))continue;if(id==="surabayavac"&&(z<0.6||x>0.2&&z>5.6))continue;if(id==="lamonganvac"&&z<-3.9)continue;if(id==="jakarta"&&(z<1.9||Math.abs(x-3.55)<0.8&&z>5.4&&z<10.8))continue;if(id==="banten"&&(z<-2.0&&x>0.2))continue;if(id==="bogor"&&(x<-4.2&&z>0.6||z<-5.6&&x<3.4))continue;if(id==="garut"&&z>5.6)continue;if(id==="cirebonvac"&&(z<0.72*x-8.8||Math.hypot(x-0.2,z-0.8)<3.0))continue;if(id==="purwokerto"&&(z>5.6||z<-4.2))continue;if(id==="tegal"&&(z<-4.4||z>6.4))continue;if(id==="banyuwangi"&&x>3.4&&z<-3.8)continue;if(id==="lombok"&&z>4.4)continue;if(id==="manado"&&(x>4.0||z<-2.2))continue;if(id==="medan"&&((z<-9.3&&x>-1)||Math.pow((x-1.6)/4.9,2)+Math.pow((z-7.1)/3.6,2)<1))continue;if(id==="padang"&&(z>3.2&&x>-0.5&&x<3.4))continue;if(id==="palembang"&&(z<-0.4&&x>-4.5||Math.abs(z+0.42*x+0.6)<1.35))continue;if(id==="bajo"&&x<8.4)continue;if(id==="rajaampat"&&x>0.8&&z>-0.2&&z<7.0)continue; /* Batanta/Salawati stay faint, Waisai town clear */if(id==="karimunjawa"&&(x>3.2&&z<-3.2||Math.hypot(x-8.8,z-5.9)<2.4))continue; /* Dewadaru runway clearing + Jepara inset clear */var uu=null;for(var ui=0;ui<units.length&&!uu;ui++)if(units[ui].rings.some(function(r){return pip([x,z],r);}))uu=units[ui];
         var yT=uu&&uu.core?TOP:TOP-0.18;if(uu&&/^Kota /.test(uu.name)){blocks.push([x,z,yT,rnd()]);if(rnd()<0.75)blocks.push([x+0.34,z+0.3,yT,rnd()]);continue;}if(TP.farm&&rnd()<0.45)continue;trees.push([x,z,0.36+rnd()*0.3,rnd(),yT]);}
       /* city units get low town blocks instead of forest */
       if(blocks.length){var bgeo=new THREE.BoxGeometry(0.34,1,0.3);bgeo.translate(0,0.5,0);var roofG=new THREE.ConeGeometry(0.19,0.12,4);roofG.rotateY(Math.PI/4);roofG.translate(0,1.08,0);
