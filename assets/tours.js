@@ -2788,6 +2788,8 @@ function loadTourPlace(placeId){
     else if(placeId==="slamaran")buildSlamaranScene();
     else if(placeId==="pesindon")buildPesindonScene();
     else if(placeId==="kaumanbatik")buildKaumanbatikScene();
+    else if(placeId==="sigandu")buildSiganduScene();
+    else if(placeId==="tehpoci")buildTehpociScene();
     else if(placeId==="vanderwijck")buildVanderwijckScene();
     else if(placeId==="menarateratai")buildMenaraterataiScene();
     else if(placeId==="elingbening")buildElingbeningScene();
@@ -2824,7 +2826,7 @@ function showTourLoading(title,text){
 function hideTourLoading(){
   document.getElementById("tourLoading").classList.remove("show");
 }
-var TOUR_PLACE_NAMES={borobudur:"Borobudur",prambanan:"Prambanan",keraton:"Keraton Jogja",tamansari:"Taman Sari",malioboro:"Malioboro",merapi:"Lava Tour Merapi",breksi:"Tebing Breksi",heha:"HeHa Sky View",obelix:"Obelix Hills",seaview:"Obelix Sea View",pengger:"Pinus Pengger",mangunan:"Hutan Pinus Mangunan",parangtritis:"Pantai Parangtritis",timang:"Pantai Timang",jomblang:"Goa Jomblang",pindul:"Goa Pindul & Sungai Oyo",bintang:"Bukit Bintang",alkid:"Alun-alun Kidul",beringharjo:"Pasar Beringharjo",ullen:"Museum Ullen Sentalu",bhumi:"Bhumi Merapi",ibarbo:"Ibarbo Park",suraloka:"Suraloka Interactive Zoo",ledok:"Ledok Sambi",ratuboko:"Ratu Boko",candiijo:"Candi Ijo",indrayanti:"Pantai Indrayanti",drini:"Pantai Drini",wediombo:"Pantai Wediombo",sadranan:"Pantai Sadranan",nglambor:"Pantai Nglambor",siung:"Pantai Siung",ngobaran:"Pantai Ngobaran",srigethuk:"Air Terjun Sri Gethuk",puncaksegoro:"Puncak Segoro",kalibiru:"Kalibiru",pulepayung:"Pule Payung",waduksermo:"Waduk Sermo",kiskendo:"Goa Kiskendo",sonobudoyo:"Museum Sonobudoyo",vredeburg:"Benteng Vredeburg",tamanpintar:"Taman Pintar",jogjabay:"Jogja Bay",sambisari:"Candi Sambisari",kalasan:"Candi Kalasan",sari:"Candi Sari",hehaocean:"HeHa Ocean View",dieng:"Dieng Plateau",nepal:"Nepal van Java",menjer:"Telaga Menjer",silancur:"Silancur Highland",bromo:"Bromo Tengger Semeru",tumpak:"Tumpak Sewu",angkut:"Museum Angkut",jatim2:"Jatim Park 2",santerra:"Santerra de Laponte",jatim1:"Jatim Park 1",bns:"Batu Night Spectacular",selecta:"Taman Rekreasi Selecta",cobanrondo:"Coban Rondo",jatim3:"Jatim Park 3",cobanrais:"Coban Rais",jodipan:"Kampung Warna-Warni Jodipan",balekambang:"Pantai Balekambang",prigen:"Taman Safari Prigen",madaka:"Air Terjun Madakaripura",petik:"Petik Apel Batu",farmhouse:"Farmhouse Susu Lembang",kawahputih:"Kawah Putih Ciwidey",greatasia:"Great Asia Afrika Lembang",floating:"Floating Market Lembang",tangkuban:"Tangkuban Perahu",orchid:"Orchid Forest Cikole",dusun:"Dusun Bambu Lembang",angklung:"Saung Angklung Udjo",trans:"Trans Studio Bandung",anyer:"Pantai Anyer",carita:"Pantai Carita",tanjunglesung:"Tanjung Lesung",sawarna:"Pantai Sawarna",ujungkulon:"Ujung Kulon",baduy:"Baduy · Saba Budaya",krakatau:"Krakatau (Virtual Saja)",kotatua:"Kota Tua Jakarta",monas:"Monas Jakarta",tmii:"TMII Jakarta",dufan:"Ancol & Dufan Jakarta",istiqlal:"Istiqlal & Katedral Jakarta",seribu:"Kepulauan Seribu Jakarta",ragunan:"Ragunan Jakarta",bundaranhi:"Bundaran HI Jakarta",gbk:"GBK Senayan Jakarta",glodok:"Glodok Jakarta",museumgajah:"Museum Nasional Jakarta",blokm:"Blok M Jakarta",pantjoran:"Pantjoran PIK Jakarta",sundakelapa:"Sunda Kelapa Jakarta",jis:"Jakarta International Stadium Jakarta",tebet:"Tebet Eco Park Jakarta",velodrome:"Velodrome Rawamangun Jakarta",setubabakan:"Setu Babakan Jakarta",halim:"Halim Perdanakusuma Jakarta",tanjungpriok:"Tanjung Priok Jakarta",tamansafari:"Taman Safari Bogor",kebunraya:"Kebun Raya Bogor",istanabogor:"Istana Bogor",tugukujang:"Tugu Kujang Bogor",curugnangka:"Curug Nangka Bogor",gunungmas:"Kebun Teh Gunung Mas Puncak",attaawun:"Masjid Atta'awun Puncak",cilember:"Curug Cilember Puncak Bogor",cimoryriverside:"Cimory Riverside · Dairyland Riverside Puncak",tamanbunga:"Taman Bunga Nusantara Cianjur",situgunung:"Situ Gunung Sukabumi",cibodas:"Kebun Raya Cibodas Cianjur",cibeureum:"Curug Cibeureum Cibodas Cianjur",gunungpadang:"Situs Gunung Padang Cianjur",pelabuhanratu:"Pelabuhanratu Sukabumi",cimaja:"Pantai Cimaja Sukabumi",ciletuh:"Geopark Ciletuh Sukabumi",papandayan:"Gunung Papandayan Garut",pangandaran:"Pantai Pangandaran",greencanyon:"Green Canyon Cukang Taneuh Pangandaran",batukaras:"Pantai Batu Karas Pangandaran",cipanasgarut:"Cipanas Garut",darajat:"Darajat Pass Garut",citumang:"Citumang Pangandaran",kampungnaga:"Kampung Naga Tasikmalaya",masjidtasik:"Masjid Agung Tasikmalaya",kasepuhan:"Keraton Kasepuhan Cirebon",sunyaragi:"Gua Sunyaragi Cirebon",sangcipta:"Masjid Agung Sang Cipta Rasa Cirebon",gunungjati:"Makam Sunan Gunung Jati Cirebon",trusmi:"Batik Trusmi Cirebon",kejawanan:"Pantai Kejawanan Cirebon",setupatok:"Setu Patok (Situ Patok) Cirebon",cicerem:"Telaga Biru Cicerem Kuningan",talagaremis:"Talaga Remis Kuningan",linggarjati:"Gedung Perundingan Linggarjati Kuningan",cibulan:"Cibulan Kuningan",curugputri:"Curug Putri Palutungan Kuningan",tamkot:"Taman Kota Kuningan (Tamkot)",wadukdarma:"Waduk Darma Kuningan",kertajati:"Bandara Kertajati Majalengka",jatiwangi:"Jatiwangi Genteng Majalengka",alimam:"Masjid Al-Imam & Alun-Alun Majalengka",panyaweuyan:"Terasering Panyaweuyan Majalengka",curugibun:"Curug Ibun Pelangi Majalengka",situcipanten:"Situ Cipanten Majalengka",talagamanggung:"Museum Talaga Manggung Majalengka",cipasung:"Kebun Teh Cipasung Majalengka",lawangsewu:"Lawang Sewu Semarang",kotalama:"Kota Lama Semarang & Gereja Blenduk",sampookong:"Sam Poo Kong Semarang",gedongsongo:"Candi Gedong Songo Bandungan",dusunsemilir:"Dusun Semilir Bawen",elingbening:"Eling Bening Ambarawa",saloka:"Saloka Theme Park Tuntang",rawapening:"Danau Rawa Pening Ambarawa",ambarawa:"Museum Kereta Api Ambarawa",keratonsolo:"Keraton Solo",mangkunegaran:"Pura Mangkunegaran",tjolomadoe:"De Tjolomadoe",zayed:"Masjid Raya Sheikh Zayed Solo",pasargede:"Pasar Gede Hardjonagoro Solo",laweyan:"Kampung Batik Laweyan Solo",balekambangsolo:"Taman Balekambang Solo",sukuh:"Candi Sukuh Karanganyar",cetho:"Candi Cetho Karanganyar",grojogansewu:"Grojogan Sewu Tawangmangu",kemuning:"Kemuning Sky Hills Karanganyar",jumog:"Air Terjun Jumog Karanganyar",ponggok:"Umbul Ponggok Klaten",plaosan:"Candi Plaosan Klaten",sewu:"Candi Sewu Klaten",rawajombor:"Rawa Jombor Klaten",baturraden:"Baturraden Pancuran Pitu",jenggala:"Curug Jenggala",menarateratai:"Menara Pandang Teratai Purwokerto",vanderwijck:"Benteng Van der Wijck Gombong",menganti:"Pantai Menganti Kebumen",jatijajar:"Goa Jatijajar Kebumen",telukpenyu:"Pantai Teluk Penyu Cilacap",nusakambangan:"Pulau Nusakambangan Cilacap",suwuk:"Pantai Suwuk Kebumen",logending:"Pantai Logending Kebumen",petanahan:"Pantai Petanahan (Pandan Kuning) Kebumen",guci:"Guci Tegal Pancuran 13",pai:"Pantai Alam Indah (PAI) Tegal",cacaban:"Waduk Cacaban Tegal",cantel:"Curug Cantel Bumijawa Tegal",alunaluntegal:"Alun-alun Tegal & Masjid Agung",monumenbahari:"Monumen Bahari Tegal",purwahamba:"Pantai Purwahamba Indah (Purin) Tegal",baronhill:"Bukit Bintang & Baron Hill Guci Tegal",museumbatik:"Museum Batik Pekalongan",pasirkencana:"Pantai Pasir Kencana Pekalongan",jetayu:"Kota Lama Jetayu Pekalongan",slamaran:"Pantai Slamaran Pekalongan"};
+var TOUR_PLACE_NAMES={borobudur:"Borobudur",prambanan:"Prambanan",keraton:"Keraton Jogja",tamansari:"Taman Sari",malioboro:"Malioboro",merapi:"Lava Tour Merapi",breksi:"Tebing Breksi",heha:"HeHa Sky View",obelix:"Obelix Hills",seaview:"Obelix Sea View",pengger:"Pinus Pengger",mangunan:"Hutan Pinus Mangunan",parangtritis:"Pantai Parangtritis",timang:"Pantai Timang",jomblang:"Goa Jomblang",pindul:"Goa Pindul & Sungai Oyo",bintang:"Bukit Bintang",alkid:"Alun-alun Kidul",beringharjo:"Pasar Beringharjo",ullen:"Museum Ullen Sentalu",bhumi:"Bhumi Merapi",ibarbo:"Ibarbo Park",suraloka:"Suraloka Interactive Zoo",ledok:"Ledok Sambi",ratuboko:"Ratu Boko",candiijo:"Candi Ijo",indrayanti:"Pantai Indrayanti",drini:"Pantai Drini",wediombo:"Pantai Wediombo",sadranan:"Pantai Sadranan",nglambor:"Pantai Nglambor",siung:"Pantai Siung",ngobaran:"Pantai Ngobaran",srigethuk:"Air Terjun Sri Gethuk",puncaksegoro:"Puncak Segoro",kalibiru:"Kalibiru",pulepayung:"Pule Payung",waduksermo:"Waduk Sermo",kiskendo:"Goa Kiskendo",sonobudoyo:"Museum Sonobudoyo",vredeburg:"Benteng Vredeburg",tamanpintar:"Taman Pintar",jogjabay:"Jogja Bay",sambisari:"Candi Sambisari",kalasan:"Candi Kalasan",sari:"Candi Sari",hehaocean:"HeHa Ocean View",dieng:"Dieng Plateau",nepal:"Nepal van Java",menjer:"Telaga Menjer",silancur:"Silancur Highland",bromo:"Bromo Tengger Semeru",tumpak:"Tumpak Sewu",angkut:"Museum Angkut",jatim2:"Jatim Park 2",santerra:"Santerra de Laponte",jatim1:"Jatim Park 1",bns:"Batu Night Spectacular",selecta:"Taman Rekreasi Selecta",cobanrondo:"Coban Rondo",jatim3:"Jatim Park 3",cobanrais:"Coban Rais",jodipan:"Kampung Warna-Warni Jodipan",balekambang:"Pantai Balekambang",prigen:"Taman Safari Prigen",madaka:"Air Terjun Madakaripura",petik:"Petik Apel Batu",farmhouse:"Farmhouse Susu Lembang",kawahputih:"Kawah Putih Ciwidey",greatasia:"Great Asia Afrika Lembang",floating:"Floating Market Lembang",tangkuban:"Tangkuban Perahu",orchid:"Orchid Forest Cikole",dusun:"Dusun Bambu Lembang",angklung:"Saung Angklung Udjo",trans:"Trans Studio Bandung",anyer:"Pantai Anyer",carita:"Pantai Carita",tanjunglesung:"Tanjung Lesung",sawarna:"Pantai Sawarna",ujungkulon:"Ujung Kulon",baduy:"Baduy · Saba Budaya",krakatau:"Krakatau (Virtual Saja)",kotatua:"Kota Tua Jakarta",monas:"Monas Jakarta",tmii:"TMII Jakarta",dufan:"Ancol & Dufan Jakarta",istiqlal:"Istiqlal & Katedral Jakarta",seribu:"Kepulauan Seribu Jakarta",ragunan:"Ragunan Jakarta",bundaranhi:"Bundaran HI Jakarta",gbk:"GBK Senayan Jakarta",glodok:"Glodok Jakarta",museumgajah:"Museum Nasional Jakarta",blokm:"Blok M Jakarta",pantjoran:"Pantjoran PIK Jakarta",sundakelapa:"Sunda Kelapa Jakarta",jis:"Jakarta International Stadium Jakarta",tebet:"Tebet Eco Park Jakarta",velodrome:"Velodrome Rawamangun Jakarta",setubabakan:"Setu Babakan Jakarta",halim:"Halim Perdanakusuma Jakarta",tanjungpriok:"Tanjung Priok Jakarta",tamansafari:"Taman Safari Bogor",kebunraya:"Kebun Raya Bogor",istanabogor:"Istana Bogor",tugukujang:"Tugu Kujang Bogor",curugnangka:"Curug Nangka Bogor",gunungmas:"Kebun Teh Gunung Mas Puncak",attaawun:"Masjid Atta'awun Puncak",cilember:"Curug Cilember Puncak Bogor",cimoryriverside:"Cimory Riverside · Dairyland Riverside Puncak",tamanbunga:"Taman Bunga Nusantara Cianjur",situgunung:"Situ Gunung Sukabumi",cibodas:"Kebun Raya Cibodas Cianjur",cibeureum:"Curug Cibeureum Cibodas Cianjur",gunungpadang:"Situs Gunung Padang Cianjur",pelabuhanratu:"Pelabuhanratu Sukabumi",cimaja:"Pantai Cimaja Sukabumi",ciletuh:"Geopark Ciletuh Sukabumi",papandayan:"Gunung Papandayan Garut",pangandaran:"Pantai Pangandaran",greencanyon:"Green Canyon Cukang Taneuh Pangandaran",batukaras:"Pantai Batu Karas Pangandaran",cipanasgarut:"Cipanas Garut",darajat:"Darajat Pass Garut",citumang:"Citumang Pangandaran",kampungnaga:"Kampung Naga Tasikmalaya",masjidtasik:"Masjid Agung Tasikmalaya",kasepuhan:"Keraton Kasepuhan Cirebon",sunyaragi:"Gua Sunyaragi Cirebon",sangcipta:"Masjid Agung Sang Cipta Rasa Cirebon",gunungjati:"Makam Sunan Gunung Jati Cirebon",trusmi:"Batik Trusmi Cirebon",kejawanan:"Pantai Kejawanan Cirebon",setupatok:"Setu Patok (Situ Patok) Cirebon",cicerem:"Telaga Biru Cicerem Kuningan",talagaremis:"Talaga Remis Kuningan",linggarjati:"Gedung Perundingan Linggarjati Kuningan",cibulan:"Cibulan Kuningan",curugputri:"Curug Putri Palutungan Kuningan",tamkot:"Taman Kota Kuningan (Tamkot)",wadukdarma:"Waduk Darma Kuningan",kertajati:"Bandara Kertajati Majalengka",jatiwangi:"Jatiwangi Genteng Majalengka",alimam:"Masjid Al-Imam & Alun-Alun Majalengka",panyaweuyan:"Terasering Panyaweuyan Majalengka",curugibun:"Curug Ibun Pelangi Majalengka",situcipanten:"Situ Cipanten Majalengka",talagamanggung:"Museum Talaga Manggung Majalengka",cipasung:"Kebun Teh Cipasung Majalengka",lawangsewu:"Lawang Sewu Semarang",kotalama:"Kota Lama Semarang & Gereja Blenduk",sampookong:"Sam Poo Kong Semarang",gedongsongo:"Candi Gedong Songo Bandungan",dusunsemilir:"Dusun Semilir Bawen",elingbening:"Eling Bening Ambarawa",saloka:"Saloka Theme Park Tuntang",rawapening:"Danau Rawa Pening Ambarawa",ambarawa:"Museum Kereta Api Ambarawa",keratonsolo:"Keraton Solo",mangkunegaran:"Pura Mangkunegaran",tjolomadoe:"De Tjolomadoe",zayed:"Masjid Raya Sheikh Zayed Solo",pasargede:"Pasar Gede Hardjonagoro Solo",laweyan:"Kampung Batik Laweyan Solo",balekambangsolo:"Taman Balekambang Solo",sukuh:"Candi Sukuh Karanganyar",cetho:"Candi Cetho Karanganyar",grojogansewu:"Grojogan Sewu Tawangmangu",kemuning:"Kemuning Sky Hills Karanganyar",jumog:"Air Terjun Jumog Karanganyar",ponggok:"Umbul Ponggok Klaten",plaosan:"Candi Plaosan Klaten",sewu:"Candi Sewu Klaten",rawajombor:"Rawa Jombor Klaten",baturraden:"Baturraden Pancuran Pitu",jenggala:"Curug Jenggala",menarateratai:"Menara Pandang Teratai Purwokerto",vanderwijck:"Benteng Van der Wijck Gombong",menganti:"Pantai Menganti Kebumen",jatijajar:"Goa Jatijajar Kebumen",telukpenyu:"Pantai Teluk Penyu Cilacap",nusakambangan:"Pulau Nusakambangan Cilacap",suwuk:"Pantai Suwuk Kebumen",logending:"Pantai Logending Kebumen",petanahan:"Pantai Petanahan (Pandan Kuning) Kebumen",guci:"Guci Tegal Pancuran 13",pai:"Pantai Alam Indah (PAI) Tegal",cacaban:"Waduk Cacaban Tegal",cantel:"Curug Cantel Bumijawa Tegal",alunaluntegal:"Alun-alun Tegal & Masjid Agung",monumenbahari:"Monumen Bahari Tegal",purwahamba:"Pantai Purwahamba Indah (Purin) Tegal",baronhill:"Bukit Bintang & Baron Hill Guci Tegal",museumbatik:"Museum Batik Pekalongan",pasirkencana:"Pantai Pasir Kencana Pekalongan",jetayu:"Kota Lama Jetayu Pekalongan",slamaran:"Pantai Slamaran Pekalongan",pesindon:"Kampung Batik Pesindon Pekalongan",kaumanbatik:"Kampung Batik Kauman Pekalongan",sigandu:"Pantai Sigandu Batang",tehpoci:"Teh Poci & Warteg Tegal"};
 function startVirtualTour(placeId){
   placeId=TOUR_PLACE_NAMES[placeId]?placeId:"borobudur";
   if(tour.loading)return;
@@ -3637,6 +3639,16 @@ function enterVirtualTour(placeId){
       objective:"Alun-alun & Masjid Agung Al-Jami\u2019 1852 eksterior \u2014 gapura Kauman masuk gratis dilaporkan workshop-parkir cek pengelola, lorong mural gang 1, persimpangan 14 gang, Omah Lawang Songo 9 pintu interior cek izin, Gang 5 galeri rumahan, Omah Kreatif 2018 showroom-workshop tanya tarif, pranggok canting ngengreng-celup-pelorodan, pranggok cap bedakan printing, motif Jlamprang Encim Buketan Pakem Kaumanan, galeri beli langsung \u00b140 pelaku, pewarna alam IPAL KBAF 2026, festival KBAF tiap Oktober, kuliner megono tauto, jam-parkir-etika, pulang lanjut Museum Batik Pesindon Setono",
       intro:{fromX:0,fromZ:122,toX:0,toZ:104,yawFrom:3.14,yawTo:3.14,
         camX:-64,camY:92,camZ:242,rotY:0.42}},
+  tehpoci:{spots:TEHPOCI_SPOTS,name:"Teh Poci & Warteg Tegal",title:"Teh Poci & Warteg Tegal \u00b7 Moci Wasgitel WBTB 2026, Warma Pi'an & Festival Moci Slawi",
+      note:"Ikuti riset 25 Des 2026: tur tiga klaster nyata yang TIDAK dipadatkan jadi satu jalan palsu. (1) Kota Tegal jalan kaki: Stasiun Tegal \u2192 Taman Pancasila/Lokomotif D300/Gedung Birao \u2192 Jl. Pancasila \u2192 Alun-Alun Kota Tegal/Masjid Agung \u2192 gerobak malam lesehan teh poci 16.00-24.00 (gorengan Rp1-2,5rb, paket poci 2-3 orang Rp8-15rb), Warma Pi'an timur stasiun Jl. KH. Zaenal Arifin 06.30-16.00 lengko Rp15-24rb tahun 1926/1928 berselisih, Baharia Jl. Udang 10 listing 15.00-01.00 cek ulang, warteg klasik Bu Mitri Serayu 113/Barokah AR. Hakim samping rel dan modern Kharisma Werkudoro 9/Mamoka Sudirman pin berselisih, sistem touchscreen tunjuk kaca Rp7-25rb. Ritual moci wasgitel (wangi panas sepet legi kenthel), gula batu tidak diaduk, poci tidak digosok sabun, Tradisi Moci WBTB 2026. Di Tegal papan umumnya \u2019warung\u2019 bukan \u2019warteg\u2019. (2) Slawi belasan km: Tugu Poci bundaran A. Yani Procot, Alun-Alun Hanggawana Festival Moci 24-26 Jul 2026 empat pabrik Gopek/Dua Tang/Cap Poci/Tong Tji Moci Bareng target 1.700, TRASA. (3) Satelit: New Batibul Bang Awi Adiwerna 09.00-22.00 sate Rp5,5-7,25rb/tusuk + teh poci; Kampung Warteg Sidapurna/Sidakaton Dukuhturi eksterior saja rumah pribadi. Harga/jam per usaha dari round-up Des 2026 yang bilang konfirmasi ulang. Denah skematik tidak berskala.",
+      objective:"Stasiun Tegal jalan kaki Taman Pancasila Lokomotif D300 Gedung Birao Jl. Pancasila Alun-Alun Masjid Agung gratis aturan jam cek, gerobak malam 16.00-24.00 tahu aci mendoan lengko kupat glabed paket poci Rp8-15rb, Warma Pi'an 06.30-16.00 lengko sauto pisang pukul teh poci tunai, Baharia Udang 10 cek jam, moci wasgitel gula batu jangan diaduk WBTB 2026, warteg klasik etalase kaca bangku panjang Bu Mitri Barokah samping kereta, warteg modern Kharisma Mamoka pin berselisih, touchscreen Japasun, empat pabrik teh oleh-oleh set poci Rp135-155rb, lompat klaster Slawi Tugu Poci Festival Moci Hanggawana TRASA es lontrong, satelit Bang Awi Adiwerna sate batibul, Kampung Warteg Dukuhturi eksterior saja hormati privasi",
+      intro:{fromX:-190,fromZ:92,toX:-190,toZ:66,yawFrom:3.14,yawTo:3.14,
+        camX:-150,camY:120,camZ:300,rotY:0.36}},
+  sigandu:{spots:SIGANDU_SPOTS,name:"Pantai Sigandu Batang",title:"Pantai Sigandu Batang \u00b7 Pantai Publik Rp5rb, Beach Safari & Strip Kafe Depok",
+      note:"Ikuti riset 25 Des 2026: Pantai Sigandu BUKAN satu objek melainkan koridor pesisir barat-timur di Klidang Lor/Depok, Batang, \u00b14-4,5 km dari Alun-Alun Batang, dengan tiga tiket yang tidak boleh dicampur. Zona A pantai publik Rp5.000/orang (parkir motor Rp3rb mobil Rp5rb, satu sumber motor Rp2rb; jam dilaporkan 06.00-18.00 tetapi sumber lain 07.00/08.00-18.00 atau tutup 17.00, verifikasi gerbang): tulisan SIGANDU di tepi terabrasi, hamparan pasir voli-ATV-flying fox-playground, gazebo cemara, kolam pemancingan, mangrove \u00b12.000 pohon + 1.250 bibit Mageri Segoro 2025, sunrise-sunset dengan peringatan keselamatan. Zona B Beach Safari Batang/Safari Beach Jateng tiket terpisah terverifikasi live situs resmi 25 Des 2026 weekday anak Rp40rb dewasa Rp55rb weekend anak Rp55rb dewasa Rp75rb, jam resmi 08.00-20.00 lawan reseller zoo 08.30-17.00, penyesuaian tarif akhir tahun diumumkan Nov 2026, batas usia anak belum terverifikasi: Kampung Afrika \u00b1280 satwa feeding mulai Rp10rb, jerapah-primata diumumkan Nov-Des 2026 belum terkonfirmasi buka, Palka reptil-akuarium, Dolphin Show jadwal berselisih bisa berubah, Fun Zone ATV Rp50rb gokart Rp80rb sejak 24 Des 2025, family beach + BLU Resto. Zona C strip kafe Depok gaya Bali tiap usaha jam-harga sendiri dan urutan persis belum terverifikasi: SEA Cafe 10.00-21.00 akhir pekan 22.00, La Vanya bean bag, Pantai Merah Putih 10.00-20.00, Ngopa-Ngopi Di Sini Kopi Salala Lazy Bloom, kantong Cemoro Sewu-Karang Maheso lanjut Ujungnegoro. Abrasi cukup parah menggerus sebagian kawasan, studi 22 Des 2026 rekomendasi mangrove-tanggul laut usulan Jan 2027. Tur 360 resmi terkini tidak ditemukan. Denah skematik tidak berskala.",
+      objective:"Gerbang publik Klidang Lor Rp5rb jam-parkir cek gerbang \u2014 tulisan SIGANDU tepi terabrasi jangan janji pasir putih, hamparan pasir voli ATV harga lama flying fox, gazebo cemara piknik, kolam pemancingan dermaga cek kondisi, mangrove Mageri Segoro, sunrise-sunset awasi anak, gerbang Beach Safari tiket terpisah weekday Rp40/55rb weekend Rp55/75rb tarif akhir tahun cek resmi, Kampung Afrika feeding Rp10rb jerapah-primata diumumkan cek buka, Palka kolam sentuh kura, Dolphin Show jadwal berselisih cek hari-H, Fun Zone gokart Rp80rb ATV Rp50rb, family beach BLU Resto jam cek, strip kafe Depok SEA Cafe rooftop La Vanya bean bag Merah Putih senja urutan skematik, Cemoro Sewu Karang Maheso lanjut Ujungnegoro",
+      intro:{fromX:-148,fromZ:96,toX:-148,toZ:66,yawFrom:3.14,yawTo:3.14,
+        camX:-190,camY:110,camZ:290,rotY:0.38}},
   pasirkencana:{spots:PASIRKENCANA_SPOTS,name:"Pantai Pasir Kencana Pekalongan",title:"TWL Pantai Pasir Kencana \u00b7 Panggung Keong, Tower Batik & Skywalk",
       note:"Ikuti riset 25 Des 2026: Taman Wisata Laut Pantai Pasir Kencana taman laut keluarga buatan \u00b11,5 ha dibuka kembali Mar 2022, Jl. Wr. Supratman Panjang Wetan Pekalongan Utara (Maps 51118 lawan agregator Jl. Pantai 51153). Bukan pantai pasir: breakwater batu, berenang di kolam. Panggung Keong ikon tengah, Tower Batik 10 m, skywalk/jogging track tepi laut, kolam renang-keceh-waterboom, panggung akustik dekat kolam sejak Syawalan 2026, perahu bebek, skuter, kuliner, mushola/toilet/P3K. Tarif resmi 2026 normal Rp10rb dewasa Rp7,5rb pelajar, event/libur nasional Rp25rb, jam 07.30-21.00 WIB; Maps tutup 20.00 dan tarif lama agregator berselisih, konfirmasi loket. Akses rawan genangan rob awal 2026. Denah skematik tidak berskala.",
       objective:"Gate Wr. Supratman tiket cek loket \u2014 parkir waspada genangan, plaza air mancur, Panggung Keong event musik, Tower Batik 10 m, skywalk breakwater jangan berenang di laut, kolam renang keceh waterboom, panggung akustik event, perahu bebek, skuter, kuliner, mushola toilet P3K sunset barat",
@@ -9172,6 +9184,8 @@ if(tour.place==="istiqlal")return{x0:-112,x1:112,z0:-112,z1:112};
   if(tour.place==="vanderwijck")return{x0:-88,x1:88,z0:-84,z1:124};
   if(tour.place==="menarateratai")return{x0:-88,x1:88,z0:-88,z1:124};
   if(tour.place==="rawajombor")return{x0:-156,x1:156,z0:-132,z1:100};
+  if(tour.place==="sigandu")return{x0:-205,x1:245,z0:-105,z1:105};
+   if(tour.place==="tehpoci")return{x0:-235,x1:258,z0:-118,z1:122};
   return{x0:-78,x1:148,z0:-72,z1:78};
 }
 function mapHelper(g,W,H,zoom){
@@ -30710,6 +30724,19 @@ var SPOT_MEDIA={
     kbFestival:{id:"etlQlPHYJxc",label:"LIVE Opening Ceremony Kauman Batik Art Fest 2026 \u2014 Batik dalam Kehidupan, kanal resmi Kampoeng Batik Kauman Pekalongan, stream 2:47:00",date:"YouTube terverifikasi live riset 25 Des 2026, segmen belum terverifikasi"},
     kbKuliner:{id:"r01mLv6klks",label:"Nyobain Kuliner Legendaris Blusukan di Kampung Batik Kauman Pekalongan, Phillip Official 19 menit, sekitar 4 bulan sebelum riset",date:"YouTube terverifikasi live riset 25 Des 2026, segmen belum terverifikasi"},
     kbAlun:{id:"WwVUThs6Nj0",label:"Menelusuri Sejarah dan Kemajuan Kampung Batik Kauman Pekalongan, Official iNews 12:07, sekitar 1 tahun sebelum riset",date:"YouTube terverifikasi live riset 25 Des 2026, segmen belum terverifikasi"}},
+  tehpoci:{
+     tpFestival:{id:"4Hse0jU9P3Q",label:"FESTIVAL MOCI 2026 FULL \u2014 Lelana Budaya 3:10, sekitar 4 bulan sebelum riset, suasana festival Slawi terbaru",date:"YouTube terverifikasi live riset 25 Des 2026, segmen belum terverifikasi"},
+     tpMoci:{id:"xVNHD3Pna_g",label:"Tradisi Moci: Minum Teh Khas Tegal \u2014 Prodi Ilmu Perpustakaan Universitas Diponegoro 10:58, dokumentasi ritual dan set tanah liat",date:"YouTube terverifikasi live riset 25 Des 2026, segmen belum terverifikasi"},
+     tpJapasun:{id:"sjf_TkrWQ8s",label:"AKHIRNYA KESAMPEAN NYOBAIN WARTEG DI TEGAL NYA! SISTEM NYA TETEP TOUCHSCREEN GUYS! \u2014 Duo Pengacara 15 menit, Warteg Japasun, referensi interior dan tunjuk kaca",date:"YouTube terverifikasi live riset 25 Des 2026, segmen belum terverifikasi"},
+     tpStation:{id:"kWZvNLEiM-A",label:"REKOMENDASI TEMPAT SARAPAN PAGI DI DEKAT STASIUN & ALUN-ALUN TEGAL \u2014 Wachyu Prasetiyo 11:23, rute pagi stasiun ke alun-alun",date:"YouTube terverifikasi live riset 25 Des 2026, segmen belum terverifikasi"},
+     tpWarma:{id:"ly1KljPOUew",label:"WARMA PIAN \u2014 NASI LENGKO TERTUA DI TEGAL (Short), sekilas plating dan interior",date:"YouTube terverifikasi live riset 25 Des 2026, segmen belum terverifikasi"},
+     tpTuguPoci:{id:"7hu7E0bjn88",label:"Tradisi Moci di Negeri Poci \u2014 Inside CNN Indonesia 21 menit, konteks panjang, cek tempat masih terkini",date:"YouTube terverifikasi live riset 25 Des 2026, segmen belum terverifikasi"}},
+   sigandu:{
+    sgSafariGate:{id:"B8JSXr3Y5lA",label:"SAFARI BEACH BATANG JAWA TENGAH TERBARU 2026 \u2014 Explore Safari Beach Batang, Sarah Nur Aprianty 35 menit, sekitar 3 minggu sebelum riset, walkthrough Zona B terbaru",date:"YouTube terverifikasi live riset 25 Des 2026, segmen belum terverifikasi"},
+    sgCafeSea:{id:"7dkjVNJsjKQ",label:"INI BUKAN DI BALI YA, TAPI INI DI PANTAI SIGANDU BATANG, Nurul Dithya 8:16, sekitar 1 bulan sebelum riset \u2014 strip kafe vibes Bali",date:"YouTube terverifikasi live riset 25 Des 2026, segmen belum terverifikasi"},
+    sgGate:{id:"rwz2n4FXo8Q",label:"MORNING TRIP TO SIGANDU BEACH BATANG, Yuk Mari Masak 11:50, sekitar 5 bulan sebelum riset \u2014 suasana pagi pantai publik",date:"YouTube terverifikasi live riset 25 Des 2026, segmen belum terverifikasi"},
+    sgSign:{id:"yZpF0FEgOgE",label:"KONDISI PANTAI SIGANDU BATANG 2025, AcraSena 4:09, sekitar 1 tahun sebelum riset \u2014 dokumentasi abrasi di tulisan SIGANDU, cek kejujuran kondisi",date:"YouTube terverifikasi live riset 25 Des 2026, segmen belum terverifikasi"},
+    sgCemoro:{id:"HKF7bk604fg",label:"NEWEST SIGANDU BEACH, BATANG || Drone View, Arifin Barendrabrata 4:25, sekitar 3 tahun sebelum riset \u2014 denah udara lama, garis pantai sudah berubah",date:"YouTube terverifikasi live riset 25 Des 2026, segmen belum terverifikasi"}},
   museumbatik:{
     mbAula:{id:"3vpeqRQe_8I",label:"[LIVE] Seminar Kajian II \u2014 Tanahan dalam Batik, Museum Batik Kota Pekalongan: konteks aula/kajian, bukan walkthrough ruang",date:"YouTube indeks riset 25 Des 2026, acara 18 Des 2026, belum ditonton penuh, segmen belum terverifikasi"},
     mbWorkshop:{id:"rPDf4Q-uB0E",label:"BatikTV \u2014 Bukan Sekadar Lomba, Membatik Cap (Master Cap): konteks proses cap dan program muda museum",date:"YouTube indeks riset 25 Des 2026, terindeks 22 Des 2026, belum ditonton penuh, segmen belum terverifikasi"}},
@@ -118369,3 +118396,778 @@ function buildKaumanbatikScene(){
   sc.add(tour.player);
   tour.extras={flags:flags,butterflies:butterflies,boats:boats,foam:foam};
 }
+var SIGANDU_SPOTS=[{"id": "sgGate", "x": -148, "z": 50, "kicker": "Zona A · Gerbang publik Klidang Lor", "title": "Gerbang Pantai Sigandu — Tiket Publik Rp5.000", "body": "Tur mulai di gerbang pantai publik Sigandu, Sidomulyo, Klidang Lor, Kecamatan Batang, ±4–4,5 km atau 10–15 menit dari Alun-Alun Batang. Ini koridor, bukan satu objek: Zona A pantai publik berloket Rp5.000/orang (konsisten di sumber 2025–2026), Zona B Beach Safari bertiket terpisah di sebelahnya, dan Zona C strip kafe ke timur arah Ujungnegoro. Parkir paling sering Rp3.000 motor / Rp5.000 mobil, satu sumber menyebut motor Rp2.000. Jam pantai publik dilaporkan 06.00–18.00, tetapi sumber lain menulis 07.00/08.00–18.00 atau tutup 17.00 — anggap 06.00–18.00 sebagai laporan terbanyak dan verifikasi di gerbang; kafe koridor buka lebih malam sampai ±21.00–22.00. Fasilitas kawasan: parkir besar, toilet/bilas, musholla, warung seafood, penginapan di dekatnya; camping area diklaim satu sumber, belum terverifikasi.", "facts": ["Rp5.000/orang pantai publik", "Parkir motor Rp3rb · mobil Rp5rb", "Jam dilaporkan 06.00–18.00, cek gerbang"], "warn": "Jangan campur tiket: Rp5.000 hanya pantai publik. Beach Safari tiketnya sendiri (weekday dewasa Rp55rb, weekend Rp75rb) dan kafe-kafe timur usaha masing-masing.", "src": "Sumber: riset 25 Des 2026 — tamansafari.com/beach-safari-batang (situs resmi Beach Safari, terverifikasi live 25 Des 2026: weekday anak Rp40rb dewasa Rp55rb, weekend anak Rp55rb dewasa Rp75rb, footer buka tiap hari 08.00-20.00, alamat Jl. Pantai Sigandu-Ujungnegoro Dampyak Klidang Lor Kandeman), berita.batangkab.go.id (10 Nov 2026 jerapah-primata dan penyesuaian tarif akhir tahun; 22 Des 2026 studi abrasi/rob Undip-Yayasan Humanis-IUCN; 2 Jul 2026 abrasi cukup parah; 11 Jan 2026 ATV Rp50rb gokart Rp80rb sejak 24 Des 2025), visitjawatengah.jatengprov.go.id (strip kafe Sigandu-Depok 06.00-21.00), travelspromo.com (diperbarui 27 Mei 2026), pesonakota.com, nativeindonesia.com, pantainesia.com, bangjo.co.id, ayowesata.com (stempel 6 Nov 2026, konten daur ulang — koroborasi saja), tiket.com, dlhk.jatengprov.go.id (Mageri Segoro 1.250 bibit 5 Jun 2025), YouTube terverifikasi live 25 Des 2026. Jam pantai publik, parkir motor, jadwal show, status jerapah/primata, urutan kafe, dermaga, dan camping belum terkonfirmasi — verifikasi di lokasi. Tur 360 resmi terkini tidak ditemukan (hanya prototipe akademik lama). Denah skematik koridor barat-timur tidak berskala, bukan peta GPS."}, {"id": "sgSign", "x": -127, "z": -36, "kicker": "Zona A · Ikon & abrasi", "title": "Tulisan SIGANDU — Ikon Foto di Tepi yang Terabrasi", "body": "Huruf SIGANDU di garis pantai adalah spot foto ikoniknya, terlihat di thumbnail video terkini. Tetapi kondisi terkininya harus diceritakan jujur: abrasi cukup parah telah menggerus sebagian kawasan wisata Sigandu, dan video berjudul 'KONDISI PANTAI SIGANDU BATANG 2025' menunjukkan tepi berbatu tererosi di dekat tulisan ini. Pemkab Batang menyiapkan penataan ulang yang dirancang tahan 15–20 tahun menunggu Giant Sea Wall, dan studi Undip/Yayasan Humanis/IUCN yang dilaporkan 22 Des 2026 merekomendasikan rehabilitasi mangrove + tanggul laut dengan pemulihan kawasan wisata Sigandu dalam cakupan, usulan mulai Jan 2027 (kebutuhan Rp171,79 miliar itu gabungan Batang+Demak, bukan Batang saja). Warna pasir pun berselisih antar-sumber (putih lawan cokelat/hitam/abu-cokelat) — jangan janjikan pasir putih.", "facts": ["Spot foto ikonik koridor", "Abrasi menggerus sebagian kawasan", "Penataan + mangrove direncanakan 2027"], "warn": "Garis pantai berubah karena abrasi. Foto/video lama bisa tidak lagi cocok dengan kondisi hari ini — cek kondisi terbaru sebelum berangkat.", "src": "Sumber: riset 25 Des 2026 — tamansafari.com/beach-safari-batang (situs resmi Beach Safari, terverifikasi live 25 Des 2026: weekday anak Rp40rb dewasa Rp55rb, weekend anak Rp55rb dewasa Rp75rb, footer buka tiap hari 08.00-20.00, alamat Jl. Pantai Sigandu-Ujungnegoro Dampyak Klidang Lor Kandeman), berita.batangkab.go.id (10 Nov 2026 jerapah-primata dan penyesuaian tarif akhir tahun; 22 Des 2026 studi abrasi/rob Undip-Yayasan Humanis-IUCN; 2 Jul 2026 abrasi cukup parah; 11 Jan 2026 ATV Rp50rb gokart Rp80rb sejak 24 Des 2025), visitjawatengah.jatengprov.go.id (strip kafe Sigandu-Depok 06.00-21.00), travelspromo.com (diperbarui 27 Mei 2026), pesonakota.com, nativeindonesia.com, pantainesia.com, bangjo.co.id, ayowesata.com (stempel 6 Nov 2026, konten daur ulang — koroborasi saja), tiket.com, dlhk.jatengprov.go.id (Mageri Segoro 1.250 bibit 5 Jun 2025), YouTube terverifikasi live 25 Des 2026. Jam pantai publik, parkir motor, jadwal show, status jerapah/primata, urutan kafe, dermaga, dan camping belum terkonfirmasi — verifikasi di lokasi. Tur 360 resmi terkini tidak ditemukan (hanya prototipe akademik lama). Denah skematik koridor barat-timur tidak berskala, bukan peta GPS."}, {"id": "sgSand", "x": -92, "z": -24, "kicker": "Zona A · Hamparan pasir", "title": "Hamparan Pasir Lebar — Voli, ATV, Flying Fox, Playground", "body": "Karakter Sigandu adalah pantai Pantura berlereng landai, ombak relatif tenang, dan hamparan pasir lebar untuk main: voli pantai, playground, flying fox/outbound, dan sewa ATV di pasir. Harga ATV pantai yang beredar (Rp20.000) sudah lama dan basi — verifikasi ke operator hari ini, dan bedakan dari ATV Beach Safari Rp50.000 di Zona B. Kunjungan tercatat 232.394 orang sepanjang 2025 menurut angka kabupaten, jadi akhir pekan dan libur Nataru kawasan ini ramai; Beach Safari dihitung terpisah, bukti lain dua tiket ini memang berbeda.", "facts": ["Lereng landai, ombak relatif tenang", "Voli · playground · flying fox", "Harga ATV pantai lama, verifikasi"], "warn": "Tenang bukan berarti aman sepenuhnya: ini laut terbuka. Awasi anak terus di tepi air dan patuhi arahan petugas/operator wahana.", "src": "Sumber: riset 25 Des 2026 — tamansafari.com/beach-safari-batang (situs resmi Beach Safari, terverifikasi live 25 Des 2026: weekday anak Rp40rb dewasa Rp55rb, weekend anak Rp55rb dewasa Rp75rb, footer buka tiap hari 08.00-20.00, alamat Jl. Pantai Sigandu-Ujungnegoro Dampyak Klidang Lor Kandeman), berita.batangkab.go.id (10 Nov 2026 jerapah-primata dan penyesuaian tarif akhir tahun; 22 Des 2026 studi abrasi/rob Undip-Yayasan Humanis-IUCN; 2 Jul 2026 abrasi cukup parah; 11 Jan 2026 ATV Rp50rb gokart Rp80rb sejak 24 Des 2025), visitjawatengah.jatengprov.go.id (strip kafe Sigandu-Depok 06.00-21.00), travelspromo.com (diperbarui 27 Mei 2026), pesonakota.com, nativeindonesia.com, pantainesia.com, bangjo.co.id, ayowesata.com (stempel 6 Nov 2026, konten daur ulang — koroborasi saja), tiket.com, dlhk.jatengprov.go.id (Mageri Segoro 1.250 bibit 5 Jun 2025), YouTube terverifikasi live 25 Des 2026. Jam pantai publik, parkir motor, jadwal show, status jerapah/primata, urutan kafe, dermaga, dan camping belum terkonfirmasi — verifikasi di lokasi. Tur 360 resmi terkini tidak ditemukan (hanya prototipe akademik lama). Denah skematik koridor barat-timur tidak berskala, bukan peta GPS."}, {"id": "sgGazebo", "x": -74, "z": 8, "kicker": "Zona A · Teduh cemara", "title": "Gazebo & Deret Cemara — Piknik Keluarga", "body": "Deret gazebo/shelter dan bangku di bawah teduh cemara (casuarina) adalah ruang piknik keluarga pantai publik: gelar alas, bekal, dan istirahat dari matahari Pantura. Dari sini rute bercabang: barat ke mangrove dan kolam pemancingan, timur menyeberang ke gerbang Beach Safari, atau lanjut jalan koridor ke strip kafe Depok. Bawa pulang sampahmu — kawasan ini sedang berjuang melawan abrasi, bukan ditambah beban sampah.", "facts": ["Gazebo + bangku piknik", "Teduh cemara casuarina", "Titik cabang tiga zona"], "src": "Sumber: riset 25 Des 2026 — tamansafari.com/beach-safari-batang (situs resmi Beach Safari, terverifikasi live 25 Des 2026: weekday anak Rp40rb dewasa Rp55rb, weekend anak Rp55rb dewasa Rp75rb, footer buka tiap hari 08.00-20.00, alamat Jl. Pantai Sigandu-Ujungnegoro Dampyak Klidang Lor Kandeman), berita.batangkab.go.id (10 Nov 2026 jerapah-primata dan penyesuaian tarif akhir tahun; 22 Des 2026 studi abrasi/rob Undip-Yayasan Humanis-IUCN; 2 Jul 2026 abrasi cukup parah; 11 Jan 2026 ATV Rp50rb gokart Rp80rb sejak 24 Des 2025), visitjawatengah.jatengprov.go.id (strip kafe Sigandu-Depok 06.00-21.00), travelspromo.com (diperbarui 27 Mei 2026), pesonakota.com, nativeindonesia.com, pantainesia.com, bangjo.co.id, ayowesata.com (stempel 6 Nov 2026, konten daur ulang — koroborasi saja), tiket.com, dlhk.jatengprov.go.id (Mageri Segoro 1.250 bibit 5 Jun 2025), YouTube terverifikasi live 25 Des 2026. Jam pantai publik, parkir motor, jadwal show, status jerapah/primata, urutan kafe, dermaga, dan camping belum terkonfirmasi — verifikasi di lokasi. Tur 360 resmi terkini tidak ditemukan (hanya prototipe akademik lama). Denah skematik koridor barat-timur tidak berskala, bukan peta GPS."}, {"id": "sgFishing", "x": -122, "z": 38, "kicker": "Zona A · Kolam & dermaga", "title": "Kolam Pemancingan — Hasil Bisa Dimasak di Tempat", "body": "Kolam pemancingan bergazebo adalah wahana santai Zona A: mancing, lalu hasil tangkapan bisa dimasak di tempat menurut panduan kawasan. Deskripsi lama juga menyebut dermaga kecil untuk perahu wisata dan mancing — kondisi terkininya belum terverifikasi dan abrasi membuat simpul ini wajib dicek ulang di lokasi sebelum dijanjikan ke rombongan. Warung seafood di sekitar gerbang jadi alternatif makan tanpa memancing dulu; harga mengikuti warung masing-masing.", "facts": ["Mancing + masak di tempat", "Dermaga lama: kondisi cek ulang", "Warung seafood dekat gerbang"], "warn": "Status dermaga/perahu wisata belum terkonfirmasi pasca-abrasi. Jangan jual paket perahu dari deskripsi lama tanpa cek operator.", "src": "Sumber: riset 25 Des 2026 — tamansafari.com/beach-safari-batang (situs resmi Beach Safari, terverifikasi live 25 Des 2026: weekday anak Rp40rb dewasa Rp55rb, weekend anak Rp55rb dewasa Rp75rb, footer buka tiap hari 08.00-20.00, alamat Jl. Pantai Sigandu-Ujungnegoro Dampyak Klidang Lor Kandeman), berita.batangkab.go.id (10 Nov 2026 jerapah-primata dan penyesuaian tarif akhir tahun; 22 Des 2026 studi abrasi/rob Undip-Yayasan Humanis-IUCN; 2 Jul 2026 abrasi cukup parah; 11 Jan 2026 ATV Rp50rb gokart Rp80rb sejak 24 Des 2025), visitjawatengah.jatengprov.go.id (strip kafe Sigandu-Depok 06.00-21.00), travelspromo.com (diperbarui 27 Mei 2026), pesonakota.com, nativeindonesia.com, pantainesia.com, bangjo.co.id, ayowesata.com (stempel 6 Nov 2026, konten daur ulang — koroborasi saja), tiket.com, dlhk.jatengprov.go.id (Mageri Segoro 1.250 bibit 5 Jun 2025), YouTube terverifikasi live 25 Des 2026. Jam pantai publik, parkir motor, jadwal show, status jerapah/primata, urutan kafe, dermaga, dan camping belum terkonfirmasi — verifikasi di lokasi. Tur 360 resmi terkini tidak ditemukan (hanya prototipe akademik lama). Denah skematik koridor barat-timur tidak berskala, bukan peta GPS."}, {"id": "sgMangrove", "x": -168, "z": -8, "kicker": "Zona A · Konservasi", "title": "Hutan Mangrove Sigandu — Pelindung Abrasi & Spot Foto", "body": "Hutan mangrove dilaporkan ±2.000 pohon, berfungsi ganda: pelindung abrasi dan spot foto hijau di tepi pantai. Pada 5 Jun 2025 ditanam 1.250 bibit mangrove di Pantai Sigandu dalam aksi 'Mageri Segoro' Jawa Tengah, dan rehabilitasi mangrove adalah rekomendasi utama studi pesisir Des 2026 untuk Sigandu. Berjalanlah di jalur yang ada, jangan injak bibit muda — pohon-pohon inilah yang menahan pantai yang kamu foto.", "facts": ["±2.000 pohon dilaporkan", "1.250 bibit ditanam 5 Jun 2025", "Rekomendasi studi abrasi 2026"], "src": "Sumber: riset 25 Des 2026 — tamansafari.com/beach-safari-batang (situs resmi Beach Safari, terverifikasi live 25 Des 2026: weekday anak Rp40rb dewasa Rp55rb, weekend anak Rp55rb dewasa Rp75rb, footer buka tiap hari 08.00-20.00, alamat Jl. Pantai Sigandu-Ujungnegoro Dampyak Klidang Lor Kandeman), berita.batangkab.go.id (10 Nov 2026 jerapah-primata dan penyesuaian tarif akhir tahun; 22 Des 2026 studi abrasi/rob Undip-Yayasan Humanis-IUCN; 2 Jul 2026 abrasi cukup parah; 11 Jan 2026 ATV Rp50rb gokart Rp80rb sejak 24 Des 2025), visitjawatengah.jatengprov.go.id (strip kafe Sigandu-Depok 06.00-21.00), travelspromo.com (diperbarui 27 Mei 2026), pesonakota.com, nativeindonesia.com, pantainesia.com, bangjo.co.id, ayowesata.com (stempel 6 Nov 2026, konten daur ulang — koroborasi saja), tiket.com, dlhk.jatengprov.go.id (Mageri Segoro 1.250 bibit 5 Jun 2025), YouTube terverifikasi live 25 Des 2026. Jam pantai publik, parkir motor, jadwal show, status jerapah/primata, urutan kafe, dermaga, dan camping belum terkonfirmasi — verifikasi di lokasi. Tur 360 resmi terkini tidak ditemukan (hanya prototipe akademik lama). Denah skematik koridor barat-timur tidak berskala, bukan peta GPS."}, {"id": "sgSunset", "x": -80, "z": -44, "kicker": "Zona A · Cahaya & keselamatan", "title": "Titik Sunrise & Sunset — Cantik, Tetap Waspada", "body": "Sigandu dipromosikan sebagai titik pandang sunrise sekaligus sunset di pantai utara — pagi untuk cahaya lembut dan sepi, senja untuk langit barat sebelum kafe-kafe koridor menyala. Keselamatan tetap nomor satu: riset mencatat insiden tenggelam Juli 2025 yang diberitakan media nasional, jadi tidak ada copy 'aman sepenuhnya untuk berenang' di tur ini. Berenanglah hanya di area dan jam yang diizinkan petugas hari itu, awasi anak tanpa jeda, dan waspadai rob serta tepi tererosi.", "facts": ["Sunrise + sunset pantai utara", "Insiden tenggelam Jul 2025 tercatat", "Awasi anak, patuhi petugas"], "warn": "Laut terbuka Pantura: arus dan rob bisa berubah cepat. Kalau petugas melarang masuk air, jangan bernegosiasi dengan ombak.", "src": "Sumber: riset 25 Des 2026 — tamansafari.com/beach-safari-batang (situs resmi Beach Safari, terverifikasi live 25 Des 2026: weekday anak Rp40rb dewasa Rp55rb, weekend anak Rp55rb dewasa Rp75rb, footer buka tiap hari 08.00-20.00, alamat Jl. Pantai Sigandu-Ujungnegoro Dampyak Klidang Lor Kandeman), berita.batangkab.go.id (10 Nov 2026 jerapah-primata dan penyesuaian tarif akhir tahun; 22 Des 2026 studi abrasi/rob Undip-Yayasan Humanis-IUCN; 2 Jul 2026 abrasi cukup parah; 11 Jan 2026 ATV Rp50rb gokart Rp80rb sejak 24 Des 2025), visitjawatengah.jatengprov.go.id (strip kafe Sigandu-Depok 06.00-21.00), travelspromo.com (diperbarui 27 Mei 2026), pesonakota.com, nativeindonesia.com, pantainesia.com, bangjo.co.id, ayowesata.com (stempel 6 Nov 2026, konten daur ulang — koroborasi saja), tiket.com, dlhk.jatengprov.go.id (Mageri Segoro 1.250 bibit 5 Jun 2025), YouTube terverifikasi live 25 Des 2026. Jam pantai publik, parkir motor, jadwal show, status jerapah/primata, urutan kafe, dermaga, dan camping belum terkonfirmasi — verifikasi di lokasi. Tur 360 resmi terkini tidak ditemukan (hanya prototipe akademik lama). Denah skematik koridor barat-timur tidak berskala, bukan peta GPS."}, {"id": "sgSafariGate", "x": -26, "z": 48, "kicker": "Zona B · Tiket terpisah", "title": "Gerbang Beach Safari Batang — Tiket Sendiri, Cek Tarif Terbaru", "body": "Beach Safari Batang / Safari Beach Jateng (eks Batang Dolphin Center, Taman Safari Indonesia) adalah atraksi bertiket terpisah di dalam/berdampingan dengan kawasan Sigandu, alamat resmi Jl. Pantai Sigandu–Ujungnegoro, Dampyak, Klidang Lor, Kec. Kandeman, Kab. Batang 51216 (sumber lain menyebut Kec. Batang — pakai alamat resmi). Harga terverifikasi live di situs resmi 25 Des 2026: weekday anak Rp40.000 / dewasa Rp55.000, weekend anak Rp55.000 / dewasa Rp75.000. Jamnya berselisih: footer situs resmi buka tiap hari 08.00–20.00, reseller menulis zoo 08.30–17.00 — kemungkinan zoo lawan resto/beach club, tampilkan keduanya dan cek sebelum datang. Berita kabupaten 10 Nov 2026 mengonfirmasi Rp55rb/Rp75rb sekaligus memperingatkan penyesuaian tarif akhir tahun, jadi harga Nataru 2026/2027 wajib dicek ulang. Batas usia tiket anak tidak tertulis di flyer resmi (satu halaman tur menyebut 2–6 tahun) — belum terverifikasi. Harga reseller promo dan harga lama Dolphin Center Rp25–40rb jangan dipakai sebagai harga gerbang.", "facts": ["Weekday anak Rp40rb · dewasa Rp55rb", "Weekend anak Rp55rb · dewasa Rp75rb", "Jam resmi 08.00–20.00 vs zoo 08.30–17.00"], "warn": "Penyesuaian tarif akhir tahun diumumkan Nov 2026 dan batas usia anak belum terverifikasi. Konfirmasi harga final di tamansafari.com/beach-safari-batang sebelum berangkat.", "src": "Sumber: riset 25 Des 2026 — tamansafari.com/beach-safari-batang (situs resmi Beach Safari, terverifikasi live 25 Des 2026: weekday anak Rp40rb dewasa Rp55rb, weekend anak Rp55rb dewasa Rp75rb, footer buka tiap hari 08.00-20.00, alamat Jl. Pantai Sigandu-Ujungnegoro Dampyak Klidang Lor Kandeman), berita.batangkab.go.id (10 Nov 2026 jerapah-primata dan penyesuaian tarif akhir tahun; 22 Des 2026 studi abrasi/rob Undip-Yayasan Humanis-IUCN; 2 Jul 2026 abrasi cukup parah; 11 Jan 2026 ATV Rp50rb gokart Rp80rb sejak 24 Des 2025), visitjawatengah.jatengprov.go.id (strip kafe Sigandu-Depok 06.00-21.00), travelspromo.com (diperbarui 27 Mei 2026), pesonakota.com, nativeindonesia.com, pantainesia.com, bangjo.co.id, ayowesata.com (stempel 6 Nov 2026, konten daur ulang — koroborasi saja), tiket.com, dlhk.jatengprov.go.id (Mageri Segoro 1.250 bibit 5 Jun 2025), YouTube terverifikasi live 25 Des 2026. Jam pantai publik, parkir motor, jadwal show, status jerapah/primata, urutan kafe, dermaga, dan camping belum terkonfirmasi — verifikasi di lokasi. Tur 360 resmi terkini tidak ditemukan (hanya prototipe akademik lama). Denah skematik koridor barat-timur tidak berskala, bukan peta GPS."}, {"id": "sgAfrika", "x": 6, "z": 26, "kicker": "Zona B · Mini Safari", "title": "Kampung Afrika — Zebra, Gajah, Unta & Kabar Jerapah", "body": "Mini Safari/Kampung Afrika (copy lama juga menyebut Kampung Asia) adalah zona satwa daratnya: zebra, watusi, gajah, unta, poni, dan singa/hyena dalam deskripsi 'Africa Zoo'; blog resmi menyebut ±280 satwa di Kampung Afrika + Palka. Feeding time berbayar ekstra mulai Rp10.000, begitu pula tunggang satwa dan foto bersama satwa. Kabar terbarunya: sepasang jerapah 5 m (diklaim pertama/satu-satunya di Jawa Tengah) ditargetkan pertengahan Nov 2026 dan area primata baru (orangutan, owa Jawa, bekantan, beruang madu) ditargetkan awal Des 2026 — tetapi apakah keduanya benar-benar buka sesuai jadwal belum terkonfirmasi sumber pasca-pembukaan, jadi tur ini menandainya 'diumumkan', bukan 'sudah buka'.", "facts": ["±280 satwa Kampung Afrika + Palka", "Feeding mulai Rp10rb ekstra", "Jerapah & primata: diumumkan, cek buka"], "warn": "Jerapah dan area primata berstatus pengumuman Nov–Des 2026 dalam riset. Jangan janjikan ke anak/rombongan sebelum ada konfirmasi buka.", "src": "Sumber: riset 25 Des 2026 — tamansafari.com/beach-safari-batang (situs resmi Beach Safari, terverifikasi live 25 Des 2026: weekday anak Rp40rb dewasa Rp55rb, weekend anak Rp55rb dewasa Rp75rb, footer buka tiap hari 08.00-20.00, alamat Jl. Pantai Sigandu-Ujungnegoro Dampyak Klidang Lor Kandeman), berita.batangkab.go.id (10 Nov 2026 jerapah-primata dan penyesuaian tarif akhir tahun; 22 Des 2026 studi abrasi/rob Undip-Yayasan Humanis-IUCN; 2 Jul 2026 abrasi cukup parah; 11 Jan 2026 ATV Rp50rb gokart Rp80rb sejak 24 Des 2025), visitjawatengah.jatengprov.go.id (strip kafe Sigandu-Depok 06.00-21.00), travelspromo.com (diperbarui 27 Mei 2026), pesonakota.com, nativeindonesia.com, pantainesia.com, bangjo.co.id, ayowesata.com (stempel 6 Nov 2026, konten daur ulang — koroborasi saja), tiket.com, dlhk.jatengprov.go.id (Mageri Segoro 1.250 bibit 5 Jun 2025), YouTube terverifikasi live 25 Des 2026. Jam pantai publik, parkir motor, jadwal show, status jerapah/primata, urutan kafe, dermaga, dan camping belum terkonfirmasi — verifikasi di lokasi. Tur 360 resmi terkini tidak ditemukan (hanya prototipe akademik lama). Denah skematik koridor barat-timur tidak berskala, bukan peta GPS."}, {"id": "sgPalka", "x": 48, "z": 30, "kicker": "Zona B · Reptil & akuarium", "title": "Palka Reptile & Aquarium — Kolam Sentuh Kura-Kura", "body": "Palka adalah zona reptil dan akuarium Beach Safari: buaya, ular, kura-kura, arapaima, dan kolam sentuh kura-kura (turtle touching pool) yang jadi favorit anak. Ini zona teduh yang enak disisipkan di tengah hari panas Pantura sebelum atau sesudah show. Interaksi satwa mengikuti arahan petugas — cuci tangan sesudah menyentuh, dan jangan ketuk kaca akuarium.", "facts": ["Buaya · ular · arapaima", "Kolam sentuh kura-kura", "Zona teduh tengah hari"], "src": "Sumber: riset 25 Des 2026 — tamansafari.com/beach-safari-batang (situs resmi Beach Safari, terverifikasi live 25 Des 2026: weekday anak Rp40rb dewasa Rp55rb, weekend anak Rp55rb dewasa Rp75rb, footer buka tiap hari 08.00-20.00, alamat Jl. Pantai Sigandu-Ujungnegoro Dampyak Klidang Lor Kandeman), berita.batangkab.go.id (10 Nov 2026 jerapah-primata dan penyesuaian tarif akhir tahun; 22 Des 2026 studi abrasi/rob Undip-Yayasan Humanis-IUCN; 2 Jul 2026 abrasi cukup parah; 11 Jan 2026 ATV Rp50rb gokart Rp80rb sejak 24 Des 2025), visitjawatengah.jatengprov.go.id (strip kafe Sigandu-Depok 06.00-21.00), travelspromo.com (diperbarui 27 Mei 2026), pesonakota.com, nativeindonesia.com, pantainesia.com, bangjo.co.id, ayowesata.com (stempel 6 Nov 2026, konten daur ulang — koroborasi saja), tiket.com, dlhk.jatengprov.go.id (Mageri Segoro 1.250 bibit 5 Jun 2025), YouTube terverifikasi live 25 Des 2026. Jam pantai publik, parkir motor, jadwal show, status jerapah/primata, urutan kafe, dermaga, dan camping belum terkonfirmasi — verifikasi di lokasi. Tur 360 resmi terkini tidak ditemukan (hanya prototipe akademik lama). Denah skematik koridor barat-timur tidak berskala, bukan peta GPS."}, {"id": "sgDolphin", "x": 26, "z": -8, "kicker": "Zona B · Show satwa", "title": "Dolphin Show & Animal Show — Jadwal Bisa Berubah", "body": "Warisan Dolphin Center hidup di Dolphins Centre + Dolphin Show, ditambah Bird of Prey dan Various Animal Show. Jadwal reseller menulis Dolphin Show 11.00/13.00/15.00, Bird of Prey 10.00/14.00, Various Animal Show 11.45/13.45/15.45 — semuanya ditandai bisa berubah, dan blog resmi lain menulis Various Animal Presentation 10.30 & 15.30. Karena jam antar-sumber berselisih, tur ini tidak mengunci jadwal: cek pengumuman resmi Beach Safari pada hari kunjungan dan datang lebih awal untuk kursi teduh. Renang bersama lumba-lumba adalah ekstra berbayar terpisah.", "facts": ["Dolphin Show 3x sehari (reseller)", "Jam show antar-sumber berselisih", "Renang lumba-lumba ekstra berbayar"], "warn": "Jadwal show belum terverifikasi tunggal. Jadikan jam di kartu ini kisaran reseller, bukan janji — cek kanal resmi hari-H.", "src": "Sumber: riset 25 Des 2026 — tamansafari.com/beach-safari-batang (situs resmi Beach Safari, terverifikasi live 25 Des 2026: weekday anak Rp40rb dewasa Rp55rb, weekend anak Rp55rb dewasa Rp75rb, footer buka tiap hari 08.00-20.00, alamat Jl. Pantai Sigandu-Ujungnegoro Dampyak Klidang Lor Kandeman), berita.batangkab.go.id (10 Nov 2026 jerapah-primata dan penyesuaian tarif akhir tahun; 22 Des 2026 studi abrasi/rob Undip-Yayasan Humanis-IUCN; 2 Jul 2026 abrasi cukup parah; 11 Jan 2026 ATV Rp50rb gokart Rp80rb sejak 24 Des 2025), visitjawatengah.jatengprov.go.id (strip kafe Sigandu-Depok 06.00-21.00), travelspromo.com (diperbarui 27 Mei 2026), pesonakota.com, nativeindonesia.com, pantainesia.com, bangjo.co.id, ayowesata.com (stempel 6 Nov 2026, konten daur ulang — koroborasi saja), tiket.com, dlhk.jatengprov.go.id (Mageri Segoro 1.250 bibit 5 Jun 2025), YouTube terverifikasi live 25 Des 2026. Jam pantai publik, parkir motor, jadwal show, status jerapah/primata, urutan kafe, dermaga, dan camping belum terkonfirmasi — verifikasi di lokasi. Tur 360 resmi terkini tidak ditemukan (hanya prototipe akademik lama). Denah skematik koridor barat-timur tidak berskala, bukan peta GPS."}, {"id": "sgFun", "x": 64, "z": 14, "kicker": "Zona B · Wahana baru", "title": "Fun Zone — ATV Rp50rb & Gokart Rp80rb sejak 24 Des 2025", "body": "Wahana adrenalin terbaru Beach Safari: ATV Rp50.000 dan gokart Rp80.000 (±10 menit, 3 lap, trek off-road pesisir) yang dibuka 24 Des 2025 menurut berita kabupaten Jan 2026, melengkapi Fun Zone yang sudah ada. Bedakan dari sewa ATV pasir di pantai publik Zona A yang harganya lama/basi. Syarat usia/tinggi dan ketersediaan unit hari-H mengikuti operator — tanya di loket wahana sebelum antre.", "facts": ["Gokart Rp80rb · ATV Rp50rb", "Dibuka 24 Des 2025", "±10 menit, 3 lap trek pesisir"], "src": "Sumber: riset 25 Des 2026 — tamansafari.com/beach-safari-batang (situs resmi Beach Safari, terverifikasi live 25 Des 2026: weekday anak Rp40rb dewasa Rp55rb, weekend anak Rp55rb dewasa Rp75rb, footer buka tiap hari 08.00-20.00, alamat Jl. Pantai Sigandu-Ujungnegoro Dampyak Klidang Lor Kandeman), berita.batangkab.go.id (10 Nov 2026 jerapah-primata dan penyesuaian tarif akhir tahun; 22 Des 2026 studi abrasi/rob Undip-Yayasan Humanis-IUCN; 2 Jul 2026 abrasi cukup parah; 11 Jan 2026 ATV Rp50rb gokart Rp80rb sejak 24 Des 2025), visitjawatengah.jatengprov.go.id (strip kafe Sigandu-Depok 06.00-21.00), travelspromo.com (diperbarui 27 Mei 2026), pesonakota.com, nativeindonesia.com, pantainesia.com, bangjo.co.id, ayowesata.com (stempel 6 Nov 2026, konten daur ulang — koroborasi saja), tiket.com, dlhk.jatengprov.go.id (Mageri Segoro 1.250 bibit 5 Jun 2025), YouTube terverifikasi live 25 Des 2026. Jam pantai publik, parkir motor, jadwal show, status jerapah/primata, urutan kafe, dermaga, dan camping belum terkonfirmasi — verifikasi di lokasi. Tur 360 resmi terkini tidak ditemukan (hanya prototipe akademik lama). Denah skematik koridor barat-timur tidak berskala, bukan peta GPS."}, {"id": "sgBlu", "x": -6, "z": -34, "kicker": "Zona B · Tepi pantai Safari", "title": "Family Beach & BLU Seafood Resto — Beach Club Safari", "body": "Sisi pantai Beach Safari punya family/private beach dan Safari Beach Club / BLU Seafood Resto menghadap laut — blog resmi menyebut Blu Resto menghadap pantai sebagai penutup hari Safari. Copy lama menulis beach club 16.00–20.00 gratis masuk, tetapi itu perlu verifikasi ulang dan bisa menjelaskan selisih jam situs resmi 08.00–20.00 lawan jam zoo reseller 08.30–17.00. Anggap resto/club sebagai usaha dengan jam dan harga sendiri di dalam kawasan bertiket.", "facts": ["Pantai keluarga dalam Safari", "BLU Resto menghadap laut", "Jam beach club verifikasi ulang"], "warn": "Klaim lama 'beach club gratis 16.00–20.00' belum terverifikasi terkini. Konfirmasi akses dan jam sebelum merencanakan makan malam di sini.", "src": "Sumber: riset 25 Des 2026 — tamansafari.com/beach-safari-batang (situs resmi Beach Safari, terverifikasi live 25 Des 2026: weekday anak Rp40rb dewasa Rp55rb, weekend anak Rp55rb dewasa Rp75rb, footer buka tiap hari 08.00-20.00, alamat Jl. Pantai Sigandu-Ujungnegoro Dampyak Klidang Lor Kandeman), berita.batangkab.go.id (10 Nov 2026 jerapah-primata dan penyesuaian tarif akhir tahun; 22 Des 2026 studi abrasi/rob Undip-Yayasan Humanis-IUCN; 2 Jul 2026 abrasi cukup parah; 11 Jan 2026 ATV Rp50rb gokart Rp80rb sejak 24 Des 2025), visitjawatengah.jatengprov.go.id (strip kafe Sigandu-Depok 06.00-21.00), travelspromo.com (diperbarui 27 Mei 2026), pesonakota.com, nativeindonesia.com, pantainesia.com, bangjo.co.id, ayowesata.com (stempel 6 Nov 2026, konten daur ulang — koroborasi saja), tiket.com, dlhk.jatengprov.go.id (Mageri Segoro 1.250 bibit 5 Jun 2025), YouTube terverifikasi live 25 Des 2026. Jam pantai publik, parkir motor, jadwal show, status jerapah/primata, urutan kafe, dermaga, dan camping belum terkonfirmasi — verifikasi di lokasi. Tur 360 resmi terkini tidak ditemukan (hanya prototipe akademik lama). Denah skematik koridor barat-timur tidak berskala, bukan peta GPS."}, {"id": "sgCafeSea", "x": 104, "z": 22, "kicker": "Zona C · Strip kafe Depok", "title": "SEA Cafe Sigandu — Rooftop Dua Lantai & Live Music", "body": "Ke timur gerbang, Jl. Pantai Sigandu–Ujungnegoro di Depok, Kandeman berubah jadi strip kafe/beach club gaya Bali (Jimbaran/Seminyak/Canggu-nya Batang menurut banyak deskripsi). SEA Cafe – Sigandu di Depok I terdaftar buka 10.00–21.00, Sabtu–Minggu sampai 22.00, dua lantai/rooftop menghadap pantai dengan live music. Dinas pariwisata Jawa Tengah menyebut strip Sigandu–Depok buka 06.00–21.00 secara umum. Urutan persis tiap kafe dari barat ke timur belum terverifikasi andal dalam riset — denah tur ini skematik, tiap usaha jam dan harga sendiri.", "facts": ["10.00–21.00, akhir pekan 22.00", "Rooftop menghadap pantai", "Urutan kafe skematik, cek Maps"], "src": "Sumber: riset 25 Des 2026 — tamansafari.com/beach-safari-batang (situs resmi Beach Safari, terverifikasi live 25 Des 2026: weekday anak Rp40rb dewasa Rp55rb, weekend anak Rp55rb dewasa Rp75rb, footer buka tiap hari 08.00-20.00, alamat Jl. Pantai Sigandu-Ujungnegoro Dampyak Klidang Lor Kandeman), berita.batangkab.go.id (10 Nov 2026 jerapah-primata dan penyesuaian tarif akhir tahun; 22 Des 2026 studi abrasi/rob Undip-Yayasan Humanis-IUCN; 2 Jul 2026 abrasi cukup parah; 11 Jan 2026 ATV Rp50rb gokart Rp80rb sejak 24 Des 2025), visitjawatengah.jatengprov.go.id (strip kafe Sigandu-Depok 06.00-21.00), travelspromo.com (diperbarui 27 Mei 2026), pesonakota.com, nativeindonesia.com, pantainesia.com, bangjo.co.id, ayowesata.com (stempel 6 Nov 2026, konten daur ulang — koroborasi saja), tiket.com, dlhk.jatengprov.go.id (Mageri Segoro 1.250 bibit 5 Jun 2025), YouTube terverifikasi live 25 Des 2026. Jam pantai publik, parkir motor, jadwal show, status jerapah/primata, urutan kafe, dermaga, dan camping belum terkonfirmasi — verifikasi di lokasi. Tur 360 resmi terkini tidak ditemukan (hanya prototipe akademik lama). Denah skematik koridor barat-timur tidak berskala, bukan peta GPS."}, {"id": "sgCafeLavanya", "x": 140, "z": 22, "kicker": "Zona C · Bean bag pasir", "title": "La Vanya Beach Cafe & Kawan-Kawan Strip Depok", "body": "La Vanya Beach Cafe di Dampyak, Depok menawarkan bean-bag di pasir dan menu tropis, terdaftar ±10.00–21.00. Nama lain di strip yang sama menurut riset: Ngopa-Ngopi Sigandu, Di Sini Kopi (R 3 Point), Salala Beach, dan Lazy Bloom Cafe yang muncul di Shorts terbaru sebagai pendatang baru (detail belum terverifikasi); Coconut Seaside terdaftar tutup di satu direktori. Karena status dan urutan usaha berubah cepat, perlakukan simpul ini sebagai panorama strip: pilih kafe yang buka hari itu, cek harga menu sebelum pesan rombongan.", "facts": ["Bean bag di pasir, menu tropis", "Ngopa-Ngopi · Di Sini Kopi · Salala", "Lazy Bloom baru, detail cek lokasi"], "warn": "Status buka/tutup kafe strip berubah-ubah (Coconut Seaside terdaftar tutup). Verifikasi usaha tujuan sebelum berangkat jauh.", "src": "Sumber: riset 25 Des 2026 — tamansafari.com/beach-safari-batang (situs resmi Beach Safari, terverifikasi live 25 Des 2026: weekday anak Rp40rb dewasa Rp55rb, weekend anak Rp55rb dewasa Rp75rb, footer buka tiap hari 08.00-20.00, alamat Jl. Pantai Sigandu-Ujungnegoro Dampyak Klidang Lor Kandeman), berita.batangkab.go.id (10 Nov 2026 jerapah-primata dan penyesuaian tarif akhir tahun; 22 Des 2026 studi abrasi/rob Undip-Yayasan Humanis-IUCN; 2 Jul 2026 abrasi cukup parah; 11 Jan 2026 ATV Rp50rb gokart Rp80rb sejak 24 Des 2025), visitjawatengah.jatengprov.go.id (strip kafe Sigandu-Depok 06.00-21.00), travelspromo.com (diperbarui 27 Mei 2026), pesonakota.com, nativeindonesia.com, pantainesia.com, bangjo.co.id, ayowesata.com (stempel 6 Nov 2026, konten daur ulang — koroborasi saja), tiket.com, dlhk.jatengprov.go.id (Mageri Segoro 1.250 bibit 5 Jun 2025), YouTube terverifikasi live 25 Des 2026. Jam pantai publik, parkir motor, jadwal show, status jerapah/primata, urutan kafe, dermaga, dan camping belum terkonfirmasi — verifikasi di lokasi. Tur 360 resmi terkini tidak ditemukan (hanya prototipe akademik lama). Denah skematik koridor barat-timur tidak berskala, bukan peta GPS."}, {"id": "sgMerahPutih", "x": 174, "z": 22, "kicker": "Zona C · Vibes Bali", "title": "Pantai Merah Putih — Restoran Tematik Tepi Pantai", "body": "Pantai Merah Putih adalah restoran/atraksi tematik tepi pantai di jalan yang sama, terdaftar buka 10.00–20.00 tiap hari dan ramai di Shorts terbaru sebagai spot 'vibes Bali' Sigandu — video 'INI BUKAN DI BALI YA, TAPI INI DI PANTAI SIGANDU BATANG' adalah referensi strip kafe terkini. Warung Biru seafood di sekitar strip juga pernah ditampilkan video Okt 2025. Senja adalah jam terbaik strip ini: datang sebelum matahari turun, pesan, lalu nikmati lampu kafe menyala sepanjang koridor.", "facts": ["Terdaftar 10.00–20.00 tiap hari", "Spot vibes Bali di Shorts terbaru", "Senja jam terbaik strip kafe"], "src": "Sumber: riset 25 Des 2026 — tamansafari.com/beach-safari-batang (situs resmi Beach Safari, terverifikasi live 25 Des 2026: weekday anak Rp40rb dewasa Rp55rb, weekend anak Rp55rb dewasa Rp75rb, footer buka tiap hari 08.00-20.00, alamat Jl. Pantai Sigandu-Ujungnegoro Dampyak Klidang Lor Kandeman), berita.batangkab.go.id (10 Nov 2026 jerapah-primata dan penyesuaian tarif akhir tahun; 22 Des 2026 studi abrasi/rob Undip-Yayasan Humanis-IUCN; 2 Jul 2026 abrasi cukup parah; 11 Jan 2026 ATV Rp50rb gokart Rp80rb sejak 24 Des 2025), visitjawatengah.jatengprov.go.id (strip kafe Sigandu-Depok 06.00-21.00), travelspromo.com (diperbarui 27 Mei 2026), pesonakota.com, nativeindonesia.com, pantainesia.com, bangjo.co.id, ayowesata.com (stempel 6 Nov 2026, konten daur ulang — koroborasi saja), tiket.com, dlhk.jatengprov.go.id (Mageri Segoro 1.250 bibit 5 Jun 2025), YouTube terverifikasi live 25 Des 2026. Jam pantai publik, parkir motor, jadwal show, status jerapah/primata, urutan kafe, dermaga, dan camping belum terkonfirmasi — verifikasi di lokasi. Tur 360 resmi terkini tidak ditemukan (hanya prototipe akademik lama). Denah skematik koridor barat-timur tidak berskala, bukan peta GPS."}, {"id": "sgCemoro", "x": 216, "z": -16, "kicker": "Zona C · Kantong cemara & pulang", "title": "Cemoro Sewu, Karang Maheso & Lanjut ke Ujungnegoro", "body": "Strip koridor ditutup kantong-kantong pantai cemara: Cemoro Sewu / Cemoro Jejer dan Karang Maheso / Cemara Seribu, yang oleh panduan rute lama diletakkan di tengah-tengah antara Pantai Sigandu dan Ujungnegoro sesudah melewati gerbang tiket Sigandu. Dari sini jalan berlanjut timur ke Ujungnegoro sebagai destinasi berikutnya, atau kembali barat: pantai publik Rp5rb untuk pagi hemat, Beach Safari untuk hari satwa anak, strip kafe Depok untuk senja. Perbukitan hutan Alas Roban di tenggara adalah latar hijau nama tempat ini di peta Simba Trip. Tur 360 resmi Sigandu tidak ditemukan — yang ada hanya prototipe akademik lama 'Visit Batang Heaven of Asia' — jadi tur skematik ini jembatannya.", "facts": ["Kantong cemara tengah koridor", "Lanjut timur: Ujungnegoro", "Tur 360 resmi tidak ditemukan"], "src": "Sumber: riset 25 Des 2026 — tamansafari.com/beach-safari-batang (situs resmi Beach Safari, terverifikasi live 25 Des 2026: weekday anak Rp40rb dewasa Rp55rb, weekend anak Rp55rb dewasa Rp75rb, footer buka tiap hari 08.00-20.00, alamat Jl. Pantai Sigandu-Ujungnegoro Dampyak Klidang Lor Kandeman), berita.batangkab.go.id (10 Nov 2026 jerapah-primata dan penyesuaian tarif akhir tahun; 22 Des 2026 studi abrasi/rob Undip-Yayasan Humanis-IUCN; 2 Jul 2026 abrasi cukup parah; 11 Jan 2026 ATV Rp50rb gokart Rp80rb sejak 24 Des 2025), visitjawatengah.jatengprov.go.id (strip kafe Sigandu-Depok 06.00-21.00), travelspromo.com (diperbarui 27 Mei 2026), pesonakota.com, nativeindonesia.com, pantainesia.com, bangjo.co.id, ayowesata.com (stempel 6 Nov 2026, konten daur ulang — koroborasi saja), tiket.com, dlhk.jatengprov.go.id (Mageri Segoro 1.250 bibit 5 Jun 2025), YouTube terverifikasi live 25 Des 2026. Jam pantai publik, parkir motor, jadwal show, status jerapah/primata, urutan kafe, dermaga, dan camping belum terkonfirmasi — verifikasi di lokasi. Tur 360 resmi terkini tidak ditemukan (hanya prototipe akademik lama). Denah skematik koridor barat-timur tidak berskala, bukan peta GPS."}];
+function buildSiganduScene(){
+  var sc=new THREE.Scene();
+  sc.background=new THREE.Color(0xaee3f7);
+  sc.fog=new THREE.Fog(0xd8f2fa,420,1900);
+  tour.scene=sc;
+  tour.camera=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,0.1,3600);
+  tour.hemi=new THREE.HemisphereLight(0xd8f4ff,0x6b7a5a,0.98);sc.add(tour.hemi);
+  tour.sun=new THREE.DirectionalLight(0xfff2d8,2.3);
+  tour.sun.position.set(-280,320,240);tour.sun.castShadow=true;
+  tour.sun.shadow.mapSize.set(innerWidth<760?1024:2048,innerWidth<760?1024:2048);
+  tour.sun.shadow.camera.left=-380;tour.sun.shadow.camera.right=380;
+  tour.sun.shadow.camera.top=340;tour.sun.shadow.camera.bottom=-340;
+  tour.sun.shadow.camera.far=1900;tour.sun.bias=-0.0007;
+  sc.add(tour.sun);
+  tour.floodlights=[];tour.clouds=[];
+  var WHITE=0xf8f4e8,CREAM=0xf3e5c3,TRUNK=0x4a3826,TEAL=0x0e7c8c,
+      PAVE=0xe8dcc0,STONE=0x8d8378,LEAF=0x2f7a44,DLEAF=0x1d5233,GRASS=0x5da244,
+      RED=0xc22e24,YELLOW=0xffc531,ORANGE=0xf26d21,PINK=0xf472b6,GREY=0x9aa3ab,
+      BROWN=0x7c4a21,WOOD=0xa9743f,GLASS=0x9fd8e8,NAVY=0x14324a,BLUE=0x2563eb,
+      ASPH=0x3c4148,PURPLE=0x7c3aed,ROOF=0x8a4a3a,SEA=0x1b8fb8,SAND=0xd9c49a,
+      DSAND=0xb49b72,CONC=0xb9bcb4,ROCK=0x6e675e;
+  var seedG=20261225202;
+  function grnd(){seedG=(seedG*16807)%2147483647;return (seedG-1)/2147483646;}
+  var flags=[],butterflies=[],boats=[],foam=[];
+  function point(x,y,z,inten,dist,color){
+    var pl=new THREE.PointLight(color||0xffc98a,0,dist||110,1.6);
+    pl.position.set(x,y,z);pl.userData.intensity=inten||340;pl.visible=false;
+    sc.add(pl);tour.floodlights.push(pl);return pl;
+  }
+  function collider(x,z,hw,hd,y){tour.colliders.push({x:x,z:z,hw:hw,hd:hd,y:y==null?0:y});}
+  function flat(w,d,c,x,y,z,ry){var m=tBox(sc,w,0.18,d,c,x,y,z,ry||0);m.castShadow=false;return m;}
+  function sign(lines,w,h,x,z,ry,bg,y){
+    var gy=y==null?0:y;
+    tCyl(sc,0.09,0.11,3.6,TRUNK,x-Math.cos(ry||0)*w*0.32,gy+1.8,z+Math.sin(ry||0)*w*0.32,6);
+    tCyl(sc,0.09,0.11,3.6,TRUNK,x+Math.cos(ry||0)*w*0.32,gy+1.8,z-Math.sin(ry||0)*w*0.32,6);
+    placeSign(sc,lines,w,h,x,gy+3.4,z,ry||0,bg||"#063b4d","#ffffff","#ffc531");
+  }
+  function cemara(x,z,s){
+    var g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(s||1);sc.add(g);
+    tCyl(g,0.18,0.3,4.6,TRUNK,0,2.3,0,7).castShadow=false;
+    [[3.1,5.2],[2.5,7],[1.8,8.7],[1.1,10.2]].forEach(function(l,i){
+      var c=tCone(g,l[0],3.4,i%2?DLEAF:LEAF,0,l[1],0,9);c.castShadow=false;});
+  }
+  function tree(x,z,s){
+    var g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(s||1);sc.add(g);
+    tCyl(g,0.2,0.32,3.6,TRUNK,0,1.8,0,7).castShadow=false;
+    var c1=tSph(g,2.5,LEAF,0,4.9,0);c1.scale.y=0.85;c1.castShadow=false;
+    var c2=tSph(g,1.7,DLEAF,1.4,4,0.5);c2.scale.y=0.8;c2.castShadow=false;
+  }
+  function mangrove(x,z,s){
+    var g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(s||1);sc.add(g);
+    for(var i=0;i<5;i++){var a=i/5*6.28;
+      var r=tCyl(g,0.09,0.13,2.6,TRUNK,Math.cos(a)*0.9,1,Math.sin(a)*0.9,5);
+      r.rotation.z=Math.cos(a)*0.5;r.rotation.x=-Math.sin(a)*0.5;r.castShadow=false;}
+    var c=tSph(g,2.6,DLEAF,0,4.2,0);c.scale.y=0.75;c.castShadow=false;
+    var c2=tSph(g,1.8,LEAF,1.5,3.4,0.6);c2.scale.y=0.75;c2.castShadow=false;
+  }
+  function lamp(x,z){
+    tCyl(sc,0.09,0.13,5.2,NAVY,x,2.6,z,7).castShadow=false;
+    var bulb=tSph(sc,0.42,0xfff2cf,x,5.5,z);bulb.castShadow=false;
+    tCone(sc,0.7,0.6,NAVY,x,6.05,z,8).castShadow=false;
+  }
+  function bench(x,z,ry){
+    var g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry||0;sc.add(g);
+    tBox(g,3.2,0.22,1,WOOD,0,0.85,0);tBox(g,3.2,0.9,0.18,WOOD,0,1.5,-0.45);
+    tBox(g,0.25,0.85,0.9,NAVY,-1.3,0.42,0);tBox(g,0.25,0.85,0.9,NAVY,1.3,0.42,0);
+    collider(x,z,1.8,0.8,0);
+  }
+  function gazebo(x,z,c){
+    var g=new THREE.Group();g.position.set(x,0,z);sc.add(g);
+    [[-3,-3],[3,-3],[-3,3],[3,3]].forEach(function(p){tCyl(g,0.22,0.26,4.2,WOOD,p[0],2.1,p[1],7);});
+    var rf=tCone(g,6.4,3,c,0,5.8,0,4);rf.rotation.y=0.785;
+    tBox(g,7.4,0.5,7.4,WOOD,0,0.55,0);tBox(g,4.6,0.9,2.2,WOOD,0,1.25,0);
+    collider(x,z,4,4,0);
+  }
+  function kios(x,z,ry,c,label,sub){
+    var g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry||0;sc.add(g);
+    tBox(g,11,4.6,7,CREAM,0,2.3,0);
+    var rf=tCone(g,8.6,2.8,c,0,6,0,4);rf.rotation.y=0.785;rf.scale.set(1,1,0.7);
+    tBox(g,10,0.5,2.8,c,0,4,4.4);
+    tBox(g,9,2.4,0.3,NAVY,0,1.9,3.55).castShadow=false;
+    if(label)placeSign(g,[label,sub||""],10.4,2,0,5.2,3.7,0,"#063b4d","#ffffff","#ffc531");
+    collider(x,z,6,4.2,0);
+  }
+  function cafe(x,z,c,label,sub,two){
+    var g=new THREE.Group();g.position.set(x,0,z);sc.add(g);
+    var h=two?10:6.4;
+    tBox(g,24,h,13,WHITE,0,h/2,0);
+    tBox(g,25,0.7,14,c,0,h+0.3,0);
+    tBox(g,20,3.4,0.3,GLASS,0,2.4,-6.6).castShadow=false;
+    if(two)tBox(g,20,3,0.3,GLASS,0,7.2,-6.6).castShadow=false;
+    tBox(g,24,0.5,7,WOOD,0,0.5,-10);
+    for(var i=0;i<4;i++){
+      var bb=tSph(g,1.5,[PINK,YELLOW,TEAL,ORANGE][i],-8+i*5.4,1.1,-11.5);
+      bb.scale.y=0.55;bb.castShadow=false;
+      tCyl(g,0.09,0.12,4.2,TRUNK,-8+i*5.4,2.1,-9,6).castShadow=false;
+      var um=tCone(g,3.4,1.5,i%2?WHITE:c,-8+i*5.4,4.6,-9,9);um.castShadow=false;
+    }
+    for(var s2=0;s2<7;s2++){
+      var bulb=tSph(g,0.3,0xffd76a,-10+s2*3.4,h-0.6,-7.6);bulb.castShadow=false;}
+    placeSign(g,[label,sub],23,3.2,0,h-1.8,-6.9,3.14,"#063b4d","#ffffff","#ffc531");
+    collider(x,z,12.6,7,0);
+  }
+  function fence(x0,x1,z){
+    for(var x=x0;x<=x1;x+=4)tCyl(sc,0.11,0.13,3,WOOD,x,1.5,z,6).castShadow=false;
+    tBox(sc,x1-x0,0.18,0.18,WOOD,(x0+x1)/2,2.7,z).castShadow=false;
+    tBox(sc,x1-x0,0.18,0.18,WOOD,(x0+x1)/2,1.4,z).castShadow=false;
+  }
+  function boat(x,z,ry,c){
+    var g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry||0;sc.add(g);
+    tBox(g,7,1.4,2.4,c,0,0.7,0);
+    var bow=tCone(g,1.7,3,c,4.6,0.7,0,4);bow.rotation.z=-1.57;bow.scale.z=0.7;
+    tCyl(g,0.1,0.13,5,TRUNK,0,3.4,0,6).castShadow=false;
+    tBox(g,3.6,0.16,0.16,WOOD,0,4.6,0).castShadow=false;
+    boats.push(g);return g;
+  }
+  /* ---- laut utara, pasir, darat ---- */
+  flat(980,980,0x7fae56,20,-1.05,60);
+  flat(980,330,SEA,20,-0.55,-238);
+  for(var fb=0;fb<4;fb++){
+    var fm=flat(900,2.2,WHITE,20,-0.28,-78-fb*11);fm.material=tMat(WHITE);
+    foam.push(fm);
+  }
+  flat(560,64,SAND,10,-0.1,-44);                    /* hamparan pasir koridor */
+  flat(150,40,DSAND,-118,-0.02,-38);                /* pasir lebih gelap barat */
+  flat(90,26,0x9c8464,-140,0.02,-52);               /* tepi terabrasi berbatu */
+  flat(560,96,GRASS,10,0.0,26);
+  flat(150,80,0x74b657,-112,0.04,22);               /* taman publik barat */
+  /* jalan spine Sigandu-Ujungnegoro */
+  flat(620,15,ASPH,20,0.1,82);
+  for(var dx=-280;dx<=320;dx+=16)flat(7,0.7,WHITE,dx,0.22,82);
+  sign(["JL. PANTAI SIGANDU-UJUNGNEGORO","Spine koridor: gerbang publik · Beach Safari · strip kafe Depok"],20,3.6,-150,70,0,"#063b4d");
+  sign(["KE UJUNGNEGORO →","Cemoro Sewu · Karang Maheso di tengah jalan"],16,3.2,206,70,0,"#0e7c8c");
+  /* perbukitan Alas Roban latar tenggara (konteks nama tempat) */
+  [[250,170,90,52],[150,205,120,64],[40,225,140,58],[-90,215,110,48]].forEach(function(hh){
+    var hill=tCone(sc,hh[2],hh[3],0x2e6b3e,hh[0],hh[3]/2-4,hh[1],12);hill.castShadow=false;
+    var hill2=tCone(sc,hh[2]*0.62,hh[3]*0.8,DLEAF,hh[0]+hh[2]*0.4,hh[3]*0.4-4,hh[1]+14,12);hill2.castShadow=false;
+  });
+  placeSign(sc,["PERBUKITAN ALAS ROBAN","Latar hijau tenggara koridor Sigandu"],22,3.4,150,16,150,0,"#1e6b4a","#ffffff","#ffc531");
+  /* ---- ZONA A gerbang publik + parkir ---- */
+  flat(64,44,ASPH,-168,0.08,48);
+  [[-182,40,RED],[-168,40,BLUE],[-154,40,WHITE],[-182,56,YELLOW],[-154,56,TEAL]].forEach(function(car){
+    tBox(sc,6.4,1.7,3,car[2],car[0],1.15,car[1]);tBox(sc,3.6,1.4,2.7,GLASS,car[0],2.5,car[1]).castShadow=false;
+    collider(car[0],car[1],3.6,1.9,0);});
+  for(var mo=0;mo<6;mo++){tBox(sc,2.4,1.1,0.8,[RED,NAVY,ORANGE][mo%3],-188+mo*3.4,0.8,66).castShadow=false;}
+  sign(["PARKIR PANTAI SIGANDU","Motor Rp3rb · mobil Rp5rb (satu sumber motor Rp2rb)"],16,3.4,-168,30,0,"#063b4d");
+  [-160,-136].forEach(function(x){
+    tBox(sc,4.4,13,4.4,TEAL,x,6.5,58);collider(x,58,3,3,0);
+    var tr=tCone(sc,4.4,3.6,ORANGE,x,14.8,58,4);tr.rotation.y=0.785;});
+  tBox(sc,30,3,1.6,NAVY,-148,12.6,58);
+  placeSign(sc,["PANTAI SIGANDU BATANG","Klidang Lor · ±4-4,5 km dari Alun-Alun Batang"],28,3.8,-148,12.6,59.2,0,"#063b4d","#ffffff","#ffc531");
+  kios(-128,58,3.14,RED,"LOKET PANTAI PUBLIK","Rp5.000/orang · jam dilaporkan 06.00-18.00, cek gerbang");
+  sign(["TIKET PUBLIK Rp5.000","Beach Safari tiket TERPISAH di timur gerbang ini"],16,3.4,-148,44,0,"#c22e24");
+  /* musholla + toilet + warung seafood */
+  (function musholla(){
+    var g=new THREE.Group();g.position.set(-104,0,58);sc.add(g);
+    tBox(g,13,5.6,10,WHITE,0,2.8,0);
+    var dome=tSph(g,4.6,TEAL,0,7.4,0);dome.scale.y=0.8;
+    tCyl(g,0.14,0.18,2.6,YELLOW,0,11.6,0,6).castShadow=false;
+    placeSign(g,["MUSHOLLA"],10,1.9,0,4.6,-5.2,3.14,"#1e6b4a","#ffffff","#ffc531");
+    collider(-104,58,7,5.6,0);})();
+  kios(-84,58,3.14,TEAL,"TOILET & BILAS","Fasilitas kawasan publik");
+  kios(-62,58,3.14,ORANGE,"WARUNG SEAFOOD SIGANDU","Harga per warung, tanya dulu");
+  /* ---- tulisan SIGANDU + abrasi ---- */
+  (function siganduSign(){
+    var letters="SIGANDU";
+    for(var i=0;i<letters.length;i++){
+      var x=-152+i*8.4;
+      tBox(sc,6.6,9,1.2,i%2?YELLOW:RED,x,4.5,-46).castShadow=false;
+      placeSign(sc,[letters[i]],6.4,6.4,x,4.6,-45.2,0,i%2?"#d9a400":"#c22e24","#ffffff",i%2?"#d9a400":"#c22e24");
+    }
+    collider(-127,-46,30,1.8,0);
+    for(var r=0;r<16;r++){
+      var rock=tSph(sc,1.4+grnd()*1.8,ROCK,-162+grnd()*76,0.5,-60+grnd()*12);
+      rock.scale.y=0.55;rock.castShadow=false;}
+    sign(["ABRASI CUKUP PARAH","Sebagian kawasan tergerus · penataan & mangrove direncanakan"],17,3.4,-104,-34,0,"#c22e24");
+  })();
+  /* ---- hamparan pasir: voli, ATV, flying fox, playground ---- */
+  (function sandPlay(){
+    [-106,-88].forEach(function(x){tCyl(sc,0.13,0.16,4.6,NAVY,x,2.3,-26,7);});
+    var net=tBox(sc,18,1.7,0.14,WHITE,-97,3.4,-26);net.castShadow=false;
+    var ball=tSph(sc,0.85,YELLOW,-92,1,-22);ball.castShadow=false;
+    sign(["VOLI PANTAI & MAIN PASIR","Hamparan lebar, lereng landai, ombak relatif tenang"],16,3.2,-97,-14,0,"#0e7c8c");
+    [[-76,-34,RED],[-70,-30,BLUE],[-64,-34,ORANGE]].forEach(function(a){
+      tBox(sc,3.4,1.2,1.9,a[2],a[0],0.9,a[1]);
+      [[-1.2,-0.9],[1.2,-0.9],[-1.2,0.9],[1.2,0.9]].forEach(function(w){
+        var wh=tCyl(sc,0.55,0.55,0.4,NAVY,a[0]+w[0],0.55,a[1]+w[1],9);wh.rotation.x=1.57;});
+      collider(a[0],a[1],2,1.4,0);});
+    sign(["SEWA ATV PANTAI","Harga lama Rp20rb basi · verifikasi operator"],14,3,-70,-22,0,"#c2410c");
+    tCyl(sc,0.3,0.4,13,WOOD,-58,6.5,-8,8);tCyl(sc,0.3,0.4,9,WOOD,-34,4.5,-8,8);
+    var cable=tBox(sc,25,0.14,0.14,NAVY,-46,11,-8);cable.rotation.z=-0.16;cable.castShadow=false;
+    tBox(sc,2.4,0.3,1.4,RED,-48,9.6,-8).castShadow=false;
+    sign(["FLYING FOX & OUTBOUND","Cek operator dan keamanan sebelum naik"],14,3,-46,2,0,"#7c3aed");
+    tBox(sc,7,0.4,1.6,YELLOW,-52,2.6,-28).castShadow=false;
+    tCyl(sc,0.14,0.18,3,NAVY,-55,1.5,-28,6);tCyl(sc,0.14,0.18,3,NAVY,-49,1.5,-28,6);
+    var slide=tBox(sc,6,0.3,1.6,RED,-44,1.8,-28);slide.rotation.z=0.5;slide.castShadow=false;
+  })();
+  /* gazebo + cemara piknik */
+  gazebo(-78,10,TEAL);gazebo(-60,16,ORANGE);gazebo(-92,18,RED);
+  for(var cz=0;cz<9;cz++)cemara(-150+cz*13,-2+(cz%2)*7,0.95+grnd()*0.3);
+  bench(-84,-12,3.14);bench(-66,-12,3.14);lamp(-74,2);lamp(-98,2);
+  sign(["GAZEBO & TEDUH CEMARA","Piknik keluarga di bawah casuarina"],14,3,-74,26,0,"#1e6b4a");
+  /* kolam pemancingan + dermaga cek kondisi */
+  (function fishing(){
+    flat(40,26,0x2e7fa8,-122,0.06,30);
+    flat(44,3,SAND,-122,0.14,15);flat(44,3,SAND,-122,0.14,45);
+    gazebo(-138,30,WOOD);gazebo(-106,30,TEAL);
+    [[-130,22],[-114,38],[-122,24]].forEach(function(p){
+      var rod2=tBox(sc,0.12,0.12,7,NAVY,p[0],2.2,p[1]);rod2.rotation.x=0.7;rod2.castShadow=false;});
+    sign(["KOLAM PEMANCINGAN","Hasil tangkapan bisa dimasak di tempat"],15,3.2,-122,50,0,"#0e7c8c");
+    flat(4,30,WOOD,-166,0.7,-74);
+    for(var dp=0;dp<5;dp++)tCyl(sc,0.22,0.26,2.4,TRUNK,-167.6,0.2,-62-dp*6,6).castShadow=false;
+    boat(-176,-92,0.4,RED);boat(-158,-104,-0.3,TEAL);boat(60,-118,0.2,ORANGE);boat(168,-104,-0.4,BLUE);
+    sign(["DERMAGA LAMA","Kondisi terkini belum terverifikasi · abrasi, cek dulu"],15,3.2,-166,-56,0,"#c22e24");
+  })();
+  /* mangrove barat */
+  (function mangroveZone(){
+    flat(52,34,0x3d7a6e,-172,-0.15,-18);
+    for(var i=0;i<22;i++)mangrove(-192+grnd()*42,-30+grnd()*26,0.85+grnd()*0.5);
+    sign(["HUTAN MANGROVE SIGANDU","±2.000 pohon dilaporkan · pelindung abrasi & spot foto"],17,3.4,-160,4,0,"#1e6b4a");
+    sign(["MAGERI SEGORO 2025","1.250 bibit mangrove ditanam 5 Jun 2025"],15,3.2,-146,14,0,"#1e6b4a");
+  })();
+  /* titik senja barat */
+  bench(-84,-46,3.14);bench(-72,-46,3.14);
+  sign(["SUNRISE & SUNSET","Awasi anak di tepi air · laut terbuka tetap berisiko"],16,3.4,-78,-38,0,"#c2410c");
+  /* ---- ZONA B Beach Safari (tiket terpisah) ---- */
+  flat(128,104,0x8fbf6a,18,0.03,14);
+  fence(-44,80,64);
+  for(var fz=0;fz<=64;fz+=4){tCyl(sc,0.11,0.13,3,WOOD,-44,1.5,fz,6).castShadow=false;
+    tCyl(sc,0.11,0.13,3,WOOD,80,1.5,fz,6).castShadow=false;}
+  [-38,-14].forEach(function(x){
+    tBox(sc,4.6,14,4.6,ORANGE,x,7,60);collider(x,60,3.2,3.2,0);
+    var tr=tCone(sc,4.6,3.8,TEAL,x,15.9,60,4);tr.rotation.y=0.785;});
+  tBox(sc,32,3.2,1.6,NAVY,-26,13.4,60);
+  placeSign(sc,["BEACH SAFARI BATANG","Safari Beach Jateng · TIKET TERPISAH dari pantai publik"],30,3.8,-26,13.4,61.2,0,"#7a1f2b","#ffffff","#ffc531");
+  kios(-2,58,3.14,TEAL,"LOKET BEACH SAFARI","Weekday anak Rp40rb dewasa Rp55rb · weekend Rp55rb/Rp75rb");
+  sign(["JAM SAFARI BERSILIH","Situs resmi 08.00-20.00 · reseller zoo 08.30-17.00"],16,3.4,-26,46,0,"#c22e24");
+  sign(["TARIF AKHIR TAHUN","Penyesuaian diumumkan Nov 2026 · cek situs resmi"],15,3.2,14,58,0,"#c2410c");
+  /* Kampung Afrika */
+  (function afrika(){
+    flat(56,40,SAND,6,0.09,16);
+    fence(-20,32,34);fence(-20,32,-2);
+    /* zebra */
+    var zb=new THREE.Group();zb.position.set(-8,0,16);sc.add(zb);
+    tBox(zb,5,2.6,2,WHITE,0,2.6,0);
+    for(var s3=0;s3<5;s3++)tBox(zb,0.5,2.7,2.1,NAVY,-2+s3,2.6,0).castShadow=false;
+    tBox(zb,1.8,1.6,1.2,WHITE,3.2,3.6,0);
+    [[-2,-0.7],[2,-0.7],[-2,0.7],[2,0.7]].forEach(function(l){tCyl(zb,0.28,0.32,1.8,WHITE,l[0],0.9,l[1],7);});
+    collider(-8,16,3.4,1.6,0);
+    /* gajah */
+    var el=new THREE.Group();el.position.set(10,0,12);sc.add(el);
+    var eb=tSph(el,3.6,GREY,0,3.6,0);eb.scale.set(1.25,1,0.85);
+    tSph(el,2.2,GREY,4.4,4.2,0);
+    var trunk=tCyl(el,0.45,0.65,4.4,GREY,6.2,2.4,0,8);trunk.rotation.z=0.25;
+    [[-2.6,-1.4],[2.6,-1.4],[-2.6,1.4],[2.6,1.4]].forEach(function(l){tCyl(el,0.7,0.8,2.6,GREY,l[0],1.3,l[1],8);});
+    collider(10,12,5.4,3,0);
+    /* unta + poni */
+    var cm=new THREE.Group();cm.position.set(22,0,24);sc.add(cm);
+    tBox(cm,4.6,2.2,1.9,0xc99a5b,0,3,0);
+    tSph(cm,1.3,0xc99a5b,-0.8,4.6,0).scale.y=0.8;tSph(cm,1.1,0xc99a5b,1.1,4.4,0).scale.y=0.8;
+    var neck=tBox(cm,1,2.8,1,0xc99a5b,2.9,4.4,0);neck.rotation.z=-0.5;
+    [[-1.8,-0.6],[1.8,-0.6],[-1.8,0.6],[1.8,0.6]].forEach(function(l){tCyl(cm,0.26,0.3,2.2,0xc99a5b,l[0],1.1,l[1],7);});
+    collider(22,24,3.4,1.6,0);
+    tree(-16,26,1.1);tree(28,6,1);cemara(0,28,0.9);
+    sign(["KAMPUNG AFRIKA · MINI SAFARI","Zebra watusi gajah unta poni · feeding mulai Rp10rb"],17,3.4,6,40,0,"#7a1f2b");
+    /* kandang jerapah + primata: diumumkan, belum terkonfirmasi buka */
+    flat(24,18,PAVE,-12,0.09,-14);fence(-23,-1,-6);fence(-23,-1,-22);
+    tBox(sc,10,5,7,CREAM,-12,2.5,-18);collider(-12,-18,5.6,4,0);
+    var jrf=tCone(sc,7.6,2.8,ROOF,-12,6.4,-18,4);jrf.rotation.y=0.785;jrf.scale.set(1,1,0.7);
+    sign(["JERAPAH & PRIMATA","Diumumkan Nov-Des 2026 · status buka BELUM terkonfirmasi"],17,3.4,-12,-2,0,"#c22e24");
+  })();
+  /* Palka reptil & akuarium */
+  (function palka(){
+    var g=new THREE.Group();g.position.set(46,0,38);sc.add(g);
+    tBox(g,26,9,15,TEAL,0,4.5,0);
+    var rf=tCone(g,18,4,NAVY,0,11,0,4);rf.rotation.y=0.785;rf.scale.set(1,1,0.6);
+    tBox(g,21,5,0.3,GLASS,0,3.4,7.6).castShadow=false;
+    var croc=tBox(g,7,1,2,0x3d6b35,-4,1.6,8.4);croc.castShadow=false;
+    tBox(g,3,0.7,1.2,0x3d6b35,1.2,1.6,8.4).castShadow=false;
+    placeSign(g,["PALKA REPTILE & AQUARIUM","Buaya ular kura-kura arapaima · kolam sentuh kura"],24,3.4,0,8,7.8,0,"#063b4d","#ffffff","#ffc531");
+    collider(46,38,13.6,8.2,0);
+    var pool=tCyl(sc,6,6.4,1.1,0x2e9fc4,64,0.55,44,18);pool.castShadow=false;
+    for(var tu=0;tu<3;tu++){var sh=tSph(sc,0.9,0x3d6b35,61+tu*3,1.25,43+tu);sh.scale.y=0.45;sh.castShadow=false;}
+    sign(["KOLAM SENTUH KURA-KURA","Ikuti arahan petugas satwa"],14,3,64,54,0,"#0e7c8c");
+  })();
+  /* arena lumba-lumba */
+  (function dolphin(){
+    var pool=tCyl(sc,15,15.6,1.6,0x1b8fb8,26,0.8,-22,26);pool.castShadow=false;
+    var rim=tCyl(sc,16,16,0.7,CONC,26,0.35,-22,26);rim.castShadow=false;
+    for(var i=0;i<3;i++){
+      var d=new THREE.Group();d.position.set(18+i*8,2.6,-22+(i-1)*4);d.rotation.z=0.5-i*0.4;sc.add(d);
+      var body=tSph(d,2.6,0x7fb3c8,0,0,0);body.scale.set(1.7,0.62,0.62);
+      var tail=tCone(d,1.1,2,0x7fb3c8,-4.8,0.4,0,6);tail.rotation.z=1.9;
+      var fin=tCone(d,0.8,1.6,0x5b93ad,0,1.6,0,6);fin.castShadow=false;
+    }
+    for(var row=0;row<3;row++)tBox(sc,30,1.1,3.4,row%2?TEAL:ORANGE,26,1+row*1.3,-2+row*3.6);
+    collider(26,-2,15.6,6,0);
+    sign(["DOLPHIN SHOW","Jadwal reseller 11.00/13.00/15.00 · bisa berubah, cek resmi"],17,3.4,26,8,0,"#063b4d");
+    sign(["BIRD OF PREY & ANIMAL SHOW","Jam antar-sumber berselisih · jangan kunci jadwal"],16,3.2,52,-6,0,"#c2410c");
+  })();
+  /* fun zone ATV + gokart */
+  (function funzone(){
+    flat(36,30,DSAND,64,0.09,2);
+    var track=tCyl(sc,12,12,0.3,ASPH,64,0.3,2,24);track.castShadow=false;
+    var inner=tCyl(sc,7.4,7.4,0.42,GRASS,64,0.36,2,24);inner.castShadow=false;
+    [[54,-4,RED],[64,-8,BLUE],[74,-2,YELLOW]].forEach(function(k){
+      tBox(sc,3,0.8,1.8,k[2],k[0],0.9,k[1]);tBox(sc,1.4,0.9,1.2,NAVY,k[0]-0.4,1.6,k[1]).castShadow=false;
+      collider(k[0],k[1],1.9,1.3,0);});
+    for(var ty=0;ty<10;ty++){var a2=ty/10*6.28;
+      var tyre=tCyl(sc,0.9,0.9,0.8,NAVY,64+Math.cos(a2)*13.4,0.6,2+Math.sin(a2)*13.4,10);tyre.castShadow=false;}
+    sign(["FUN ZONE · GOKART Rp80rb","ATV Rp50rb · dibuka 24 Des 2025 · ±10 menit 3 lap"],16,3.4,64,20,0,"#7c3aed");
+  })();
+  /* family beach + BLU resto */
+  (function blu(){
+    flat(52,20,SAND,-6,0.06,-40);
+    cafe(-6,-18,TEAL,"BLU SEAFOOD RESTO · BEACH CLUB","Pantai keluarga Safari · jam beach club verifikasi ulang",false);
+    for(var i=0;i<5;i++){
+      tCyl(sc,0.09,0.12,4,TRUNK,-24+i*9,2,-42,6).castShadow=false;
+      var um=tCone(sc,3.6,1.6,i%2?WHITE:TEAL,-24+i*9,4.4,-42,9);um.castShadow=false;
+      var bb=tSph(sc,1.4,[PINK,YELLOW,ORANGE,BLUE,PURPLE][i],-24+i*9,0.8,-45);bb.scale.y=0.55;bb.castShadow=false;}
+    sign(["FAMILY BEACH SAFARI","Renang lumba-lumba & foto satwa berbayar ekstra"],16,3.2,-6,-52,0,"#0e7c8c");
+  })();
+  /* ---- ZONA C strip kafe Depok (urutan persis belum terverifikasi) ---- */
+  flat(150,54,SAND,150,0.02,-30);
+  for(var cz2=0;cz2<8;cz2++)cemara(92+cz2*17,-14+(cz2%2)*6,0.9+grnd()*0.25);
+  cafe(104,34,TEAL,"SEA CAFE SIGANDU","10.00-21.00 · Sab-Min s.d. 22.00 · rooftop & live music",true);
+  cafe(140,34,ORANGE,"LA VANYA BEACH CAFE","Bean bag di pasir · ±10.00-21.00 · menu tropis",false);
+  cafe(174,34,RED,"PANTAI MERAH PUTIH","10.00-20.00 · vibes Bali di Sigandu",false);
+  sign(["STRIP KAFE DEPOK","Ngopa-Ngopi · Di Sini Kopi · Salala · Lazy Bloom cek status"],17,3.4,122,56,0,"#063b4d");
+  sign(["URUTAN KAFE BELUM PASTI","Denah skematik · tiap usaha jam & harga sendiri"],16,3.2,158,56,0,"#c2410c");
+  kios(196,52,3.14,BLUE,"WARUNG BIRU SEAFOOD","Harga per warung, tanya dulu");
+  /* Cemoro Sewu / Karang Maheso */
+  (function cemoro(){
+    flat(46,52,GRASS,216,0.04,-16);
+    flat(46,24,SAND,216,0.08,-48);
+    for(var i=0;i<14;i++)cemara(198+grnd()*36,-34+grnd()*34,0.95+grnd()*0.4);
+    gazebo(216,-8,TEAL);bench(206,-38,3.14);bench(226,-38,3.14);
+    sign(["CEMORO SEWU · CEMORO JEJER","Kantong pantai cemara di strip Sigandu-Ujungnegoro"],17,3.4,216,14,0,"#1e6b4a");
+    sign(["KARANG MAHESO · CEMARA SERIBU","Di tengah Sigandu-Ujungnegoro · lanjut timur ke Ujungnegoro"],17,3.4,216,26,0,"#0e7c8c");
+  })();
+  /* lampu, pohon, bendera koridor */
+  [[-140,70],[-90,70],[-30,70],[40,70],[104,64],[150,64],[196,64]].forEach(function(p){lamp(p[0],p[1]);});
+  [[-196,20],[-196,64],[88,52],[88,-30],[232,30],[232,-44]].forEach(function(p){tree(p[0],p[1],1+grnd()*0.3);});
+  var flagCols=[RED,YELLOW,TEAL,ORANGE,PINK,BLUE,PURPLE];
+  for(var fl=0;fl<7;fl++){tCyl(sc,0.09,0.12,9,NAVY,-168+fl*11,4.5,72,6).castShadow=false;
+    var fg=tBox(sc,3.6,1.5,0.1,flagCols[fl],-168+fl*11+1.9,8.2,72);fg.castShadow=false;flags.push(fg);}
+  point(-148,10,54,320,320);point(-90,9,-10,300,300);point(-26,10,54,340,340,0xffb37a);
+  point(26,9,-14,300,300);point(122,10,44,320,340,0xffb37a);point(180,9,44,300,320);
+  tour.groundY=0;
+  addAmbient(sc,{type:"queue",x:-140,z:50,ry:3.14,shirt:0xc22e24,pants:0x334155,say:"Tiket pantai publik Rp5rb, Safari terpisah ya"});
+  addAmbient(sc,{type:"photo",x:-126,z:-36,ry:3.14,shirt:0xffc531,pants:0x334155,say:"Tulisan SIGANDU, tapi tepiannya terabrasi"});
+  addAmbient(sc,{type:"sit",x:-76,z:2,ry:3.14,shirt:0x1e6b4a,pants:0xffffff,say:"Teduh cemara Sigandu paling enak buat piknik"});
+  addAmbient(sc,{type:"queue",x:-18,z:50,ry:3.14,shirt:0xf472b6,pants:0x1e3a5f,say:"Beach Safari weekend dewasa Rp75rb, cek tarif baru"});
+  addAmbient(sc,{type:"photo",x:6,z:28,ry:3.14,shirt:0xf26d21,pants:0xffffff,say:"Kampung Afrika, feeding mulai Rp10rb"});
+  addAmbient(sc,{type:"sit",x:26,z:2,ry:3.14,shirt:0x2563eb,pants:0x334155,say:"Dolphin show jamnya cek pengumuman hari ini"});
+  addAmbient(sc,{type:"eat",x:104,z:22,ry:3.14,shirt:0x0e7c8c,pants:0xffffff,say:"SEA Cafe rooftop sampai jam sembilan malam"});
+  addAmbient(sc,{type:"eat",x:140,z:22,ry:3.14,shirt:0xffc531,pants:0x334155,say:"Bean bag La Vanya, vibes-nya Bali banget"});
+  addAmbient(sc,{type:"photo",x:174,z:22,ry:3.14,shirt:0xc22e24,pants:0xffffff,say:"Pantai Merah Putih buat foto senja"});
+  addAmbient(sc,{type:"walk",x:214,z:-20,ry:-1.57,shirt:0x1d5233,pants:0xffffff,say:"Cemoro Sewu, lanjut timur ke Ujungnegoro"});
+  tour.player=makePerson(0x0e7c8c,0xffffff,0xffc531);
+  tour.legL=tour.player.userData.legL;tour.legR=tour.player.userData.legR;
+  tour.armL=tour.player.userData.armL;tour.armR=tour.player.userData.armR;
+  tour.body=tour.player.userData.body;
+  sc.add(tour.player);
+  tour.extras={flags:flags,butterflies:butterflies,boats:boats,foam:foam};
+}
+var TEHPOCI_SPOTS=[{"id": "tpStation", "x": -190, "z": 52, "kicker": "Klaster Kota · Pintu masuk", "title": "Stasiun Tegal — Mulai dari Kereta", "body": "Tur mulai di Stasiun Tegal, pintu pejalan kaki ke jantung kota: Taman Pancasila, koridor Jl. Pancasila, lalu Alun-Alun Kota Tegal hanya sekitar 500-650 m jalan kaki. Di timur stasiun ada Warma Pi'an, warung lengko legendaris. Koridor teh poci lain yang sering disebut: depan stasiun, Pasar Pagi, Jl. Ahmad Yani, Gajah Mada, Dr. Soetomo dan Jenderal Sudirman — itu ambience jalanan, bukan pin warung bernama yang terverifikasi satu-satu.", "facts": ["Stasiun → alun-alun ±500-650 m", "Warma Pi'an di timur stasiun", "Koridor poci: A. Yani · Gajah Mada · Sudirman"], "src": "Sumber: riset 25 Des 2026 — indonesia.travel (wasgitel, harga teh poci Rp5-10rb, tahu aci Rp800-2.500), setda.tegalkab.go.id 27 Jul 2026 (Festival Moci 24-26 Jul 2026 Alun Hanggawana, 4 pabrik Gopek/Dua Tang/Cap Poci/Tong Tji), regional.espos.id 15 Jul 2026 (Tradisi Moci WBTB 2026 tahap I), radartegal.co.id Des 2026 (warteg 24 jam 14 Des, street food alun-alun, lengko legendaris, oleh-oleh 24 Des — artikelnya sendiri bilang konfirmasi ulang), id.wikipedia.org/wiki/Warung_tegal (asal Slawi, Kampung Warteg Sidapurna/Sidakaton Dukuhturi), lifestyle.espos.id + posnusantara.com (grammar interior warteg, touchscreen), YouTube terverifikasi live 25 Des 2026. Harga/jam warung per usaha bisa berubah dan sebagian berselisih antar-sumber — cek di lokasi. Denah skematik tiga klaster (Kota Tegal, Slawi, satelit Adiwerna/Dukuhturi) tidak berskala, bukan peta GPS; jarak antar-klaster nyata belasan km."}, {"id": "tpPancasila", "x": -150, "z": 34, "kicker": "Klaster Kota · Taman Pancasila", "title": "Taman Pancasila, Lokomotif D300 & Gedung Birao", "body": "Taman Pancasila menyimpan Monumen Lokomotif D300, patung Garuda, dan Gedung Birao bekas kantor SCS (Semarang-Cheribon Stoomtram) dengan Menara Air/Waterleiding di dekatnya. Dari sini Jl. Pancasila yang lebar berpohon, bangku klasik dan lampu taman mengantar ke alun-alun — rute pagi yang sama dipakai video sarapan dekat stasiun dan alun-alun.", "facts": ["Lokomotif D300 + Garuda", "Gedung Birao ex-SCS", "Jl. Pancasila pedestrian"], "src": "Sumber: riset 25 Des 2026 — indonesia.travel (wasgitel, harga teh poci Rp5-10rb, tahu aci Rp800-2.500), setda.tegalkab.go.id 27 Jul 2026 (Festival Moci 24-26 Jul 2026 Alun Hanggawana, 4 pabrik Gopek/Dua Tang/Cap Poci/Tong Tji), regional.espos.id 15 Jul 2026 (Tradisi Moci WBTB 2026 tahap I), radartegal.co.id Des 2026 (warteg 24 jam 14 Des, street food alun-alun, lengko legendaris, oleh-oleh 24 Des — artikelnya sendiri bilang konfirmasi ulang), id.wikipedia.org/wiki/Warung_tegal (asal Slawi, Kampung Warteg Sidapurna/Sidakaton Dukuhturi), lifestyle.espos.id + posnusantara.com (grammar interior warteg, touchscreen), YouTube terverifikasi live 25 Des 2026. Harga/jam warung per usaha bisa berubah dan sebagian berselisih antar-sumber — cek di lokasi. Denah skematik tiga klaster (Kota Tegal, Slawi, satelit Adiwerna/Dukuhturi) tidak berskala, bukan peta GPS; jarak antar-klaster nyata belasan km."}, {"id": "tpAlun", "x": -62, "z": 6, "kicker": "Klaster Kota · Alun-Alun", "title": "Alun-Alun Kota Tegal & Masjid Agung", "body": "Plaza andesit dengan air mancur menari/kering, flying deck, dan Masjid Agung di sisi barat, di Jl. Pancasila, Mangkukusuman. Masuk gratis; yang berbayar jajanan tepinya. Aturan buka-tutup terkini (termasuk kabar lama tutup Senin/pembersihan 16.00 dari 2023) belum terkonfirmasi untuk 2026 — jangan jadikan janji.", "facts": ["Masuk gratis", "Masjid Agung sisi barat", "Aturan jam 2026 cek lokasi"], "src": "Sumber: riset 25 Des 2026 — indonesia.travel (wasgitel, harga teh poci Rp5-10rb, tahu aci Rp800-2.500), setda.tegalkab.go.id 27 Jul 2026 (Festival Moci 24-26 Jul 2026 Alun Hanggawana, 4 pabrik Gopek/Dua Tang/Cap Poci/Tong Tji), regional.espos.id 15 Jul 2026 (Tradisi Moci WBTB 2026 tahap I), radartegal.co.id Des 2026 (warteg 24 jam 14 Des, street food alun-alun, lengko legendaris, oleh-oleh 24 Des — artikelnya sendiri bilang konfirmasi ulang), id.wikipedia.org/wiki/Warung_tegal (asal Slawi, Kampung Warteg Sidapurna/Sidakaton Dukuhturi), lifestyle.espos.id + posnusantara.com (grammar interior warteg, touchscreen), YouTube terverifikasi live 25 Des 2026. Harga/jam warung per usaha bisa berubah dan sebagian berselisih antar-sumber — cek di lokasi. Denah skematik tiga klaster (Kota Tegal, Slawi, satelit Adiwerna/Dukuhturi) tidak berskala, bukan peta GPS; jarak antar-klaster nyata belasan km.", "warn": "Jam/aturan alun-alun terkini belum terverifikasi; akun 2023 soal tutup Senin jangan dikutip sebagai aturan sekarang."}, {"id": "tpNightCarts", "x": -18, "z": -42, "kicker": "Klaster Kota · Malam 16.00-24.00", "title": "Gerobak Malam & Lesehan Teh Poci Alun-Alun", "body": "Dari sekitar 16.00 gerobak dan lesehan menggelar tahu aci/tahu plethok, mendoan, olos, nasi lengko, kupat glabed, dan teh poci; ramai 19.00-24.00 terutama Sabtu malam. Gorengan sekitar Rp1.000-2.500/potong, paket teh poci untuk 2-3 orang sekitar Rp8.000-15.000 menurut round-up lokal Des 2026, lengko gerobak Rp8.000-15.000. Malam hemat khas Tegal: lengko + poci dibagi bertiga + gorengan.", "facts": ["Gerobak 16.00-24.00", "Gorengan Rp1-2,5rb", "Paket poci 2-3 orang Rp8-15rb"], "src": "Sumber: riset 25 Des 2026 — indonesia.travel (wasgitel, harga teh poci Rp5-10rb, tahu aci Rp800-2.500), setda.tegalkab.go.id 27 Jul 2026 (Festival Moci 24-26 Jul 2026 Alun Hanggawana, 4 pabrik Gopek/Dua Tang/Cap Poci/Tong Tji), regional.espos.id 15 Jul 2026 (Tradisi Moci WBTB 2026 tahap I), radartegal.co.id Des 2026 (warteg 24 jam 14 Des, street food alun-alun, lengko legendaris, oleh-oleh 24 Des — artikelnya sendiri bilang konfirmasi ulang), id.wikipedia.org/wiki/Warung_tegal (asal Slawi, Kampung Warteg Sidapurna/Sidakaton Dukuhturi), lifestyle.espos.id + posnusantara.com (grammar interior warteg, touchscreen), YouTube terverifikasi live 25 Des 2026. Harga/jam warung per usaha bisa berubah dan sebagian berselisih antar-sumber — cek di lokasi. Denah skematik tiga klaster (Kota Tegal, Slawi, satelit Adiwerna/Dukuhturi) tidak berskala, bukan peta GPS; jarak antar-klaster nyata belasan km.", "warn": "Harga gerobak per penjual; angka round-up lokal Des 2026, konfirmasi di tempat."}, {"id": "tpWarma", "x": -172, "z": -52, "kicker": "Klaster Kota · Warung legendaris", "title": "Warma Pi'an — Lengko Tertua, Teh Poci Penutup", "body": "Di Jl. KH. Zaenal Arifin, Panggung, timur stasiun (pindah setelah lokasi lama Jl. Kolonel Sudiarto 25 dibongkar 3 Mar 2020 di lahan PT KAI). Menu: nasi lengko tahu-tempe-tauge-timun bumbu kacang kecap kerupuk mie, sauto/soto tauco, sop ayam, sate kambing muda dibakar di depan, pisang kepok/pisang pukul, ditutup teh poci gula batu; lauk di etalase kaca. Tahun berdiri berselisih 1926 lawan 1928. Jam terbaru dilaporkan 06.30-16.00 tiap hari (tabel lama 06.00-21.00), lengko Rp15.000-24.000, dengan lauk Rp25.000-50.000, dilaporkan tunai saja.", "facts": ["06.30-16.00 (laporan terbaru)", "Lengko Rp15-24rb", "Berdiri 1926/1928 berselisih"], "src": "Sumber: riset 25 Des 2026 — indonesia.travel (wasgitel, harga teh poci Rp5-10rb, tahu aci Rp800-2.500), setda.tegalkab.go.id 27 Jul 2026 (Festival Moci 24-26 Jul 2026 Alun Hanggawana, 4 pabrik Gopek/Dua Tang/Cap Poci/Tong Tji), regional.espos.id 15 Jul 2026 (Tradisi Moci WBTB 2026 tahap I), radartegal.co.id Des 2026 (warteg 24 jam 14 Des, street food alun-alun, lengko legendaris, oleh-oleh 24 Des — artikelnya sendiri bilang konfirmasi ulang), id.wikipedia.org/wiki/Warung_tegal (asal Slawi, Kampung Warteg Sidapurna/Sidakaton Dukuhturi), lifestyle.espos.id + posnusantara.com (grammar interior warteg, touchscreen), YouTube terverifikasi live 25 Des 2026. Harga/jam warung per usaha bisa berubah dan sebagian berselisih antar-sumber — cek di lokasi. Denah skematik tiga klaster (Kota Tegal, Slawi, satelit Adiwerna/Dukuhturi) tidak berskala, bukan peta GPS; jarak antar-klaster nyata belasan km.", "warn": "Jangan tempatkan interior sekarang di alamat lama Kolonel Sudiarto; jam dan tahun berdiri berselisih antar-sumber."}, {"id": "tpBaharia", "x": -98, "z": -68, "kicker": "Klaster Kota · Kedai teh", "title": "Kedai Teh Artisan Baharia, Jl. Udang 10", "body": "Kedai teh dengan teras ruko tua berasa Pecinan di Jl. Udang No.10 dekat alun-alun. Listing menyebut buka 15.00-01.00 tiap hari dan akun pengunjung menyebut buka 15.00, tetapi Radar Tegal 17 Des 2026 sendiri bilang alamat/jamnya masih perlu konfirmasi; harga belum terverifikasi.", "facts": ["Jl. Udang No.10", "Listing 15.00-01.00", "Harga belum terverifikasi"], "src": "Sumber: riset 25 Des 2026 — indonesia.travel (wasgitel, harga teh poci Rp5-10rb, tahu aci Rp800-2.500), setda.tegalkab.go.id 27 Jul 2026 (Festival Moci 24-26 Jul 2026 Alun Hanggawana, 4 pabrik Gopek/Dua Tang/Cap Poci/Tong Tji), regional.espos.id 15 Jul 2026 (Tradisi Moci WBTB 2026 tahap I), radartegal.co.id Des 2026 (warteg 24 jam 14 Des, street food alun-alun, lengko legendaris, oleh-oleh 24 Des — artikelnya sendiri bilang konfirmasi ulang), id.wikipedia.org/wiki/Warung_tegal (asal Slawi, Kampung Warteg Sidapurna/Sidakaton Dukuhturi), lifestyle.espos.id + posnusantara.com (grammar interior warteg, touchscreen), YouTube terverifikasi live 25 Des 2026. Harga/jam warung per usaha bisa berubah dan sebagian berselisih antar-sumber — cek di lokasi. Denah skematik tiga klaster (Kota Tegal, Slawi, satelit Adiwerna/Dukuhturi) tidak berskala, bukan peta GPS; jarak antar-klaster nyata belasan km.", "warn": "Alamat/jam Baharia perlu konfirmasi sebelum dijadikan pin pasti."}, {"id": "tpMoci", "x": 2, "z": 44, "kicker": "Ritual · Wasgitel", "title": "Moci Wasgitel — Poci Tanah Liat, Gula Batu Tanpa Diaduk", "body": "Inti tur: teh melati diseduh di poci tanah liat, dituang ke cangkir tanah liat kecil yang sudah berisi gula batu, dan TIDAK diaduk — manisnya naik perlahan saat diminum. Standarnya wasgitel: wangi, panas, sepet, legi, kenthel. Satu paket biasanya 1 poci sedang + 2-3 cangkir + gula batu, bisa refill air panas di daun yang sama. Bagian dalam poci tradisionalnya tidak digosok sabun, cukup dibilas, menjaga patina dan aroma. Tradisi Moci ditetapkan Warisan Budaya Takbenda Indonesia 2026 tahap I, berakar abad ke-18 dan dulu hidup di warteg berlantai tanah sebagai simbol kebersamaan.", "facts": ["Wasgitel: wangi-panas-sepet-legi-kenthel", "Gula batu tidak diaduk", "WBTB Indonesia 2026"], "src": "Sumber: riset 25 Des 2026 — indonesia.travel (wasgitel, harga teh poci Rp5-10rb, tahu aci Rp800-2.500), setda.tegalkab.go.id 27 Jul 2026 (Festival Moci 24-26 Jul 2026 Alun Hanggawana, 4 pabrik Gopek/Dua Tang/Cap Poci/Tong Tji), regional.espos.id 15 Jul 2026 (Tradisi Moci WBTB 2026 tahap I), radartegal.co.id Des 2026 (warteg 24 jam 14 Des, street food alun-alun, lengko legendaris, oleh-oleh 24 Des — artikelnya sendiri bilang konfirmasi ulang), id.wikipedia.org/wiki/Warung_tegal (asal Slawi, Kampung Warteg Sidapurna/Sidakaton Dukuhturi), lifestyle.espos.id + posnusantara.com (grammar interior warteg, touchscreen), YouTube terverifikasi live 25 Des 2026. Harga/jam warung per usaha bisa berubah dan sebagian berselisih antar-sumber — cek di lokasi. Denah skematik tiga klaster (Kota Tegal, Slawi, satelit Adiwerna/Dukuhturi) tidak berskala, bukan peta GPS; jarak antar-klaster nyata belasan km.", "warn": "Teh poci adalah tradisi penyajian, bukan satu merek — walau Teh Cap Poci juga nama merek. Es teh poci cup Rp3,5-8rb itu produk modern berbeda."}, {"id": "tpWartegClassic", "x": 18, "z": -74, "kicker": "Warteg · Klasik", "title": "Warteg Klasik — Etalase Kaca & Bangku Panjang", "body": "Grammar warteg: konter L asimetris menempel dinding, etalase kaca berisi nampan lauk siap saji terlihat dari jalan, dua pintu di ujung konter, satu bangku kayu panjang menghadap etalase (simbol kesetaraan; gaya nengkreng satu kaki naik saat sepi), kursi plastik di sekeliling, rice cooker, sambal, kerupuk dan gorengan di ujung konter. Contoh nyata: Warteg Bu Mitri Jl. Serayu 113 (nasi ponggol, cumi hitam, teh poci hangat) dan Warung Barokah Jl. AR. Hakim di samping perlintasan kereta — makan sambil kereta lewat. Di Tegal sendiri orang umumnya tidak menulis 'Warteg' di papan; cukup warung/warung nasi/rumah makan.", "facts": ["Bu Mitri Serayu 113", "Barokah AR. Hakim samping rel", "Di Tegal: 'warung', bukan 'warteg'"], "src": "Sumber: riset 25 Des 2026 — indonesia.travel (wasgitel, harga teh poci Rp5-10rb, tahu aci Rp800-2.500), setda.tegalkab.go.id 27 Jul 2026 (Festival Moci 24-26 Jul 2026 Alun Hanggawana, 4 pabrik Gopek/Dua Tang/Cap Poci/Tong Tji), regional.espos.id 15 Jul 2026 (Tradisi Moci WBTB 2026 tahap I), radartegal.co.id Des 2026 (warteg 24 jam 14 Des, street food alun-alun, lengko legendaris, oleh-oleh 24 Des — artikelnya sendiri bilang konfirmasi ulang), id.wikipedia.org/wiki/Warung_tegal (asal Slawi, Kampung Warteg Sidapurna/Sidakaton Dukuhturi), lifestyle.espos.id + posnusantara.com (grammar interior warteg, touchscreen), YouTube terverifikasi live 25 Des 2026. Harga/jam warung per usaha bisa berubah dan sebagian berselisih antar-sumber — cek di lokasi. Denah skematik tiga klaster (Kota Tegal, Slawi, satelit Adiwerna/Dukuhturi) tidak berskala, bukan peta GPS; jarak antar-klaster nyata belasan km.", "warn": "Klaim 24 jam lima warteg dari Radar Tegal 14 Des 2026; artikelnya memperingatkan konfirmasi ulang."}, {"id": "tpWartegModern", "x": 66, "z": -62, "kicker": "Warteg · Modern/franchise", "title": "Warteg Modern — Kharisma & Mamoka Bahari", "body": "Sisi modernnya: etalase kaca terang rapi, ubin dan stainless, bahkan ruang AC. Warteg Kharisma Bahari Jl. Werkudoro 9, Slerok (ayam bakar madu, kembung pesmol, telur balado, es teh jumbo) sekitar Rp10.000-20.000; Warteg Mamoka Bahari dilaporkan di Jl. Jenderal Sudirman Citywalk/Pekauman sekitar Rp10.000-25.000 — tetapi round-up lain menaruh Mamoka di Jl. A. Yani 48, bisa cabang kedua atau kekeliruan. Papan besar 'WARTEG ... BAHARI' memang ciri node franchise modern ini.", "facts": ["Kharisma Werkudoro 9 · Rp10-20rb", "Mamoka Sudirman · Rp10-25rb", "Pin Mamoka berselisih A. Yani 48"], "src": "Sumber: riset 25 Des 2026 — indonesia.travel (wasgitel, harga teh poci Rp5-10rb, tahu aci Rp800-2.500), setda.tegalkab.go.id 27 Jul 2026 (Festival Moci 24-26 Jul 2026 Alun Hanggawana, 4 pabrik Gopek/Dua Tang/Cap Poci/Tong Tji), regional.espos.id 15 Jul 2026 (Tradisi Moci WBTB 2026 tahap I), radartegal.co.id Des 2026 (warteg 24 jam 14 Des, street food alun-alun, lengko legendaris, oleh-oleh 24 Des — artikelnya sendiri bilang konfirmasi ulang), id.wikipedia.org/wiki/Warung_tegal (asal Slawi, Kampung Warteg Sidapurna/Sidakaton Dukuhturi), lifestyle.espos.id + posnusantara.com (grammar interior warteg, touchscreen), YouTube terverifikasi live 25 Des 2026. Harga/jam warung per usaha bisa berubah dan sebagian berselisih antar-sumber — cek di lokasi. Denah skematik tiga klaster (Kota Tegal, Slawi, satelit Adiwerna/Dukuhturi) tidak berskala, bukan peta GPS; jarak antar-klaster nyata belasan km.", "warn": "Verifikasi pin Mamoka Bahari (Sudirman lawan A. Yani 48) sebelum modelling pasti."}, {"id": "tpJapasun", "x": 44, "z": 18, "kicker": "Warteg · Touchscreen", "title": "Sistem Touchscreen — Tunjuk Kaca, Lauk Diambilkan", "body": "Cara pesan warteg yang dijuluki touchscreen: tunjuk lauk di balik kaca etalase, penjual mengambilkan ke atas nasi, harga menumpuk per lauk — logika Rp7.000-25.000 per porsi. Video kunjungan populer ke Warteg Japasun di Tegal (Jl. Melati 10, Kejambon menurut direktori) memperlihatkan sistem ini dari dalam; jam/harga Japasun belum terverifikasi. Makan tipikal nasi + sayur lodeh + orek + 1 protein sekitar Rp10.000-16.000.", "facts": ["Tunjuk kaca = touchscreen", "Porsi Rp7-25rb", "Japasun Melati 10, jam cek"], "src": "Sumber: riset 25 Des 2026 — indonesia.travel (wasgitel, harga teh poci Rp5-10rb, tahu aci Rp800-2.500), setda.tegalkab.go.id 27 Jul 2026 (Festival Moci 24-26 Jul 2026 Alun Hanggawana, 4 pabrik Gopek/Dua Tang/Cap Poci/Tong Tji), regional.espos.id 15 Jul 2026 (Tradisi Moci WBTB 2026 tahap I), radartegal.co.id Des 2026 (warteg 24 jam 14 Des, street food alun-alun, lengko legendaris, oleh-oleh 24 Des — artikelnya sendiri bilang konfirmasi ulang), id.wikipedia.org/wiki/Warung_tegal (asal Slawi, Kampung Warteg Sidapurna/Sidakaton Dukuhturi), lifestyle.espos.id + posnusantara.com (grammar interior warteg, touchscreen), YouTube terverifikasi live 25 Des 2026. Harga/jam warung per usaha bisa berubah dan sebagian berselisih antar-sumber — cek di lokasi. Denah skematik tiga klaster (Kota Tegal, Slawi, satelit Adiwerna/Dukuhturi) tidak berskala, bukan peta GPS; jarak antar-klaster nyata belasan km."}, {"id": "tpBrands", "x": 96, "z": 52, "kicker": "Oleh-oleh · Empat pabrik teh", "title": "Empat Pabrik Teh Legendaris & Oleh-Oleh Poci", "body": "Slawi-Tegal rumah empat pabrik teh legendaris: Teh Gopek, Teh Cap Dua Tang, Teh Cap Poci, dan Tong Tji — keempatnya tampil di Festival Moci 2026. Buat oleh-oleh: teh kemasan sekitar Rp10.000-50.000, paket melati kecil ±Rp9.000-15.000, set poci tanah liat sekitar Rp135.000-155.000 di toko oleh-oleh bernama (mis. Swalayan Mitra Jl. Letjen Suprapto 83, 08.00-21.00).", "facts": ["Gopek · Dua Tang · Cap Poci · Tong Tji", "Set poci tanah liat Rp135-155rb", "Teh kemasan Rp10-50rb"], "src": "Sumber: riset 25 Des 2026 — indonesia.travel (wasgitel, harga teh poci Rp5-10rb, tahu aci Rp800-2.500), setda.tegalkab.go.id 27 Jul 2026 (Festival Moci 24-26 Jul 2026 Alun Hanggawana, 4 pabrik Gopek/Dua Tang/Cap Poci/Tong Tji), regional.espos.id 15 Jul 2026 (Tradisi Moci WBTB 2026 tahap I), radartegal.co.id Des 2026 (warteg 24 jam 14 Des, street food alun-alun, lengko legendaris, oleh-oleh 24 Des — artikelnya sendiri bilang konfirmasi ulang), id.wikipedia.org/wiki/Warung_tegal (asal Slawi, Kampung Warteg Sidapurna/Sidakaton Dukuhturi), lifestyle.espos.id + posnusantara.com (grammar interior warteg, touchscreen), YouTube terverifikasi live 25 Des 2026. Harga/jam warung per usaha bisa berubah dan sebagian berselisih antar-sumber — cek di lokasi. Denah skematik tiga klaster (Kota Tegal, Slawi, satelit Adiwerna/Dukuhturi) tidak berskala, bukan peta GPS; jarak antar-klaster nyata belasan km."}, {"id": "tpTuguPoci", "x": 142, "z": 42, "kicker": "Klaster Slawi · Ikon", "title": "Tugu Poci Slawi Ayu", "body": "Poci raksasa di bundaran Jl. Jenderal Ahmad Yani, Procot, Slawi — Masjid Agung di barat, Taman GBN di timur. Asal-usulnya dikaitkan rekor MURI poci terbesar / Moci Bareng HUT Kabupaten Tegal (detail asal ini keyakinan menengah). Landmark publik gratis; penjual berkumpul di sekitar Taman GBN/TRASA sore hari. Ini klaster terpisah belasan km dari Kota Tegal, bukan jalan kaki dari alun-alun kota.", "facts": ["Bundaran A. Yani Procot Slawi", "Masjid Agung barat · Taman GBN timur", "Gratis, landmark publik"], "src": "Sumber: riset 25 Des 2026 — indonesia.travel (wasgitel, harga teh poci Rp5-10rb, tahu aci Rp800-2.500), setda.tegalkab.go.id 27 Jul 2026 (Festival Moci 24-26 Jul 2026 Alun Hanggawana, 4 pabrik Gopek/Dua Tang/Cap Poci/Tong Tji), regional.espos.id 15 Jul 2026 (Tradisi Moci WBTB 2026 tahap I), radartegal.co.id Des 2026 (warteg 24 jam 14 Des, street food alun-alun, lengko legendaris, oleh-oleh 24 Des — artikelnya sendiri bilang konfirmasi ulang), id.wikipedia.org/wiki/Warung_tegal (asal Slawi, Kampung Warteg Sidapurna/Sidakaton Dukuhturi), lifestyle.espos.id + posnusantara.com (grammar interior warteg, touchscreen), YouTube terverifikasi live 25 Des 2026. Harga/jam warung per usaha bisa berubah dan sebagian berselisih antar-sumber — cek di lokasi. Denah skematik tiga klaster (Kota Tegal, Slawi, satelit Adiwerna/Dukuhturi) tidak berskala, bukan peta GPS; jarak antar-klaster nyata belasan km."}, {"id": "tpFestival", "x": 188, "z": -14, "kicker": "Klaster Slawi · Festival Moci 2026", "title": "Alun-Alun Hanggawana & Festival Moci 2026", "body": "Festival Moci pertama digelar 24-26 Juli 2026 di Alun-Alun Hanggawana, Slawi (Jl. Dr. Soetomo/Gajah Mada), dibuka malam 25 Juli: booth empat pabrik teh, tea dance, lomba inovasi teh, dan Moci Bareng target ±1.700 peserta. Di tur ini mode festivalnya digambarkan sebagai overlay: barisan moci bareng, panggung, dan booth Tong Tji/Cap Poci/Dua Tang/Gopek.", "facts": ["24-26 Jul 2026", "Moci Bareng target ±1.700", "4 booth pabrik teh"], "src": "Sumber: riset 25 Des 2026 — indonesia.travel (wasgitel, harga teh poci Rp5-10rb, tahu aci Rp800-2.500), setda.tegalkab.go.id 27 Jul 2026 (Festival Moci 24-26 Jul 2026 Alun Hanggawana, 4 pabrik Gopek/Dua Tang/Cap Poci/Tong Tji), regional.espos.id 15 Jul 2026 (Tradisi Moci WBTB 2026 tahap I), radartegal.co.id Des 2026 (warteg 24 jam 14 Des, street food alun-alun, lengko legendaris, oleh-oleh 24 Des — artikelnya sendiri bilang konfirmasi ulang), id.wikipedia.org/wiki/Warung_tegal (asal Slawi, Kampung Warteg Sidapurna/Sidakaton Dukuhturi), lifestyle.espos.id + posnusantara.com (grammar interior warteg, touchscreen), YouTube terverifikasi live 25 Des 2026. Harga/jam warung per usaha bisa berubah dan sebagian berselisih antar-sumber — cek di lokasi. Denah skematik tiga klaster (Kota Tegal, Slawi, satelit Adiwerna/Dukuhturi) tidak berskala, bukan peta GPS; jarak antar-klaster nyata belasan km."}, {"id": "tpTrasa", "x": 228, "z": 52, "kicker": "Klaster Slawi · Taman rakyat", "title": "TRASA — Taman Rakyat Slawi Ayu", "body": "Taman Rakyat Slawi Ayu (TRASA) melengkapi klaster Slawi bersama Tugu Poci, Taman GBN, dan Alun-Alun Hanggawana; sore hari penjual dan keluarga berkumpul, teh poci dan es lontrong (agar-agar, kacang hijau, roti, santan, sirup pandan) jadi teman duduk santai.", "facts": ["Taman rakyat Slawi", "Es lontrong khas Slawi", "Ramai sore hari"], "src": "Sumber: riset 25 Des 2026 — indonesia.travel (wasgitel, harga teh poci Rp5-10rb, tahu aci Rp800-2.500), setda.tegalkab.go.id 27 Jul 2026 (Festival Moci 24-26 Jul 2026 Alun Hanggawana, 4 pabrik Gopek/Dua Tang/Cap Poci/Tong Tji), regional.espos.id 15 Jul 2026 (Tradisi Moci WBTB 2026 tahap I), radartegal.co.id Des 2026 (warteg 24 jam 14 Des, street food alun-alun, lengko legendaris, oleh-oleh 24 Des — artikelnya sendiri bilang konfirmasi ulang), id.wikipedia.org/wiki/Warung_tegal (asal Slawi, Kampung Warteg Sidapurna/Sidakaton Dukuhturi), lifestyle.espos.id + posnusantara.com (grammar interior warteg, touchscreen), YouTube terverifikasi live 25 Des 2026. Harga/jam warung per usaha bisa berubah dan sebagian berselisih antar-sumber — cek di lokasi. Denah skematik tiga klaster (Kota Tegal, Slawi, satelit Adiwerna/Dukuhturi) tidak berskala, bukan peta GPS; jarak antar-klaster nyata belasan km."}, {"id": "tpBangAwi", "x": 122, "z": -78, "kicker": "Satelit Adiwerna · Sate + poci", "title": "New Batibul Bang Awi, Adiwerna", "body": "Di Jl. Raya II Adiwerna, Kwaden, Ujungrusi: sate kambing muda batibul (di bawah tiga bulan) dibakar di depan, sop/tongseng, area rooftop/outdoor, ditutup teh poci. Harga sate dilaporkan Rp5.500-7.250/tusuk (Nov 2026), sop/tongseng mulai ±Rp30.000, per orang sekitar Rp50.000-75.000; buka 09.00-22.00 tiap hari menurut sumber terbaru yang konsisten.", "facts": ["09.00-22.00", "Sate Rp5,5-7,25rb/tusuk", "Batibul = di bawah 3 bulan"], "src": "Sumber: riset 25 Des 2026 — indonesia.travel (wasgitel, harga teh poci Rp5-10rb, tahu aci Rp800-2.500), setda.tegalkab.go.id 27 Jul 2026 (Festival Moci 24-26 Jul 2026 Alun Hanggawana, 4 pabrik Gopek/Dua Tang/Cap Poci/Tong Tji), regional.espos.id 15 Jul 2026 (Tradisi Moci WBTB 2026 tahap I), radartegal.co.id Des 2026 (warteg 24 jam 14 Des, street food alun-alun, lengko legendaris, oleh-oleh 24 Des — artikelnya sendiri bilang konfirmasi ulang), id.wikipedia.org/wiki/Warung_tegal (asal Slawi, Kampung Warteg Sidapurna/Sidakaton Dukuhturi), lifestyle.espos.id + posnusantara.com (grammar interior warteg, touchscreen), YouTube terverifikasi live 25 Des 2026. Harga/jam warung per usaha bisa berubah dan sebagian berselisih antar-sumber — cek di lokasi. Denah skematik tiga klaster (Kota Tegal, Slawi, satelit Adiwerna/Dukuhturi) tidak berskala, bukan peta GPS; jarak antar-klaster nyata belasan km."}, {"id": "tpKampungWarteg", "x": 198, "z": -82, "kicker": "Satelit Dukuhturi · Eksterior saja", "title": "Kampung Warteg Sidapurna-Sidakaton, Dukuhturi", "body": "Rumah-rumah besar yang sering kosong milik pengusaha warteg perantau di Sidapurna dan Sidakaton, Dukuhturi (sebagian sumber menambah Krandon); pemilik pulang sekitar Idul Fitri, ada paguyuban PERSIDA. Model warteg perantau: keluarga bergiliran menjaga warung tiap 3-4 bulan, koperasi Kowarteg di Jakarta. Ini rumah pribadi — tur hanya menampilkan gang dan eksterior, tidak masuk dan tidak mengarang interior.", "facts": ["Eksterior saja, rumah pribadi", "Pulang Idul Fitri", "Rotasi keluarga 3-4 bulan"], "src": "Sumber: riset 25 Des 2026 — indonesia.travel (wasgitel, harga teh poci Rp5-10rb, tahu aci Rp800-2.500), setda.tegalkab.go.id 27 Jul 2026 (Festival Moci 24-26 Jul 2026 Alun Hanggawana, 4 pabrik Gopek/Dua Tang/Cap Poci/Tong Tji), regional.espos.id 15 Jul 2026 (Tradisi Moci WBTB 2026 tahap I), radartegal.co.id Des 2026 (warteg 24 jam 14 Des, street food alun-alun, lengko legendaris, oleh-oleh 24 Des — artikelnya sendiri bilang konfirmasi ulang), id.wikipedia.org/wiki/Warung_tegal (asal Slawi, Kampung Warteg Sidapurna/Sidakaton Dukuhturi), lifestyle.espos.id + posnusantara.com (grammar interior warteg, touchscreen), YouTube terverifikasi live 25 Des 2026. Harga/jam warung per usaha bisa berubah dan sebagian berselisih antar-sumber — cek di lokasi. Denah skematik tiga klaster (Kota Tegal, Slawi, satelit Adiwerna/Dukuhturi) tidak berskala, bukan peta GPS; jarak antar-klaster nyata belasan km.", "warn": "Hormati privasi: Kampung Warteg bukan tempat makan dan tidak untuk dimasuki."}];
+function buildTehpociScene(){
+  var sc=new THREE.Scene();
+  sc.background=new THREE.Color(0xf7d9a8);
+  sc.fog=new THREE.Fog(0xfbe7c8,460,2000);
+  tour.scene=sc;
+  tour.camera=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,0.1,3600);
+  tour.hemi=new THREE.HemisphereLight(0xfff0d8,0x7a6a4a,0.98);sc.add(tour.hemi);
+  tour.sun=new THREE.DirectionalLight(0xffe3b8,2.25);
+  tour.sun.position.set(-300,300,260);tour.sun.castShadow=true;
+  tour.sun.shadow.mapSize.set(innerWidth<760?1024:2048,innerWidth<760?1024:2048);
+  tour.sun.shadow.camera.left=-400;tour.sun.shadow.camera.right=400;
+  tour.sun.shadow.camera.top=340;tour.sun.shadow.camera.bottom=-340;
+  tour.sun.shadow.camera.far=2000;tour.sun.shadow.bias=-0.0007;
+  sc.add(tour.sun);
+  tour.floodlights=[];tour.clouds=[];
+  var WHITE=0xf8f4e8,CREAM=0xf3e5c3,TRUNK=0x4a3826,TEAL=0x0e7c8c,
+      PAVE=0xe8dcc0,STONE=0x8d8378,LEAF=0x2f7a44,DLEAF=0x1d5233,GRASS=0x5da244,
+      RED=0xc22e24,YELLOW=0xffc531,ORANGE=0xf26d21,PINK=0xf472b6,GREY=0x9aa3ab,
+      BROWN=0x7c4a21,WOOD=0xa9743f,GLASS=0x9fd8e8,NAVY=0x14324a,BLUE=0x2563eb,
+      ASPH=0x3c4148,PURPLE=0x7c3aed,ROOF=0x8a4a3a,CLAY=0xa85a38,DCLAY=0x7e3f24,
+      SAND=0xd9c49a,CONC=0xb9bcb4,TEA=0x6b3410,GREEN=0x1e6b4a;
+  var seedG=20261225203;
+  function grnd(){seedG=(seedG*16807)%2147483647;return (seedG-1)/2147483646;}
+  var flags=[],butterflies=[],boats=[],foam=[];
+  function point(x,y,z,inten,dist,color){
+    var pl=new THREE.PointLight(color||0xffc98a,0,dist||120,1.6);
+    pl.position.set(x,y,z);pl.userData.intensity=inten||340;pl.visible=false;
+    sc.add(pl);tour.floodlights.push(pl);return pl;
+  }
+  function collider(x,z,hw,hd){tour.colliders.push({x:x,z:z,hw:hw,hd:hd,y:0});}
+  function flat(w,d,c,x,y,z,ry){var m=tBox(sc,w,0.18,d,c,x,y,z,ry||0);m.castShadow=false;return m;}
+  function sign(lines,w,h,x,z,ry,bg){
+    tCyl(sc,0.09,0.11,3.6,TRUNK,x-Math.cos(ry||0)*w*0.32,1.8,z+Math.sin(ry||0)*w*0.32,6);
+    tCyl(sc,0.09,0.11,3.6,TRUNK,x+Math.cos(ry||0)*w*0.32,1.8,z-Math.sin(ry||0)*w*0.32,6);
+    placeSign(sc,lines,w,h,x,3.4,z,ry||0,bg||"#063b4d","#ffffff","#ffc531");
+  }
+  function tree(x,z,s){
+    var g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(s||1);sc.add(g);
+    tCyl(g,0.2,0.32,3.6,TRUNK,0,1.8,0,7).castShadow=false;
+    var c1=tSph(g,2.5,LEAF,0,4.9,0);c1.scale.y=0.85;c1.castShadow=false;
+    var c2=tSph(g,1.7,DLEAF,1.4,4,0.5);c2.scale.y=0.8;c2.castShadow=false;
+  }
+  function lamp(x,z){
+    tCyl(sc,0.09,0.13,5.2,NAVY,x,2.6,z,7).castShadow=false;
+    var b=tSph(sc,0.42,0xfff2cf,x,5.5,z);b.castShadow=false;
+    tCone(sc,0.7,0.6,NAVY,x,6.05,z,8).castShadow=false;
+  }
+  function bench(x,z,ry){
+    var g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry||0;sc.add(g);
+    tBox(g,3.2,0.22,1,WOOD,0,0.85,0);tBox(g,3.2,0.9,0.18,WOOD,0,1.5,-0.45);
+    tBox(g,0.25,0.85,0.9,NAVY,-1.3,0.42,0);tBox(g,0.25,0.85,0.9,NAVY,1.3,0.42,0);
+    collider(x,z,1.8,0.8);
+  }
+  /* poci tanah liat: badan bulat, cerat, gagang, tutup */
+  function poci(parent,x,y,z,s,clay){
+    var g=new THREE.Group();g.position.set(x,y,z);g.scale.setScalar(s||1);parent.add(g);
+    var body=tSph(g,1.6,clay||CLAY,0,1.35,0);body.scale.y=0.88;
+    tCyl(g,0.95,1.25,0.5,clay||CLAY,0,0.28,0,12);
+    var lid=tSph(g,0.85,DCLAY,0,2.62,0);lid.scale.y=0.45;
+    tSph(g,0.28,DCLAY,0,3.05,0);
+    var spout=tCyl(g,0.22,0.42,1.9,clay||CLAY,1.75,1.9,0,8);spout.rotation.z=-0.85;
+    var handle=tCyl(g,0.16,0.16,1.9,DCLAY,-1.85,1.8,0,7);handle.rotation.z=0.55;
+    var tea=tCyl(g,0.62,0.62,0.1,TEA,0,2.78,0,12);tea.castShadow=false;
+    return g;
+  }
+  function cup(parent,x,y,z,s){
+    var g=new THREE.Group();g.position.set(x,y,z);g.scale.setScalar(s||1);parent.add(g);
+    tCyl(g,0.62,0.42,0.75,CLAY,0,0.38,0,11);
+    var tea=tCyl(g,0.52,0.52,0.08,TEA,0,0.72,0,11);tea.castShadow=false;
+    var sugar=tBox(g,0.34,0.3,0.34,0xfff6e0,0.18,0.8,0.1);sugar.rotation.y=0.6;sugar.castShadow=false;
+    return g;
+  }
+  /* gerobak kaki lima */
+  function cart(x,z,ry,c,label){
+    var g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry||0;sc.add(g);
+    tBox(g,5.4,2.2,2.6,WOOD,0,1.7,0);
+    tBox(g,5.6,0.22,3,c,0,3.9,0);
+    [[-2.4,-1.1],[2.4,-1.1],[-2.4,1.1],[2.4,1.1]].forEach(function(p){
+      tCyl(g,0.07,0.09,2.2,TRUNK,p[0],3,p[1],6).castShadow=false;});
+    var w1=tCyl(g,0.75,0.75,0.24,NAVY,-1.9,0.75,1.35,12);w1.rotation.x=1.57;
+    var w2=tCyl(g,0.75,0.75,0.24,NAVY,1.9,0.75,1.35,12);w2.rotation.x=1.57;
+    tBox(g,4.6,1.1,0.16,GLASS,0,2.2,1.36).castShadow=false;
+    for(var i=0;i<5;i++){var f=tSph(g,0.34,[YELLOW,ORANGE,0xf3e5c3,RED,GREEN][i],-1.8+i*0.9,2.85,0.9);
+      f.scale.y=0.6;f.castShadow=false;}
+    poci(g,1.9,2.82,-0.6,0.42);
+    if(label)placeSign(g,[label],5.6,1.15,0,4.75,0,0,"#7a1f2b","#ffffff","#ffc531");
+    collider(x,z,3.1,1.9);
+  }
+  /* warung: etalase kaca, konter L, bangku panjang, papan nama */
+  function warung(x,z,ry,c,label,sub,modern){
+    var g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry||0;sc.add(g);
+    tBox(g,17,6.2,10,modern?WHITE:CREAM,0,3.1,-1);
+    var rf=tCone(g,12.5,3,modern?c:ROOF,0,7.7,-1,4);rf.rotation.y=0.785;rf.scale.set(1,1,0.62);
+    tBox(g,16,0.5,4.4,c,0,4.6,5.6);
+    /* etalase kaca + nampan lauk */
+    tBox(g,11,2.6,1.7,WOOD,-1.6,1.5,4.6);
+    tBox(g,11,2.2,0.16,GLASS,-1.6,3.4,5.42).castShadow=false;
+    tBox(g,11,0.16,1.7,GLASS,-1.6,4.55,4.6).castShadow=false;
+    var lauk=[YELLOW,ORANGE,RED,GREEN,0x8a4a3a,0xf3e5c3,0xc2410c,0x65a30d];
+    for(var i=0;i<8;i++){
+      tBox(g,1.15,0.22,1.25,GREY,-6.2+i*1.32,2.9,4.6).castShadow=false;
+      var m=tSph(g,0.48,lauk[i],-6.2+i*1.32,3.12,4.6);m.scale.y=0.5;m.castShadow=false;}
+    /* konter samping + rice cooker + kerupuk */
+    tBox(g,1.7,2.4,7,WOOD,6.6,1.4,1.4);
+    tCyl(g,0.85,0.95,1.15,GREY,6.6,3.2,3.6,12);
+    var kr=tSph(g,0.8,0xfff6e0,6.6,3.5,-0.6);kr.scale.y=0.7;kr.castShadow=false;
+    poci(g,6.6,2.62,1.2,0.5);
+    /* bangku panjang menghadap etalase + kursi plastik */
+    tBox(g,11,0.24,1.15,WOOD,-1.6,0.95,8.3);
+    tBox(g,0.3,0.95,1,NAVY,-6.4,0.48,8.3);tBox(g,0.3,0.95,1,NAVY,3.2,0.48,8.3);
+    for(var s2=0;s2<4;s2++){
+      tBox(g,1.5,0.16,1.5,[BLUE,RED,GREEN,ORANGE][s2],-7+s2*4.6,0.85,11);
+      tBox(g,1.5,1.5,0.16,[BLUE,RED,GREEN,ORANGE][s2],-7+s2*4.6,1.6,11.7).castShadow=false;}
+    if(modern){tBox(g,4.6,1.5,0.3,GLASS,4.8,5.2,4.05).castShadow=false;}
+    placeSign(g,[label,sub||""],16.4,2.6,0,6.1,4.15,0,modern?"#0e7c8c":"#14324a","#ffffff","#ffc531");
+    collider(x,z,9.2,6.4);
+  }
+  function house(x,z,ry,c,roof){
+    var g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry||0;sc.add(g);
+    tBox(g,13,6.6,10,c,0,3.3,0);
+    var rf=tCone(g,10.5,3.6,roof||ROOF,0,8.4,0,4);rf.rotation.y=0.785;rf.scale.set(1,1,0.72);
+    tBox(g,2.2,3.8,0.24,BROWN,0,1.9,5.1);
+    tBox(g,2.6,2.2,0.2,GLASS,-3.8,3.6,5.1).castShadow=false;
+    tBox(g,2.6,2.2,0.2,GLASS,3.8,3.6,5.1).castShadow=false;
+    tBox(g,13.6,0.4,3,CONC,0,0.2,6.2);
+    collider(x,z,7.2,5.6);
+  }
+  /* ---- tanah tiga klaster ---- */
+  flat(560,300,0x9db877,10,-0.12,0);
+  flat(300,190,PAVE,-95,0.0,0);
+  flat(190,170,0xdcc9a0,180,0.0,0);
+  flat(480,13,ASPH,0,0.06,86);
+  for(var dl=-230;dl<250;dl+=16)flat(7,0.7,WHITE,dl,0.17,86);
+  sign(["KLASTER KOTA TEGAL","Stasiun - Pancasila - Alun-Alun - warung & gerobak malam"],19,3.6,-120,100,0,"#063b4d");
+  sign(["KLASTER SLAWI + SATELIT","Belasan km dari Kota Tegal - denah skematik tidak berskala"],19,3.6,120,100,0,"#7a1f2b");
+  /* ---- Stasiun Tegal ---- */
+  (function station(){
+    var g=new THREE.Group();g.position.set(-190,0,38);sc.add(g);
+    tBox(g,34,11,13,CREAM,0,5.5,0);
+    var rf=tCone(g,24,4.6,ROOF,0,13.2,0,4);rf.rotation.y=0.785;rf.scale.set(1,1,0.5);
+    for(var i=0;i<6;i++)tBox(g,3,5.4,0.24,NAVY,-13.5+i*5.4,3.4,6.6).castShadow=false;
+    tBox(g,36,0.6,8,TEAL,0,8.6,9);
+    placeSign(g,["STASIUN TEGAL","Jalan kaki ke Taman Pancasila & Alun-Alun"],30,3.6,0,10.4,6.8,0,"#063b4d","#ffffff","#ffc531");
+    collider(-190,38,18,7.6);
+    flat(70,7,STONE,-190,0.08,58);
+    for(var r2=0;r2<2;r2++)tBox(sc,74,0.22,0.34,GREY,-190,0.3,56.4+r2*3.2).castShadow=false;
+    for(var sl=-224;sl<-156;sl+=4)flat(1.1,5.4,TRUNK,sl,0.16,58);
+    /* kereta */
+    var tr=new THREE.Group();tr.position.set(-196,0,58);sc.add(tr);
+    tBox(tr,30,4.6,4.6,TEAL,0,3.4,0);tBox(tr,30,1,4.8,ORANGE,0,1.5,0);
+    for(var w=0;w<8;w++)tBox(tr,2.4,1.7,0.18,GLASS,-12.6+w*3.6,4,2.36).castShadow=false;
+    collider(-196,58,15.6,3);
+  })();
+  /* ---- Taman Pancasila: lokomotif D300, Garuda, Gedung Birao ---- */
+  (function pancasila(){
+    flat(58,52,GRASS,-148,0.05,16);
+    var loco=new THREE.Group();loco.position.set(-160,0,30);loco.rotation.y=0.5;sc.add(loco);
+    var boiler=tCyl(loco,1.7,1.7,10,NAVY,0,3,0,14);boiler.rotation.z=1.57;
+    tBox(loco,3.6,4.6,3.8,NAVY,-6.4,3.4,0);
+    tCyl(loco,0.55,0.8,2.6,NAVY,4.2,5.6,0,10);
+    tBox(loco,13,0.8,4,RED,0,1.1,0);
+    [[-4.6,-1.9],[0,-1.9],[4.6,-1.9],[-4.6,1.9],[0,1.9],[4.6,1.9]].forEach(function(p){
+      var wh=tCyl(loco,1.25,1.25,0.4,RED,p[0],1.25,p[1],14);wh.rotation.x=1.57;});
+    collider(-160,30,7.6,3.4);
+    sign(["MONUMEN LOKOMOTIF D300","Taman Pancasila, depan Gedung Birao ex-SCS"],16,3.2,-152,44,0,"#14324a");
+    /* Garuda */
+    tCyl(sc,1.6,2.1,5,CONC,-136,2.5,26,10);collider(-136,26,2.4,2.4);
+    var gb=tSph(sc,1.7,YELLOW,-136,6.6,26);gb.scale.set(0.8,1.15,0.7);
+    var wl=tBox(sc,6.4,0.5,2.2,YELLOW,-140.2,7.4,26);wl.rotation.z=0.42;
+    var wr=tBox(sc,6.4,0.5,2.2,YELLOW,-131.8,7.4,26);wr.rotation.z=-0.42;
+    tCone(sc,0.55,1.5,ORANGE,-136,8.6,27.4,8).rotation.x=1.35;
+    /* Gedung Birao */
+    var g=new THREE.Group();g.position.set(-146,0,-12);sc.add(g);
+    tBox(g,30,10,12,WHITE,0,5,0);
+    var rf=tCone(g,21,4.4,ROOF,0,12.2,0,4);rf.rotation.y=0.785;rf.scale.set(1,1,0.52);
+    for(var i=0;i<7;i++)tBox(g,2.4,5.6,0.24,TEAL,-12+i*4,3.6,6.1).castShadow=false;
+    placeSign(g,["GEDUNG BIRAO","Bekas kantor SCS - Menara Air di dekatnya"],26,3,0,9,6.3,0,"#063b4d","#ffffff","#ffc531");
+    collider(-146,-12,16,7);
+    tCyl(sc,2.2,2.8,17,CONC,-124,8.5,-16,12);collider(-124,-16,3.2,3.2);
+    var tank=tCyl(sc,4.4,4.4,5,TEAL,-124,19.4,-16,14);
+    tree(-166,8,1.15);tree(-130,40,1);tree(-166,42,0.95);bench(-140,16,3.14);bench(-156,16,3.14);
+  })();
+  /* koridor Jl Pancasila */
+  flat(66,13,PAVE,-104,0.07,20);
+  for(var pl2=0;pl2<5;pl2++){lamp(-130+pl2*14,28);tree(-130+pl2*14,12,0.9);}
+  bench(-112,24,3.14);bench(-96,24,3.14);
+  sign(["JL. PANCASILA PEDESTRIAN","Bangku klasik, lampu taman, menuju alun-alun"],15,3.2,-104,34,0,"#0e7c8c");
+  /* ---- Alun-Alun + Masjid Agung ---- */
+  (function alun(){
+    flat(74,64,0xd8cdb2,-58,0.06,-2);
+    flat(60,50,GRASS,-58,0.1,-2);
+    var fnt=tCyl(sc,9,9.6,1.2,CONC,-58,0.6,-2,24);fnt.castShadow=false;
+    var wat=tCyl(sc,8.2,8.2,0.5,0x2e9fc4,-58,1.1,-2,24);wat.castShadow=false;
+    tCyl(sc,0.7,1,4.6,CONC,-58,3.2,-2,10);
+    for(var i=0;i<8;i++){var a=i/8*6.28;
+      var jet=tCyl(sc,0.16,0.3,4.4,GLASS,-58+Math.cos(a)*4.6,3.4,-2+Math.sin(a)*4.6,6);
+      jet.rotation.z=Math.cos(a)*0.5;jet.rotation.x=-Math.sin(a)*0.5;jet.castShadow=false;}
+    collider(-58,-2,10.4,10.4);
+    sign(["ALUN-ALUN KOTA TEGAL","Air mancur menari - flying deck - masuk gratis"],17,3.4,-58,26,0,"#063b4d");
+    /* flying deck */
+    tBox(sc,26,0.7,5,WOOD,-58,6.4,-30);collider(-58,-30,13.6,3.2);
+    [[-69,-30],[-47,-30]].forEach(function(p){tCyl(sc,0.5,0.6,6.4,NAVY,p[0],3.2,p[1],8);});
+    /* Masjid Agung barat */
+    var g=new THREE.Group();g.position.set(-104,0,-34);sc.add(g);
+    tBox(g,24,11,17,WHITE,0,5.5,0);
+    var dome=tSph(g,7.6,GREEN,0,12.6,0);dome.scale.y=0.82;
+    tCone(g,1.1,4.4,YELLOW,0,20.4,0,8);
+    [[-14,-9],[14,-9],[-14,9],[14,9]].forEach(function(p){
+      tCyl(g,1.5,1.9,21,WHITE,p[0],10.5,p[1],10);
+      var md=tSph(g,2.2,GREEN,p[0],22,p[1]);md.scale.y=0.9;
+      tCone(g,0.5,2.6,YELLOW,p[0],24.6,p[1],8);});
+    for(var i2=0;i2<5;i2++)tBox(g,2.6,6,0.24,TEAL,-8+i2*4,3.8,8.6).castShadow=false;
+    placeSign(g,["MASJID AGUNG KOTA TEGAL","Sisi barat alun-alun - 4 menara"],22,3,0,9.6,8.8,0,"#1e6b4a","#ffffff","#ffc531");
+    collider(-104,-34,13.4,9.6);
+    tree(-84,18,1.1);tree(-32,18,1.1);tree(-84,-22,1);tree(-32,-22,1);
+    bench(-76,10,1.57);bench(-40,10,-1.57);
+  })();
+  /* gerobak malam + lesehan */
+  flat(56,30,0xcbb894,-14,0.05,-46);
+  cart(-36,-52,0.15,RED,"TAHU ACI & PLETHOK");
+  cart(-22,-56,-0.1,TEAL,"NASI LENGKO");
+  cart(-6,-52,0.1,ORANGE,"KUPAT GLABED");
+  cart(8,-56,-0.15,GREEN,"TEH POCI LESEHAN");
+  for(var lm=0;lm<4;lm++){
+    flat(11,7,[RED,TEAL,ORANGE,PURPLE][lm],-32+lm*15,0.14,-38);
+    poci(sc,-34+lm*15,0.2,-38,0.62);
+    cup(sc,-30.6+lm*15,0.2,-36.6,0.8);cup(sc,-30.6+lm*15,0.2,-39.6,0.8);
+    var gp=tCyl(sc,1.15,1.3,0.22,WHITE,-29+lm*15,0.3,-38,12);gp.castShadow=false;
+    for(var gg=0;gg<4;gg++){var fr=tSph(sc,0.42,YELLOW,-29.5+lm*15+(gg%2)*0.9,0.55,-38.4+Math.floor(gg/2)*0.9);
+      fr.scale.y=0.55;fr.castShadow=false;}
+  }
+  sign(["GEROBAK MALAM 16.00-24.00","Tahu aci mendoan lengko kupat glabed - gorengan Rp1-2,5rb"],18,3.4,-14,-64,0,"#7a1f2b");
+  for(var sl2=0;sl2<9;sl2++){var sb=tSph(sc,0.3,0xffd76a,-40+sl2*6.5,7.6,-46);sb.castShadow=false;}
+  /* Warma Pi'an + Baharia */
+  warung(-172,-66,0,RED,"WARMA PI'AN","Nasi lengko - sauto - sate - pisang pukul - 06.30-16.00",false);
+  sign(["WARMA PI'AN JL. KH. ZAENAL ARIFIN","Pindah dari Kolonel Sudiarto 2020 - tahun 1926/1928 berselisih"],18,3.4,-172,-48,0,"#c2410c");
+  (function baharia(){
+    var g=new THREE.Group();g.position.set(-98,0,-78);sc.add(g);
+    tBox(g,16,8.6,10,0xe8d9b8,0,4.3,0);
+    var rf=tCone(g,11.5,3,ROOF,0,10.2,0,4);rf.rotation.y=0.785;rf.scale.set(1,1,0.62);
+    tBox(g,13,3.6,0.24,GLASS,0,2.6,5.1).castShadow=false;
+    tBox(g,16,0.5,5,WOOD,0,0.4,7.6);
+    for(var i=0;i<3;i++){tCyl(g,1.15,1.3,0.2,WOOD,-5+i*5,1.5,7.8,12);
+      tCyl(g,0.14,0.18,1.5,NAVY,-5+i*5,0.75,7.8,7);poci(g,-5+i*5,1.62,7.8,0.4);}
+    placeSign(g,["KEDAI TEH ARTISAN BAHARIA","Jl. Udang 10 - listing 15.00-01.00 cek ulang"],15.4,2.6,0,7.4,5.3,0,"#1e6b4a","#ffffff","#ffc531");
+    collider(-98,-78,8.8,6.2);
+  })();
+  /* ---- HERO moci wasgitel ---- */
+  (function moci(){
+    flat(46,34,0xe6d3ac,2,0.06,40);
+    flat(30,20,RED,2,0.12,40);
+    flat(26,16,0x9c2b2e,2,0.16,40);
+    poci(sc,2,0.2,38,3.4);
+    cup(sc,-8,0.2,46,1.7);cup(sc,12,0.2,46,1.7);cup(sc,2,0.2,50,1.7);
+    /* ketel refill + gula batu + gorengan raksasa pendamping */
+    var ket=new THREE.Group();ket.position.set(-14,0,34);sc.add(ket);
+    var kb=tSph(ket,2.6,GREY,0,2.4,0);kb.scale.y=0.9;
+    var ks=tCyl(ket,0.3,0.55,3,GREY,2.8,3.4,0,8);ks.rotation.z=-0.8;
+    tCyl(ket,0.16,0.16,2.6,NAVY,-2.6,3.6,0,7).rotation.z=0.5;
+    collider(-14,34,3.4,3.4);
+    for(var sg=0;sg<5;sg++){var su=tBox(sc,1.1,1,1.1,0xfff6e0,14+(sg%3)*1.5,0.7,34+Math.floor(sg/3)*1.6);
+      su.rotation.y=sg*0.7;}
+    var plate=tCyl(sc,3.6,4,0.5,WHITE,16,0.45,46,16);
+    for(var fr2=0;fr2<7;fr2++){var a=fr2/7*6.28;
+      var f2=tSph(sc,1.05,YELLOW,16+Math.cos(a)*2,1,46+Math.sin(a)*2);f2.scale.y=0.55;}
+    collider(2,38,6.4,6.4);collider(16,46,4.4,4.4);
+    sign(["MOCI WASGITEL","Wangi panas sepet legi kenthel - gula batu JANGAN diaduk"],19,3.8,2,60,0,"#7a1f2b");
+    sign(["POCI TIDAK DIGOSOK SABUN","Dibilas saja - patina menjaga aroma teh melati"],16,3.2,-16,56,0,"#063b4d");
+    sign(["WBTB INDONESIA 2026","Tradisi Moci warisan budaya takbenda tahap I"],16,3.2,20,56,0,"#1e6b4a");
+    for(var bf=0;bf<6;bf++){var bfl=tBox(sc,0.9,0.55,0.08,[PINK,YELLOW,TEAL][bf%3],-12+bf*5.5,5.5+(bf%3),30+(bf%2)*14);
+      bfl.castShadow=false;butterflies.push(bfl);}
+  })();
+  /* warteg klasik + rel Barokah, modern, Japasun */
+  warung(18,-84,0,BLUE,"WARUNG NASI BU MITRI","Jl. Serayu 113 - nasi ponggol cumi hitam teh poci",false);
+  (function rail(){
+    flat(60,6,STONE,44,0.07,-96);
+    for(var r3=0;r3<2;r3++)tBox(sc,62,0.2,0.3,GREY,44,0.28,-97.4+r3*2.8).castShadow=false;
+    for(var sl3=16;sl3<74;sl3+=4)flat(1,5,TRUNK,sl3,0.15,-96);
+    tCyl(sc,0.14,0.18,6.4,NAVY,30,3.2,-91,7);
+    var x1=tBox(sc,3.4,0.5,0.14,RED,30,6.2,-91);x1.rotation.z=0.6;
+    var x2=tBox(sc,3.4,0.5,0.14,RED,30,6.2,-91);x2.rotation.z=-0.6;
+    sign(["WARUNG BAROKAH AR. HAKIM","Samping perlintasan kereta - makan sambil kereta lewat"],17,3.4,44,-88,0,"#14324a");
+  })();
+  warung(72,-76,0,GREEN,"WARTEG KHARISMA BAHARI","Jl. Werkudoro 9 - ayam bakar madu es teh jumbo",true);
+  sign(["MAMOKA BAHARI PIN BERSELISIH","Sudirman Citywalk lawan A. Yani 48 - verifikasi cabang"],16,3.2,72,-58,0,"#c2410c");
+  warung(44,6,3.14,ORANGE,"WARTEG JAPASUN","Jl. Melati 10 Kejambon - sistem touchscreen",false);
+  sign(["SISTEM TOUCHSCREEN","Tunjuk lauk di kaca - harga menumpuk per lauk Rp7-25rb"],16,3.2,44,22,0,"#7c3aed");
+  sign(["DI TEGAL PAPANNYA 'WARUNG'","Kata warteg dipakai di luar Tegal - franchise modern pengecualian"],17,3.4,18,-64,0,"#063b4d");
+  /* empat pabrik teh + oleh-oleh */
+  (function brands(){
+    flat(40,30,PAVE,96,0.05,44);
+    var names=[["TEH GOPEK",RED],["TEH CAP DUA TANG",BLUE],["TEH CAP POCI",GREEN],["TONG TJI",ORANGE]];
+    names.forEach(function(n,i){
+      var x=82+i*9.5;
+      tBox(sc,7.6,11,3.4,n[1],x,5.5,36);collider(x,36,4.2,2.2);
+      tBox(sc,6.4,7.6,0.24,WHITE,x,5.2,37.85).castShadow=false;
+      poci(sc,x,2.2,38.6,0.85);
+      placeSign(sc,[n[0]],7.4,1.7,x,9.6,37.9,0,"#063b4d","#ffffff","#ffc531");
+    });
+    for(var st=0;st<3;st++)poci(sc,86+st*10,0.2,52,0.9);
+    sign(["OLEH-OLEH SET POCI TANAH LIAT","Rp135-155rb - teh kemasan Rp10-50rb"],16,3.2,96,62,0,"#7a1f2b");
+  })();
+  /* ---- SLAWI: Tugu Poci bundaran ---- */
+  (function tugu(){
+    var ring=tCyl(sc,17,17.6,0.5,ASPH,142,0.25,34,30);ring.castShadow=false;
+    var isl=tCyl(sc,10.5,11,0.9,GRASS,142,0.45,34,26);isl.castShadow=false;
+    tCyl(sc,3.4,4.4,3.2,CONC,142,2.4,34,14);
+    poci(sc,142,3.9,34,4.6);
+    collider(142,34,8.6,8.6);
+    for(var i=0;i<8;i++){var a=i/8*6.28;tree(142+Math.cos(a)*14.5,34+Math.sin(a)*14.5,0.85);}
+    sign(["TUGU POCI SLAWI AYU","Bundaran A. Yani Procot - Masjid Agung barat Taman GBN timur"],18,3.6,142,58,0,"#7a1f2b");
+    /* Masjid Agung Slawi barat + Taman GBN timur */
+    var g=new THREE.Group();g.position.set(112,0,8);sc.add(g);
+    tBox(g,18,9,13,WHITE,0,4.5,0);
+    var dome=tSph(g,5.8,GREEN,0,10.4,0);dome.scale.y=0.82;
+    tCone(g,0.8,3.4,YELLOW,0,16.6,0,8);
+    tCyl(g,1.2,1.5,17,WHITE,-11,8.5,0,10);
+    var md=tSph(g,1.8,GREEN,-11,17.8,0);md.scale.y=0.9;
+    placeSign(g,["MASJID AGUNG SLAWI"],16,2.4,0,7.8,6.7,0,"#1e6b4a","#ffffff","#ffc531");
+    collider(112,8,10.4,7.4);
+    flat(30,22,GRASS,172,0.06,40);
+    tree(164,34,1.1);tree(180,46,1.1);tree(172,48,0.95);bench(166,40,3.14);bench(178,40,3.14);
+    sign(["TAMAN GBN","Sore penjual & keluarga berkumpul"],13,2.8,172,54,0,"#0e7c8c");
+  })();
+  /* Alun Hanggawana + Festival Moci overlay */
+  (function festival(){
+    flat(72,54,0xd8cdb2,196,0.05,-18);
+    flat(60,42,GRASS,196,0.09,-18);
+    tBox(sc,30,1.4,10,NAVY,196,0.7,-40);collider(196,-40,15.6,5.6);
+    tBox(sc,30,7,0.5,RED,196,4.8,-44.6);
+    placeSign(sc,["FESTIVAL MOCI 2026","24-26 Juli - Alun-Alun Hanggawana Slawi"],28,3.6,196,7.4,-44.2,0,"#7a1f2b","#ffffff","#ffc531");
+    var booths=[["TONG TJI",ORANGE],["TEH CAP POCI",GREEN],["DUA TANG",BLUE],["GOPEK",RED]];
+    booths.forEach(function(b,i){
+      var x=172+i*16;
+      tBox(sc,12,4.4,7,WHITE,x,2.2,-30);collider(x,-30,6.6,4.2);
+      tBox(sc,13,0.5,8.4,b[1],x,5.4,-30);
+      poci(sc,x-3,0.2,-24.6,0.7);cup(sc,x+1.4,0.2,-24.2,0.9);cup(sc,x+3.4,0.2,-24.2,0.9);
+      placeSign(sc,[b[0]],11.6,2,x,6.6,-26.2,0,"#063b4d","#ffffff","#ffc531");
+    });
+    /* barisan Moci Bareng */
+    for(var row=0;row<3;row++)for(var col=0;col<6;col++){
+      flat(7,4.6,[TEAL,ORANGE,PURPLE][row],176+col*8,0.14,-12+row*8);
+      poci(sc,174.6+col*8,0.2,-12+row*8,0.55);
+      cup(sc,177.6+col*8,0.2,-11+row*8,0.75);
+    }
+    sign(["MOCI BARENG TARGET 1.700","Tea dance - lomba inovasi teh - empat pabrik legendaris"],17,3.4,196,12,0,"#1e6b4a");
+    var fc=[RED,YELLOW,TEAL,ORANGE,PINK,BLUE,PURPLE];
+    for(var fl=0;fl<7;fl++){tCyl(sc,0.09,0.12,9,NAVY,168+fl*9,4.5,6,6).castShadow=false;
+      var fg=tBox(sc,3.6,1.5,0.1,fc[fl],168+fl*9+1.9,8.2,6);fg.castShadow=false;flags.push(fg);}
+  })();
+  /* TRASA */
+  (function trasa(){
+    flat(38,34,GRASS,232,0.06,44);
+    tree(220,34,1.15);tree(244,34,1.15);tree(232,56,1);
+    bench(224,44,3.14);bench(240,44,3.14);
+    cart(232,30,3.14,TEAL,"ES LONTRONG");
+    sign(["TRASA TAMAN RAKYAT SLAWI AYU","Es lontrong agar kacang hijau roti santan pandan"],16,3.2,232,64,0,"#0e7c8c");
+  })();
+  /* Bang Awi Adiwerna */
+  (function bangawi(){
+    warung(122,-88,0,ORANGE,"NEW BATIBUL BANG AWI","Jl. Raya II Adiwerna - 09.00-22.00 - rooftop",true);
+    /* panggangan sate di depan */
+    tBox(sc,12,1.6,2.6,NAVY,122,1.1,-72);collider(122,-72,6.6,1.9);
+    for(var sk=0;sk<9;sk++){
+      var stick=tCyl(sc,0.05,0.05,3.4,WOOD,117.4+sk*1.15,2.6,-72,5);stick.rotation.x=0.5;stick.castShadow=false;
+      for(var mt=0;mt<3;mt++){var meat=tBox(sc,0.55,0.5,0.55,0x8a4a3a,117.4+sk*1.15,2.2+mt*0.55,-72.5+mt*0.3);
+        meat.castShadow=false;}
+    }
+    for(var sm=0;sm<5;sm++){var smoke=tSph(sc,0.8+sm*0.22,0xf3e5c3,118+sm*2,4.4+sm*0.9,-72);
+      smoke.castShadow=false;foam.push(smoke);}
+    sign(["SATE BATIBUL RP5,5-7,25RB/TUSUK","Di bawah tiga bulan - sop tongseng - tutup teh poci"],17,3.4,122,-64,0,"#c2410c");
+  })();
+  /* Kampung Warteg eksterior */
+  (function kampung(){
+    flat(64,44,PAVE,202,0.05,-84);
+    flat(58,7,ASPH,202,0.1,-84);
+    house(182,-100,0,WHITE,ROOF);house(202,-101,0,CREAM,TEAL);house(222,-100,0,0xe8d9b8,RED);
+    house(192,-68,3.14,CREAM,ROOF);house(214,-68,3.14,WHITE,NAVY);
+    tree(172,-80,1);tree(232,-80,1);lamp(190,-80);lamp(214,-80);
+    sign(["KAMPUNG WARTEG DUKUHTURI","Sidapurna-Sidakaton - EKSTERIOR SAJA rumah pribadi"],18,3.6,202,-56,0,"#c22e24");
+    sign(["PULANG IDUL FITRI","Rotasi keluarga 3-4 bulan - paguyuban PERSIDA - Kowarteg"],16,3.2,202,-94,3.14,"#063b4d");
+  })();
+  [[-190,72],[-104,34],[-58,34],[2,68],[96,68],[142,66],[196,18],[232,68]].forEach(function(p){lamp(p[0],p[1]);});
+  [[-220,-30],[-220,80],[60,80],[110,-40],[250,-40],[250,80]].forEach(function(p){tree(p[0],p[1],1+grnd()*0.3);});
+  point(-190,11,52,300,300);point(-58,10,20,320,320);point(-14,9,-44,360,340,0xffb37a);
+  point(2,10,48,340,320,0xffb37a);point(96,10,52,300,300);point(142,12,44,320,320);
+  point(196,11,-24,360,360,0xffb37a);point(122,9,-72,320,300,0xff9a5c);
+  tour.groundY=0;
+  addAmbient(sc,{type:"queue",x:-186,z:66,ry:3.14,shirt:0xc22e24,pants:0x334155,say:"Dari stasiun jalan kaki saja ke alun-alun"});
+  addAmbient(sc,{type:"photo",x:-150,z:40,ry:3.14,shirt:0xffc531,pants:0x334155,say:"Lokomotif D300 di Taman Pancasila"});
+  addAmbient(sc,{type:"sit",x:-40,z:10,ry:-1.57,shirt:0x1e6b4a,pants:0xffffff,say:"Alun-alun gratis, jajanannya yang bayar"});
+  addAmbient(sc,{type:"eat",x:-20,z:-36,ry:3.14,shirt:0xf472b6,pants:0x1e3a5f,say:"Tahu aci plus teh poci, malam Tegal banget"});
+  addAmbient(sc,{type:"eat",x:-172,z:-56,ry:3.14,shirt:0xf26d21,pants:0xffffff,say:"Warma Pi'an tutup jam empat sore, datang pagi"});
+  addAmbient(sc,{type:"sit",x:2,z:52,ry:3.14,shirt:0x7a1f2b,pants:0xffffff,say:"Wasgitel! Gula batunya jangan diaduk ya"});
+  addAmbient(sc,{type:"queue",x:18,z:-72,ry:3.14,shirt:0x2563eb,pants:0x334155,say:"Touchscreen: tunjuk kaca, lauk diambilkan"});
+  addAmbient(sc,{type:"photo",x:142,z:54,ry:3.14,shirt:0x0e7c8c,pants:0xffffff,say:"Tugu Poci Slawi Ayu, ikon Negeri Poci"});
+  addAmbient(sc,{type:"eat",x:196,z:-8,ry:3.14,shirt:0xffc531,pants:0x334155,say:"Festival Moci 2026, moci bareng seribu tujuh ratus"});
+  addAmbient(sc,{type:"eat",x:122,z:-68,ry:3.14,shirt:0xc2410c,pants:0xffffff,say:"Sate batibul Bang Awi ditutup teh poci"});
+  addAmbient(sc,{type:"walk",x:202,z:-80,ry:1.57,shirt:0x1d5233,pants:0xffffff,say:"Kampung Warteg, lihat dari gang saja ya"});
+  tour.player=makePerson(0x7a1f2b,0xffffff,0xffc531);
+  tour.legL=tour.player.userData.legL;tour.legR=tour.player.userData.legR;
+  tour.armL=tour.player.userData.armL;tour.armR=tour.player.userData.armR;
+  tour.body=tour.player.userData.body;
+  sc.add(tour.player);
+  tour.extras={flags:flags,butterflies:butterflies,boats:boats,foam:foam};
+}
+
