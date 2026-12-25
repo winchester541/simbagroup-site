@@ -2785,6 +2785,9 @@ function loadTourPlace(placeId){
     else if(placeId==="museumbatik")buildMuseumbatikScene();
     else if(placeId==="pasirkencana")buildPasirkencanaScene();
     else if(placeId==="jetayu")buildJetayuScene();
+    else if(placeId==="slamaran")buildSlamaranScene();
+    else if(placeId==="pesindon")buildPesindonScene();
+    else if(placeId==="kaumanbatik")buildKaumanbatikScene();
     else if(placeId==="vanderwijck")buildVanderwijckScene();
     else if(placeId==="menarateratai")buildMenaraterataiScene();
     else if(placeId==="elingbening")buildElingbeningScene();
@@ -2821,7 +2824,7 @@ function showTourLoading(title,text){
 function hideTourLoading(){
   document.getElementById("tourLoading").classList.remove("show");
 }
-var TOUR_PLACE_NAMES={borobudur:"Borobudur",prambanan:"Prambanan",keraton:"Keraton Jogja",tamansari:"Taman Sari",malioboro:"Malioboro",merapi:"Lava Tour Merapi",breksi:"Tebing Breksi",heha:"HeHa Sky View",obelix:"Obelix Hills",seaview:"Obelix Sea View",pengger:"Pinus Pengger",mangunan:"Hutan Pinus Mangunan",parangtritis:"Pantai Parangtritis",timang:"Pantai Timang",jomblang:"Goa Jomblang",pindul:"Goa Pindul & Sungai Oyo",bintang:"Bukit Bintang",alkid:"Alun-alun Kidul",beringharjo:"Pasar Beringharjo",ullen:"Museum Ullen Sentalu",bhumi:"Bhumi Merapi",ibarbo:"Ibarbo Park",suraloka:"Suraloka Interactive Zoo",ledok:"Ledok Sambi",ratuboko:"Ratu Boko",candiijo:"Candi Ijo",indrayanti:"Pantai Indrayanti",drini:"Pantai Drini",wediombo:"Pantai Wediombo",sadranan:"Pantai Sadranan",nglambor:"Pantai Nglambor",siung:"Pantai Siung",ngobaran:"Pantai Ngobaran",srigethuk:"Air Terjun Sri Gethuk",puncaksegoro:"Puncak Segoro",kalibiru:"Kalibiru",pulepayung:"Pule Payung",waduksermo:"Waduk Sermo",kiskendo:"Goa Kiskendo",sonobudoyo:"Museum Sonobudoyo",vredeburg:"Benteng Vredeburg",tamanpintar:"Taman Pintar",jogjabay:"Jogja Bay",sambisari:"Candi Sambisari",kalasan:"Candi Kalasan",sari:"Candi Sari",hehaocean:"HeHa Ocean View",dieng:"Dieng Plateau",nepal:"Nepal van Java",menjer:"Telaga Menjer",silancur:"Silancur Highland",bromo:"Bromo Tengger Semeru",tumpak:"Tumpak Sewu",angkut:"Museum Angkut",jatim2:"Jatim Park 2",santerra:"Santerra de Laponte",jatim1:"Jatim Park 1",bns:"Batu Night Spectacular",selecta:"Taman Rekreasi Selecta",cobanrondo:"Coban Rondo",jatim3:"Jatim Park 3",cobanrais:"Coban Rais",jodipan:"Kampung Warna-Warni Jodipan",balekambang:"Pantai Balekambang",prigen:"Taman Safari Prigen",madaka:"Air Terjun Madakaripura",petik:"Petik Apel Batu",farmhouse:"Farmhouse Susu Lembang",kawahputih:"Kawah Putih Ciwidey",greatasia:"Great Asia Afrika Lembang",floating:"Floating Market Lembang",tangkuban:"Tangkuban Perahu",orchid:"Orchid Forest Cikole",dusun:"Dusun Bambu Lembang",angklung:"Saung Angklung Udjo",trans:"Trans Studio Bandung",anyer:"Pantai Anyer",carita:"Pantai Carita",tanjunglesung:"Tanjung Lesung",sawarna:"Pantai Sawarna",ujungkulon:"Ujung Kulon",baduy:"Baduy · Saba Budaya",krakatau:"Krakatau (Virtual Saja)",kotatua:"Kota Tua Jakarta",monas:"Monas Jakarta",tmii:"TMII Jakarta",dufan:"Ancol & Dufan Jakarta",istiqlal:"Istiqlal & Katedral Jakarta",seribu:"Kepulauan Seribu Jakarta",ragunan:"Ragunan Jakarta",bundaranhi:"Bundaran HI Jakarta",gbk:"GBK Senayan Jakarta",glodok:"Glodok Jakarta",museumgajah:"Museum Nasional Jakarta",blokm:"Blok M Jakarta",pantjoran:"Pantjoran PIK Jakarta",sundakelapa:"Sunda Kelapa Jakarta",jis:"Jakarta International Stadium Jakarta",tebet:"Tebet Eco Park Jakarta",velodrome:"Velodrome Rawamangun Jakarta",setubabakan:"Setu Babakan Jakarta",halim:"Halim Perdanakusuma Jakarta",tanjungpriok:"Tanjung Priok Jakarta",tamansafari:"Taman Safari Bogor",kebunraya:"Kebun Raya Bogor",istanabogor:"Istana Bogor",tugukujang:"Tugu Kujang Bogor",curugnangka:"Curug Nangka Bogor",gunungmas:"Kebun Teh Gunung Mas Puncak",attaawun:"Masjid Atta'awun Puncak",cilember:"Curug Cilember Puncak Bogor",cimoryriverside:"Cimory Riverside · Dairyland Riverside Puncak",tamanbunga:"Taman Bunga Nusantara Cianjur",situgunung:"Situ Gunung Sukabumi",cibodas:"Kebun Raya Cibodas Cianjur",cibeureum:"Curug Cibeureum Cibodas Cianjur",gunungpadang:"Situs Gunung Padang Cianjur",pelabuhanratu:"Pelabuhanratu Sukabumi",cimaja:"Pantai Cimaja Sukabumi",ciletuh:"Geopark Ciletuh Sukabumi",papandayan:"Gunung Papandayan Garut",pangandaran:"Pantai Pangandaran",greencanyon:"Green Canyon Cukang Taneuh Pangandaran",batukaras:"Pantai Batu Karas Pangandaran",cipanasgarut:"Cipanas Garut",darajat:"Darajat Pass Garut",citumang:"Citumang Pangandaran",kampungnaga:"Kampung Naga Tasikmalaya",masjidtasik:"Masjid Agung Tasikmalaya",kasepuhan:"Keraton Kasepuhan Cirebon",sunyaragi:"Gua Sunyaragi Cirebon",sangcipta:"Masjid Agung Sang Cipta Rasa Cirebon",gunungjati:"Makam Sunan Gunung Jati Cirebon",trusmi:"Batik Trusmi Cirebon",kejawanan:"Pantai Kejawanan Cirebon",setupatok:"Setu Patok (Situ Patok) Cirebon",cicerem:"Telaga Biru Cicerem Kuningan",talagaremis:"Talaga Remis Kuningan",linggarjati:"Gedung Perundingan Linggarjati Kuningan",cibulan:"Cibulan Kuningan",curugputri:"Curug Putri Palutungan Kuningan",tamkot:"Taman Kota Kuningan (Tamkot)",wadukdarma:"Waduk Darma Kuningan",kertajati:"Bandara Kertajati Majalengka",jatiwangi:"Jatiwangi Genteng Majalengka",alimam:"Masjid Al-Imam & Alun-Alun Majalengka",panyaweuyan:"Terasering Panyaweuyan Majalengka",curugibun:"Curug Ibun Pelangi Majalengka",situcipanten:"Situ Cipanten Majalengka",talagamanggung:"Museum Talaga Manggung Majalengka",cipasung:"Kebun Teh Cipasung Majalengka",lawangsewu:"Lawang Sewu Semarang",kotalama:"Kota Lama Semarang & Gereja Blenduk",sampookong:"Sam Poo Kong Semarang",gedongsongo:"Candi Gedong Songo Bandungan",dusunsemilir:"Dusun Semilir Bawen",elingbening:"Eling Bening Ambarawa",saloka:"Saloka Theme Park Tuntang",rawapening:"Danau Rawa Pening Ambarawa",ambarawa:"Museum Kereta Api Ambarawa",keratonsolo:"Keraton Solo",mangkunegaran:"Pura Mangkunegaran",tjolomadoe:"De Tjolomadoe",zayed:"Masjid Raya Sheikh Zayed Solo",pasargede:"Pasar Gede Hardjonagoro Solo",laweyan:"Kampung Batik Laweyan Solo",balekambangsolo:"Taman Balekambang Solo",sukuh:"Candi Sukuh Karanganyar",cetho:"Candi Cetho Karanganyar",grojogansewu:"Grojogan Sewu Tawangmangu",kemuning:"Kemuning Sky Hills Karanganyar",jumog:"Air Terjun Jumog Karanganyar",ponggok:"Umbul Ponggok Klaten",plaosan:"Candi Plaosan Klaten",sewu:"Candi Sewu Klaten",rawajombor:"Rawa Jombor Klaten",baturraden:"Baturraden Pancuran Pitu",jenggala:"Curug Jenggala",menarateratai:"Menara Pandang Teratai Purwokerto",vanderwijck:"Benteng Van der Wijck Gombong",menganti:"Pantai Menganti Kebumen",jatijajar:"Goa Jatijajar Kebumen",telukpenyu:"Pantai Teluk Penyu Cilacap",nusakambangan:"Pulau Nusakambangan Cilacap",suwuk:"Pantai Suwuk Kebumen",logending:"Pantai Logending Kebumen",petanahan:"Pantai Petanahan (Pandan Kuning) Kebumen",guci:"Guci Tegal Pancuran 13",pai:"Pantai Alam Indah (PAI) Tegal",cacaban:"Waduk Cacaban Tegal",cantel:"Curug Cantel Bumijawa Tegal",alunaluntegal:"Alun-alun Tegal & Masjid Agung",monumenbahari:"Monumen Bahari Tegal",purwahamba:"Pantai Purwahamba Indah (Purin) Tegal",baronhill:"Bukit Bintang & Baron Hill Guci Tegal",museumbatik:"Museum Batik Pekalongan",pasirkencana:"Pantai Pasir Kencana Pekalongan",jetayu:"Kota Lama Jetayu Pekalongan"};
+var TOUR_PLACE_NAMES={borobudur:"Borobudur",prambanan:"Prambanan",keraton:"Keraton Jogja",tamansari:"Taman Sari",malioboro:"Malioboro",merapi:"Lava Tour Merapi",breksi:"Tebing Breksi",heha:"HeHa Sky View",obelix:"Obelix Hills",seaview:"Obelix Sea View",pengger:"Pinus Pengger",mangunan:"Hutan Pinus Mangunan",parangtritis:"Pantai Parangtritis",timang:"Pantai Timang",jomblang:"Goa Jomblang",pindul:"Goa Pindul & Sungai Oyo",bintang:"Bukit Bintang",alkid:"Alun-alun Kidul",beringharjo:"Pasar Beringharjo",ullen:"Museum Ullen Sentalu",bhumi:"Bhumi Merapi",ibarbo:"Ibarbo Park",suraloka:"Suraloka Interactive Zoo",ledok:"Ledok Sambi",ratuboko:"Ratu Boko",candiijo:"Candi Ijo",indrayanti:"Pantai Indrayanti",drini:"Pantai Drini",wediombo:"Pantai Wediombo",sadranan:"Pantai Sadranan",nglambor:"Pantai Nglambor",siung:"Pantai Siung",ngobaran:"Pantai Ngobaran",srigethuk:"Air Terjun Sri Gethuk",puncaksegoro:"Puncak Segoro",kalibiru:"Kalibiru",pulepayung:"Pule Payung",waduksermo:"Waduk Sermo",kiskendo:"Goa Kiskendo",sonobudoyo:"Museum Sonobudoyo",vredeburg:"Benteng Vredeburg",tamanpintar:"Taman Pintar",jogjabay:"Jogja Bay",sambisari:"Candi Sambisari",kalasan:"Candi Kalasan",sari:"Candi Sari",hehaocean:"HeHa Ocean View",dieng:"Dieng Plateau",nepal:"Nepal van Java",menjer:"Telaga Menjer",silancur:"Silancur Highland",bromo:"Bromo Tengger Semeru",tumpak:"Tumpak Sewu",angkut:"Museum Angkut",jatim2:"Jatim Park 2",santerra:"Santerra de Laponte",jatim1:"Jatim Park 1",bns:"Batu Night Spectacular",selecta:"Taman Rekreasi Selecta",cobanrondo:"Coban Rondo",jatim3:"Jatim Park 3",cobanrais:"Coban Rais",jodipan:"Kampung Warna-Warni Jodipan",balekambang:"Pantai Balekambang",prigen:"Taman Safari Prigen",madaka:"Air Terjun Madakaripura",petik:"Petik Apel Batu",farmhouse:"Farmhouse Susu Lembang",kawahputih:"Kawah Putih Ciwidey",greatasia:"Great Asia Afrika Lembang",floating:"Floating Market Lembang",tangkuban:"Tangkuban Perahu",orchid:"Orchid Forest Cikole",dusun:"Dusun Bambu Lembang",angklung:"Saung Angklung Udjo",trans:"Trans Studio Bandung",anyer:"Pantai Anyer",carita:"Pantai Carita",tanjunglesung:"Tanjung Lesung",sawarna:"Pantai Sawarna",ujungkulon:"Ujung Kulon",baduy:"Baduy · Saba Budaya",krakatau:"Krakatau (Virtual Saja)",kotatua:"Kota Tua Jakarta",monas:"Monas Jakarta",tmii:"TMII Jakarta",dufan:"Ancol & Dufan Jakarta",istiqlal:"Istiqlal & Katedral Jakarta",seribu:"Kepulauan Seribu Jakarta",ragunan:"Ragunan Jakarta",bundaranhi:"Bundaran HI Jakarta",gbk:"GBK Senayan Jakarta",glodok:"Glodok Jakarta",museumgajah:"Museum Nasional Jakarta",blokm:"Blok M Jakarta",pantjoran:"Pantjoran PIK Jakarta",sundakelapa:"Sunda Kelapa Jakarta",jis:"Jakarta International Stadium Jakarta",tebet:"Tebet Eco Park Jakarta",velodrome:"Velodrome Rawamangun Jakarta",setubabakan:"Setu Babakan Jakarta",halim:"Halim Perdanakusuma Jakarta",tanjungpriok:"Tanjung Priok Jakarta",tamansafari:"Taman Safari Bogor",kebunraya:"Kebun Raya Bogor",istanabogor:"Istana Bogor",tugukujang:"Tugu Kujang Bogor",curugnangka:"Curug Nangka Bogor",gunungmas:"Kebun Teh Gunung Mas Puncak",attaawun:"Masjid Atta'awun Puncak",cilember:"Curug Cilember Puncak Bogor",cimoryriverside:"Cimory Riverside · Dairyland Riverside Puncak",tamanbunga:"Taman Bunga Nusantara Cianjur",situgunung:"Situ Gunung Sukabumi",cibodas:"Kebun Raya Cibodas Cianjur",cibeureum:"Curug Cibeureum Cibodas Cianjur",gunungpadang:"Situs Gunung Padang Cianjur",pelabuhanratu:"Pelabuhanratu Sukabumi",cimaja:"Pantai Cimaja Sukabumi",ciletuh:"Geopark Ciletuh Sukabumi",papandayan:"Gunung Papandayan Garut",pangandaran:"Pantai Pangandaran",greencanyon:"Green Canyon Cukang Taneuh Pangandaran",batukaras:"Pantai Batu Karas Pangandaran",cipanasgarut:"Cipanas Garut",darajat:"Darajat Pass Garut",citumang:"Citumang Pangandaran",kampungnaga:"Kampung Naga Tasikmalaya",masjidtasik:"Masjid Agung Tasikmalaya",kasepuhan:"Keraton Kasepuhan Cirebon",sunyaragi:"Gua Sunyaragi Cirebon",sangcipta:"Masjid Agung Sang Cipta Rasa Cirebon",gunungjati:"Makam Sunan Gunung Jati Cirebon",trusmi:"Batik Trusmi Cirebon",kejawanan:"Pantai Kejawanan Cirebon",setupatok:"Setu Patok (Situ Patok) Cirebon",cicerem:"Telaga Biru Cicerem Kuningan",talagaremis:"Talaga Remis Kuningan",linggarjati:"Gedung Perundingan Linggarjati Kuningan",cibulan:"Cibulan Kuningan",curugputri:"Curug Putri Palutungan Kuningan",tamkot:"Taman Kota Kuningan (Tamkot)",wadukdarma:"Waduk Darma Kuningan",kertajati:"Bandara Kertajati Majalengka",jatiwangi:"Jatiwangi Genteng Majalengka",alimam:"Masjid Al-Imam & Alun-Alun Majalengka",panyaweuyan:"Terasering Panyaweuyan Majalengka",curugibun:"Curug Ibun Pelangi Majalengka",situcipanten:"Situ Cipanten Majalengka",talagamanggung:"Museum Talaga Manggung Majalengka",cipasung:"Kebun Teh Cipasung Majalengka",lawangsewu:"Lawang Sewu Semarang",kotalama:"Kota Lama Semarang & Gereja Blenduk",sampookong:"Sam Poo Kong Semarang",gedongsongo:"Candi Gedong Songo Bandungan",dusunsemilir:"Dusun Semilir Bawen",elingbening:"Eling Bening Ambarawa",saloka:"Saloka Theme Park Tuntang",rawapening:"Danau Rawa Pening Ambarawa",ambarawa:"Museum Kereta Api Ambarawa",keratonsolo:"Keraton Solo",mangkunegaran:"Pura Mangkunegaran",tjolomadoe:"De Tjolomadoe",zayed:"Masjid Raya Sheikh Zayed Solo",pasargede:"Pasar Gede Hardjonagoro Solo",laweyan:"Kampung Batik Laweyan Solo",balekambangsolo:"Taman Balekambang Solo",sukuh:"Candi Sukuh Karanganyar",cetho:"Candi Cetho Karanganyar",grojogansewu:"Grojogan Sewu Tawangmangu",kemuning:"Kemuning Sky Hills Karanganyar",jumog:"Air Terjun Jumog Karanganyar",ponggok:"Umbul Ponggok Klaten",plaosan:"Candi Plaosan Klaten",sewu:"Candi Sewu Klaten",rawajombor:"Rawa Jombor Klaten",baturraden:"Baturraden Pancuran Pitu",jenggala:"Curug Jenggala",menarateratai:"Menara Pandang Teratai Purwokerto",vanderwijck:"Benteng Van der Wijck Gombong",menganti:"Pantai Menganti Kebumen",jatijajar:"Goa Jatijajar Kebumen",telukpenyu:"Pantai Teluk Penyu Cilacap",nusakambangan:"Pulau Nusakambangan Cilacap",suwuk:"Pantai Suwuk Kebumen",logending:"Pantai Logending Kebumen",petanahan:"Pantai Petanahan (Pandan Kuning) Kebumen",guci:"Guci Tegal Pancuran 13",pai:"Pantai Alam Indah (PAI) Tegal",cacaban:"Waduk Cacaban Tegal",cantel:"Curug Cantel Bumijawa Tegal",alunaluntegal:"Alun-alun Tegal & Masjid Agung",monumenbahari:"Monumen Bahari Tegal",purwahamba:"Pantai Purwahamba Indah (Purin) Tegal",baronhill:"Bukit Bintang & Baron Hill Guci Tegal",museumbatik:"Museum Batik Pekalongan",pasirkencana:"Pantai Pasir Kencana Pekalongan",jetayu:"Kota Lama Jetayu Pekalongan",slamaran:"Pantai Slamaran Pekalongan"};
 function startVirtualTour(placeId){
   placeId=TOUR_PLACE_NAMES[placeId]?placeId:"borobudur";
   if(tour.loading)return;
@@ -3619,6 +3622,21 @@ function enterVirtualTour(placeId){
       objective:"Tiba Panjang Wetan gratis 24 jam \u2014 landmark BATIK tengah lapangan, ring pejalan kuliner becak hias, Tugu Mylpaal Km 0, Eks Karesidenan \u00b11850, Kantor Pos 1920 bekas rel, gereja Protestan verifikasi GKJ/GKI, Gedung Pertani bank pertama, Societeit GOR, galeri Dekranasda launching awal 2027, Museum Batik tiket cek loket, Masjid Al-Ikhlas, Limun Oriental Rajawali 15, sisa Benteng \u00b11754 eksterior Rutan, Brug Loji lampu malam, segitiga toleransi Pecinan Belimbing",
       intro:{fromX:0,fromZ:118,toX:0,toZ:100,yawFrom:3.14,yawTo:3.14,
         camX:-56,camY:88,camZ:224,rotY:0.45}},
+  slamaran:{spots:SLAMARAN_SPOTS,name:"Pantai Slamaran Pekalongan",title:"Pantai Slamaran Pekalongan \u00b7 Tanggul Cemara, Mancing & Senja Degayu",
+      note:"Ikuti riset 25 Des 2026: Pantai Slamaran/Slamaran Indah Krapyak Lor Pekalongan Utara \u00b15 km dari pusat kota, timur Pasir Kencana terpisah mulut PPN, satu dari empat objek kelolaan Pemkot bertema wisata alam cemara (luas \u00b13,5 ha, sumber lama 7 ha). Strip barat laut\u2013tenggara Jl. Pantai Dewi: inti barat berloket, promenade tanggul beton + riprap, jetty Bagan Watu Ujung Anyar, Muara Sungai Banger, warung senja Degayu, Cemoro Sewu. Tiket praktik paling sering Rp5rb, tarif resmi Perwali 7/2022 Rp3.750/4.750/7.750/10.750, kutipan barat Rp4rb timur parkir saja, parkir motor Rp2rb mobil Rp5rb; jam umumnya 06.00-17.00 WIB tetapi Maps tanpa jam dan timur ramai senja \u2014 verifikasi loket/Dinparbudpora. Gerbang dilaporkan ambruk angin kencang Feb 2026, perbaikan belum terkonfirmasi. Dilarang berenang, Maps tanpa pintu kursi roda, legenda Dewi Lanjar folklor. Denah skematik tidak berskala.",
+      objective:"Gerbang barat Krapyak Lor tiket-jam cek loket \u2014 tulisan Pantai Slamaran cemara, gazebo, warung seafood es kelapa, toilet bilas jangan berenang, Masjid Al-Bahar, promenade tanggul senja, riprap mancing, jetty Bagan Watu Ujung Anyar cek ombak, gardu pandang, petilasan Dewi Lanjar izin juru kunci, Muara Sungai Banger, Posko Mancing Mania, warung senja Degayu, Cemoro Sewu ujung timur",
+      intro:{fromX:-108,fromZ:96,toX:-108,toZ:74,yawFrom:3.14,yawTo:3.14,
+        camX:-60,camY:120,camZ:270,rotY:0.35}},
+  pesindon:{spots:PESINDON_SPOTS,name:"Kampung Batik Pesindon Pekalongan",title:"Kampung Batik Pesindon \u00b7 Warna Alam, Gang Showroom & Batik Vibes",
+      note:"Ikuti riset 25 Des 2026: Kampung Wisata Batik Pesindon Kergon Pekalongan Barat, kampung produksi terbuka di utara Jl. Hayam Wuruk (gapura berhadapan Pasar Anyar) dan barat Sungai Pekalongan, identitas Kampung Batik Warna Alam sejak 2017, \u226533 outlet/showroom membuka dapur produksi, 4 gapura 5 mulut gang papan perajin denah gerbang. Rute: gapura-denah, lorong mural, Pusat Batik, Gg. 1 Kenong-Dannis Art-Ganglimo-Deenar, simpang Jl. Pesindon Raya, Syahrina, Gg. 2 Larissa-Feno, proses canting-cap-celup-pelorodan, Techa Batik Tulis tepi sungai, Lapangan Elang Hitam festival Pesindon Batik Vibes kirab 116 m, kuliner rehat. Tiket masuk tidak ditemukan di sumber mana pun (kampung terbuka, konfirmasi pengelola 0857-1000-5099), workshop berbayar harga belum terverifikasi, toko rata-rata buka 8/9 pagi terbaik Sen-Kam 09.00-15.30, tahun berdiri 2010/2011/penetapan 2020 berselisih, telecenter mati 2022, tur 360 resmi tidak ditemukan. Denah skematik tidak berskala.",
+      objective:"Gapura Hayam Wuruk depan Pasar Anyar tiket tidak ditemukan konfirmasi pengelola \u2014 denah gerbang, lorong mural, Pusat Batik tutup 20.00, Gg. 1 Kenong Dannis Art Ganglimo Deenar, simpang Pesindon Raya, Syahrina, Larissa warna alam workshop cek harga, Feno Gg. 2, dapur produksi canting cap celup pelorodan Sen-Kam pagi, Techa batik tulis tepi Sungai Pekalongan, Lapangan Elang Hitam Batik Vibes kirab 116 m cek tanggal, kuliner Mamamimi Daily FLO, pulang lanjut Kauman Museum Setono",
+      intro:{fromX:-20,fromZ:118,toX:-20,toZ:100,yawFrom:3.14,yawTo:3.14,
+        camX:-72,camY:92,camZ:238,rotY:0.42}},
+  kaumanbatik:{spots:KAUMANBATIK_SPOTS,name:"Kampung Batik Kauman Pekalongan",title:"Kampung Batik Kauman \u00b7 14 Gang, Omah Kreatif & KBAF",
+      note:"Ikuti riset 25 Des 2026: Kampung Batik Kauman Kelurahan Kauman Pekalongan Timur, kampung batik hidup terbuka di belakang/dekat Masjid Agung Al-Jami' (1852) dan alun-alun, masuk lewat gapura di selatan masjid, ditetapkan 2007, 14 gang (gang 1 utama 4\u20135 m, gang 2\u201314 2,5\u20133 m campur kendaraan). Rute: alun-alun-masjid eksterior, gapura, lorong mural, persimpangan gang 1, Omah Lawang Songo, Gang 5, Omah Kreatif (Hayam Wuruk No.2 Gg.5, PKBK 2018), pranggok canting, pranggok cap, lab motif Jlamprang-Encim-Buketan-Parang-Benji-Pakem Kaumanan, galeri rumahan, pewarna alam/IPAL, KBAF tiap Oktober (2025: 17 Okt; 2026 edisi ke-9: 23\u201325 Okt), kuliner alun-alun. Masuk kampung gratis dilaporkan panduan Des 2026, belanja/workshop/parkir per pengelola tarif belum terverifikasi, jam toko \u00b108.00\u201320.00 per toko berselisih konfirmasi @kampbatikkauman, \u00b18 bengkel produksi dan 30\u201340 pengusaha (Nov 2026), tur 360\u00b0 resmi terkini tidak ditemukan (usulan 2016: 26 spot). Denah skematik tidak berskala, bukan peta GPS; jangan tertukar Kauman Solo.",
+      objective:"Alun-alun & Masjid Agung Al-Jami\u2019 1852 eksterior \u2014 gapura Kauman masuk gratis dilaporkan workshop-parkir cek pengelola, lorong mural gang 1, persimpangan 14 gang, Omah Lawang Songo 9 pintu interior cek izin, Gang 5 galeri rumahan, Omah Kreatif 2018 showroom-workshop tanya tarif, pranggok canting ngengreng-celup-pelorodan, pranggok cap bedakan printing, motif Jlamprang Encim Buketan Pakem Kaumanan, galeri beli langsung \u00b140 pelaku, pewarna alam IPAL KBAF 2026, festival KBAF tiap Oktober, kuliner megono tauto, jam-parkir-etika, pulang lanjut Museum Batik Pesindon Setono",
+      intro:{fromX:0,fromZ:122,toX:0,toZ:104,yawFrom:3.14,yawTo:3.14,
+        camX:-64,camY:92,camZ:242,rotY:0.42}},
   pasirkencana:{spots:PASIRKENCANA_SPOTS,name:"Pantai Pasir Kencana Pekalongan",title:"TWL Pantai Pasir Kencana \u00b7 Panggung Keong, Tower Batik & Skywalk",
       note:"Ikuti riset 25 Des 2026: Taman Wisata Laut Pantai Pasir Kencana taman laut keluarga buatan \u00b11,5 ha dibuka kembali Mar 2022, Jl. Wr. Supratman Panjang Wetan Pekalongan Utara (Maps 51118 lawan agregator Jl. Pantai 51153). Bukan pantai pasir: breakwater batu, berenang di kolam. Panggung Keong ikon tengah, Tower Batik 10 m, skywalk/jogging track tepi laut, kolam renang-keceh-waterboom, panggung akustik dekat kolam sejak Syawalan 2026, perahu bebek, skuter, kuliner, mushola/toilet/P3K. Tarif resmi 2026 normal Rp10rb dewasa Rp7,5rb pelajar, event/libur nasional Rp25rb, jam 07.30-21.00 WIB; Maps tutup 20.00 dan tarif lama agregator berselisih, konfirmasi loket. Akses rawan genangan rob awal 2026. Denah skematik tidak berskala.",
       objective:"Gate Wr. Supratman tiket cek loket \u2014 parkir waspada genangan, plaza air mancur, Panggung Keong event musik, Tower Batik 10 m, skywalk breakwater jangan berenang di laut, kolam renang keceh waterboom, panggung akustik event, perahu bebek, skuter, kuliner, mushola toilet P3K sunset barat",
@@ -30676,6 +30694,22 @@ var SPOT_MEDIA={
     jtLandmark:{id:"UvSCrWTzzto",label:"Tugu Batik Jetayu, Simbol Kebanggaan Kota Pekalongan, Musriyatun Channel 2:38, sekitar 4 minggu sebelum riset",date:"YouTube indeks riset 25 Des 2026, segmen belum terverifikasi"},
     jtRing:{id:"EDbve4mhnJQ",label:"Kawasan Budaya Jetayu Ternyata Seindah Ini! Ikon Bersejarah Kota Pekalongan, BON WISATA 5:10, sekitar 2 bulan sebelum riset",date:"YouTube terverifikasi live riset 25 Des 2026, segmen belum terverifikasi"},
     jtPecinan:{id:"CaopxUBCMTo",label:"Jetayu Cultural Area, Tolerance and Life in Pekalongan City, Musriyatun Channel 4:31 dengan CC, sekitar 1 bulan sebelum riset",date:"YouTube terverifikasi live riset 25 Des 2026, segmen belum terverifikasi"}},
+  slamaran:{
+    slGate:{id:"3Sbj_A81WCI",label:"Ngonthel Pagi Bareng papah ke Pantai Slamaran Pekalongan, Siu 9:06, 3 hari sebelum riset \u2014 kondisi pagi terbaru",date:"YouTube terverifikasi live riset 25 Des 2026, segmen belum terverifikasi"},
+    slSeawallTengah:{id:"m1yrg8RmMoY",label:"Kondisi Pantai Slamaran Pekalongan Terkini, Boimage 10:05, sekitar 2 tahun sebelum riset \u2014 rute Krapyak Lor, tanggul dan cemara",date:"YouTube terverifikasi live riset 25 Des 2026, segmen belum terverifikasi"},
+    slGardu:{id:"kc9o-5gqqrs",label:"AERIAL VIEW OF SLAMARAN INDAH BEACH PEKALONGAN CITY, BIMANTARA VIDEO 3:40, sekitar 5 tahun sebelum riset \u2014 denah dari udara, sudah lama",date:"YouTube terverifikasi live riset 25 Des 2026, segmen belum terverifikasi"},
+    slCemoro:{id:"VoJK9bEd_j4",label:"Wisata Pantai Dewi Lanjar Slamaran jalur menuju timur Cemoro Sewu, TU CHANNEL 22 menit 4K, sekitar 2 tahun sebelum riset",date:"YouTube terverifikasi live riset 25 Des 2026, segmen belum terverifikasi"}},
+  pesindon:{
+    psKenong:{id:"NDjSUShzhVs",label:"Visiting the Pesindon batik tourism village, Kenong batik house, TU CHANNEL 7:35 dengan CC, sekitar 2 tahun sebelum riset",date:"YouTube terverifikasi live riset 25 Des 2026, segmen belum terverifikasi"},
+    psLapangan:{id:"Lnc6HYhn-SI",label:"KIRAB KAIN BATIK 116 METER DAN GUNUNGAN BATIK DESA PESINDON, MUH MULTIMEDIA 13:47, sekitar 1 bulan sebelum riset",date:"YouTube terverifikasi live riset 25 Des 2026, segmen belum terverifikasi"},
+    psProses:{id:"ss5AMQw4Cak",label:"Gelar Batik Cap Warna Alam 116 Meter, Pesindon Batik Vibes 2025, kanal resmi kampung batik pesindon, stream 42 menit",date:"YouTube terverifikasi live riset 25 Des 2026, segmen belum terverifikasi"},
+    psGate:{id:"5doS_ObmItE",label:"Berkunjung ke kampung Batik pesindon, vivii 10:02, sekitar 1 tahun sebelum riset",date:"YouTube terverifikasi live riset 25 Des 2026, segmen belum terverifikasi"}},
+  kaumanbatik:{
+    kbGapura:{id:"kbYJPlsJXNA",label:"Kampung Batik Kauman Pekalongan \u2014 Film Dokumenter, Adutyaa 5:01, sekitar 9 bulan sebelum riset",date:"YouTube terverifikasi live riset 25 Des 2026, segmen belum terverifikasi"},
+    kbGang1:{id:"tMfeVITPgkc",label:"TELUSUR GANG KAUMAN PEKALONGAN! Menjelajah Gang Sempit, Shandy Eksani Putra 3:26, sekitar 2 bulan sebelum riset \u2014 referensi denah gang",date:"YouTube terverifikasi live riset 25 Des 2026, segmen belum terverifikasi"},
+    kbFestival:{id:"etlQlPHYJxc",label:"LIVE Opening Ceremony Kauman Batik Art Fest 2026 \u2014 Batik dalam Kehidupan, kanal resmi Kampoeng Batik Kauman Pekalongan, stream 2:47:00",date:"YouTube terverifikasi live riset 25 Des 2026, segmen belum terverifikasi"},
+    kbKuliner:{id:"r01mLv6klks",label:"Nyobain Kuliner Legendaris Blusukan di Kampung Batik Kauman Pekalongan, Phillip Official 19 menit, sekitar 4 bulan sebelum riset",date:"YouTube terverifikasi live riset 25 Des 2026, segmen belum terverifikasi"},
+    kbAlun:{id:"WwVUThs6Nj0",label:"Menelusuri Sejarah dan Kemajuan Kampung Batik Kauman Pekalongan, Official iNews 12:07, sekitar 1 tahun sebelum riset",date:"YouTube terverifikasi live riset 25 Des 2026, segmen belum terverifikasi"}},
   museumbatik:{
     mbAula:{id:"3vpeqRQe_8I",label:"[LIVE] Seminar Kajian II \u2014 Tanahan dalam Batik, Museum Batik Kota Pekalongan: konteks aula/kajian, bukan walkthrough ruang",date:"YouTube indeks riset 25 Des 2026, acara 18 Des 2026, belum ditonton penuh, segmen belum terverifikasi"},
     mbWorkshop:{id:"rPDf4Q-uB0E",label:"BatikTV \u2014 Bukan Sekadar Lomba, Membatik Cap (Master Cap): konteks proses cap dan program muda museum",date:"YouTube indeks riset 25 Des 2026, terindeks 22 Des 2026, belum ditonton penuh, segmen belum terverifikasi"}},
@@ -117505,3 +117539,833 @@ function buildJetayuScene(){
   tour.extras={flags:[],butterflies:[],boats:[],foam:[]};
 }
 
+/* ===== Pantai Slamaran Pekalongan (place 199, riset 25 Des 2026) =====
+   Pantai alami kelolaan Pemkot Krapyak Lor: strip NW-SE Jl. Pantai Dewi,
+   inti barat berloket (gerbang ambruk Feb 2026), cemara, promenade tanggul
+   + riprap, jetty Bagan Watu Ujung Anyar NW, Muara Sungai Banger, warung
+   senja Degayu (kutipan parkir saja), Cemoro Sewu timur. Tiket praktik
+   Rp5rb vs Perwali 2022, jam 06-17 vs Maps kosong, dilarang berenang,
+   legenda Dewi Lanjar folklor. Denah skematik tidak berskala. */
+var SLAMARAN_SPOTS=[{"id": "slGate", "x": -108, "z": 64, "kicker": "Kedatangan · Pintu barat, Krapyak Lor", "title": "Tiba di Pantai Slamaran — Pantai Alami Kota Pekalongan", "body": "Pantai Slamaran (Slamaran Indah) di Krapyak Lor, Pekalongan Utara, ±5 km / 10–15 menit dari pusat kota, di timur Pantai Pasir Kencana dan terpisah mulut Pelabuhan Perikanan Nusantara. Ini satu dari empat objek kelolaan langsung Pemkot (bersama Pasir Kencana, Museum Batik, Mangrove Park) dan temanya wisata alam cemara — bukan wahana/kolam seperti Pasir Kencana. Luas inti kelolaan ±3,5 ha menurut sumber kota/kampus, sumber lama menyebut 7 ha. Masuk lewat gerbang sederhana menara kembar dan loket di Jl. Pantai Dewi; Pemkot melaporkan gerbang masuk ambruk diterjang angin kencang pada Feb 2026 dan status perbaikannya belum ditemukan, jadi cek kondisi gerbang saat tiba.", "facts": ["±5 km dari pusat kota", "Kelolaan Pemkot · tema alam cemara", "Luas ±3,5 ha (lama: 7 ha)"], "src": "Sumber: riset 25 Des 2026 — Google Maps live (Wisata Pantai Slamaran Pekalongan 4,0★ 699 ulasan, tanpa jam/telepon, tanpa pintu kursi roda, 1.908 foto), pekalongankota.go.id (4 objek kelolaan Pemkot Jul 2025; gerbang ambruk angin kencang Feb 2026), Perwali 7/2022 via peraturan.bpk.go.id, nativeindonesia.com, pesonakota.com, jnewsonline.com, traveloka.com, id.wikipedia.org (Dewi Lanjar), YouTube terverifikasi live. Tiket/jam/gerbang/perahu belum terkonfirmasi terbaru — verifikasi loket/Dinparbudpora. Denah skematik tidak berskala.", "warn": "Tiket praktik paling sering Rp5.000/orang; tarif resmi Perwali 7/2022 Rp3.750 hari biasa / Rp4.750 Minggu-libur / Rp7.750 hari khusus / Rp10.750 Syawalan. Satu kutipan pengunjung: barat Rp4.000, timur hanya parkir. Parkir motor Rp2.000, mobil Rp5.000, bus Rp10.000. Jam paling sering 06.00–17.00 WIB, Maps tidak mencantumkan jam — verifikasi loket/Dinparbudpora."}, {"id": "slSign", "x": -80, "z": 16, "kicker": "Inti barat · Spot foto", "title": "Tulisan Pantai Slamaran & Deretan Cemara", "body": "Spot foto tulisan Pantai Slamaran (dan tanda hati Pekalongan di thumbnail Shorts) berdiri di antara deretan cemara yang jadi ciri Slamaran. Deskripsi Maps menyebut ombak kecil, tonjolan batu, hamparan pasir dan barisan pohon di area berdinding — campuran kantong pasir dan tepi beton/batu, bukan pantai pasir landai di semua sisi. Pagi dan sore cahaya paling enak; tengah hari dilaporkan panas menyengat.", "facts": ["Spot foto tulisan + hati Pekalongan", "Cemara = ciri Slamaran", "Pagi/sore terbaik"], "src": "Sumber: riset 25 Des 2026 — Google Maps live (Wisata Pantai Slamaran Pekalongan 4,0★ 699 ulasan, tanpa jam/telepon, tanpa pintu kursi roda, 1.908 foto), pekalongankota.go.id (4 objek kelolaan Pemkot Jul 2025; gerbang ambruk angin kencang Feb 2026), Perwali 7/2022 via peraturan.bpk.go.id, nativeindonesia.com, pesonakota.com, jnewsonline.com, traveloka.com, id.wikipedia.org (Dewi Lanjar), YouTube terverifikasi live. Tiket/jam/gerbang/perahu belum terkonfirmasi terbaru — verifikasi loket/Dinparbudpora. Denah skematik tidak berskala.", "warn": "Maps menandai tidak ada pintu masuk kursi roda; permukaan paving/pasir/batu — tur virtual ini juga pengganti akses, cek jalur landai di lokasi."}, {"id": "slGazebo", "x": -48, "z": -12, "kicker": "Inti barat · Naungan cemara", "title": "Gazebo & Bangku di Bawah Cemara", "body": "Gazebo dan bangku-bangku di bawah cemara adalah ruang santai Slamaran: piknik tikar, bekal keluarga, dan teduh sebelum jalan ke tanggul. Ulasan pengunjung memuji pohon rindang dan tiket murah. Bawa alas dan air minum sendiri; jangan tinggalkan sampah di bawah pohon.", "facts": ["Piknik & santai keluarga", "Teduh cemara", "Bawa alas sendiri"], "src": "Sumber: riset 25 Des 2026 — Google Maps live (Wisata Pantai Slamaran Pekalongan 4,0★ 699 ulasan, tanpa jam/telepon, tanpa pintu kursi roda, 1.908 foto), pekalongankota.go.id (4 objek kelolaan Pemkot Jul 2025; gerbang ambruk angin kencang Feb 2026), Perwali 7/2022 via peraturan.bpk.go.id, nativeindonesia.com, pesonakota.com, jnewsonline.com, traveloka.com, id.wikipedia.org (Dewi Lanjar), YouTube terverifikasi live. Tiket/jam/gerbang/perahu belum terkonfirmasi terbaru — verifikasi loket/Dinparbudpora. Denah skematik tidak berskala."}, {"id": "slWarungBarat", "x": -82, "z": 44, "kicker": "Inti barat · Kuliner", "title": "Warung Barat — Seafood Bakar & Es Kelapa Muda", "body": "Deretan warung di inti barat menjual makanan, seafood bakar dan es kelapa muda untuk pengunjung loket barat. Harga menu tidak terverifikasi dalam riset — tanya harga sebelum pesan, terutama seafood timbang. Sore hari banyak pengunjung pindah ke warung timur Degayu untuk senja.", "facts": ["Seafood bakar · es kelapa", "Tanya harga dulu", "Sore: lanjut Degayu"], "src": "Sumber: riset 25 Des 2026 — Google Maps live (Wisata Pantai Slamaran Pekalongan 4,0★ 699 ulasan, tanpa jam/telepon, tanpa pintu kursi roda, 1.908 foto), pekalongankota.go.id (4 objek kelolaan Pemkot Jul 2025; gerbang ambruk angin kencang Feb 2026), Perwali 7/2022 via peraturan.bpk.go.id, nativeindonesia.com, pesonakota.com, jnewsonline.com, traveloka.com, id.wikipedia.org (Dewi Lanjar), YouTube terverifikasi live. Tiket/jam/gerbang/perahu belum terkonfirmasi terbaru — verifikasi loket/Dinparbudpora. Denah skematik tidak berskala."}, {"id": "slFasilitas", "x": -24, "z": 42, "kicker": "Inti barat · Fasilitas", "title": "Toilet Timur & Kamar Bilas", "body": "Label Maps menunjukkan Toilet Timur dan Kamar Bilas di kawasan inti, melengkapi loket, parkir, gazebo dan warung. Bilas berguna setelah main pasir di tepi air — tetapi berenang/mandi di laut berulang kali diperingatkan: ombak/arus, tepi batu-beton dan papan larangan di pintu masuk. Anak main pasir/tepi air hanya dengan pengawasan orang dewasa.", "facts": ["Toilet Timur · Kamar Bilas", "Dilarang berenang di laut", "Anak diawasi orang dewasa"], "src": "Sumber: riset 25 Des 2026 — Google Maps live (Wisata Pantai Slamaran Pekalongan 4,0★ 699 ulasan, tanpa jam/telepon, tanpa pintu kursi roda, 1.908 foto), pekalongankota.go.id (4 objek kelolaan Pemkot Jul 2025; gerbang ambruk angin kencang Feb 2026), Perwali 7/2022 via peraturan.bpk.go.id, nativeindonesia.com, pesonakota.com, jnewsonline.com, traveloka.com, id.wikipedia.org (Dewi Lanjar), YouTube terverifikasi live. Tiket/jam/gerbang/perahu belum terkonfirmasi terbaru — verifikasi loket/Dinparbudpora. Denah skematik tidak berskala.", "warn": "Kondisi/kebersihan fasilitas dan tarif bilas belum terverifikasi — cek di lokasi."}, {"id": "slMusholla", "x": -44, "z": 93, "kicker": "Pedalaman · Jl. Pantai Dewi", "title": "Masjid Al-Bahar & Musholla Assalamah", "body": "Di sisi pedalaman Jl. Pantai Dewi, label Maps menunjukkan Masjid Al-Bahar dan Musholla Assalamah di tengah permukiman Krapyak Lor — fasilitas salat terdekat dari inti pantai. Kunjungi dengan sopan di luar jam ibadah, berpakaian pantas, dan jangan memotret jamaah tanpa izin.", "facts": ["Masjid Al-Bahar", "Musholla Assalamah", "Hormati jam ibadah"], "src": "Sumber: riset 25 Des 2026 — Google Maps live (Wisata Pantai Slamaran Pekalongan 4,0★ 699 ulasan, tanpa jam/telepon, tanpa pintu kursi roda, 1.908 foto), pekalongankota.go.id (4 objek kelolaan Pemkot Jul 2025; gerbang ambruk angin kencang Feb 2026), Perwali 7/2022 via peraturan.bpk.go.id, nativeindonesia.com, pesonakota.com, jnewsonline.com, traveloka.com, id.wikipedia.org (Dewi Lanjar), YouTube terverifikasi live. Tiket/jam/gerbang/perahu belum terkonfirmasi terbaru — verifikasi loket/Dinparbudpora. Denah skematik tidak berskala."}, {"id": "slSeawallTengah", "x": -10, "z": -44, "kicker": "Tanggul · Promenade tengah", "title": "Promenade Tanggul — Jalan, Duduk, Senja", "body": "Jantung Slamaran adalah promenade paving di atas/sepanjang dinding beton dengan riprap batu besar menahan ombak Laut Jawa. Orang berjalan, duduk, memancing dan menonton senja di sini; tanah di belakang dinding bisa lebih rendah dari muka laut, pengingat rob dan abrasi pantai utara. Waktu senja terbaik sekitar 15.30–18.00, tetapi jam tutup resmi belum jelas — area warung timur ramai hingga senja.", "facts": ["Promenade dinding beton + riprap", "Senja 15.30–18.00", "Waspada rob/abrasi"], "src": "Sumber: riset 25 Des 2026 — Google Maps live (Wisata Pantai Slamaran Pekalongan 4,0★ 699 ulasan, tanpa jam/telepon, tanpa pintu kursi roda, 1.908 foto), pekalongankota.go.id (4 objek kelolaan Pemkot Jul 2025; gerbang ambruk angin kencang Feb 2026), Perwali 7/2022 via peraturan.bpk.go.id, nativeindonesia.com, pesonakota.com, jnewsonline.com, traveloka.com, id.wikipedia.org (Dewi Lanjar), YouTube terverifikasi live. Tiket/jam/gerbang/perahu belum terkonfirmasi terbaru — verifikasi loket/Dinparbudpora. Denah skematik tidak berskala.", "warn": "Jangan berenang: ombak/arus dan tepi batu. Warna laut bisa kecokelatan setelah hujan/rob menurut ulasan — sesuaikan ekspektasi."}, {"id": "slSeawallTimur", "x": 78, "z": -44, "kicker": "Tanggul · Promenade timur", "title": "Promenade Timur — Senja di Atas Air & Perahu", "body": "Ke arah timur promenade membuka pandangan ke perahu nelayan dan matahari terbenam di barat di atas air — sudut senja favorit anak senja Pekalongan, kerumunan duduk di tanggul terlihat di Shorts. Di barat jauh terlihat arah pelabuhan perikanan dan Pasir Kencana. Sewa perahu tercantum di daftar lama, tetapi satu sumber menyebut perahu/trampolin/bebek air tidak lagi tersedia sejak rob — belum terkonfirmasi beroperasi.", "facts": ["Senja barat di atas air", "Perahu nelayan", "Sewa perahu belum pasti"], "src": "Sumber: riset 25 Des 2026 — Google Maps live (Wisata Pantai Slamaran Pekalongan 4,0★ 699 ulasan, tanpa jam/telepon, tanpa pintu kursi roda, 1.908 foto), pekalongankota.go.id (4 objek kelolaan Pemkot Jul 2025; gerbang ambruk angin kencang Feb 2026), Perwali 7/2022 via peraturan.bpk.go.id, nativeindonesia.com, pesonakota.com, jnewsonline.com, traveloka.com, id.wikipedia.org (Dewi Lanjar), YouTube terverifikasi live. Tiket/jam/gerbang/perahu belum terkonfirmasi terbaru — verifikasi loket/Dinparbudpora. Denah skematik tidak berskala.", "warn": "Malam hari ulasan menyebut suasana sepi/mistis dan nyamuk — bawa antinyamuk dan jangan sendirian di tanggul gelap."}, {"id": "slRiprap", "x": 34, "z": -56, "kicker": "Tanggul · Batu riprap", "title": "Spot Mancing di Batu Riprap", "body": "Batu-batu besar riprap di kaki tanggul adalah spot casting dan mancing santai; klip YouTube menunjukkan pemancing di ujung baru dan spot-spot Slamaran. Pijakan batu licin dan ombak bisa menyapu — pakai alas antiselip, jangan turun saat ombak besar/rob, dan bawa pulang senar serta sampah pancing.", "facts": ["Casting & mancing santai", "Batu licin — hati-hati", "Bawa pulang sampah pancing"], "src": "Sumber: riset 25 Des 2026 — Google Maps live (Wisata Pantai Slamaran Pekalongan 4,0★ 699 ulasan, tanpa jam/telepon, tanpa pintu kursi roda, 1.908 foto), pekalongankota.go.id (4 objek kelolaan Pemkot Jul 2025; gerbang ambruk angin kencang Feb 2026), Perwali 7/2022 via peraturan.bpk.go.id, nativeindonesia.com, pesonakota.com, jnewsonline.com, traveloka.com, id.wikipedia.org (Dewi Lanjar), YouTube terverifikasi live. Tiket/jam/gerbang/perahu belum terkonfirmasi terbaru — verifikasi loket/Dinparbudpora. Denah skematik tidak berskala.", "warn": "Tinggi gelombang signifikan studi 2025 ±0,78–1,04 m dan puncak breakwater lama 0,5 m dinilai kurang efektif — jangan anggap batu aman saat cuaca buruk."}, {"id": "slJetty", "x": -148, "z": -92, "kicker": "Barat laut · Pemecah gelombang", "title": "Bagan Watu Ujung Anyar — Jetty Pemancing", "body": "Di barat laut, pemecah gelombang panjang menjorok ke laut: label Maps Pemecah Gelombang Slamaran dan Bagan Watu Ujung Anyar Slamaran, dengan spot Ujung Anyar/Ujung Lawas untuk pemancing. Ini titik terjauh dari loket dan paling terekspos angin/ombak — hanya lanjut bila akses aman dan diizinkan pada hari kunjungan, dan putar balik sebelum gelap.", "facts": ["Pemecah Gelombang Slamaran", "Ujung Anyar / Ujung Lawas", "Paling terekspos ombak"], "src": "Sumber: riset 25 Des 2026 — Google Maps live (Wisata Pantai Slamaran Pekalongan 4,0★ 699 ulasan, tanpa jam/telepon, tanpa pintu kursi roda, 1.908 foto), pekalongankota.go.id (4 objek kelolaan Pemkot Jul 2025; gerbang ambruk angin kencang Feb 2026), Perwali 7/2022 via peraturan.bpk.go.id, nativeindonesia.com, pesonakota.com, jnewsonline.com, traveloka.com, id.wikipedia.org (Dewi Lanjar), YouTube terverifikasi live. Tiket/jam/gerbang/perahu belum terkonfirmasi terbaru — verifikasi loket/Dinparbudpora. Denah skematik tidak berskala.", "warn": "Keamanan/legalitas akses jetty pada hari kunjungan belum terverifikasi — tanya petugas/pemancing lokal, jangan memanjat batu saat ombak besar."}, {"id": "slGardu", "x": 8, "z": -20, "kicker": "Inti · Titik pandang", "title": "Gardu Pandang Slamaran", "body": "Gardu pandang disebut dalam panduan dengan kredit foto Maps sebagai titik melihat garis pantai, cemara dan tanggul dari atas. Dari sini susunan Slamaran terbaca: Jl. Pantai Dewi dan permukiman di selatan, inti warung-cemara, promenade tanggul, lalu Laut Jawa di utara, memanjang barat laut–tenggara ±1,3 km jalur pulang-pergi menurut AllTrails.", "facts": ["Lihat strip NW–SE Slamaran", "Jalur ±1,3 km pulang-pergi", "Laut di utara, kota di selatan"], "src": "Sumber: riset 25 Des 2026 — Google Maps live (Wisata Pantai Slamaran Pekalongan 4,0★ 699 ulasan, tanpa jam/telepon, tanpa pintu kursi roda, 1.908 foto), pekalongankota.go.id (4 objek kelolaan Pemkot Jul 2025; gerbang ambruk angin kencang Feb 2026), Perwali 7/2022 via peraturan.bpk.go.id, nativeindonesia.com, pesonakota.com, jnewsonline.com, traveloka.com, id.wikipedia.org (Dewi Lanjar), YouTube terverifikasi live. Tiket/jam/gerbang/perahu belum terkonfirmasi terbaru — verifikasi loket/Dinparbudpora. Denah skematik tidak berskala."}, {"id": "slPetilasan", "x": 128, "z": -30, "kicker": "Timur · Cerita rakyat", "title": "Petilasan Dewi Lanjar — Legenda Pantai Slamaran", "body": "Menurut cerita rakyat, Dewi Lanjar (lahir Dewi Rara Kuning) yang menjanda muda mengabdi kepada Nyi Roro Kidul, ditugaskan menghentikan Raden Bahu membuka Hutan Gambiren, lalu diizinkan menetap di pantai utara Pekalongan; keraton/petilasannya dipercaya dekat Sungai/Pantai Slamaran dan label Maps menandai titik pantai dewi lanjar di sisi timur. Mitos yang beredar meliputi perlindungan nelayan, anak hilang dan pesugihan, serta kaitan sebagian tuturan dengan nyadran/sedekah laut bulan Sura — sampaikan sebagai folklor beragam versi, hormati juru kunci dan warga, dan jangan menjanjikan pesugihan.", "facts": ["Folklor Dewi Lanjar", "Petilasan dipercaya dekat sungai", "Hormati juru kunci"], "src": "Sumber: riset 25 Des 2026 — Google Maps live (Wisata Pantai Slamaran Pekalongan 4,0★ 699 ulasan, tanpa jam/telepon, tanpa pintu kursi roda, 1.908 foto), pekalongankota.go.id (4 objek kelolaan Pemkot Jul 2025; gerbang ambruk angin kencang Feb 2026), Perwali 7/2022 via peraturan.bpk.go.id, nativeindonesia.com, pesonakota.com, jnewsonline.com, traveloka.com, id.wikipedia.org (Dewi Lanjar), YouTube terverifikasi live. Tiket/jam/gerbang/perahu belum terkonfirmasi terbaru — verifikasi loket/Dinparbudpora. Denah skematik tidak berskala.", "warn": "Lokasi persis petilasan dan tata cara izin belum terverifikasi — minta izin juru kunci/warga sebelum mendekat atau memotret ritual."}, {"id": "slMuara", "x": 133, "z": -48, "kicker": "Timur · Sungai Banger", "title": "Muara Sungai Banger", "body": "Sisi timur Slamaran mencapai Muara Sungai Banger sebelum kawasan Degayu dan Cemoro Sewu. Muara adalah batas alami inti barat dan strip warung timur, sekaligus pengingat sedimentasi, rob dan penurunan tanah pesisir Pekalongan. Jangan menyeberang sungai atau turun ke lumpur muara; nikmati dari tanggul/jembatan.", "facts": ["Batas inti barat–Degayu", "Waspada rob/sedimentasi", "Jangan turun ke lumpur"], "src": "Sumber: riset 25 Des 2026 — Google Maps live (Wisata Pantai Slamaran Pekalongan 4,0★ 699 ulasan, tanpa jam/telepon, tanpa pintu kursi roda, 1.908 foto), pekalongankota.go.id (4 objek kelolaan Pemkot Jul 2025; gerbang ambruk angin kencang Feb 2026), Perwali 7/2022 via peraturan.bpk.go.id, nativeindonesia.com, pesonakota.com, jnewsonline.com, traveloka.com, id.wikipedia.org (Dewi Lanjar), YouTube terverifikasi live. Tiket/jam/gerbang/perahu belum terkonfirmasi terbaru — verifikasi loket/Dinparbudpora. Denah skematik tidak berskala."}, {"id": "slPosko", "x": 146, "z": 6, "kicker": "Degayu · Komunitas mancing", "title": "Posko Mancing Mania & Spot Mancing Slamaran", "body": "Label Maps di timur menunjukkan POSKO MANCING MANIA SLAMARAN dan Spot mancing slamaran di Pantai umum Slamaran Degayu — basis komunitas pemancing yang membuat sisi timur hidup sejak pagi. Tanya spot, umpan dan kondisi ombak ke pemancing lokal; mereka penunjuk keamanan terbaik hari itu.", "facts": ["Posko Mancing Mania", "Spot mancing Degayu", "Tanya kondisi ke pemancing"], "src": "Sumber: riset 25 Des 2026 — Google Maps live (Wisata Pantai Slamaran Pekalongan 4,0★ 699 ulasan, tanpa jam/telepon, tanpa pintu kursi roda, 1.908 foto), pekalongankota.go.id (4 objek kelolaan Pemkot Jul 2025; gerbang ambruk angin kencang Feb 2026), Perwali 7/2022 via peraturan.bpk.go.id, nativeindonesia.com, pesonakota.com, jnewsonline.com, traveloka.com, id.wikipedia.org (Dewi Lanjar), YouTube terverifikasi live. Tiket/jam/gerbang/perahu belum terkonfirmasi terbaru — verifikasi loket/Dinparbudpora. Denah skematik tidak berskala."}, {"id": "slWarungDegayu", "x": 162, "z": -34, "kicker": "Degayu · Warung senja", "title": "Warung Senja Degayu — Tikar Menghadap Laut", "body": "Kutipan pengunjung menyebut sisi timur lebih ramai, lebih tertata, banyak warung bagus untuk senja dan cukup bayar parkir — berbeda dari inti barat berloket. Duduk tikar menghadap laut sambil kuliner adalah pengalaman Slamaran paling hidup sore hari. Dua rezim masuk ini menjelaskan banyak selisih harga tiket antar-sumber.", "facts": ["Timur: kutipan cukup parkir", "Tikar warung senja", "Lebih ramai sore hari"], "src": "Sumber: riset 25 Des 2026 — Google Maps live (Wisata Pantai Slamaran Pekalongan 4,0★ 699 ulasan, tanpa jam/telepon, tanpa pintu kursi roda, 1.908 foto), pekalongankota.go.id (4 objek kelolaan Pemkot Jul 2025; gerbang ambruk angin kencang Feb 2026), Perwali 7/2022 via peraturan.bpk.go.id, nativeindonesia.com, pesonakota.com, jnewsonline.com, traveloka.com, id.wikipedia.org (Dewi Lanjar), YouTube terverifikasi live. Tiket/jam/gerbang/perahu belum terkonfirmasi terbaru — verifikasi loket/Dinparbudpora. Denah skematik tidak berskala.", "warn": "Rezim timur parkir-saja berasal dari kutipan ulasan, belum terkonfirmasi resmi — siapkan uang tiket dan parkir, cek petugas."}, {"id": "slCemoro", "x": 196, "z": -6, "kicker": "Ujung timur · Cemoro Sewu", "title": "Cemoro Sewu — Ujung Timur Slamaran", "body": "Cemoro Sewu adalah perpanjangan timur Slamaran melewati Sungai Banger di sepanjang Jl. Pantai Dewi, rumpun cemara penutup jalur; video TU Channel menelusuri jalur menuju timur Pantai Slamaran Cemoro Sewu. Dari sini putar balik menyusuri tanggul saat senja, atau keluar lewat Jl. Pantai Dewi — rute pulang ±5,7 km / 13 menit ke Alun-alun menurut klip rute YouTube.", "facts": ["Rumpun cemara ujung timur", "Lewat Sungai Banger", "Alun-alun ±5,7 km / 13 mnt"], "src": "Sumber: riset 25 Des 2026 — Google Maps live (Wisata Pantai Slamaran Pekalongan 4,0★ 699 ulasan, tanpa jam/telepon, tanpa pintu kursi roda, 1.908 foto), pekalongankota.go.id (4 objek kelolaan Pemkot Jul 2025; gerbang ambruk angin kencang Feb 2026), Perwali 7/2022 via peraturan.bpk.go.id, nativeindonesia.com, pesonakota.com, jnewsonline.com, traveloka.com, id.wikipedia.org (Dewi Lanjar), YouTube terverifikasi live. Tiket/jam/gerbang/perahu belum terkonfirmasi terbaru — verifikasi loket/Dinparbudpora. Denah skematik tidak berskala."}];
+function buildSlamaranScene(){
+  var sc=new THREE.Scene();
+  sc.background=new THREE.Color(0xaee3f7);
+  sc.fog=new THREE.Fog(0xd8f2fa,380,1800);
+  tour.scene=sc;
+  tour.camera=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,0.1,3600);
+  tour.hemi=new THREE.HemisphereLight(0xd8f4ff,0x6b7a5a,0.98);sc.add(tour.hemi);
+  tour.sun=new THREE.DirectionalLight(0xfff2d8,2.3);
+  tour.sun.position.set(-260,320,220);tour.sun.castShadow=true;
+  tour.sun.shadow.mapSize.set(innerWidth<760?1024:2048,innerWidth<760?1024:2048);
+  tour.sun.shadow.camera.left=-340;tour.sun.shadow.camera.right=340;
+  tour.sun.shadow.camera.top=340;tour.sun.shadow.camera.bottom=-340;
+  tour.sun.shadow.camera.far=1800;tour.sun.bias=-0.0007;
+  sc.add(tour.sun);
+  tour.floodlights=[];tour.clouds=[];
+  var WHITE=0xf8f4e8,CREAM=0xf3e5c3,TRUNK=0x4a3826,TEAL=0x0e7c8c,
+      PAVE=0xe8dcc0,STONE=0x8d8378,LEAF=0x2f7a44,DLEAF=0x1d5233,GRASS=0x5da244,
+      RED=0xc22e24,YELLOW=0xffc531,ORANGE=0xf26d21,PINK=0xf472b6,GREY=0x9aa3ab,
+      BROWN=0x7c4a21,WOOD=0xa9743f,GLASS=0x9fd8e8,NAVY=0x14324a,BLUE=0x2563eb,
+      ASPH=0x3c4148,PURPLE=0x7c3aed,ROOF=0x8a4a3a,SEA=0x1b8fb8,SAND=0xf2dfae,CONC=0xb9bcb4;
+  var seedS=20261225199;
+  function srnd(){seedS=(seedS*16807)%2147483647;return (seedS-1)/2147483646;}
+  var flags=[],butterflies=[],boats=[],foam=[];
+  function point(x,y,z,inten,dist,color){
+    var pl=new THREE.PointLight(color||0xffc98a,0,dist||110,1.6);
+    pl.position.set(x,y,z);pl.userData.intensity=inten||340;pl.visible=false;
+    sc.add(pl);tour.floodlights.push(pl);return pl;
+  }
+  function collider(x,z,hw,hd,y){tour.colliders.push({x:x,z:z,hw:hw,hd:hd,y:y==null?0:y});}
+  function flat(w,d,c,x,y,z,ry){var m=tBox(sc,w,0.18,d,c,x,y,z,ry||0);m.castShadow=false;return m;}
+  function sign(lines,w,h,x,z,ry,bg,y){
+    var gy=y==null?0:y;
+    tCyl(sc,0.09,0.11,3.6,TRUNK,x-Math.cos(ry||0)*w*0.32,gy+1.8,z+Math.sin(ry||0)*w*0.32,6);
+    tCyl(sc,0.09,0.11,3.6,TRUNK,x+Math.cos(ry||0)*w*0.32,gy+1.8,z-Math.sin(ry||0)*w*0.32,6);
+    placeSign(sc,lines,w,h,x,gy+3.4,z,ry||0,bg||"#063b4d","#ffffff","#ffc531");
+  }
+  function cemara(x,z,s){
+    var g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(s||1);sc.add(g);
+    tCyl(g,0.18,0.3,4.6,TRUNK,0,2.3,0,7).castShadow=false;
+    [[3.1,5.2],[2.5,7],[1.8,8.7],[1.1,10.2]].forEach(function(l,i){
+      var c=tCone(g,l[0],3.4,i%2?DLEAF:LEAF,0,l[1],0,9);c.castShadow=false;});
+  }
+  function tree(x,z,s){
+    var g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(s||1);sc.add(g);
+    tCyl(g,0.2,0.32,3.6,TRUNK,0,1.8,0,7).castShadow=false;
+    var c1=tSph(g,2.5,LEAF,0,4.9,0);c1.scale.y=0.85;c1.castShadow=false;
+    var c2=tSph(g,1.7,DLEAF,1.4,4,0.5);c2.scale.y=0.8;c2.castShadow=false;
+  }
+  function lamp(x,z){
+    tCyl(sc,0.09,0.13,5.2,NAVY,x,2.6,z,7).castShadow=false;
+    var bulb=tSph(sc,0.42,0xfff2cf,x,5.5,z);bulb.castShadow=false;
+    tCone(sc,0.7,0.6,NAVY,x,6.05,z,8).castShadow=false;
+  }
+  function bench(x,z,ry){
+    var g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry||0;sc.add(g);
+    tBox(g,3.2,0.22,1,WOOD,0,0.85,0);tBox(g,3.2,0.9,0.18,WOOD,0,1.5,-0.45);
+    tBox(g,0.25,0.85,0.9,NAVY,-1.3,0.42,0);tBox(g,0.25,0.85,0.9,NAVY,1.3,0.42,0);
+    collider(x,z,1.8,0.8,0);
+  }
+  function kios(x,z,ry,c,label){
+    var g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry||0;sc.add(g);
+    tBox(g,9,4.4,6,CREAM,0,2.2,0);
+    var rf=tCone(g,7.4,2.6,c,0,5.7,0,4);rf.rotation.y=0.785;rf.scale.set(1,1,0.72);
+    tBox(g,8.4,0.5,2.4,c,0,3.8,3.7);
+    tBox(g,7.6,2.3,0.3,NAVY,0,1.85,3.05).castShadow=false;
+    if(label)placeSign(g,[label],8,1.7,0,4.9,3.2,0,"#063b4d","#ffffff","#ffc531");
+    collider(x,z,5,3.6,0);
+  }
+  function gazebo(x,z,c){
+    var g=new THREE.Group();g.position.set(x,0,z);sc.add(g);
+    [[-3,-3],[3,-3],[-3,3],[3,3]].forEach(function(p){tCyl(g,0.22,0.26,4.2,WOOD,p[0],2.1,p[1],7);});
+    var rf=tCone(g,6.4,3,c,0,5.8,0,4);rf.rotation.y=0.785;
+    tBox(g,7.4,0.5,7.4,WOOD,0,0.55,0);tBox(g,4.6,0.9,2.2,WOOD,0,1.25,0);
+    collider(x,z,4,4,0);
+  }
+  function rod(x,z,ry){
+    var g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry||0;sc.add(g);
+    var r=tCyl(g,0.05,0.08,6.4,NAVY,0,2.6,-1.4,5);r.rotation.x=0.72;r.castShadow=false;
+    var line=tCyl(g,0.02,0.02,4.6,WHITE,0,3.4,-4.6,4);line.castShadow=false;
+  }
+  function boat(x,z,ry,c){
+    var g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry||0;sc.add(g);
+    var hull=tBox(g,11,2,3.6,c,0,0.8,0);hull.scale.z=1;
+    var bow=tCone(g,1.9,4.4,c,7.2,0.9,0,4);bow.rotation.z=-1.57;bow.rotation.y=0.785;
+    tBox(g,3.6,2.2,3,WHITE,-1.6,2.6,0);
+    tCyl(g,0.12,0.16,9,TRUNK,2.4,5.4,0,6).castShadow=false;
+    boats.push(g);
+  }
+  /* ---- sea north, foam, boats, PPN west outlook ---- */
+  flat(760,760,0x7fae56,10,-0.95,40);
+  flat(760,320,SEA,10,-0.55,-232);
+  for(var fx=-190;fx<=220;fx+=17)flat(9+srnd()*5,1.1,WHITE,fx,-0.35,-82-srnd()*30);
+  boat(-96,-118,0.4,TEAL);boat(-30,-132,-0.3,RED);boat(58,-122,0.25,BLUE);boat(150,-128,-0.45,ORANGE);
+  flat(90,44,CONC,-238,0.1,-96);
+  tBox(sc,44,13,20,CREAM,-248,6.5,-104);tBox(sc,30,10,17,GREY,-214,5,-92);
+  placeSign(sc,["PPN PEKALONGAN","Pasir Kencana di barat"],24,3.4,-238,15,-82,0,"#063b4d","#ffffff","#ffc531");
+  [[-262,-78],[-238,-74],[-214,-78]].forEach(function(p){tCyl(sc,0.14,0.2,13,TRUNK,p[0],6.5,p[1],6).castShadow=false;});
+  /* ---- seawall promenade + riprap, jetty gap west ---- */
+  flat(400,120,GRASS,20,0.02,8);
+  flat(380,17,PAVE,22,0.12,-46);
+  flat(380,3.2,CONC,22,1.1,-56.5);
+  for(var rx=-168;rx<=208;rx+=7.5){
+    if(rx>-142&&rx<-118)continue;
+    var rk=tSph(sc,2.4+srnd()*1.7,STONE,rx,0.35,-64-srnd()*5);rk.scale.y=0.62;rk.castShadow=false;
+  }
+  collider(48,-62,164,3.4,0);collider(-156,-62,14,3.4,0);
+  for(var px=-160;px<=200;px+=24){lamp(px,-39);if(px%48===0)bench(px+10,-41,3.14);}
+  sign(["PROMENADE TANGGUL SLAMARAN","Senja 15.30-18.00 · dilarang berenang"],17,3.2,-10,-36,0,"#0e7c8c");
+  sign(["DILARANG BERENANG","Ombak/arus · tepi batu-beton"],13,3,78,-36,0,"#c22e24");
+  [[-96,-30],[18,-28],[96,-30],[-140,6],[60,18]].forEach(function(p){flat(30,13,SAND,p[0],0.1,p[1]);});
+  /* ---- NW jetty Bagan Watu Ujung Anyar ---- */
+  for(var j=0;j<9;j++){
+    var jx=-126-j*3.4,jz=-58-j*6.2;
+    flat(8.5,8,CONC,jx,0.35,jz,0.5);
+    var jr=tSph(sc,2.6+srnd(),STONE,jx-5,0.2,jz-2);jr.scale.y=0.6;jr.castShadow=false;
+    var jr2=tSph(sc,2.4+srnd(),STONE,jx+5,0.2,jz+2);jr2.scale.y=0.6;jr2.castShadow=false;
+  }
+  flat(20,16,CONC,-156,0.4,-116,0.5);
+  collider(-162,-128,16,5,0);
+  sign(["BAGAN WATU UJUNG ANYAR","Pemecah gelombang · cek ombak"],15,3.2,-138,-76,0.5,"#063b4d");
+  rod(-152,-112,0.4);rod(-160,-108,-0.3);rod(-146,-118,0.9);
+  /* ---- cemara rows + core greenery ---- */
+  for(var cx=-150;cx<=104;cx+=15){if(cx>-118&&cx<-96)continue;cemara(cx,-27,0.95+srnd()*0.4);}
+  for(var cx2=136;cx2<=188;cx2+=13)cemara(cx2,-22,0.9+srnd()*0.35);
+  [[-92,2],[-64,26],[-34,8],[2,22],[42,4],[86,16],[-120,30],[150,34]].forEach(function(p){cemara(p[0],p[1],1+srnd()*0.35);});
+  [[-58,58],[16,58],[66,44],[-136,58],[176,20]].forEach(function(p){tree(p[0],p[1],1.05+srnd()*0.35);});
+  gazebo(-48,-12,TEAL);gazebo(-18,2,RED);gazebo(96,2,ORANGE);
+  sign(["GAZEBO CEMARA","Piknik · teduh · bawa alas"],12,2.8,-48,4,0,"#1e6b4a");
+  [[-60,-4,RED],[-36,-4,YELLOW],[24,12,TEAL],[84,12,PINK]].forEach(function(m){flat(7,5,m[2],m[0],0.16,m[1]);});
+  /* ---- photo sign ---- */
+  flat(36,20,PAVE,-80,0.1,16);
+  [-94,-66].forEach(function(x){tCyl(sc,0.5,0.65,10,TEAL,x,5,10,9);collider(x,10,1.2,1.2,0);});
+  placeSign(sc,["PANTAI SLAMARAN","Pekalongan · wisata alam cemara"],30,4.6,-80,9.4,10.8,0,"#063b4d","#ffffff","#ffc531");
+  var h1=tSph(sc,1.7,PINK,-58,5.6,12);var h2=tSph(sc,1.7,PINK,-54.8,5.6,12);
+  var hc=tCone(sc,2.3,3.6,PINK,-56.4,3.4,12,4);hc.rotation.x=3.14;hc.rotation.y=0.785;
+  placeSign(sc,["PEKALONGAN"],11,2.2,-56.4,8.6,12.6,0,"#c22e24","#ffffff","#ffc531");
+  /* ---- gardu pandang ---- */
+  [[3,-25],[13,-25],[3,-15],[13,-15]].forEach(function(p){tCyl(sc,0.4,0.5,11,WOOD,p[0],5.5,p[1],8);});
+  tBox(sc,14,0.8,14,WOOD,8,11.2,-20);
+  var grf=tCone(sc,11,3.6,RED,8,15,-20,4);grf.rotation.y=0.785;
+  for(var st=0;st<6;st++)tBox(sc,4,0.5,2.2,WOOD,8,1.4+st*1.7,-8.5-st*1.5);
+  placeSign(sc,["GARDU PANDANG"],13,2.6,8,12.8,-12.6,0,"#7a1f2b","#ffffff","#ffc531");
+  collider(8,-20,7.5,7.5,0);
+  /* ---- west warung, facilities ---- */
+  flat(52,30,PAVE,-82,0.08,46);
+  kios(-98,52,0,RED,"SEAFOOD BAKAR");kios(-82,54,0,TEAL,"ES KELAPA MUDA");kios(-66,52,0,ORANGE,"WARUNG MAKAN");
+  [[-92,40],[-76,40]].forEach(function(p){
+    tCyl(sc,0.12,0.16,4.4,TRUNK,p[0],2.2,p[1],6);
+    var um=tCone(sc,4.6,1.8,YELLOW,p[0],5,p[1],9);um.castShadow=false;
+    tBox(sc,4.4,0.4,2.6,WOOD,p[0],1.1,p[1]);collider(p[0],p[1],2.6,1.8,0);});
+  flat(40,28,PAVE,-24,0.08,44);
+  tBox(sc,20,6,11,WHITE,-24,3,50);collider(-24,50,11,6.5,0);
+  var froof=tCone(sc,14,3.6,TEAL,-24,8,50,4);froof.rotation.y=0.785;froof.scale.set(1,1,0.62);
+  placeSign(sc,["TOILET TIMUR · KAMAR BILAS"],17,2.8,-24,6.6,44.2,0,"#1e6b4a","#ffffff","#ffc531");
+  sign(["BILAS SETELAH MAIN PASIR","Berenang di laut dilarang"],13,3,-24,34,0,"#c22e24");
+  bench(-38,36,0);bench(-10,36,0);
+  /* ---- Jl. Pantai Dewi, settlement, musholla, tambak ---- */
+  flat(460,15,ASPH,20,0.1,78);
+  for(var dx=-190;dx<=230;dx+=16)flat(7,0.7,WHITE,dx,0.22,78);
+  sign(["JL. PANTAI DEWI","Krapyak Lor · Pekalongan Utara"],15,3.2,-150,68,0,"#063b4d");
+  [[-150,104,CREAM,ROOF],[-126,106,WHITE,TEAL],[-96,104,CREAM,RED],[24,104,WHITE,ROOF],[52,106,CREAM,TEAL],[168,104,WHITE,ORANGE]].forEach(function(h){
+    tBox(sc,17,7.5,12,h[2],h[0],3.75,h[1]);collider(h[0],h[1],9.5,7,0);
+    var hr=tCone(sc,13,4.4,h[3],h[0],9.8,h[1],4);hr.rotation.y=0.785;hr.scale.set(1,1,0.72);});
+  flat(44,34,PAVE,-44,0.08,100);
+  tBox(sc,19,8,14,WHITE,-44,4,104);collider(-44,104,10.5,8,0);
+  var dome=tSph(sc,6.4,TEAL,-44,10.4,104);dome.scale.y=0.82;
+  tCyl(sc,0.8,1,15,WHITE,-31,7.5,108,9);
+  tCone(sc,2,3.6,TEAL,-31,16.6,108,8);
+  placeSign(sc,["MASJID AL-BAHAR","Musholla Assalamah di permukiman"],17,3,-44,7,96.6,0,"#1e6b4a","#ffffff","#ffc531");
+  [[96,112],[140,114],[190,110]].forEach(function(p){flat(38,26,0x37a8c9,p[0],0.06,p[1]);flat(40,2,GRASS,p[0],0.14,p[1]-14);});
+  sign(["TAMBAK & PERMUKIMAN","Sisi pedalaman Jl. Pantai Dewi"],14,3,140,92,0,"#063b4d");
+  /* ---- gate, loket, parking west ---- */
+  flat(24,42,PAVE,-108,0.1,66);
+  [-121,-95].forEach(function(x){
+    tBox(sc,5.5,15,5.5,CREAM,x,7.5,56);collider(x,56,3.6,3.6,0);
+    var tr=tCone(sc,5.2,4,TEAL,x,17,56,4);tr.rotation.y=0.785;});
+  tBox(sc,31,2.6,1.6,NAVY,-108,14.6,56);
+  placeSign(sc,["WISATA PANTAI SLAMARAN","Kota Pekalongan"],27,3.8,-108,14.6,57.2,0,"#063b4d","#ffffff","#ffc531");
+  sign(["GERBANG DILAPORKAN AMBRUK FEB 2026","Angin kencang · cek kondisi terbaru"],16,3.4,-108,44,0,"#c22e24");
+  tBox(sc,12,4.6,6.5,CREAM,-88,2.3,66);collider(-88,66,6.8,4,0);
+  placeSign(sc,["LOKET","Praktik Rp5rb · cek tarif resmi"],13,2.8,-88,6.4,69.8,0,"#c22e24","#ffffff","#ffc531");
+  sign(["UMUMNYA 06.00-17.00","Maps tanpa jam · timur ramai senja"],14,3.2,-128,66,0,"#0e7c8c");
+  flat(58,34,ASPH,-146,0.08,44);
+  [[-162,36,RED],[-146,36,BLUE],[-130,36,WHITE],[-162,50,YELLOW],[-146,50,TEAL]].forEach(function(c){
+    tBox(sc,7.5,1.9,3.6,c[2],c[0],1.25,c[1]);tBox(sc,4,1.6,3.3,NAVY,c[0],2.8,c[1]);
+    collider(c[0],c[1],4.2,2.2,0);});
+  for(var mb=0;mb<6;mb++){tBox(sc,2.6,1.1,0.9,[RED,NAVY,YELLOW,TEAL,PINK,ORANGE][mb],-124+mb*3.4,0.85,30);}
+  sign(["PARKIR","Motor Rp2rb · mobil Rp5rb · bus Rp10rb"],14,3.2,-146,24,0,"#063b4d");
+  for(var fn=-170;fn<=-60;fn+=11){if(fn>-122&&fn<-94)continue;tCyl(sc,0.09,0.11,2.6,NAVY,fn,1.3,60,5).castShadow=false;}
+  /* ---- Sungai Banger, bridge, muara ---- */
+  flat(15,210,0x2e7fa8,118,-0.25,18);
+  flat(3,210,SAND,109,0.12,18);flat(3,210,SAND,127,0.12,18);
+  collider(118,-6,8.5,58,0);collider(118,108,8.5,34,0);
+  flat(34,17,ASPH,118,0.55,78);
+  [-10,10].forEach(function(o){tBox(sc,34,1.1,0.7,TEAL,118,1.8,78+o);});
+  sign(["MUARA SUNGAI BANGER","Jangan turun ke lumpur muara"],14,3.2,100,-34,0,"#063b4d");
+  boat(118,-96,1.2,TEAL);
+  /* ---- petilasan Dewi Lanjar (folklor, schematic) ---- */
+  flat(26,22,PAVE,140,0.1,-28);
+  tBox(sc,13,1.2,11,STONE,140,0.6,-30);collider(140,-30,7.5,6.5,0);
+  [[135,-34],[145,-34],[135,-26],[145,-26]].forEach(function(p){tCyl(sc,0.24,0.3,5.4,WOOD,p[0],3.6,p[1],7);});
+  var prf=tCone(sc,10.5,3.8,ROOF,140,8.2,-30,4);prf.rotation.y=0.785;prf.scale.set(1,1,0.8);
+  tBox(sc,5,2.6,3.4,STONE,140,2.4,-30);
+  [[134,-22,PINK],[140,-21,YELLOW],[146,-22,RED]].forEach(function(f){
+    var fl2=tSph(sc,1.1,f[2],f[0],0.8,f[1]);fl2.scale.y=0.6;fl2.castShadow=false;});
+  sign(["PETILASAN DEWI LANJAR","Cerita rakyat · izin juru kunci"],15,3.2,140,-14,0,"#5b21b6");
+  /* ---- Degayu posko + warung senja ---- */
+  flat(64,44,PAVE,162,0.08,-8);
+  tBox(sc,17,6,11,CREAM,146,3,14);collider(146,14,9.5,6.5,0);
+  var porf=tCone(sc,13,3.6,NAVY,146,8,14,4);porf.rotation.y=0.785;porf.scale.set(1,1,0.68);
+  placeSign(sc,["POSKO MANCING MANIA","Spot mancing Slamaran"],17,3,146,6.8,8.2,0,"#063b4d","#ffffff","#ffc531");
+  rod(138,-44,0.2);rod(152,-46,-0.4);rod(34,-52,0.1);rod(44,-52,-0.2);
+  kios(156,-16,3.14,RED,"WARUNG SENJA");kios(172,-16,3.14,TEAL,"SEAFOOD");kios(188,-16,3.14,ORANGE,"ES KELAPA");
+  [[152,-34,RED],[164,-36,YELLOW],[176,-34,TEAL],[188,-36,PINK]].forEach(function(m){flat(8,5.5,m[2],m[0],0.16,m[1]);});
+  sign(["WARUNG SENJA DEGAYU","Kutipan: timur cukup bayar parkir"],16,3.4,170,-2,0,"#c22e24");
+  bench(158,-40,3.14);bench(182,-40,3.14);
+  /* ---- Cemoro Sewu east terminus ---- */
+  flat(52,64,GRASS,204,0.06,2);
+  for(var gx=188;gx<=222;gx+=9)for(var gz=-24;gz<=30;gz+=13){
+    if(gx>194&&gx<210&&gz>-14&&gz<4)continue;
+    cemara(gx+srnd()*3,gz+srnd()*3,1+srnd()*0.45);}
+  sign(["CEMORO SEWU","Ujung timur Pantai Slamaran"],15,3.4,200,14,0,"#1e6b4a");
+  bench(196,-8,3.14);bench(208,2,0);
+  gazebo(204,24,TEAL);
+  /* ---- flags, lights, ambient ---- */
+  for(var fl=-3;fl<=3;fl++){tCyl(sc,0.09,0.12,9,NAVY,-108+fl*11,4.5,86,6).castShadow=false;
+    var fg=tBox(sc,3.6,1.5,0.1,[RED,YELLOW,TEAL,PINK,PURPLE,ORANGE,BLUE][fl+3],-108+fl*11+1.9,8.2,86);fg.castShadow=false;}
+  point(-108,10,58,320,280);point(-80,9,16,280,240);point(-10,8,-44,300,320,0xffb37a);
+  point(78,8,-44,300,320,0xffb37a);point(162,8,-20,300,280,0xffb37a);point(200,8,0,240,220);
+  tour.groundY=0;
+  addAmbient(sc,{type:"queue",x:-96,z:72,ry:3.14,shirt:0xc22e24,pants:0x334155,say:"Tiket praktik Rp5rb, cek tarif resmi ya"});
+  addAmbient(sc,{type:"photo",x:-80,z:26,ry:3.14,shirt:0xffc531,pants:0x334155,say:"Tulisan Pantai Slamaran, foto dulu"});
+  addAmbient(sc,{type:"sit",x:-44,z:-8,ry:3.14,shirt:0x1e6b4a,pants:0xffffff,say:"Teduh cemara Slamaran paling enak"});
+  addAmbient(sc,{type:"eat",x:-86,z:40,ry:3.14,shirt:0xf472b6,pants:0xffffff,say:"Seafood bakar dan es kelapa muda"});
+  addAmbient(sc,{type:"sit",x:6,z:-42,ry:3.14,shirt:0x0e7c8c,pants:0x1e3a5f,say:"Senja di tanggul, jangan berenang ya"});
+  addAmbient(sc,{type:"sit",x:40,z:-50,ry:3.14,shirt:0x334155,pants:0x1f2937,say:"Casting di batu riprap, hati-hati licin"});
+  addAmbient(sc,{type:"photo",x:84,z:-40,ry:3.14,shirt:0x7c3aed,pants:0xffffff,say:"Matahari turun di atas perahu nelayan"});
+  addAmbient(sc,{type:"eat",x:166,z:-32,ry:3.14,shirt:0xf26d21,pants:0x334155,say:"Warung Degayu ramai menjelang senja"});
+  addAmbient(sc,{type:"walk",x:196,z:6,ry:-1.57,shirt:0x1d5233,pants:0xffffff,say:"Cemoro Sewu ujung timur Slamaran"});
+  tour.player=makePerson(0x0e7c8c,0xffffff,0xffc531);
+  tour.legL=tour.player.userData.legL;tour.legR=tour.player.userData.legR;
+  tour.armL=tour.player.userData.armL;tour.armR=tour.player.userData.armR;
+  tour.body=tour.player.userData.body;
+  sc.add(tour.player);
+  tour.extras={flags:flags,butterflies:butterflies,boats:boats,foam:foam};
+}
+
+/* ===== Kampung Batik Pesindon Pekalongan (place 200, riset 25 Des 2026) =====
+   Kampung produksi terbuka Kergon: gapura Hayam Wuruk depan Pasar Anyar,
+   lorong mural, Gg.1 Kenong-Dannis-Ganglimo-Deenar, Jl. Pesindon Raya,
+   Gg.2 Larissa-Feno-Syahrina, Techa tepi Sungai Pekalongan, Lapangan
+   Elang Hitam Batik Vibes kirab 116 m. Tiket masuk tidak ditemukan,
+   workshop cek harga, warna alam sejak 2017. Denah skematik. */
+var PESINDON_SPOTS=[{"id": "psGate", "x": -20, "z": 84, "kicker": "Kedatangan · Jl. Hayam Wuruk", "title": "Gapura Pesindon & Papan Denah — Kampung Batik Warna Alam", "body": "Kampung Wisata Batik Pesindon di Kergon, Pekalongan Barat, tepat di utara Jl. Hayam Wuruk dan barat Sungai Pekalongan — kampung produksi batik yang hidup dan terbuka, bukan objek berpagar. Gapura di Hayam Wuruk berhadapan dengan Pasar Anyar; di gerbang ada denah lokasi berisi daftar outlet, dan kampung ini punya 4 gapura sambutan serta 5 mulut gang dengan papan penunjuk nama perajin tiap gang. Identitasnya Kampung Batik Warna Alam: kampanye pewarna alam sejak 2017, dengan ≥33 outlet/showroom yang membuka dapur produksinya. Dari Stasiun Pekalongan ±2,8 km / 8–10 menit, terminal bus ±5 km menurut panduan blog.", "facts": ["Kergon, Pekalongan Barat", "≥33 showroom (angka lama)", "4 gapura · 5 mulut gang"], "src": "Sumber: riset 25 Des 2026 — Google Maps live (Kampung wisata batik pesindon 4,3★ 19 ulasan, Pesindon Gg. 2 No.12 Kergon Pekalongan Barat 51113, telp 0857-1000-5099, 23 foto + Street View), pekalongankota.go.id (penetapan 10 Mei 2020, Pesindon Batik Vibes, FORSAKADA 14–16 Okt 2026, Khas Fun Run 2025), dindik.pekalongankota.go.id kurikulum membatik 2022 (warna alam sejak 2017, ≥33 outlet, 4 gapura, 5 mulut gang, denah), indonesia.travel, jatengkita.id (Vibes 2024), jmds.upou.edu.ph 2022 (telecenter mati, parkir bus kurang), eviindrawanto.com (2,8 km stasiun), susindra.com (paket edukasi), garudacitizen.com, wisataupdate.com, siappergi.com, validnews.id, YouTube terverifikasi live 25 Des 2026. Tiket masuk tidak ditemukan di sumber mana pun — konfirmasi pengelola; harga workshop/parkir/becak belum terverifikasi. Denah skematik tidak berskala.", "warn": "Tidak ditemukan tiket masuk terpublikasi di sumber resmi, Maps, maupun panduan mana pun — ini kampung terbuka, bukan berarti dijamin gratis. Konfirmasi ke pengelola 0857-1000-5099. Parkir, becak, pemandu, dan workshop berbayar terpisah, tarifnya belum terverifikasi. Tahun berdiri berselisih: Mar–10 Apr 2010, ±2011, dan penetapan destinasi budaya-belanja 10 Mei 2020 oleh Pemkot."}, {"id": "psMural", "x": -20, "z": 56, "kicker": "Gang masuk · Lorong mural", "title": "Lorong Mural — Rumah Simetris & Tanda Tangan Perajin", "body": "Rumah-rumah Pesindon berderet simetris membentuk gang/lorong, dan gang masuknya dicat mural — spot foto pertama sebelum masuk ke showroom. Papan penunjuk di tiap gang menyebut nama perajin di dalamnya, jadi rute belanja bisa direncanakan dari denah gerbang. Ini permukiman warga: minta izin sebelum memotret orang atau masuk halaman rumah produksi.", "facts": ["Lorong mural spot foto", "Papan nama perajin tiap gang", "Permukiman warga — izin dulu"], "src": "Sumber: riset 25 Des 2026 — Google Maps live (Kampung wisata batik pesindon 4,3★ 19 ulasan, Pesindon Gg. 2 No.12 Kergon Pekalongan Barat 51113, telp 0857-1000-5099, 23 foto + Street View), pekalongankota.go.id (penetapan 10 Mei 2020, Pesindon Batik Vibes, FORSAKADA 14–16 Okt 2026, Khas Fun Run 2025), dindik.pekalongankota.go.id kurikulum membatik 2022 (warna alam sejak 2017, ≥33 outlet, 4 gapura, 5 mulut gang, denah), indonesia.travel, jatengkita.id (Vibes 2024), jmds.upou.edu.ph 2022 (telecenter mati, parkir bus kurang), eviindrawanto.com (2,8 km stasiun), susindra.com (paket edukasi), garudacitizen.com, wisataupdate.com, siappergi.com, validnews.id, YouTube terverifikasi live 25 Des 2026. Tiket masuk tidak ditemukan di sumber mana pun — konfirmasi pengelola; harga workshop/parkir/becak belum terverifikasi. Denah skematik tidak berskala."}, {"id": "psPusat", "x": -58, "z": 76, "kicker": "Jl. Hayam Wuruk · Gg. 1", "title": "Pusat Batik Pesindon Pekalongan", "body": "Di mulut Gg. 1 sisi Jl. Hayam Wuruk, label Maps menunjukkan Pusat Batik Pesindon Pekalongan, pusat belanja yang terdaftar buka hingga 20.00 dengan nomor 0822-1000-5099. Cocok sebagai pemberhentian pertama atau terakhir untuk membandingkan kain sebelum masuk gang-gang showroom yang lebih kecil. Jam per toko tidak terverifikasi satu per satu — cek di lokasi.", "facts": ["Terdaftar tutup 20.00", "0822-1000-5099", "Bandingkan kain dulu"], "src": "Sumber: riset 25 Des 2026 — Google Maps live (Kampung wisata batik pesindon 4,3★ 19 ulasan, Pesindon Gg. 2 No.12 Kergon Pekalongan Barat 51113, telp 0857-1000-5099, 23 foto + Street View), pekalongankota.go.id (penetapan 10 Mei 2020, Pesindon Batik Vibes, FORSAKADA 14–16 Okt 2026, Khas Fun Run 2025), dindik.pekalongankota.go.id kurikulum membatik 2022 (warna alam sejak 2017, ≥33 outlet, 4 gapura, 5 mulut gang, denah), indonesia.travel, jatengkita.id (Vibes 2024), jmds.upou.edu.ph 2022 (telecenter mati, parkir bus kurang), eviindrawanto.com (2,8 km stasiun), susindra.com (paket edukasi), garudacitizen.com, wisataupdate.com, siappergi.com, validnews.id, YouTube terverifikasi live 25 Des 2026. Tiket masuk tidak ditemukan di sumber mana pun — konfirmasi pengelola; harga workshop/parkir/becak belum terverifikasi. Denah skematik tidak berskala."}, {"id": "psKenong", "x": 8, "z": 24, "kicker": "Pesindon Gg. 1 · Showroom", "title": "Kenong Batik & Craft", "body": "Kenong Batik & Craft di kawasan Gg. 1 adalah showroom yang paling terdokumentasi video: kunjungan TU Channel 7:35 dengan subtitle (CC) menelusuri rumah batik Kenong ±2 tahun sebelum riset. Seperti showroom Pesindon lain, pengunjung bisa melihat produksi termasuk batik tulis di dapur produksi rumah — ketersediaan workshop per toko tidak terverifikasi, tanya langsung.", "facts": ["Terdokumentasi video CC", "Lihat produksi batik tulis", "Tanya workshop di toko"], "src": "Sumber: riset 25 Des 2026 — Google Maps live (Kampung wisata batik pesindon 4,3★ 19 ulasan, Pesindon Gg. 2 No.12 Kergon Pekalongan Barat 51113, telp 0857-1000-5099, 23 foto + Street View), pekalongankota.go.id (penetapan 10 Mei 2020, Pesindon Batik Vibes, FORSAKADA 14–16 Okt 2026, Khas Fun Run 2025), dindik.pekalongankota.go.id kurikulum membatik 2022 (warna alam sejak 2017, ≥33 outlet, 4 gapura, 5 mulut gang, denah), indonesia.travel, jatengkita.id (Vibes 2024), jmds.upou.edu.ph 2022 (telecenter mati, parkir bus kurang), eviindrawanto.com (2,8 km stasiun), susindra.com (paket edukasi), garudacitizen.com, wisataupdate.com, siappergi.com, validnews.id, YouTube terverifikasi live 25 Des 2026. Tiket masuk tidak ditemukan di sumber mana pun — konfirmasi pengelola; harga workshop/parkir/becak belum terverifikasi. Denah skematik tidak berskala."}, {"id": "psDannis", "x": 34, "z": 24, "kicker": "Pesindon Gg. 1 · Timur Jl. Pesindon Raya", "title": "Dannis Art Rumah Batik", "body": "Dannis Art Rumah Batik di gang Gg. 1 sebelah timur Jl. Pesindon Raya; namanya juga muncul di daftar foto skripsi 2019, tanda showroom lama yang bertahan. Deretan Gg. 1 ini inti belanja Pesindon: Kenong, Dannis Art, Ganglimo, lalu Deenar di selatan.", "facts": ["Showroom lama sejak ≤2019", "Inti belanja Gg. 1", "Bandingkan tulis vs cap"], "src": "Sumber: riset 25 Des 2026 — Google Maps live (Kampung wisata batik pesindon 4,3★ 19 ulasan, Pesindon Gg. 2 No.12 Kergon Pekalongan Barat 51113, telp 0857-1000-5099, 23 foto + Street View), pekalongankota.go.id (penetapan 10 Mei 2020, Pesindon Batik Vibes, FORSAKADA 14–16 Okt 2026, Khas Fun Run 2025), dindik.pekalongankota.go.id kurikulum membatik 2022 (warna alam sejak 2017, ≥33 outlet, 4 gapura, 5 mulut gang, denah), indonesia.travel, jatengkita.id (Vibes 2024), jmds.upou.edu.ph 2022 (telecenter mati, parkir bus kurang), eviindrawanto.com (2,8 km stasiun), susindra.com (paket edukasi), garudacitizen.com, wisataupdate.com, siappergi.com, validnews.id, YouTube terverifikasi live 25 Des 2026. Tiket masuk tidak ditemukan di sumber mana pun — konfirmasi pengelola; harga workshop/parkir/becak belum terverifikasi. Denah skematik tidak berskala."}, {"id": "psGanglimo", "x": 58, "z": 24, "kicker": "Pesindon Gg. 1 · Timur", "title": "Ganglimo Batik", "body": "Ganglimo Batik, toko pakaian di gang Gg. 1 sisi timur menurut label Maps. Di sepanjang gang ini bandingkan tiga teknik yang dijual berdampingan di Pesindon: batik tulis (canting tangan), batik cap (stempel tembaga), dan printing — harga dan ketahanan warnanya berbeda, tanya tekniknya sebelum membeli.", "facts": ["Toko pakaian Gg. 1", "Tulis vs cap vs printing", "Tanya teknik sebelum beli"], "src": "Sumber: riset 25 Des 2026 — Google Maps live (Kampung wisata batik pesindon 4,3★ 19 ulasan, Pesindon Gg. 2 No.12 Kergon Pekalongan Barat 51113, telp 0857-1000-5099, 23 foto + Street View), pekalongankota.go.id (penetapan 10 Mei 2020, Pesindon Batik Vibes, FORSAKADA 14–16 Okt 2026, Khas Fun Run 2025), dindik.pekalongankota.go.id kurikulum membatik 2022 (warna alam sejak 2017, ≥33 outlet, 4 gapura, 5 mulut gang, denah), indonesia.travel, jatengkita.id (Vibes 2024), jmds.upou.edu.ph 2022 (telecenter mati, parkir bus kurang), eviindrawanto.com (2,8 km stasiun), susindra.com (paket edukasi), garudacitizen.com, wisataupdate.com, siappergi.com, validnews.id, YouTube terverifikasi live 25 Des 2026. Tiket masuk tidak ditemukan di sumber mana pun — konfirmasi pengelola; harga workshop/parkir/becak belum terverifikasi. Denah skematik tidak berskala."}, {"id": "psDeenar", "x": 34, "z": -12, "kicker": "Selatan Dannis Art", "title": "Deenar Batik", "body": "Deenar Batik berada di selatan Dannis Art menurut peta, toko pakaian lain di jaringan gang antara Gg. 1 dan Gg. 2. Gang-gang penghubung seperti ini yang membuat Pesindon terasa kampung produksi, bukan mal: rumah, dapur batik, dan showroom menyatu.", "facts": ["Selatan Dannis Art", "Rumah + dapur + showroom", "Jaringan gang penghubung"], "src": "Sumber: riset 25 Des 2026 — Google Maps live (Kampung wisata batik pesindon 4,3★ 19 ulasan, Pesindon Gg. 2 No.12 Kergon Pekalongan Barat 51113, telp 0857-1000-5099, 23 foto + Street View), pekalongankota.go.id (penetapan 10 Mei 2020, Pesindon Batik Vibes, FORSAKADA 14–16 Okt 2026, Khas Fun Run 2025), dindik.pekalongankota.go.id kurikulum membatik 2022 (warna alam sejak 2017, ≥33 outlet, 4 gapura, 5 mulut gang, denah), indonesia.travel, jatengkita.id (Vibes 2024), jmds.upou.edu.ph 2022 (telecenter mati, parkir bus kurang), eviindrawanto.com (2,8 km stasiun), susindra.com (paket edukasi), garudacitizen.com, wisataupdate.com, siappergi.com, validnews.id, YouTube terverifikasi live 25 Des 2026. Tiket masuk tidak ditemukan di sumber mana pun — konfirmasi pengelola; harga workshop/parkir/becak belum terverifikasi. Denah skematik tidak berskala."}, {"id": "psSimpang", "x": -20, "z": 10, "kicker": "Jl. Pesindon Raya · Persimpangan", "title": "Simpang Jl. Pesindon Raya — Baca Papan Perajin", "body": "Jl. Pesindon Raya adalah tulang punggung kampung: ke selatan gapura Hayam Wuruk, ke timur Gg. 1 (Kenong–Dannis–Ganglimo–Techa), ke utara Gg. 2 (Larissa–Feno–Syahrina), ke timur jauh Sungai Pekalongan dan seberangnya arah Kauman. Papan penunjuk nama perajin di mulut gang membantu memilih tujuan; denah lengkap ada di gerbang.", "facts": ["Tulang punggung kampung", "Gg. 1 timur · Gg. 2 utara", "Sungai di timur, Kauman seberang"], "src": "Sumber: riset 25 Des 2026 — Google Maps live (Kampung wisata batik pesindon 4,3★ 19 ulasan, Pesindon Gg. 2 No.12 Kergon Pekalongan Barat 51113, telp 0857-1000-5099, 23 foto + Street View), pekalongankota.go.id (penetapan 10 Mei 2020, Pesindon Batik Vibes, FORSAKADA 14–16 Okt 2026, Khas Fun Run 2025), dindik.pekalongankota.go.id kurikulum membatik 2022 (warna alam sejak 2017, ≥33 outlet, 4 gapura, 5 mulut gang, denah), indonesia.travel, jatengkita.id (Vibes 2024), jmds.upou.edu.ph 2022 (telecenter mati, parkir bus kurang), eviindrawanto.com (2,8 km stasiun), susindra.com (paket edukasi), garudacitizen.com, wisataupdate.com, siappergi.com, validnews.id, YouTube terverifikasi live 25 Des 2026. Tiket masuk tidak ditemukan di sumber mana pun — konfirmasi pengelola; harga workshop/parkir/becak belum terverifikasi. Denah skematik tidak berskala."}, {"id": "psSyahrina", "x": -52, "z": -36, "kicker": "Barat Jl. Pesindon Raya", "title": "Syahrina Batik", "body": "Syahrina Batik di barat Jl. Pesindon Raya menurut label Maps, toko pakaian di sisi barat kampung sebelum masuk Gg. 2. Sisi barat ini lebih sepi dari Gg. 1 — enak untuk belanja santai sambil melihat rumah-rumah produksi.", "facts": ["Sisi barat kampung", "Lebih sepi dari Gg. 1", "Toko pakaian"], "src": "Sumber: riset 25 Des 2026 — Google Maps live (Kampung wisata batik pesindon 4,3★ 19 ulasan, Pesindon Gg. 2 No.12 Kergon Pekalongan Barat 51113, telp 0857-1000-5099, 23 foto + Street View), pekalongankota.go.id (penetapan 10 Mei 2020, Pesindon Batik Vibes, FORSAKADA 14–16 Okt 2026, Khas Fun Run 2025), dindik.pekalongankota.go.id kurikulum membatik 2022 (warna alam sejak 2017, ≥33 outlet, 4 gapura, 5 mulut gang, denah), indonesia.travel, jatengkita.id (Vibes 2024), jmds.upou.edu.ph 2022 (telecenter mati, parkir bus kurang), eviindrawanto.com (2,8 km stasiun), susindra.com (paket edukasi), garudacitizen.com, wisataupdate.com, siappergi.com, validnews.id, YouTube terverifikasi live 25 Des 2026. Tiket masuk tidak ditemukan di sumber mana pun — konfirmasi pengelola; harga workshop/parkir/becak belum terverifikasi. Denah skematik tidak berskala."}, {"id": "psLarissa", "x": 6, "z": -44, "kicker": "Pesindon Gg. 2 · Galeri & workshop", "title": "Batik Larissa — Galeri Warna Alam", "body": "Batik Larissa di Pesindon Gg. 2 adalah galeri/workshop besar; paket edukasi pewarna alam secara historis ditawarkan di Larissa dan lewat sekretariat: menyanting, mewarnai, membatik. Belajar membatik berbayar dengan paket harian/mingguan/bulanan secara historis, tetapi daftar harga terkini tidak ditemukan — konfirmasi langsung sebelum datang berkelompok.", "facts": ["Galeri besar Gg. 2", "Edukasi warna alam historis", "Harga workshop belum terverifikasi"], "src": "Sumber: riset 25 Des 2026 — Google Maps live (Kampung wisata batik pesindon 4,3★ 19 ulasan, Pesindon Gg. 2 No.12 Kergon Pekalongan Barat 51113, telp 0857-1000-5099, 23 foto + Street View), pekalongankota.go.id (penetapan 10 Mei 2020, Pesindon Batik Vibes, FORSAKADA 14–16 Okt 2026, Khas Fun Run 2025), dindik.pekalongankota.go.id kurikulum membatik 2022 (warna alam sejak 2017, ≥33 outlet, 4 gapura, 5 mulut gang, denah), indonesia.travel, jatengkita.id (Vibes 2024), jmds.upou.edu.ph 2022 (telecenter mati, parkir bus kurang), eviindrawanto.com (2,8 km stasiun), susindra.com (paket edukasi), garudacitizen.com, wisataupdate.com, siappergi.com, validnews.id, YouTube terverifikasi live 25 Des 2026. Tiket masuk tidak ditemukan di sumber mana pun — konfirmasi pengelola; harga workshop/parkir/becak belum terverifikasi. Denah skematik tidak berskala.", "warn": "Paket edukasi menyanting/mewarnai/membatik berbayar; tarif terkini tidak ditemukan dalam riset. Jangan anggap gratis — konfirmasi ke Larissa/sekretariat."}, {"id": "psFeno", "x": 40, "z": -72, "kicker": "Pesindon Gg. 2 · Utara", "title": "Batik Feno Pesindon", "body": "Batik Feno di Gg. 2 sisi utara, toko pakaian penutup deretan Gg. 2 bersama Larissa dan Syahrina. Alamat listing kampung di Maps sendiri berada di Pesindon Gg. 2 No.12 — gang ini alamat resmi Kampung Wisata Batik Pesindon.", "facts": ["Gg. 2 sisi utara", "Alamat listing: Gg. 2 No.12", "Toko pakaian"], "src": "Sumber: riset 25 Des 2026 — Google Maps live (Kampung wisata batik pesindon 4,3★ 19 ulasan, Pesindon Gg. 2 No.12 Kergon Pekalongan Barat 51113, telp 0857-1000-5099, 23 foto + Street View), pekalongankota.go.id (penetapan 10 Mei 2020, Pesindon Batik Vibes, FORSAKADA 14–16 Okt 2026, Khas Fun Run 2025), dindik.pekalongankota.go.id kurikulum membatik 2022 (warna alam sejak 2017, ≥33 outlet, 4 gapura, 5 mulut gang, denah), indonesia.travel, jatengkita.id (Vibes 2024), jmds.upou.edu.ph 2022 (telecenter mati, parkir bus kurang), eviindrawanto.com (2,8 km stasiun), susindra.com (paket edukasi), garudacitizen.com, wisataupdate.com, siappergi.com, validnews.id, YouTube terverifikasi live 25 Des 2026. Tiket masuk tidak ditemukan di sumber mana pun — konfirmasi pengelola; harga workshop/parkir/becak belum terverifikasi. Denah skematik tidak berskala."}, {"id": "psProses", "x": 24, "z": -36, "kicker": "Dapur produksi · Proses", "title": "Dapur Produksi — Canting, Cap, Celup, Pelorodan", "body": "Pengalaman inti Pesindon adalah melihat proses di dapur produksi rumah: nyungging/njaplak pola, menyanting malam panas, mengecap, mencelup pewarna (warna alam adalah kampanye kampung ini sejak 2017), pelorodan melepas malam, lalu menjemur di pranggok. Datang Senin–Kamis 09.00–15.30 untuk peluang produksi aktif terbesar; sebagian perajin libur/setengah hari Jumat dan Minggu, dan ulasan menyebut banyak toko tutup saat hari libur.", "facts": ["Canting · cap · celup · pelorodan", "Warna alam sejak 2017", "Sen–Kam 09.00–15.30 terbaik"], "src": "Sumber: riset 25 Des 2026 — Google Maps live (Kampung wisata batik pesindon 4,3★ 19 ulasan, Pesindon Gg. 2 No.12 Kergon Pekalongan Barat 51113, telp 0857-1000-5099, 23 foto + Street View), pekalongankota.go.id (penetapan 10 Mei 2020, Pesindon Batik Vibes, FORSAKADA 14–16 Okt 2026, Khas Fun Run 2025), dindik.pekalongankota.go.id kurikulum membatik 2022 (warna alam sejak 2017, ≥33 outlet, 4 gapura, 5 mulut gang, denah), indonesia.travel, jatengkita.id (Vibes 2024), jmds.upou.edu.ph 2022 (telecenter mati, parkir bus kurang), eviindrawanto.com (2,8 km stasiun), susindra.com (paket edukasi), garudacitizen.com, wisataupdate.com, siappergi.com, validnews.id, YouTube terverifikasi live 25 Des 2026. Tiket masuk tidak ditemukan di sumber mana pun — konfirmasi pengelola; harga workshop/parkir/becak belum terverifikasi. Denah skematik tidak berskala.", "warn": "Maps menulis kampung buka 24 jam, tetapi pemilik menjawab ulasan: toko rata-rata buka dari jam 8/9 pagi. Jangan datang malam mengharap showroom buka."}, {"id": "psTecha", "x": 92, "z": -4, "kicker": "Gang timur · Tepi sungai", "title": "Techa Batik Tulis & Sungai Pekalongan", "body": "Techa Batik Tulis di gang timur dekat Sungai Pekalongan, spesialis batik tulis — teknik paling lambat dan biasanya paling mahal karena digambar canting satu per satu. Sungai di timur adalah batas kampung; di seberang/arah tenggara ada Kampung Batik Kauman, pasangan klasik rute batik Pekalongan bersama Museum Batik dan Grosir Setono.", "facts": ["Spesialis batik tulis", "Batas timur: Sungai Pekalongan", "Kauman di seberang tenggara"], "src": "Sumber: riset 25 Des 2026 — Google Maps live (Kampung wisata batik pesindon 4,3★ 19 ulasan, Pesindon Gg. 2 No.12 Kergon Pekalongan Barat 51113, telp 0857-1000-5099, 23 foto + Street View), pekalongankota.go.id (penetapan 10 Mei 2020, Pesindon Batik Vibes, FORSAKADA 14–16 Okt 2026, Khas Fun Run 2025), dindik.pekalongankota.go.id kurikulum membatik 2022 (warna alam sejak 2017, ≥33 outlet, 4 gapura, 5 mulut gang, denah), indonesia.travel, jatengkita.id (Vibes 2024), jmds.upou.edu.ph 2022 (telecenter mati, parkir bus kurang), eviindrawanto.com (2,8 km stasiun), susindra.com (paket edukasi), garudacitizen.com, wisataupdate.com, siappergi.com, validnews.id, YouTube terverifikasi live 25 Des 2026. Tiket masuk tidak ditemukan di sumber mana pun — konfirmasi pengelola; harga workshop/parkir/becak belum terverifikasi. Denah skematik tidak berskala."}, {"id": "psLapangan", "x": 58, "z": 50, "kicker": "Gang 1 · Lapangan festival", "title": "Lapangan Elang Hitam — Pesindon Batik Vibes", "body": "Lapangan Elang Hitam di Gang 1 adalah panggung festival tahunan Pesindon Batik Vibes: 18–20 Okt 2024 dari 15.00 tiap hari (pameran batik, seni, bazar kuliner/komunitas, lomba desain fesyen, fashion show anak), edisi 2025 pada 24–26 Okt 2025 bertema Merajut Warisan Budaya, dan kirab kain batik cap warna alam sepanjang 116 meter yang didokumentasikan video ±Nov 2026. Di luar festival ini lapangan kampung biasa — cek tanggal edisi berikutnya ke pengelola.", "facts": ["Festival tahunan Batik Vibes", "Kirab kain 116 meter", "2025: 24–26 Okt, Merajut Warisan"], "src": "Sumber: riset 25 Des 2026 — Google Maps live (Kampung wisata batik pesindon 4,3★ 19 ulasan, Pesindon Gg. 2 No.12 Kergon Pekalongan Barat 51113, telp 0857-1000-5099, 23 foto + Street View), pekalongankota.go.id (penetapan 10 Mei 2020, Pesindon Batik Vibes, FORSAKADA 14–16 Okt 2026, Khas Fun Run 2025), dindik.pekalongankota.go.id kurikulum membatik 2022 (warna alam sejak 2017, ≥33 outlet, 4 gapura, 5 mulut gang, denah), indonesia.travel, jatengkita.id (Vibes 2024), jmds.upou.edu.ph 2022 (telecenter mati, parkir bus kurang), eviindrawanto.com (2,8 km stasiun), susindra.com (paket edukasi), garudacitizen.com, wisataupdate.com, siappergi.com, validnews.id, YouTube terverifikasi live 25 Des 2026. Tiket masuk tidak ditemukan di sumber mana pun — konfirmasi pengelola; harga workshop/parkir/becak belum terverifikasi. Denah skematik tidak berskala.", "warn": "Tanggal festival berubah tiap tahun dan edisi 2026 di luar kirab belum terkonfirmasi resmi — cek kanal @kampungbatikpesindon/pengelola sebelum merencanakan."}, {"id": "psKuliner", "x": -72, "z": -8, "kicker": "Istirahat · Kuliner peta", "title": "Rehat Kuliner — Mamamimi, Daily FLO, Kedai Mbak Ike", "body": "Label Maps di sekitar kampung menunjukkan titik rehat: Mamamimi Kitchen, Daily FLO Coffee, dan kedai mbak ike. Menu dan harga tidak terverifikasi dalam riset — anggap simpul istirahat rute, tanya harga sebelum pesan. Fasilitas historis kampung meliputi kantor sekretariat, tempat ibadah, area parkir, dan becak batik; telecenter dilaporkan sudah tidak berfungsi pada studi 2022 dan parkir bus dinilai kurang — bus parkir di tepi jalan raya lalu jalan kaki/becak.", "facts": ["Mamamimi · Daily FLO · mbak ike", "Harga menu belum terverifikasi", "Bus: parkir tepi jalan + becak"], "src": "Sumber: riset 25 Des 2026 — Google Maps live (Kampung wisata batik pesindon 4,3★ 19 ulasan, Pesindon Gg. 2 No.12 Kergon Pekalongan Barat 51113, telp 0857-1000-5099, 23 foto + Street View), pekalongankota.go.id (penetapan 10 Mei 2020, Pesindon Batik Vibes, FORSAKADA 14–16 Okt 2026, Khas Fun Run 2025), dindik.pekalongankota.go.id kurikulum membatik 2022 (warna alam sejak 2017, ≥33 outlet, 4 gapura, 5 mulut gang, denah), indonesia.travel, jatengkita.id (Vibes 2024), jmds.upou.edu.ph 2022 (telecenter mati, parkir bus kurang), eviindrawanto.com (2,8 km stasiun), susindra.com (paket edukasi), garudacitizen.com, wisataupdate.com, siappergi.com, validnews.id, YouTube terverifikasi live 25 Des 2026. Tiket masuk tidak ditemukan di sumber mana pun — konfirmasi pengelola; harga workshop/parkir/becak belum terverifikasi. Denah skematik tidak berskala.", "warn": "Telecenter Pesindon dilaporkan mati (operator tidak ada, sewa gedung berakhir) pada studi 2022 — jangan janjikan fasilitas itu. Status sekretariat terkini belum terverifikasi."}, {"id": "psPulang", "x": -20, "z": 96, "kicker": "Keluar · Jl. Hayam Wuruk", "title": "Pulang & Lanjut Rute Batik Pekalongan", "body": "Keluar kembali ke Jl. Hayam Wuruk berhadapan Pasar Anyar. Rute batik Pekalongan yang masuk akal: Pesindon (produksi + warna alam) → Kampung Batik Kauman di tenggara seberang sungai → Museum Batik di Jetayu (tiket museum terpisah, jangan dicampur) → Grosir Batik Setono untuk belanja grosir. Kampung ini juga dilewati Khas Fun Run 2025 dan jadi tujuan kunjungan lapangan FORSAKADA 14–16 Okt 2026 bersama Museum Batik — tanda kampungnya aktif, bukan kampung mati. Tur 360 resmi Pesindon tidak ditemukan; tur ini skematik dari riset.", "facts": ["Lanjut: Kauman → Museum → Setono", "Fun Run 2025 lewat sini", "Tur 360 resmi tidak ditemukan"], "src": "Sumber: riset 25 Des 2026 — Google Maps live (Kampung wisata batik pesindon 4,3★ 19 ulasan, Pesindon Gg. 2 No.12 Kergon Pekalongan Barat 51113, telp 0857-1000-5099, 23 foto + Street View), pekalongankota.go.id (penetapan 10 Mei 2020, Pesindon Batik Vibes, FORSAKADA 14–16 Okt 2026, Khas Fun Run 2025), dindik.pekalongankota.go.id kurikulum membatik 2022 (warna alam sejak 2017, ≥33 outlet, 4 gapura, 5 mulut gang, denah), indonesia.travel, jatengkita.id (Vibes 2024), jmds.upou.edu.ph 2022 (telecenter mati, parkir bus kurang), eviindrawanto.com (2,8 km stasiun), susindra.com (paket edukasi), garudacitizen.com, wisataupdate.com, siappergi.com, validnews.id, YouTube terverifikasi live 25 Des 2026. Tiket masuk tidak ditemukan di sumber mana pun — konfirmasi pengelola; harga workshop/parkir/becak belum terverifikasi. Denah skematik tidak berskala."}];
+function buildPesindonScene(){
+  var sc=new THREE.Scene();
+  sc.background=new THREE.Color(0xbfe9f7);
+  sc.fog=new THREE.Fog(0xe2f4fa,420,1900);
+  tour.scene=sc;
+  tour.camera=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,0.1,3600);
+  tour.hemi=new THREE.HemisphereLight(0xd8f4ff,0x7a6a4a,0.98);sc.add(tour.hemi);
+  tour.sun=new THREE.DirectionalLight(0xfff2d8,2.3);
+  tour.sun.position.set(-260,320,220);tour.sun.castShadow=true;
+  tour.sun.shadow.mapSize.set(innerWidth<760?1024:2048,innerWidth<760?1024:2048);
+  tour.sun.shadow.camera.left=-340;tour.sun.shadow.camera.right=340;
+  tour.sun.shadow.camera.top=340;tour.sun.shadow.camera.bottom=-340;
+  tour.sun.shadow.camera.far=1800;tour.sun.bias=-0.0007;
+  sc.add(tour.sun);
+  tour.floodlights=[];tour.clouds=[];
+  var WHITE=0xf8f4e8,CREAM=0xf3e5c3,TRUNK=0x4a3826,TEAL=0x0e7c8c,
+      PAVE=0xe8dcc0,STONE=0x8d8378,LEAF=0x2f7a44,DLEAF=0x1d5233,GRASS=0x5da244,
+      RED=0xc22e24,YELLOW=0xffc531,ORANGE=0xf26d21,PINK=0xf472b6,GREY=0x9aa3ab,
+      BROWN=0x7c4a21,WOOD=0xa9743f,GLASS=0x9fd8e8,NAVY=0x14324a,BLUE=0x2563eb,
+      ASPH=0x3c4148,PURPLE=0x7c3aed,ROOF=0x8a4a3a,RIVER=0x2e9db8,INDIGO=0x2b3a8f,
+      SOGA=0x9a5b1e,MAROON=0x7a1f2b;
+  var seedP=20261225200;
+  function prnd(){seedP=(seedP*16807)%2147483647;return (seedP-1)/2147483646;}
+  var flags=[],butterflies=[],boats=[],foam=[];
+  var CLOTH=[INDIGO,SOGA,MAROON,TEAL,PURPLE,ORANGE,PINK,0x1e6b4a,YELLOW,RED];
+  function point(x,y,z,inten,dist,color){
+    var pl=new THREE.PointLight(color||0xffc98a,0,dist||110,1.6);
+    pl.position.set(x,y,z);pl.userData.intensity=inten||340;pl.visible=false;
+    sc.add(pl);tour.floodlights.push(pl);return pl;
+  }
+  function collider(x,z,hw,hd,y){tour.colliders.push({x:x,z:z,hw:hw,hd:hd,y:y==null?0:y});}
+  function flat(w,d,c,x,y,z,ry){var m=tBox(sc,w,0.18,d,c,x,y,z,ry||0);m.castShadow=false;return m;}
+  function sign(lines,w,h,x,z,ry,bg,y){
+    var gy=y==null?0:y;
+    tCyl(sc,0.09,0.11,3.6,TRUNK,x-Math.cos(ry||0)*w*0.32,gy+1.8,z+Math.sin(ry||0)*w*0.32,6);
+    tCyl(sc,0.09,0.11,3.6,TRUNK,x+Math.cos(ry||0)*w*0.32,gy+1.8,z-Math.sin(ry||0)*w*0.32,6);
+    placeSign(sc,lines,w,h,x,gy+3.4,z,ry||0,bg||"#063b4d","#ffffff","#ffc531");
+  }
+  function tree(x,z,s){
+    var g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(s||1);sc.add(g);
+    tCyl(g,0.2,0.32,3.6,TRUNK,0,1.8,0,7).castShadow=false;
+    var c1=tSph(g,2.5,LEAF,0,4.9,0);c1.scale.y=0.85;c1.castShadow=false;
+    var c2=tSph(g,1.7,DLEAF,1.4,4,0.5);c2.scale.y=0.8;c2.castShadow=false;
+  }
+  function lamp(x,z){
+    tCyl(sc,0.09,0.13,5.2,NAVY,x,2.6,z,7).castShadow=false;
+    var bulb=tSph(sc,0.42,0xfff2cf,x,5.5,z);bulb.castShadow=false;
+    tCone(sc,0.7,0.6,NAVY,x,6.05,z,8).castShadow=false;
+  }
+  function bench(x,z,ry){
+    var g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry||0;sc.add(g);
+    tBox(g,3.2,0.22,1,WOOD,0,0.85,0);tBox(g,3.2,0.9,0.18,WOOD,0,1.5,-0.45);
+    tBox(g,0.25,0.85,0.9,NAVY,-1.3,0.42,0);tBox(g,0.25,0.85,0.9,NAVY,1.3,0.42,0);
+    collider(x,z,1.8,0.8,0);
+  }
+  /* kain batik digantung di jemuran pranggok */
+  function clothLine(x,z,ry,n){
+    var g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry||0;sc.add(g);
+    var w=n*3.4;
+    tCyl(g,0.09,0.12,4.6,TRUNK,-w/2,2.3,0,6).castShadow=false;
+    tCyl(g,0.09,0.12,4.6,TRUNK,w/2,2.3,0,6).castShadow=false;
+    tBox(g,w,0.14,0.14,WOOD,0,4.5,0).castShadow=false;
+    for(var i=0;i<n;i++){
+      var c=tBox(g,2.7,3.4,0.12,CLOTH[Math.floor(prnd()*CLOTH.length)],-w/2+1.9+i*3.4,2.7,0);
+      c.castShadow=false;
+      tBox(g,2.7,0.5,0.14,YELLOW,-w/2+1.9+i*3.4,4.15,0).castShadow=false;
+    }
+  }
+  /* rumah-showroom gang: badan, atap, etalase kaca, kain di teras, papan nama */
+  function showroom(x,z,ry,w,label,sub,wall,roofC){
+    var g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry||0;sc.add(g);
+    tBox(g,w,6.4,11,wall,0,3.2,0);
+    var rf=tCone(g,w*0.72,3.6,roofC,0,8.2,0,4);rf.rotation.y=0.785;rf.scale.set(1,1,0.62);
+    tBox(g,w*0.86,0.45,3.4,roofC,0,4.7,6.4);
+    tBox(g,w*0.7,3,0.3,GLASS,0,1.9,5.6).castShadow=false;
+    for(var i=0;i<4;i++){
+      var cl=tBox(g,1.9,2.7,0.12,CLOTH[Math.floor(prnd()*CLOTH.length)],-w*0.3+i*w*0.2,2.1,5.85);
+      cl.castShadow=false;
+    }
+    tBox(g,2.2,3.6,0.3,BROWN,w*0.36,1.8,5.6).castShadow=false;
+    placeSign(g,[label,sub],Math.min(w*0.95,22),2.9,0,6.1,5.9,0,"#5b2d16","#ffffff","#ffc531");
+    var c=Math.cos(ry||0),s=Math.sin(ry||0);
+    collider(x,z,Math.abs(c)*w/2+Math.abs(s)*5.8,Math.abs(s)*w/2+Math.abs(c)*5.8,0);
+  }
+  function house(x,z,ry,wall,roofC){
+    var g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry||0;sc.add(g);
+    tBox(g,13,5.6,10,wall,0,2.8,0);
+    var rf=tCone(g,9.6,3.4,roofC,0,7.3,0,4);rf.rotation.y=0.785;rf.scale.set(1,1,0.68);
+    tBox(g,2,3.4,0.3,BROWN,-2.6,1.7,5.1).castShadow=false;
+    tBox(g,2.6,2,0.3,GLASS,2.8,3,5.1).castShadow=false;
+    var c=Math.cos(ry||0),s=Math.sin(ry||0);
+    collider(x,z,Math.abs(c)*6.8+Math.abs(s)*5.4,Math.abs(s)*6.8+Math.abs(c)*5.4,0);
+  }
+  /* ---- tanah, jalan, gang ---- */
+  flat(760,760,0x8fbf6a,0,-0.95,0);
+  flat(420,300,0xd9c9a3,0,0.0,-6);
+  flat(460,17,ASPH,0,0.1,104);                       /* Jl. Hayam Wuruk */
+  for(var dx=-210;dx<=210;dx+=16)flat(7,0.7,WHITE,dx,0.22,104);
+  flat(13,196,PAVE,-20,0.1,2);                       /* Jl. Pesindon Raya */
+  flat(196,12,PAVE,14,0.1,10);                       /* Gg. 1 */
+  flat(176,12,PAVE,4,0.1,-60);                       /* Gg. 2 */
+  flat(12,120,PAVE,92,0.1,-16);                      /* gang timur sungai */
+  flat(12,72,PAVE,34,0.08,-24);                      /* penghubung Deenar */
+  flat(90,12,PAVE,-56,0.08,-36);                     /* gang barat Syahrina-kuliner */
+  sign(["JL. HAYAM WURUK","Gapura Pesindon berhadapan Pasar Anyar"],17,3.4,-44,92,0,"#063b4d");
+  sign(["JL. PESINDON RAYA","Tulang punggung kampung batik"],15,3.2,-34,34,1.57,"#5b2d16");
+  sign(["PESINDON GG. 1","Kenong · Dannis Art · Ganglimo · Techa"],16,3.2,-6,2,0,"#5b2d16");
+  sign(["PESINDON GG. 2","Larissa · Feno · alamat Gg.2 No.12"],15,3.2,-6,-50,0,"#5b2d16");
+  /* Pasar Anyar seberang selatan (konteks) */
+  tBox(sc,52,9,20,CREAM,-20,4.5,132);collider(-20,132,27,11,0);
+  var parf=tCone(sc,30,6,RED,-20,12,132,4);parf.rotation.y=0.785;parf.scale.set(1,1,0.42);
+  placeSign(sc,["PASAR ANYAR","Seberang gapura Pesindon"],22,3.4,-20,8.6,121.6,3.14,"#7a1f2b","#ffffff","#ffc531");
+  /* ---- gapura + denah ---- */
+  [-29,-11].forEach(function(x){
+    tBox(sc,4.6,14,4.6,MAROON,x,7,88);collider(x,88,3.2,3.2,0);
+    var tr=tCone(sc,4.6,3.8,SOGA,x,15.9,88,4);tr.rotation.y=0.785;
+    tBox(sc,5.2,1,5.2,YELLOW,x,11.6,88).castShadow=false;
+  });
+  tBox(sc,27,3,1.6,NAVY,-20,13.4,88);
+  placeSign(sc,["KAMPUNG WISATA BATIK PESINDON","Kampung Batik Warna Alam · Pekalongan"],26,3.8,-20,13.4,89.2,0,"#5b2d16","#ffffff","#ffc531");
+  sign(["TIKET MASUK TIDAK DITEMUKAN","Kampung terbuka · konfirmasi 0857-1000-5099"],16,3.4,-2,80,0,"#c22e24");
+  (function denah(){
+    tBox(sc,13,7.6,0.7,WHITE,-38,4.6,72);collider(-38,72,7,1.4,0);
+    tBox(sc,13.6,0.8,1.1,SOGA,-38,8.7,72);
+    placeSign(sc,["DENAH PESINDON","Gg.1 Kenong Dannis Ganglimo Techa","Gg.2 Larissa Feno · Lapangan Elang Hitam"],12.4,4.6,-38,5.4,72.6,0,"#063b4d","#ffffff","#ffc531");
+    sign(["BACA DENAH DULU","Pilih perajin dari papan gang"],12,2.8,-38,64,0,"#0e7c8c");
+  })();
+  /* parkir + becak batik */
+  flat(44,26,ASPH,-74,0.08,84);
+  [[-88,80,RED],[-74,80,BLUE],[-60,80,WHITE]].forEach(function(c){
+    tBox(sc,7.5,1.9,3.6,c[2],c[0],1.25,c[1]);tBox(sc,4,1.6,3.3,NAVY,c[0],2.8,c[1]);
+    collider(c[0],c[1],4.2,2.2,0);});
+  for(var mb=0;mb<6;mb++)tBox(sc,2.6,1.1,0.9,CLOTH[mb],-88+mb*3.6,0.85,92);
+  sign(["PARKIR","Bus di tepi jalan raya · lanjut becak/jalan"],14,3.2,-74,70,0,"#063b4d");
+  [[-6,74],[2,74]].forEach(function(p){
+    var g=new THREE.Group();g.position.set(p[0],0,p[1]);g.rotation.y=0.5;sc.add(g);
+    tBox(g,3.4,1.6,2.2,TEAL,0,1.3,1.6);
+    var can=tCone(g,2.4,1.6,YELLOW,0,3.4,1.6,4);can.rotation.y=0.785;can.scale.set(1,1,0.7);
+    tBox(g,1.8,0.4,1.6,NAVY,0,1.5,-1.6);
+    [-1.7,1.7].forEach(function(x){var wh=tCyl(g,0.85,0.85,0.24,NAVY,x,0.85,1.6,12);wh.rotation.z=1.57;});
+    collider(p[0],p[1],2.6,2.6,0);
+  });
+  sign(["BECAK BATIK","Transportasi kampung historis · tarif cek"],13,3,6,66,0,"#1e6b4a");
+  /* ---- lorong mural ---- */
+  [-28.5,-11.5].forEach(function(x,side){
+    for(var i=0;i<4;i++){
+      var z=66-i*9;
+      tBox(sc,1.2,6.4,8.4,CLOTH[(i+side*3)%CLOTH.length],x,3.2,z).castShadow=false;
+      var sun=tSph(sc,1.5,YELLOW,x+(side?-0.8:0.8),4.6,z);sun.scale.x=0.3;sun.castShadow=false;
+      var wav=tBox(sc,0.5,1.1,6.4,WHITE,x+(side?-0.8:0.8),2,z);wav.castShadow=false;
+    }
+    collider(x,52,1.4,19,0);
+  });
+  sign(["LORONG MURAL PESINDON","Spot foto · izin warga untuk potret"],14,3.2,-20,42,0,"#7c3aed");
+  clothLine(-38,44,1.57,4);clothLine(-2,44,1.57,4);
+  /* ---- Pusat Batik + showroom Gg.1 ---- */
+  showroom(-58,66,0,26,"PUSAT BATIK PESINDON","Jl. Hayam Wuruk Gg.1 · tutup 20.00 · 0822-1000-5099",CREAM,MAROON);
+  showroom(8,26,3.14,20,"KENONG BATIK & CRAFT","Gg.1 · rumah batik terdokumentasi video CC",WHITE,TEAL);
+  showroom(34,26,3.14,20,"DANNIS ART RUMAH BATIK","Gg.1 timur Pesindon Raya · showroom lama",CREAM,SOGA);
+  showroom(58,26,3.14,20,"GANGLIMO BATIK","Gg.1 timur · tulis vs cap vs printing",WHITE,INDIGO);
+  showroom(46,-12,-1.57,18,"DEENAR BATIK","Selatan Dannis Art",CREAM,MAROON);
+  clothLine(8,14,0,5);clothLine(58,14,0,5);clothLine(24,-2,1.57,4);
+  /* simpang papan perajin */
+  tCyl(sc,0.16,0.2,8,TRUNK,-13,4,16,8);
+  placeSign(sc,["GG.1 → KENONG DANNIS GANGLIMO","← SYAHRINA · GG.2 LARISSA FENO ↑"],15,3,-13,7,16,0,"#063b4d","#ffffff","#ffc531");
+  sign(["SIMPANG PESINDON RAYA","Baca papan nama perajin tiap gang"],14,3.2,-30,18,0,"#063b4d");
+  bench(-28,2,1.57);bench(-12,-2,-1.57);lamp(-12,24);lamp(-28,-8);
+  /* ---- barat: Syahrina + kuliner ---- */
+  showroom(-52,-22,3.14,20,"SYAHRINA BATIK","Barat Jl. Pesindon Raya",WHITE,PURPLE);
+  showroom(-84,-22,3.14,18,"MAMAMIMI KITCHEN","Rehat kuliner · harga cek menu",CREAM,ORANGE);
+  showroom(-84,2,1.57,18,"DAILY FLO COFFEE","Kopi rehat rute batik",WHITE,BROWN);
+  showroom(-52,2,1.57,16,"KEDAI MBAK IKE","Kedai kampung · tanya harga dulu",CREAM,TEAL);
+  [[-66,-8],[-66,8]].forEach(function(p){
+    tCyl(sc,0.12,0.16,4.4,TRUNK,p[0],2.2,p[1],6);
+    var um=tCone(sc,4.4,1.8,YELLOW,p[0],5,p[1],9);um.castShadow=false;
+    tBox(sc,4.2,0.4,2.6,WOOD,p[0],1.1,p[1]);collider(p[0],p[1],2.6,1.8,0);});
+  sign(["REHAT KULINER","Mamamimi · Daily FLO · kedai mbak ike"],14,3.2,-66,-16,0,"#c2410c");
+  /* ---- Gg.2: Larissa, Feno, dapur produksi ---- */
+  showroom(6,-44,0,24,"BATIK LARISSA","Gg.2 · galeri warna alam · workshop cek harga",WHITE,0x1e6b4a);
+  showroom(40,-76,0,20,"BATIK FENO PESINDON","Gg.2 utara · alamat kampung Gg.2 No.12",CREAM,INDIGO);
+  house(-52,-76,0,CREAM,ROOF);house(-84,-52,1.57,WHITE,TEAL);house(72,-76,0,CREAM,MAROON);
+  house(-84,36,1.57,WHITE,ROOF);house(84,36,-1.57,CREAM,SOGA);house(-52,44,3.14,WHITE,TEAL);
+  /* dapur produksi terbuka: meja canting, bak celup, cap, pranggok */
+  (function dapur(){
+    flat(30,20,PAVE,24,0.09,-34);
+    for(var i=0;i<3;i++){
+      var x=14+i*9;
+      tBox(sc,6.4,0.4,3.4,WOOD,x,1.5,-28);collider(x,-28,3.6,2.2,0);
+      var kain=tBox(sc,5.4,0.16,2.8,CLOTH[i*3],x,1.85,-28);kain.castShadow=false;
+      tCyl(sc,0.32,0.4,0.9,MAROON,x+2.2,2.1,-26.8,8).castShadow=false; /* wajan malam */
+    }
+    [[14,INDIGO],[23,SOGA],[32,MAROON]].forEach(function(v){
+      tCyl(sc,2.5,2.8,2.2,STONE,v[0],1.1,-40,12);collider(v[0],-40,3,3,0);
+      var dye=tCyl(sc,2.2,2.2,0.3,v[1],v[0],2.25,-40,12);dye.castShadow=false;
+    });
+    for(var c2=0;c2<4;c2++){ /* cap tembaga di rak */
+      tBox(sc,1.7,1.7,0.5,SOGA,36,1.4,-30-c2*2.6).castShadow=false;
+      tCyl(sc,0.12,0.12,1.2,WOOD,36,2.6,-30-c2*2.6,6).castShadow=false;
+    }
+    clothLine(24,-48,0,6);
+    sign(["DAPUR PRODUKSI","Canting · cap · celup warna alam · pelorodan"],16,3.4,24,-22,0,"#5b2d16");
+    sign(["SENIN-KAMIS 09.00-15.30","Produksi aktif · Jumat-Minggu sebagian libur"],15,3.2,6,-30,0,"#0e7c8c");
+  })();
+  /* ---- Techa + sungai timur, Kauman seberang ---- */
+  showroom(78,-4,-1.57,20,"TECHA BATIK TULIS","Gang timur · spesialis batik tulis",WHITE,MAROON);
+  flat(26,320,RIVER,124,-0.3,-10);
+  flat(3,320,STONE,110,0.25,-10);flat(3,320,STONE,138,0.25,-10);
+  collider(124,-10,10,150,0);
+  for(var fy=-140;fy<=120;fy+=22)flat(9,1.1,WHITE,124+prnd()*8-4,-0.05,fy);
+  sign(["SUNGAI PEKALONGAN","Batas timur · Kauman arah tenggara seberang"],15,3.4,102,12,0,"#0e7c8c");
+  house(162,44,-1.57,CREAM,TEAL);house(162,74,-1.57,WHITE,MAROON);
+  placeSign(sc,["KAMPUNG BATIK KAUMAN","Tenggara seberang sungai · rute lanjutan"],20,3.4,156,9,58,-1.57,"#5b2d16","#ffffff","#ffc531");
+  clothLine(100,-34,1.57,5);tree(104,-52,1.1);tree(104,34,1);
+  /* ---- Lapangan Elang Hitam + festival ---- */
+  flat(64,44,GRASS,58,0.07,58);
+  flat(56,36,0x74b657,58,0.12,58);
+  (function stage(){
+    tBox(sc,30,2,14,WOOD,58,1,78);collider(58,78,16,8,0);
+    [-14,14].forEach(function(o){tCyl(sc,0.3,0.36,11,NAVY,58+o,5.5,72,8);tCyl(sc,0.3,0.36,11,NAVY,58+o,5.5,84,8);});
+    var rf=tCone(sc,20,4.6,MAROON,58,13.4,78,4);rf.rotation.y=0.785;rf.scale.set(1,1,0.5);
+    placeSign(sc,["LAPANGAN ELANG HITAM","Pesindon Batik Vibes · Gang 1"],24,3.8,58,9.6,70.8,3.14,"#7a1f2b","#ffffff","#ffc531");
+    for(var i=0;i<6;i++){
+      var bn=tBox(sc,3.6,5.4,0.14,CLOTH[i*2],44+i*5.6,4.6,70.6);bn.castShadow=false;
+    }
+  })();
+  /* kirab kain 116 m: ular kain warna-warni mengelilingi lapangan (skematik) */
+  for(var k=0;k<44;k++){
+    var ang=k/44*Math.PI*2;
+    var kx=58+Math.cos(ang)*25,kz=56+Math.sin(ang)*16;
+    var seg=tBox(sc,3.9,0.5,2.2,CLOTH[k%CLOTH.length],kx,2.1,kz,-ang);
+    seg.castShadow=false;
+    if(k%4===0)tCyl(sc,0.09,0.11,2.1,TRUNK,kx,1,kz,5).castShadow=false;
+  }
+  sign(["KIRAB KAIN BATIK 116 METER","Cap warna alam · cek tanggal festival"],16,3.4,58,36,0,"#7a1f2b");
+  [[30,44,RED],[86,44,TEAL],[30,70,ORANGE],[86,70,PINK]].forEach(function(m){
+    tBox(sc,9,4,6,CREAM,m[0],2,m[1]);collider(m[0],m[1],5.4,3.8,0);
+    var rf2=tCone(sc,7,2.4,m[2],m[0],5.2,m[1],4);rf2.rotation.y=0.785;rf2.scale.set(1,1,0.72);
+  });
+  sign(["BAZAR FESTIVAL","Pameran · kuliner · fashion show anak"],14,3.2,86,58,1.57,"#c2410c");
+  bench(44,58,0);bench(72,58,3.14);lamp(32,58);lamp(84,58);
+  /* ---- sekretariat, ibadah, pohon, lampu gang ---- */
+  house(-84,-84,0,WHITE,TEAL);
+  placeSign(sc,["SEKRETARIAT KAMPUNG","Status terkini cek pengelola · telecenter mati 2022"],17,3.2,-84,7.4,-78.4,0,"#063b4d","#ffffff","#ffc531");
+  (function musholla(){
+    tBox(sc,16,7,12,WHITE,72,3.5,-44);collider(72,-44,9,7,0);
+    var dome=tSph(sc,5.4,TEAL,72,9.2,-44);dome.scale.y=0.82;
+    tCyl(sc,0.7,0.9,13,WHITE,83,6.5,-48,9);
+    tCone(sc,1.8,3.2,TEAL,83,14.6,-48,8);
+    placeSign(sc,["TEMPAT IBADAH KAMPUNG","Hormati jam salat warga"],15,3,72,6.2,-37.6,0,"#1e6b4a","#ffffff","#ffc531");
+  })();
+  [[-36,-66],[64,-66],[-36,26],[100,58],[-100,-8],[-100,58],[16,-88],[-20,-88]].forEach(function(p){tree(p[0],p[1],1+prnd()*0.35);});
+  [[-14,64],[-26,30],[-14,-20],[-26,-52],[20,16],[48,16],[76,16],[20,-54],[52,-54],[86,-24]].forEach(function(p){lamp(p[0],p[1]);});
+  for(var fl=-3;fl<=3;fl++){tCyl(sc,0.09,0.12,9,NAVY,-20+fl*11,4.5,94,6).castShadow=false;
+    var fg=tBox(sc,3.6,1.5,0.1,CLOTH[fl+3],-20+fl*11+1.9,8.2,94);fg.castShadow=false;}
+  point(-20,10,84,320,300);point(-20,9,10,300,300);point(34,9,16,300,300);
+  point(6,9,-44,280,280);point(58,10,58,320,320,0xffb37a);point(92,9,-4,260,260);
+  tour.groundY=0;
+  addAmbient(sc,{type:"photo",x:-16,z:70,ry:3.14,shirt:0xffc531,pants:0x334155,say:"Gapura Pesindon, baca denahnya dulu"});
+  addAmbient(sc,{type:"walk",x:-20,z:48,ry:3.14,shirt:0x7c3aed,pants:0xffffff,say:"Lorong muralnya cantik buat foto"});
+  addAmbient(sc,{type:"queue",x:8,z:16,ry:3.14,shirt:0xc22e24,pants:0x334155,say:"Kenong batik tulisnya halus sekali"});
+  addAmbient(sc,{type:"sit",x:18,z:-26,ry:3.14,shirt:0x1e6b4a,pants:0xffffff,say:"Menyanting itu sabar, malamnya panas"});
+  addAmbient(sc,{type:"queue",x:6,z:-34,ry:3.14,shirt:0x0e7c8c,pants:0x1e3a5f,say:"Warna alam Larissa, tanya paket workshopnya"});
+  addAmbient(sc,{type:"eat",x:-66,z:-4,ry:1.57,shirt:0xf472b6,pants:0xffffff,say:"Rehat kopi dulu sebelum Gg. 2"});
+  addAmbient(sc,{type:"photo",x:58,z:44,ry:3.14,shirt:0xf26d21,pants:0x334155,say:"Kirab kain 116 meter keliling lapangan"});
+  addAmbient(sc,{type:"walk",x:92,z:8,ry:-1.57,shirt:0x2b3a8f,pants:0xffffff,say:"Techa batik tulis dekat sungai"});
+  tour.player=makePerson(0x5b2d16,0xffffff,0xffc531);
+  tour.legL=tour.player.userData.legL;tour.legR=tour.player.userData.legR;
+  tour.armL=tour.player.userData.armL;tour.armR=tour.player.userData.armR;
+  tour.body=tour.player.userData.body;
+  sc.add(tour.player);
+  tour.extras={flags:flags,butterflies:butterflies,boats:boats,foam:foam};
+}
+
+/* ===== Kampung Batik Kauman Pekalongan (place 201, riset 25 Des 2026) =====
+   Kampung batik hidup di belakang Masjid Agung Al-Jami' (1852), gapura
+   selatan masjid, 14 gang, mural gang 1, Omah Lawang Songo, Gang 5 +
+   Omah Kreatif (2018), pranggok canting/cap, motif Jlamprang-Encim-
+   Buketan-Pakem Kaumanan, pewarna alam/IPAL, KBAF tiap Oktober.
+   Masuk gratis dilaporkan, jam per toko, workshop cek pengelola.
+   Denah skematik, bukan peta GPS. Jangan tertukar Kauman Solo. */
+var KAUMANBATIK_SPOTS=[{"id": "kbAlun", "x": 0, "z": 104, "kicker": "Kedatangan \u00b7 Alun-alun & Masjid Agung", "title": "Alun-alun Pekalongan & Masjid Agung Al-Jami\u2019 (1852) \u2014 Orientasi", "body": "Tur mulai di jantung kota: alun-alun dan Masjid Agung Al-Jami\u2019 yang didirikan 1852, penanda kawasan Kauman tertua di Pekalongan Timur. Kampung Batik Kauman berada tepat di belakang/dekat masjid ini \u2014 dari masjid berjalan ke selatan menuju gapura bertuliskan Kampung Batik Kauman. Masjid adalah tempat ibadah aktif: tur ini hanya melihat eksteriornya dengan hormat, masuk hanya dengan izin takmir dan di luar jam salat.", "facts": ["Masjid Agung Al-Jami\u2019 sejak 1852", "Kampung di belakang masjid", "Eksterior saja, hormati ibadah"], "warn": "Jangan tertukar dengan Kampung Batik Kauman Solo/Surakarta \u2014 ini Kauman Pekalongan, di belakang Masjid Agung Al-Jami\u2019.", "src": "Sumber: riset 25 Des 2026 \u2014 kampoengbatikkauman.com (situs resmi kampung), pekalongankota.go.id (KBAF 2025 17 Okt 2025; KBAF 2026 edisi ke-9 23\u201325 Okt 2026; regenerasi 4 Nov 2026: \u00b18 bengkel produksi, 30\u201340 pengusaha; Omah Kreatif), visitjawatengah.jatengprov.go.id (penetapan 2007, Omah Kreatif 2018, Omah Lawang Songo, motif), jurnal.pekalongankota.go.id 2016 (usulan tur 360\u00b0 26 spot Kauman), skycitytrans.com & garudacitizen.com Des 2026 (masuk gratis, jam toko \u00b108.00\u201320.00 per toko), YouTube terverifikasi live 25 Des 2026. Jam resmi tunggal, tarif workshop, dan tarif parkir belum terverifikasi \u2014 konfirmasi pengelola/@kampbatikkauman. Tur 360\u00b0 resmi terkini tidak ditemukan. Denah skematik tidak berskala, bukan peta GPS; jangan tertukar Kauman Solo."}, {"id": "kbGapura", "x": 0, "z": 80, "kicker": "Gerbang \u00b7 Masuk Gratis", "title": "Gapura Kampoeng Batik Kauman \u2014 Kampung Terbuka, Bukan Objek Berpagar", "body": "Gapura bernama Kampung Batik Kauman adalah ambang masuk kampung batik yang hidup: permukiman warga Kelurahan Kauman, Kecamatan Pekalongan Timur, ditetapkan sebagai Kampoeng Batik Kauman pada 2007. Masuk dan menjelajah kampung dilaporkan gratis di panduan Des 2026 dan tidak ada halaman tarif resmi \u2014 uang keluar untuk batik, workshop, kuliner, dan parkir sesuai ketentuan masing-masing pengelola. Ini rumah warga: sapa, minta izin memotret orang/rumah, dan jangan masuk gang/pekarangan tanpa dipersilakan.", "facts": ["Ditetapkan 2007", "Masuk kampung gratis (laporan Des 2026)", "Belanja & workshop per pengelola"], "warn": "Tidak ada jam buka resmi tunggal dan tarif workshop/parkir belum terverifikasi per 18 Des 2026 \u2014 tanyakan ke pengelola atau Instagram @kampbatikkauman, jangan mengarang harga.", "src": "Sumber: riset 25 Des 2026 \u2014 kampoengbatikkauman.com (situs resmi kampung), pekalongankota.go.id (KBAF 2025 17 Okt 2025; KBAF 2026 edisi ke-9 23\u201325 Okt 2026; regenerasi 4 Nov 2026: \u00b18 bengkel produksi, 30\u201340 pengusaha; Omah Kreatif), visitjawatengah.jatengprov.go.id (penetapan 2007, Omah Kreatif 2018, Omah Lawang Songo, motif), jurnal.pekalongankota.go.id 2016 (usulan tur 360\u00b0 26 spot Kauman), skycitytrans.com & garudacitizen.com Des 2026 (masuk gratis, jam toko \u00b108.00\u201320.00 per toko), YouTube terverifikasi live 25 Des 2026. Jam resmi tunggal, tarif workshop, dan tarif parkir belum terverifikasi \u2014 konfirmasi pengelola/@kampbatikkauman. Tur 360\u00b0 resmi terkini tidak ditemukan. Denah skematik tidak berskala, bukan peta GPS; jangan tertukar Kauman Solo."}, {"id": "kbMural", "x": 0, "z": 58, "kicker": "Gang Utama \u00b7 Spot Foto", "title": "Lorong Mural Gang 1 \u2014 Dinding Warna-warni & Lampu Festival", "body": "Setelah gapura, gang utama dihiasi mural batik warna-warni \u2014 spot foto khas Kauman yang makin hidup saat Kauman Batik Art Fest tiap Oktober dengan lampu artistik dan mural festival. Gang 1 adalah gang utama selebar 4\u20135 m; gang 2\u201314 lebih sempit, 2,5\u20133 m, tanpa pemisahan pejalan kaki, motor, becak, dan mobil \u2014 berjalanlah di tepi dan beri jalan warga.", "facts": ["Mural batik di gang utama", "Gang 1 selebar 4\u20135 m", "Gang 2\u201314: 2,5\u20133 m, campur kendaraan"], "src": "Sumber: riset 25 Des 2026 \u2014 kampoengbatikkauman.com (situs resmi kampung), pekalongankota.go.id (KBAF 2025 17 Okt 2025; KBAF 2026 edisi ke-9 23\u201325 Okt 2026; regenerasi 4 Nov 2026: \u00b18 bengkel produksi, 30\u201340 pengusaha; Omah Kreatif), visitjawatengah.jatengprov.go.id (penetapan 2007, Omah Kreatif 2018, Omah Lawang Songo, motif), jurnal.pekalongankota.go.id 2016 (usulan tur 360\u00b0 26 spot Kauman), skycitytrans.com & garudacitizen.com Des 2026 (masuk gratis, jam toko \u00b108.00\u201320.00 per toko), YouTube terverifikasi live 25 Des 2026. Jam resmi tunggal, tarif workshop, dan tarif parkir belum terverifikasi \u2014 konfirmasi pengelola/@kampbatikkauman. Tur 360\u00b0 resmi terkini tidak ditemukan. Denah skematik tidak berskala, bukan peta GPS; jangan tertukar Kauman Solo."}, {"id": "kbGang1", "x": 0, "z": 34, "kicker": "Denah Kampung \u00b7 14 Gang", "title": "Persimpangan Gang 1 \u2014 Papan Penunjuk & Peta Gang Kauman", "body": "Kauman terbagi menjadi 14 gang bernomor, dengan papan penunjuk bergambar nama toko dan nama gang di gerbang gang 1 dan sudut-sudut jalan. Rumah-rumah 1\u20132 lantai di petak 50\u2013300 m\u00b2 adalah sekaligus galeri dan pranggok (bengkel produksi). Karena ini permukiman, denah tur ini skematik: titik rumah perajin persisnya perlu konfirmasi warga/PKBK sebelum dipin sebagai peta GPS.", "facts": ["14 gang bernomor", "Papan penunjuk di gerbang & sudut", "Rumah = galeri + pranggok"], "src": "Sumber: riset 25 Des 2026 \u2014 kampoengbatikkauman.com (situs resmi kampung), pekalongankota.go.id (KBAF 2025 17 Okt 2025; KBAF 2026 edisi ke-9 23\u201325 Okt 2026; regenerasi 4 Nov 2026: \u00b18 bengkel produksi, 30\u201340 pengusaha; Omah Kreatif), visitjawatengah.jatengprov.go.id (penetapan 2007, Omah Kreatif 2018, Omah Lawang Songo, motif), jurnal.pekalongankota.go.id 2016 (usulan tur 360\u00b0 26 spot Kauman), skycitytrans.com & garudacitizen.com Des 2026 (masuk gratis, jam toko \u00b108.00\u201320.00 per toko), YouTube terverifikasi live 25 Des 2026. Jam resmi tunggal, tarif workshop, dan tarif parkir belum terverifikasi \u2014 konfirmasi pengelola/@kampbatikkauman. Tur 360\u00b0 resmi terkini tidak ditemukan. Denah skematik tidak berskala, bukan peta GPS; jangan tertukar Kauman Solo."}, {"id": "kbLawangSongo", "x": 40, "z": 40, "kicker": "Rumah Tua \u00b7 Warisan", "title": "Omah Lawang Songo \u2014 Rumah Sembilan Pintu", "body": "Di antara rumah-rumah tua perajin berdiri Omah Lawang Songo, rumah sembilan pintu: 3 pintu depan, 3 tengah, 2 samping, 1 belakang \u2014 perpaduan arsitektur Jawa, Arab, Eropa, dan Tionghoa abad ke-19, cermin sejarah pedagang batik Kauman. Apakah interiornya terbuka untuk pengunjung walk-in belum terverifikasi; nikmati fasadnya dari gang dan tanya warga/pengelola sebelum masuk.", "facts": ["9 pintu: 3+3+2+1", "Perpaduan Jawa-Arab-Eropa-Tionghoa", "Interior walk-in belum terverifikasi"], "warn": "Akses interior Omah Lawang Songo belum terkonfirmasi \u2014 jangan masuk tanpa izin pemilik/pengelola.", "src": "Sumber: riset 25 Des 2026 \u2014 kampoengbatikkauman.com (situs resmi kampung), pekalongankota.go.id (KBAF 2025 17 Okt 2025; KBAF 2026 edisi ke-9 23\u201325 Okt 2026; regenerasi 4 Nov 2026: \u00b18 bengkel produksi, 30\u201340 pengusaha; Omah Kreatif), visitjawatengah.jatengprov.go.id (penetapan 2007, Omah Kreatif 2018, Omah Lawang Songo, motif), jurnal.pekalongankota.go.id 2016 (usulan tur 360\u00b0 26 spot Kauman), skycitytrans.com & garudacitizen.com Des 2026 (masuk gratis, jam toko \u00b108.00\u201320.00 per toko), YouTube terverifikasi live 25 Des 2026. Jam resmi tunggal, tarif workshop, dan tarif parkir belum terverifikasi \u2014 konfirmasi pengelola/@kampbatikkauman. Tur 360\u00b0 resmi terkini tidak ditemukan. Denah skematik tidak berskala, bukan peta GPS; jangan tertukar Kauman Solo."}, {"id": "kbGang5", "x": 30, "z": -8, "kicker": "Klaster Perajin \u00b7 Gang 5", "title": "Gang 5 \u2014 Klaster Galeri Rumahan & Alamat Omah Kreatif", "body": "Gang 5 adalah klaster galeri rumahan yang paling dikenal, sekaligus alamat Omah Kreatif di Jl. Hayam Wuruk No. 2 Gang 5. Di gang-gang seperti ini pengunjung membeli langsung dari pembuatnya: kain, kemeja, blus, tas, sandal batik tulis, cap, dan kombinasi. Catatan lama menyebut \u226550 UKM dan 15 produsen mandiri \u2014 angka itu historis; data Nov 2026: \u00b18 bengkel produksi aktif dan 30\u201340 pengusaha batik.", "facts": ["Omah Kreatif: Hayam Wuruk No.2 Gg.5", "Beli langsung dari pembuat", "Kini \u00b18 bengkel, 30\u201340 pengusaha"], "src": "Sumber: riset 25 Des 2026 \u2014 kampoengbatikkauman.com (situs resmi kampung), pekalongankota.go.id (KBAF 2025 17 Okt 2025; KBAF 2026 edisi ke-9 23\u201325 Okt 2026; regenerasi 4 Nov 2026: \u00b18 bengkel produksi, 30\u201340 pengusaha; Omah Kreatif), visitjawatengah.jatengprov.go.id (penetapan 2007, Omah Kreatif 2018, Omah Lawang Songo, motif), jurnal.pekalongankota.go.id 2016 (usulan tur 360\u00b0 26 spot Kauman), skycitytrans.com & garudacitizen.com Des 2026 (masuk gratis, jam toko \u00b108.00\u201320.00 per toko), YouTube terverifikasi live 25 Des 2026. Jam resmi tunggal, tarif workshop, dan tarif parkir belum terverifikasi \u2014 konfirmasi pengelola/@kampbatikkauman. Tur 360\u00b0 resmi terkini tidak ditemukan. Denah skematik tidak berskala, bukan peta GPS; jangan tertukar Kauman Solo."}, {"id": "kbOmahKreatif", "x": 58, "z": -8, "kicker": "Hub Kampung \u00b7 Sejak 2018", "title": "Omah Kreatif \u2014 Showroom Bersama, Workshop & Sekretariat PKBK", "body": "Omah Kreatif diresmikan 2018 oleh Perkumpulan Kampoeng Batik Kauman (PKBK) sebagai hub kampung: showroom bersama karya UKM, ruang workshop membatik, dan sekretariat perkumpulan. Di sinilah rombongan biasanya diterima dan workshop canting\u2013cap\u2013celup dipesan \u2014 tarifnya belum terverifikasi, jadi gunakan jalur tanya pengelola/@kampbatikkauman. Kedai kopi @lenggah.ok pernah dilaporkan di dalamnya pada 2022, status terkininya perlu dicek ulang.", "facts": ["Diresmikan PKBK 2018", "Showroom bersama + workshop", "Tarif workshop: tanya pengelola"], "warn": "Tarif workshop dan status kedai kopi di dalam Omah Kreatif belum terverifikasi \u2014 konfirmasi dulu sebelum datang rombongan.", "src": "Sumber: riset 25 Des 2026 \u2014 kampoengbatikkauman.com (situs resmi kampung), pekalongankota.go.id (KBAF 2025 17 Okt 2025; KBAF 2026 edisi ke-9 23\u201325 Okt 2026; regenerasi 4 Nov 2026: \u00b18 bengkel produksi, 30\u201340 pengusaha; Omah Kreatif), visitjawatengah.jatengprov.go.id (penetapan 2007, Omah Kreatif 2018, Omah Lawang Songo, motif), jurnal.pekalongankota.go.id 2016 (usulan tur 360\u00b0 26 spot Kauman), skycitytrans.com & garudacitizen.com Des 2026 (masuk gratis, jam toko \u00b108.00\u201320.00 per toko), YouTube terverifikasi live 25 Des 2026. Jam resmi tunggal, tarif workshop, dan tarif parkir belum terverifikasi \u2014 konfirmasi pengelola/@kampbatikkauman. Tur 360\u00b0 resmi terkini tidak ditemukan. Denah skematik tidak berskala, bukan peta GPS; jangan tertukar Kauman Solo."}, {"id": "kbCanting", "x": -42, "z": 16, "kicker": "Pranggok \u00b7 Batik Tulis", "title": "Pranggok Canting \u2014 Ngengreng sampai Pelorodan", "body": "Di pranggok (bengkel produksi rumahan) urutan batik tulis terlihat utuh: ngengreng/menggambar pola, menyanting malam panas garis demi garis, pewarnaan celup, lalu pelorodan melepas malam dengan air panas, dan penjemuran. Batik tulis paling lambat dan biasanya paling mahal karena digambar canting satu per satu \u2014 perajin canting/cap yang menua adalah alasan kampung mendorong regenerasi anak muda sejak 2026.", "facts": ["Ngengreng \u2192 canting \u2192 celup \u2192 pelorodan", "Tulis: digambar satu per satu", "Regenerasi perajin didorong 2026"], "src": "Sumber: riset 25 Des 2026 \u2014 kampoengbatikkauman.com (situs resmi kampung), pekalongankota.go.id (KBAF 2025 17 Okt 2025; KBAF 2026 edisi ke-9 23\u201325 Okt 2026; regenerasi 4 Nov 2026: \u00b18 bengkel produksi, 30\u201340 pengusaha; Omah Kreatif), visitjawatengah.jatengprov.go.id (penetapan 2007, Omah Kreatif 2018, Omah Lawang Songo, motif), jurnal.pekalongankota.go.id 2016 (usulan tur 360\u00b0 26 spot Kauman), skycitytrans.com & garudacitizen.com Des 2026 (masuk gratis, jam toko \u00b108.00\u201320.00 per toko), YouTube terverifikasi live 25 Des 2026. Jam resmi tunggal, tarif workshop, dan tarif parkir belum terverifikasi \u2014 konfirmasi pengelola/@kampbatikkauman. Tur 360\u00b0 resmi terkini tidak ditemukan. Denah skematik tidak berskala, bukan peta GPS; jangan tertukar Kauman Solo."}, {"id": "kbCap", "x": -42, "z": -18, "kicker": "Pranggok \u00b7 Batik Cap", "title": "Pranggok Cap \u2014 Stempel Tembaga vs Printing", "body": "Bengkel cap menstempel pola dengan cap tembaga bermalam panas, jauh lebih cepat dari tulis namun tetap batik asli bermalam \u2014 bedakan dari printing yang hanya mencetak motif tanpa malam. Kauman memproduksi batik tulis, cap, dan kombinasi keduanya; edukasi KBAF 2026 mengajarkan urutan canting\u2013cap\u2013celup langsung ke pengunjung dan pelajar.", "facts": ["Cap tembaga bermalam = batik asli", "Printing tanpa malam bukan batik", "Tulis, cap, dan kombinasi"], "src": "Sumber: riset 25 Des 2026 \u2014 kampoengbatikkauman.com (situs resmi kampung), pekalongankota.go.id (KBAF 2025 17 Okt 2025; KBAF 2026 edisi ke-9 23\u201325 Okt 2026; regenerasi 4 Nov 2026: \u00b18 bengkel produksi, 30\u201340 pengusaha; Omah Kreatif), visitjawatengah.jatengprov.go.id (penetapan 2007, Omah Kreatif 2018, Omah Lawang Songo, motif), jurnal.pekalongankota.go.id 2016 (usulan tur 360\u00b0 26 spot Kauman), skycitytrans.com & garudacitizen.com Des 2026 (masuk gratis, jam toko \u00b108.00\u201320.00 per toko), YouTube terverifikasi live 25 Des 2026. Jam resmi tunggal, tarif workshop, dan tarif parkir belum terverifikasi \u2014 konfirmasi pengelola/@kampbatikkauman. Tur 360\u00b0 resmi terkini tidak ditemukan. Denah skematik tidak berskala, bukan peta GPS; jangan tertukar Kauman Solo."}, {"id": "kbMotif", "x": -14, "z": -34, "kicker": "Motif \u00b7 Identitas Pesisir", "title": "Lab Motif Kauman \u2014 Jlamprang, Encim, Buketan, Pakem Kaumanan", "body": "Motif Kauman adalah peta pergaulan pesisir Pekalongan: Jlamprang berakar Arab-India, Encim pengaruh Tionghoa, Buketan pengaruh Eropa, ditambah Parang dan Benji. Pada KBAF 2021 kampung memperkenalkan motif sarung Pakem Kaumanan sebagai identitasnya. Warna cerah pink-biru-kuning khas batik pesisir membedakannya dari batik pedalaman yang sogan.", "facts": ["Jlamprang \u00b7 Encim \u00b7 Buketan", "Parang & Benji", "Pakem Kaumanan sejak KBAF 2021"], "src": "Sumber: riset 25 Des 2026 \u2014 kampoengbatikkauman.com (situs resmi kampung), pekalongankota.go.id (KBAF 2025 17 Okt 2025; KBAF 2026 edisi ke-9 23\u201325 Okt 2026; regenerasi 4 Nov 2026: \u00b18 bengkel produksi, 30\u201340 pengusaha; Omah Kreatif), visitjawatengah.jatengprov.go.id (penetapan 2007, Omah Kreatif 2018, Omah Lawang Songo, motif), jurnal.pekalongankota.go.id 2016 (usulan tur 360\u00b0 26 spot Kauman), skycitytrans.com & garudacitizen.com Des 2026 (masuk gratis, jam toko \u00b108.00\u201320.00 per toko), YouTube terverifikasi live 25 Des 2026. Jam resmi tunggal, tarif workshop, dan tarif parkir belum terverifikasi \u2014 konfirmasi pengelola/@kampbatikkauman. Tur 360\u00b0 resmi terkini tidak ditemukan. Denah skematik tidak berskala, bukan peta GPS; jangan tertukar Kauman Solo."}, {"id": "kbGaleri", "x": 24, "z": -44, "kicker": "Belanja \u00b7 Langsung dari Perajin", "title": "Galeri Rumahan Gang-gang Kauman \u2014 Beli dari Pembuatnya", "body": "Galeri-galeri rumahan di sepanjang gang menjual kain, pakaian, tas, dan sandal langsung dari keluarga pembuatnya \u2014 tawar dengan sopan, tanya apakah tulis, cap, atau kombinasi, dan minta izin sebelum memotret proses. Jumlah pelaku menyusut dari \u00b150 menjadi \u00b140 pada KBAF 2026 dan bengkel produksi dari \u00b115 menjadi \u00b18: setiap pembelian langsung menopang regenerasi kampung.", "facts": ["\u00b140 pelaku batik (2026)", "Tanya: tulis / cap / kombinasi", "Izin dulu untuk foto proses"], "src": "Sumber: riset 25 Des 2026 \u2014 kampoengbatikkauman.com (situs resmi kampung), pekalongankota.go.id (KBAF 2025 17 Okt 2025; KBAF 2026 edisi ke-9 23\u201325 Okt 2026; regenerasi 4 Nov 2026: \u00b18 bengkel produksi, 30\u201340 pengusaha; Omah Kreatif), visitjawatengah.jatengprov.go.id (penetapan 2007, Omah Kreatif 2018, Omah Lawang Songo, motif), jurnal.pekalongankota.go.id 2016 (usulan tur 360\u00b0 26 spot Kauman), skycitytrans.com & garudacitizen.com Des 2026 (masuk gratis, jam toko \u00b108.00\u201320.00 per toko), YouTube terverifikasi live 25 Des 2026. Jam resmi tunggal, tarif workshop, dan tarif parkir belum terverifikasi \u2014 konfirmasi pengelola/@kampbatikkauman. Tur 360\u00b0 resmi terkini tidak ditemukan. Denah skematik tidak berskala, bukan peta GPS; jangan tertukar Kauman Solo."}, {"id": "kbGreen", "x": -44, "z": -52, "kicker": "Batik Hijau \u00b7 IPAL", "title": "Pewarna Alam & IPAL Kampung \u2014 Arah Hijau KBAF 2026", "body": "Cerita terbaru Kauman adalah produksi yang lebih ramah lingkungan: KBAF 2026 (edisi ke-9, 23\u201325 Okt 2026, dihadiri duta besar Belanda) berporos pada pewarna alam dan produksi hijau, dengan talkshow, diskusi BRIN, dan Ngaji Batik. Situs resmi kampung mencatat IPAL (instalasi pengolahan air limbah) kampung untuk mengelola limbah pewarnaan \u2014 sisi tak glamor yang menentukan masa depan batik pesisir.", "facts": ["KBAF 2026: pewarna alam & hijau", "Diskusi BRIN + Ngaji Batik", "IPAL kampung tercatat resmi"], "src": "Sumber: riset 25 Des 2026 \u2014 kampoengbatikkauman.com (situs resmi kampung), pekalongankota.go.id (KBAF 2025 17 Okt 2025; KBAF 2026 edisi ke-9 23\u201325 Okt 2026; regenerasi 4 Nov 2026: \u00b18 bengkel produksi, 30\u201340 pengusaha; Omah Kreatif), visitjawatengah.jatengprov.go.id (penetapan 2007, Omah Kreatif 2018, Omah Lawang Songo, motif), jurnal.pekalongankota.go.id 2016 (usulan tur 360\u00b0 26 spot Kauman), skycitytrans.com & garudacitizen.com Des 2026 (masuk gratis, jam toko \u00b108.00\u201320.00 per toko), YouTube terverifikasi live 25 Des 2026. Jam resmi tunggal, tarif workshop, dan tarif parkir belum terverifikasi \u2014 konfirmasi pengelola/@kampbatikkauman. Tur 360\u00b0 resmi terkini tidak ditemukan. Denah skematik tidak berskala, bukan peta GPS; jangan tertukar Kauman Solo."}, {"id": "kbFestival", "x": -58, "z": 52, "kicker": "Festival \u00b7 Setiap Oktober", "title": "Kauman Batik Art Fest (KBAF) \u2014 Pesta Oktober Kampung", "body": "Setiap Oktober menyambut Hari Batik Nasional, gang-gang Kauman berubah jadi festival: pameran batik tulis/cap, lomba desain, seni tradisi, fashion show, workshop batik pelajar, bazar UMKM dan kuliner, lampu artistik, dan mural. KBAF 2025 dibuka Jumat malam 17 Okt 2025 bertema Merawat Tradisi Merangkai Kreasi; edisi ke-9 berjalan 23\u201325 Okt 2026 dengan 8 lapak batik Dekranasda + warga dan lapak kuliner. Di luar Oktober, kampung kembali tenang sebagai permukiman kerja.", "facts": ["Tiap Oktober, Hari Batik Nasional", "2025: 17 Okt \u00b7 2026: 23\u201325 Okt", "Pameran, fashion show, bazar UMKM"], "src": "Sumber: riset 25 Des 2026 \u2014 kampoengbatikkauman.com (situs resmi kampung), pekalongankota.go.id (KBAF 2025 17 Okt 2025; KBAF 2026 edisi ke-9 23\u201325 Okt 2026; regenerasi 4 Nov 2026: \u00b18 bengkel produksi, 30\u201340 pengusaha; Omah Kreatif), visitjawatengah.jatengprov.go.id (penetapan 2007, Omah Kreatif 2018, Omah Lawang Songo, motif), jurnal.pekalongankota.go.id 2016 (usulan tur 360\u00b0 26 spot Kauman), skycitytrans.com & garudacitizen.com Des 2026 (masuk gratis, jam toko \u00b108.00\u201320.00 per toko), YouTube terverifikasi live 25 Des 2026. Jam resmi tunggal, tarif workshop, dan tarif parkir belum terverifikasi \u2014 konfirmasi pengelola/@kampbatikkauman. Tur 360\u00b0 resmi terkini tidak ditemukan. Denah skematik tidak berskala, bukan peta GPS; jangan tertukar Kauman Solo."}, {"id": "kbKuliner", "x": 52, "z": 78, "kicker": "Kuliner \u00b7 Tepi Alun-alun", "title": "Kuliner Alun-alun \u2014 Megono, Garang Asem, Tauto, Lontong Opor", "body": "Rehat rasa di tepi alun-alun dekat kampung: nasi megono, garang asem, tauto (soto tauco khas Pekalongan), dan lontong opor adalah menu yang dicatat situs resmi kampung untuk pengunjung Kauman. Lapak kuliner juga jadi bagian bazar KBAF tiap Oktober. Harga mengikuti lapak masing-masing \u2014 tanya dulu sebelum memesan rombongan.", "facts": ["Nasi megono & tauto khas Pekalongan", "Garang asem \u00b7 lontong opor", "Harga per lapak, tanya dulu"], "src": "Sumber: riset 25 Des 2026 \u2014 kampoengbatikkauman.com (situs resmi kampung), pekalongankota.go.id (KBAF 2025 17 Okt 2025; KBAF 2026 edisi ke-9 23\u201325 Okt 2026; regenerasi 4 Nov 2026: \u00b18 bengkel produksi, 30\u201340 pengusaha; Omah Kreatif), visitjawatengah.jatengprov.go.id (penetapan 2007, Omah Kreatif 2018, Omah Lawang Songo, motif), jurnal.pekalongankota.go.id 2016 (usulan tur 360\u00b0 26 spot Kauman), skycitytrans.com & garudacitizen.com Des 2026 (masuk gratis, jam toko \u00b108.00\u201320.00 per toko), YouTube terverifikasi live 25 Des 2026. Jam resmi tunggal, tarif workshop, dan tarif parkir belum terverifikasi \u2014 konfirmasi pengelola/@kampbatikkauman. Tur 360\u00b0 resmi terkini tidak ditemukan. Denah skematik tidak berskala, bukan peta GPS; jangan tertukar Kauman Solo."}, {"id": "kbInfo", "x": 58, "z": 24, "kicker": "Praktis \u00b7 Jam & Akses", "title": "Jam, Parkir & Etika Kunjung \u2014 Baca Sebelum Datang", "body": "Tidak ada jam buka resmi tunggal: panduan non-resmi terbaru mencatat toko \u00b108.00\u201320.00 WIB bervariasi per toko, sebagian tutup Minggu pagi, sementara panduan lain berselisih (08.00\u201317.00, 08.00\u201322.00) \u2014 labeli jam sebagai per-toko dan konfirmasi dulu. Akses pusat kota via Jl. Hayam Wuruk; gang sempit permukiman, jadi rombongan/Hiace parkir di jalan utama atau parkir yang disepakati lalu jalan masuk. Fasilitas: showroom bersama, ruang workshop, sekretariat, lapak festival, bank/mall/hotel/restoran dan lapak alun-alun di dekatnya.", "facts": ["Jam toko \u00b108.00\u201320.00, per toko", "Rombongan parkir di jalan utama", "Konfirmasi: @kampbatikkauman"], "warn": "Jam, tarif workshop, dan tarif parkir belum terverifikasi resmi \u2014 jangan jadikan angka panduan sebagai janji; konfirmasi ke pengelola.", "src": "Sumber: riset 25 Des 2026 \u2014 kampoengbatikkauman.com (situs resmi kampung), pekalongankota.go.id (KBAF 2025 17 Okt 2025; KBAF 2026 edisi ke-9 23\u201325 Okt 2026; regenerasi 4 Nov 2026: \u00b18 bengkel produksi, 30\u201340 pengusaha; Omah Kreatif), visitjawatengah.jatengprov.go.id (penetapan 2007, Omah Kreatif 2018, Omah Lawang Songo, motif), jurnal.pekalongankota.go.id 2016 (usulan tur 360\u00b0 26 spot Kauman), skycitytrans.com & garudacitizen.com Des 2026 (masuk gratis, jam toko \u00b108.00\u201320.00 per toko), YouTube terverifikasi live 25 Des 2026. Jam resmi tunggal, tarif workshop, dan tarif parkir belum terverifikasi \u2014 konfirmasi pengelola/@kampbatikkauman. Tur 360\u00b0 resmi terkini tidak ditemukan. Denah skematik tidak berskala, bukan peta GPS; jangan tertukar Kauman Solo."}, {"id": "kbPulang", "x": 0, "z": 96, "kicker": "Penutup \u00b7 Rute Lanjutan", "title": "Pulang & Lanjut Rute Batik Pekalongan", "body": "Keluar kembali lewat gapura ke alun-alun. Rute batik Pekalongan yang masuk akal: Kauman (kampung hidup di belakang masjid) \u2192 Museum Batik di Jetayu (tiket museum terpisah) \u2192 Kampung Batik Pesindon di barat sungai (warna alam) \u2192 Grosir Batik Setono untuk belanja grosir \u2014 museum dan Setono adalah tur terpisah, bukan bagian dalam Kauman. Usulan tur virtual 360\u00b0 kota tahun 2016 sudah memetakan Kauman dalam 26 spot; tur resmi terkini tidak ditemukan, tur ini jembatan skematiknya.", "facts": ["Lanjut: Museum Batik Jetayu", "Pesindon warna alam \u00b7 Setono grosir", "Usulan 360\u00b0 2016: 26 spot Kauman"], "src": "Sumber: riset 25 Des 2026 \u2014 kampoengbatikkauman.com (situs resmi kampung), pekalongankota.go.id (KBAF 2025 17 Okt 2025; KBAF 2026 edisi ke-9 23\u201325 Okt 2026; regenerasi 4 Nov 2026: \u00b18 bengkel produksi, 30\u201340 pengusaha; Omah Kreatif), visitjawatengah.jatengprov.go.id (penetapan 2007, Omah Kreatif 2018, Omah Lawang Songo, motif), jurnal.pekalongankota.go.id 2016 (usulan tur 360\u00b0 26 spot Kauman), skycitytrans.com & garudacitizen.com Des 2026 (masuk gratis, jam toko \u00b108.00\u201320.00 per toko), YouTube terverifikasi live 25 Des 2026. Jam resmi tunggal, tarif workshop, dan tarif parkir belum terverifikasi \u2014 konfirmasi pengelola/@kampbatikkauman. Tur 360\u00b0 resmi terkini tidak ditemukan. Denah skematik tidak berskala, bukan peta GPS; jangan tertukar Kauman Solo."}];
+function buildKaumanbatikScene(){
+  var sc=new THREE.Scene();
+  sc.background=new THREE.Color(0xbfe9f7);
+  sc.fog=new THREE.Fog(0xe2f4fa,420,1900);
+  tour.scene=sc;
+  tour.camera=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,0.1,3600);
+  tour.hemi=new THREE.HemisphereLight(0xd8f4ff,0x7a6a4a,0.98);sc.add(tour.hemi);
+  tour.sun=new THREE.DirectionalLight(0xfff2d8,2.3);
+  tour.sun.position.set(-260,320,220);tour.sun.castShadow=true;
+  tour.sun.shadow.mapSize.set(innerWidth<760?1024:2048,innerWidth<760?1024:2048);
+  tour.sun.shadow.camera.left=-340;tour.sun.shadow.camera.right=340;
+  tour.sun.shadow.camera.top=340;tour.sun.shadow.camera.bottom=-340;
+  tour.sun.shadow.camera.far=1800;tour.sun.bias=-0.0007;
+  sc.add(tour.sun);
+  tour.floodlights=[];tour.clouds=[];
+  var WHITE=0xf8f4e8,CREAM=0xf3e5c3,TRUNK=0x4a3826,TEAL=0x0e7c8c,
+      PAVE=0xe8dcc0,STONE=0x8d8378,LEAF=0x2f7a44,DLEAF=0x1d5233,GRASS=0x5da244,
+      RED=0xc22e24,YELLOW=0xffc531,ORANGE=0xf26d21,PINK=0xf472b6,GREY=0x9aa3ab,
+      BROWN=0x7c4a21,WOOD=0xa9743f,GLASS=0x9fd8e8,NAVY=0x14324a,BLUE=0x2563eb,
+      ASPH=0x3c4148,PURPLE=0x7c3aed,ROOF=0x8a4a3a,INDIGO=0x2b3a8f,
+      SOGA=0x9a5b1e,MAROON=0x7a1f2b;
+  var seedK=20261225201;
+  function prnd(){seedK=(seedK*16807)%2147483647;return (seedK-1)/2147483646;}
+  var flags=[],butterflies=[],boats=[],foam=[];
+  var CLOTH=[PINK,BLUE,YELLOW,TEAL,PURPLE,ORANGE,INDIGO,MAROON,0x1e6b4a,RED];
+  function point(x,y,z,inten,dist,color){
+    var pl=new THREE.PointLight(color||0xffc98a,0,dist||110,1.6);
+    pl.position.set(x,y,z);pl.userData.intensity=inten||340;pl.visible=false;
+    sc.add(pl);tour.floodlights.push(pl);return pl;
+  }
+  function collider(x,z,hw,hd,y){tour.colliders.push({x:x,z:z,hw:hw,hd:hd,y:y==null?0:y});}
+  function flat(w,d,c,x,y,z,ry){var m=tBox(sc,w,0.18,d,c,x,y,z,ry||0);m.castShadow=false;return m;}
+  function sign(lines,w,h,x,z,ry,bg,y){
+    var gy=y==null?0:y;
+    tCyl(sc,0.09,0.11,3.6,TRUNK,x-Math.cos(ry||0)*w*0.32,gy+1.8,z+Math.sin(ry||0)*w*0.32,6);
+    tCyl(sc,0.09,0.11,3.6,TRUNK,x+Math.cos(ry||0)*w*0.32,gy+1.8,z-Math.sin(ry||0)*w*0.32,6);
+    placeSign(sc,lines,w,h,x,gy+3.4,z,ry||0,bg||"#063b4d","#ffffff","#ffc531");
+  }
+  function tree(x,z,s){
+    var g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(s||1);sc.add(g);
+    tCyl(g,0.2,0.32,3.6,TRUNK,0,1.8,0,7).castShadow=false;
+    var c1=tSph(g,2.5,LEAF,0,4.9,0);c1.scale.y=0.85;c1.castShadow=false;
+    var c2=tSph(g,1.7,DLEAF,1.4,4,0.5);c2.scale.y=0.8;c2.castShadow=false;
+  }
+  function lamp(x,z){
+    tCyl(sc,0.09,0.13,5.2,NAVY,x,2.6,z,7).castShadow=false;
+    var bulb=tSph(sc,0.42,0xfff2cf,x,5.5,z);bulb.castShadow=false;
+    tCone(sc,0.7,0.6,NAVY,x,6.05,z,8).castShadow=false;
+  }
+  function bench(x,z,ry){
+    var g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry||0;sc.add(g);
+    tBox(g,3.2,0.22,1,WOOD,0,0.85,0);tBox(g,3.2,0.9,0.18,WOOD,0,1.5,-0.45);
+    tBox(g,0.25,0.85,0.9,NAVY,-1.3,0.42,0);tBox(g,0.25,0.85,0.9,NAVY,1.3,0.42,0);
+    collider(x,z,1.8,0.8,0);
+  }
+  function clothLine(x,z,ry,n){
+    var g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry||0;sc.add(g);
+    var w=n*3.4;
+    tCyl(g,0.09,0.12,4.6,TRUNK,-w/2,2.3,0,6).castShadow=false;
+    tCyl(g,0.09,0.12,4.6,TRUNK,w/2,2.3,0,6).castShadow=false;
+    tBox(g,w,0.14,0.14,WOOD,0,4.5,0).castShadow=false;
+    for(var i=0;i<n;i++){
+      var c=tBox(g,2.7,3.4,0.12,CLOTH[Math.floor(prnd()*CLOTH.length)],-w/2+1.9+i*3.4,2.7,0);
+      c.castShadow=false;
+      tBox(g,2.7,0.5,0.14,YELLOW,-w/2+1.9+i*3.4,4.15,0).castShadow=false;
+    }
+  }
+  function showroom(x,z,ry,w,label,sub,wall,roofC){
+    var g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry||0;sc.add(g);
+    tBox(g,w,6.4,11,wall,0,3.2,0);
+    var rf=tCone(g,w*0.72,3.6,roofC,0,8.2,0,4);rf.rotation.y=0.785;rf.scale.set(1,1,0.62);
+    tBox(g,w*0.86,0.45,3.4,roofC,0,4.7,6.4);
+    tBox(g,w*0.7,3,0.3,GLASS,0,1.9,5.6).castShadow=false;
+    for(var i=0;i<4;i++){
+      var cl=tBox(g,1.9,2.7,0.12,CLOTH[Math.floor(prnd()*CLOTH.length)],-w*0.3+i*w*0.2,2.1,5.85);
+      cl.castShadow=false;
+    }
+    tBox(g,2.2,3.6,0.3,BROWN,w*0.36,1.8,5.6).castShadow=false;
+    placeSign(g,[label,sub],Math.min(w*0.95,22),2.9,0,6.1,5.9,0,"#5b2d16","#ffffff","#ffc531");
+    var c=Math.cos(ry||0),s=Math.sin(ry||0);
+    collider(x,z,Math.abs(c)*w/2+Math.abs(s)*5.8,Math.abs(s)*w/2+Math.abs(c)*5.8,0);
+  }
+  function house(x,z,ry,wall,roofC){
+    var g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry||0;sc.add(g);
+    tBox(g,13,5.6,10,wall,0,2.8,0);
+    var rf=tCone(g,9.6,3.4,roofC,0,7.3,0,4);rf.rotation.y=0.785;rf.scale.set(1,1,0.68);
+    tBox(g,2,3.4,0.3,BROWN,-2.6,1.7,5.1).castShadow=false;
+    tBox(g,2.6,2,0.3,GLASS,2.8,3,5.1).castShadow=false;
+    var c=Math.cos(ry||0),s=Math.sin(ry||0);
+    collider(x,z,Math.abs(c)*6.8+Math.abs(s)*5.4,Math.abs(s)*6.8+Math.abs(c)*5.4,0);
+  }
+  /* ---- tanah, alun-alun, jalan, gang ---- */
+  flat(760,760,0x8fbf6a,0,-0.95,0);
+  flat(420,320,0xd9c9a3,0,0.0,-4);
+  flat(150,64,GRASS,26,0.06,116);                    /* alun-alun */
+  flat(138,52,0x74b657,26,0.11,116);
+  flat(460,16,ASPH,0,0.1,86);                        /* jalan tepi alun-alun */
+  for(var dx=-210;dx<=210;dx+=16)flat(7,0.7,WHITE,dx,0.22,86);
+  flat(11,168,PAVE,0,0.1,2);                         /* Gang 1 utama */
+  flat(150,10,PAVE,18,0.1,-8);                       /* Gang 5 timur */
+  flat(120,10,PAVE,-16,0.08,34);                     /* gang barat festival */
+  flat(10,110,PAVE,-42,0.08,-6);                     /* gang pranggok barat */
+  flat(110,10,PAVE,6,0.08,-44);                      /* gang galeri selatan */
+  sign(["JL. HAYAM WURUK","Akses pusat kota · parkir rombongan di jalan utama"],18,3.4,-46,76,0,"#063b4d");
+  sign(["GANG 1 KAUMAN","Gang utama 4-5 m · 14 gang bernomor"],15,3.2,-10,44,1.57,"#5b2d16");
+  sign(["GANG 5 KAUMAN","Omah Kreatif Hayam Wuruk No.2 · galeri rumahan"],16,3.2,14,0,0,"#5b2d16");
+  /* ---- Masjid Agung Al-Jami' eksterior (barat alun-alun) ---- */
+  (function masjid(){
+    var g=new THREE.Group();g.position.set(-66,0,116);g.rotation.y=1.57;sc.add(g);
+    tBox(g,34,8,26,WHITE,0,4,0);
+    [[30,4.5,22,10.2],[23,4,17,14.4],[16,3.6,12,18.2]].forEach(function(q){
+      var rf=tCone(g,q[0]*0.72,q[1],TEAL,0,q[3],0,4);rf.rotation.y=0.785;rf.scale.set(1,1,q[2]/q[0]);});
+    tCyl(g,0.5,0.7,4,YELLOW,0,21.8,0,8).castShadow=false;
+    for(var i=0;i<5;i++)tBox(g,3,4.6,0.3,GLASS,-12+i*6,3.4,13.1).castShadow=false;
+    tBox(g,40,0.5,8,ROOF,0,5.4,16.5);
+    for(var p=0;p<6;p++)tCyl(g,0.35,0.35,5.4,WHITE,-17.5+p*7,2.7,19.6,7).castShadow=false;
+    tCyl(g,1.6,2.1,30,WHITE,24,15,8,10);
+    tCone(g,3.4,6,TEAL,24,33,8,10);
+    tCyl(g,0.3,0.4,3.4,YELLOW,24,37.4,8,7).castShadow=false;
+    collider(-66,116,16,20,0);
+    placeSign(sc,["MASJID AGUNG AL-JAMI'","Sejak 1852 · eksterior saja, izin takmir untuk masuk"],22,3.6,-44,8.8,116,1.57,"#1e6b4a","#ffffff","#ffc531");
+  })();
+  bench(8,104,3.14);bench(44,104,3.14);bench(26,128,0);
+  tree(-16,132,1.2);tree(66,132,1.15);tree(66,100,1);tree(-16,100,1.05);
+  lamp(-8,92);lamp(60,92);
+  /* ---- gapura + papan masuk gratis ---- */
+  [-9,9].forEach(function(x){
+    tBox(sc,4.6,14,4.6,MAROON,x,7,72);collider(x,72,3.2,3.2,0);
+    var tr=tCone(sc,4.6,3.8,SOGA,x,15.9,72,4);tr.rotation.y=0.785;
+    tBox(sc,5.2,1,5.2,YELLOW,x,11.6,72).castShadow=false;
+  });
+  tBox(sc,27,3,1.6,NAVY,0,13.4,72);
+  placeSign(sc,["KAMPOENG BATIK KAUMAN","Pekalongan Timur · di belakang Masjid Agung Al-Jami'"],26,3.8,0,13.4,73.2,0,"#5b2d16","#ffffff","#ffc531");
+  sign(["MASUK KAMPUNG GRATIS","Belanja & workshop per pengelola · @kampbatikkauman"],17,3.4,20,66,0,"#1e6b4a");
+  sign(["BUKAN KAUMAN SOLO","Ini Kauman Pekalongan · kampung warga, izin foto"],15,3.2,-22,66,0,"#c22e24");
+  /* ---- lorong mural gang 1 ---- */
+  [-8.5,8.5].forEach(function(x,side){
+    for(var i=0;i<4;i++){
+      var z=60-i*9;
+      tBox(sc,1.2,6.4,8.4,CLOTH[(i+side*4)%CLOTH.length],x,3.2,z).castShadow=false;
+      var sun=tSph(sc,1.5,YELLOW,x+(side?-0.8:0.8),4.6,z);sun.scale.x=0.3;sun.castShadow=false;
+      var wav=tBox(sc,0.5,1.1,6.4,WHITE,x+(side?-0.8:0.8),2,z);wav.castShadow=false;
+    }
+    collider(x,46,1.4,19,0);
+  });
+  sign(["LORONG MURAL KAUMAN","Spot foto · lampu artistik saat KBAF Oktober"],15,3.2,0,28,0,"#7c3aed");
+  clothLine(-18,52,1.57,4);clothLine(18,52,1.57,4);
+  /* papan penunjuk gang */
+  tCyl(sc,0.16,0.2,8,TRUNK,-7,4,34,8);
+  placeSign(sc,["GG.5 → OMAH KREATIF GALERI","← PRANGGOK · FESTIVAL KBAF ↑"],15,3,-7,7,34,0,"#063b4d","#ffffff","#ffc531");
+  /* ---- Omah Lawang Songo ---- */
+  (function lawangSongo(){
+    var g=new THREE.Group();g.position.set(40,0,48);g.rotation.y=3.14;sc.add(g);
+    tBox(g,24,7.6,14,CREAM,0,3.8,0);
+    var rf=tCone(g,17,4.4,ROOF,0,9.8,0,4);rf.rotation.y=0.785;rf.scale.set(1,1,0.6);
+    for(var d=0;d<3;d++)tBox(g,2.6,4.6,0.3,BROWN,-7+d*7,2.3,7.1).castShadow=false;
+    for(var w2=0;w2<4;w2++)tBox(g,2.4,2.2,0.3,GLASS,-9+w2*6,5.6,7.1).castShadow=false;
+    tBox(g,25,0.5,4,SOGA,0,5,8.6);
+    for(var p=0;p<5;p++)tCyl(g,0.3,0.3,5,WHITE,-11+p*5.5,2.5,10.2,7).castShadow=false;
+    collider(40,48,13,8.6,0);
+    placeSign(sc,["OMAH LAWANG SONGO","9 pintu: 3 depan 3 tengah 2 samping 1 belakang · interior cek izin"],19,3.4,40,8.6,39.4,3.14,"#5b2d16","#ffffff","#ffc531");
+  })();
+  house(72,48,3.14,WHITE,TEAL);house(-72,20,1.57,CREAM,ROOF);house(84,-36,-1.57,CREAM,MAROON);
+  house(-84,-64,0,WHITE,TEAL);house(56,-72,0,CREAM,SOGA);house(-20,-76,0,WHITE,ROOF);
+  /* ---- Gang 5 + Omah Kreatif ---- */
+  showroom(24,-20,0,18,"GALERI GANG 5","Beli langsung dari pembuatnya",WHITE,PINK);
+  showroom(48,-20,0,18,"GALERI RUMAHAN","Tulis · cap · kombinasi, tanya dulu",CREAM,TEAL);
+  (function omahKreatif(){
+    var g=new THREE.Group();g.position.set(66,0,-8);g.rotation.y=-1.57;sc.add(g);
+    tBox(g,30,9,16,WHITE,0,4.5,0);
+    var rf=tCone(g,21,5,MAROON,0,11.5,0,4);rf.rotation.y=0.785;rf.scale.set(1,1,0.58);
+    tBox(g,24,3.6,0.3,GLASS,0,2.4,8.1).castShadow=false;
+    for(var i=0;i<6;i++){
+      var cl=tBox(g,2.4,3.2,0.12,CLOTH[i*2%CLOTH.length],-10+i*4,2.6,8.35);cl.castShadow=false;}
+    tBox(g,31,0.5,4.4,TEAL,0,6.2,9.6);
+    placeSign(g,["OMAH KREATIF KAUMAN","Showroom bersama PKBK 2018 · workshop tanya pengelola"],24,3.4,0,8,8.4,0,"#5b2d16","#ffffff","#ffc531");
+    collider(66,-8,9.6,16,0);
+  })();
+  clothLine(30,2,0,5);clothLine(52,2,0,4);
+  sign(["JAM TOKO ±08.00-20.00","Bervariasi per toko · sebagian tutup Minggu pagi"],16,3.4,58,16,0,"#0e7c8c");
+  /* ---- pranggok canting + cap ---- */
+  (function pranggok(){
+    flat(34,26,PAVE,-42,0.09,16);
+    for(var i=0;i<3;i++){
+      var x=-52+i*10;
+      tBox(sc,7,0.4,3.6,WOOD,x,1.5,22);collider(x,22,3.9,2.3,0);
+      var kain=tBox(sc,6,0.16,3,CLOTH[i*3],x,1.85,22);kain.castShadow=false;
+      tCyl(sc,0.34,0.42,0.9,MAROON,x+2.6,2.1,20.6,8).castShadow=false;
+    }
+    [[-52,INDIGO],[-42,SOGA],[-32,MAROON]].forEach(function(v){
+      tCyl(sc,2.6,2.9,2.3,STONE,v[0],1.15,10,12);collider(v[0],10,3.1,3.1,0);
+      var dye=tCyl(sc,2.3,2.3,0.3,v[1],v[0],2.35,10,12);dye.castShadow=false;
+    });
+    clothLine(-42,2,0,6);
+    sign(["PRANGGOK CANTING","Ngengreng · canting · celup · pelorodan"],16,3.4,-42,30,0,"#5b2d16");
+  })();
+  (function cap(){
+    flat(34,24,PAVE,-42,0.09,-20);
+    for(var i=0;i<3;i++){
+      var x=-52+i*10;
+      tBox(sc,7,1.1,4,STONE,x,0.55,-14);collider(x,-14,3.9,2.4,0);
+      var kain=tBox(sc,6,0.16,3.2,CLOTH[i*2+1],x,1.25,-14);kain.castShadow=false;
+    }
+    for(var c2=0;c2<5;c2++){
+      tBox(sc,1.9,1.9,0.5,SOGA,-56,1.6,-22-c2*2.8).castShadow=false;
+      tCyl(sc,0.12,0.12,1.3,WOOD,-56,2.9,-22-c2*2.8,6).castShadow=false;
+    }
+    [[-44,TEAL],[-34,PURPLE]].forEach(function(v){
+      tCyl(sc,2.6,2.9,2.3,STONE,v[0],1.15,-26,12);collider(v[0],-26,3.1,3.1,0);
+      var dye=tCyl(sc,2.3,2.3,0.3,v[1],v[0],2.35,-26,12);dye.castShadow=false;
+    });
+    sign(["PRANGGOK CAP","Cap tembaga bermalam · bedakan dari printing"],16,3.4,-42,-6,0,"#5b2d16");
+  })();
+  /* ---- lab motif ---- */
+  (function motif(){
+    var labels=["JLAMPRANG","ENCIM","BUKETAN","PARANG","BENJI","PAKEM KAUMANAN"];
+    for(var i=0;i<6;i++){
+      var x=-30+i*7.4;
+      tBox(sc,6.4,8.6,0.5,CLOTH[i%CLOTH.length],x,4.3,-52).castShadow=false;
+      tBox(sc,6.4,1.1,0.55,YELLOW,x,8.2,-52).castShadow=false;
+      placeSign(sc,[labels[i]],6.2,1.5,x,2.2,-51.6,0,"#063b4d","#ffffff","#ffc531");
+    }
+    collider(-11,-52,24,1.6,0);
+    sign(["LAB MOTIF KAUMAN","Arab-India · Tionghoa · Eropa · Pakem Kaumanan 2021"],17,3.4,-11,-42,0,"#7c3aed");
+  })();
+  /* ---- galeri selatan + pewarna alam/IPAL ---- */
+  showroom(16,-56,0,18,"GALERI KELUARGA","Kain · kemeja · tas · sandal batik",WHITE,INDIGO);
+  showroom(40,-56,0,18,"SHOWROOM GANG","±40 pelaku · ±8 bengkel aktif 2026",CREAM,MAROON);
+  (function ipal(){
+    flat(30,20,PAVE,-52,0.09,-56);
+    [[-60,0x1e6b4a],[-52,SOGA],[-44,INDIGO]].forEach(function(v){
+      tCyl(sc,3.4,3.7,3,STONE,v[0],1.5,-58,14);collider(v[0],-58,3.9,3.9,0);
+      var dye=tCyl(sc,3,3,0.3,v[1],v[0],3.1,-58,14);dye.castShadow=false;
+    });
+    tBox(sc,20,2.2,3,TEAL,-52,1.1,-48);collider(-52,-48,10.6,2,0);
+    clothLine(-52,-68,0,6);
+    sign(["PEWARNA ALAM & IPAL","Produksi hijau KBAF 2026 · limbah terkelola"],16,3.4,-52,-42,0,"#1e6b4a");
+  })();
+  /* ---- lapangan festival KBAF ---- */
+  flat(56,40,GRASS,-58,0.07,56);
+  flat(48,32,0x74b657,-58,0.12,56);
+  (function stage(){
+    tBox(sc,28,2,13,WOOD,-58,1,72);collider(-58,72,15,7.4,0);
+    [-13,13].forEach(function(o){tCyl(sc,0.3,0.36,11,NAVY,-58+o,5.5,67,8);tCyl(sc,0.3,0.36,11,NAVY,-58+o,5.5,77,8);});
+    var rf=tCone(sc,19,4.6,MAROON,-58,13.4,72,4);rf.rotation.y=0.785;rf.scale.set(1,1,0.5);
+    placeSign(sc,["KAUMAN BATIK ART FEST","Tiap Oktober · pameran fashion show bazar UMKM"],24,3.8,-58,9.6,65.2,3.14,"#7a1f2b","#ffffff","#ffc531");
+    for(var i=0;i<6;i++){
+      var bn=tBox(sc,3.6,5.4,0.14,CLOTH[i*2],-71+i*5.2,4.6,64.8);bn.castShadow=false;
+    }
+  })();
+  [[-78,44,RED],[-38,44,TEAL],[-78,64,ORANGE],[-38,64,PINK]].forEach(function(m){
+    tBox(sc,9,4,6,CREAM,m[0],2,m[1]);collider(m[0],m[1],5.4,3.8,0);
+    var rf2=tCone(sc,7,2.4,m[2],m[0],5.2,m[1],4);rf2.rotation.y=0.785;rf2.scale.set(1,1,0.72);
+  });
+  sign(["BAZAR KBAF","8 lapak batik + kuliner · cek tanggal Oktober"],15,3.2,-58,38,0,"#c2410c");
+  bench(-66,52,0);bench(-50,52,3.14);lamp(-34,56);lamp(-82,56);
+  /* ---- kuliner tepi alun-alun ---- */
+  showroom(52,66,3.14,18,"NASI MEGONO & TAUTO","Kuliner khas Pekalongan · harga per lapak",CREAM,ORANGE);
+  showroom(76,66,3.14,18,"GARANG ASEM · LONTONG OPOR","Rehat tepi alun-alun",WHITE,TEAL);
+  [[40,58],[64,58]].forEach(function(p){
+    tCyl(sc,0.12,0.16,4.4,TRUNK,p[0],2.2,p[1],6);
+    var um=tCone(sc,4.4,1.8,YELLOW,p[0],5,p[1],9);um.castShadow=false;
+    tBox(sc,4.2,0.4,2.6,WOOD,p[0],1.1,p[1]);collider(p[0],p[1],2.6,1.8,0);});
+  sign(["KULINER ALUN-ALUN","Megono · garang asem · tauto · lontong opor"],15,3.2,52,50,0,"#c2410c");
+  /* pohon, lampu gang, bendera */
+  [[-20,-64],[76,-64],[-96,8],[96,24],[96,-52],[-96,-36],[12,-88],[-64,-88]].forEach(function(p){tree(p[0],p[1],1+prnd()*0.35);});
+  [[6,64],[-6,18],[6,-18],[-6,-58],[24,-2],[48,-2],[-36,34],[-48,-34],[16,-38],[40,-38]].forEach(function(p){lamp(p[0],p[1]);});
+  for(var fl=-3;fl<=3;fl++){tCyl(sc,0.09,0.12,9,NAVY,fl*11,4.5,78,6).castShadow=false;
+    var fg=tBox(sc,3.6,1.5,0.1,CLOTH[fl+3],fl*11+1.9,8.2,78);fg.castShadow=false;}
+  point(0,10,72,320,300);point(0,9,34,300,300);point(58,9,-8,300,300);
+  point(-42,9,0,280,280);point(-58,10,56,320,320,0xffb37a);point(26,9,104,280,280);
+  tour.groundY=0;
+  addAmbient(sc,{type:"photo",x:4,z:64,ry:3.14,shirt:0xffc531,pants:0x334155,say:"Gapura Kauman, masuknya gratis"});
+  addAmbient(sc,{type:"walk",x:0,z:44,ry:3.14,shirt:0xf472b6,pants:0xffffff,say:"Mural gang 1 cantik buat foto"});
+  addAmbient(sc,{type:"queue",x:52,z:-2,ry:1.57,shirt:0x0e7c8c,pants:0x1e3a5f,say:"Omah Kreatif, tanya paket workshopnya"});
+  addAmbient(sc,{type:"sit",x:-42,z:18,ry:3.14,shirt:0x7a1f2b,pants:0xffffff,say:"Menyanting Jlamprang itu sabar"});
+  addAmbient(sc,{type:"queue",x:24,z:-46,ry:3.14,shirt:0x2563eb,pants:0x334155,say:"Beli langsung dari pembuatnya"});
+  addAmbient(sc,{type:"eat",x:52,z:56,ry:3.14,shirt:0xf26d21,pants:0xffffff,say:"Megono dan tauto dulu di alun-alun"});
+  addAmbient(sc,{type:"photo",x:-58,z:46,ry:3.14,shirt:0x7c3aed,pants:0x334155,say:"KBAF tiap Oktober, jangan sampai lewat"});
+  addAmbient(sc,{type:"walk",x:-20,z:100,ry:-1.57,shirt:0x1e6b4a,pants:0xffffff,say:"Masjid Agung 1852, kampungnya di belakang"});
+  tour.player=makePerson(0x5b2d16,0xffffff,0xffc531);
+  tour.legL=tour.player.userData.legL;tour.legR=tour.player.userData.legR;
+  tour.armL=tour.player.userData.armL;tour.armR=tour.player.userData.armR;
+  tour.body=tour.player.userData.body;
+  sc.add(tour.player);
+  tour.extras={flags:flags,butterflies:butterflies,boats:boats,foam:foam};
+}
