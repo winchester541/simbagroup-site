@@ -2765,6 +2765,7 @@ function loadTourPlace(placeId){
     else if(placeId==="bantenlama")buildBantenlamaScene();
     else if(placeId==="bidadari")buildBidadariScene();
     else if(placeId==="pramuka")buildPramukaScene();
+    else if(placeId==="cipanas")buildCipanasScene();
     else if(placeId==="ambarawa")buildAmbarawaScene();
     else if(placeId==="keratonsolo")buildKeratonsoloScene();
     else if(placeId==="mangkunegaran")buildMangkunegaranScene();
@@ -3629,6 +3630,11 @@ function enterVirtualTour(placeId){
   pramuka:{spots:PRAMUKA_SPOTS,name:"Pulau Pramuka",title:"Pulau Pramuka Jakarta \u00b7 Ibu Kota Kabupaten, Penyu Sisik & Nusa Keramba",
       note:"Ikuti riset 25 Des 2026: Pulau Pramuka ibu kota kabupaten Kepulauan Seribu padat berpenghuni ±16-16,73 ha (9 ha lama berselisih), bukan resort. Dishub Kali Adem Zona II Rp54.000 + admin Rp5.000 berangkat ±08.10/08.20 JaketBoat H-1 jam pulang 11.00 vs 12.00-14.00 berselisih, speedboat Sunda Kelapa Rp205.000/240.000 vs Rp250.000, Marina Ancol Rp215.000-235.000 masih diiklankan dan keberangkatan resmi 23 Des 2026 tetapi klaim pindah Feb-May 2026 ke Sunda Kelapa - Marina tidak dijamin layanan publik reguler konfirmasi operator H-1, Baywalk belum terverifikasi. Dermaga utama barat kanopi diperbaiki Nov 2026 selesai belum pasti, Masjid Al Makmuriyah RSUD Balai Warga, Plaza Kabupaten Tugu Adipura 2024 kedekatan kantor-RPTRA belum persis, gang homestay Rp297.000-636.000/kamar warung ikan bakar, sekolah GOR selatan, Pantai Sunrise timur pasir karang, boardwalk mangrove Rp10.000 satuan belum jelas, penangkaran penyu sisik TN retribusi resmi Rp5.000/7.500 + PNBP snorkeling Rp15.000 diving Rp25.000 vs praktik Rp15.000 + peron Rp2.000 bundel belum terbukti jam belum terverifikasi, RPTRA Tanjung Elang posisi dan jalan 70 m belum pasti, Dermaga TPI 17 perahu ditertibkan Nov 2026, Pantai Sunset barat nama dermaga belum setara, Nusa Keramba keramba apung ±5 menit perahu saja tidak bisa jalan kaki, snorkeling Pulau Air Semak Daun Gusung Patrick harga rental mandiri belum terverifikasi karang ±50% memutih 2024, diving Soft Coral 2-18 m, sepeda tarif berselisih bentor Rp5.000, tanpa zona renang/lifeguard resmi ditemukan musim barat Des-Feb cek BMKG, tanpa tur 360 resmi khusus Pramuka hanya generik Smart City, denah sintesis perkiraan.",
       objective:"Kali Adem Rp54rb Sunda Kelapa Rp205-250rb Marina belum pasti konfirmasi H-1 - dermaga utama barat kanopi Nov 2026, Masjid Al Makmuriyah RSUD, Plaza Tugu Adipura, gang homestay warung, sekolah GOR, Pantai Sunrise pasir karang, mangrove boardwalk, penyu sisik retribusi berselisih, RPTRA belum persis, TPI nelayan, sunset barat, Nusa Keramba perahu saja, snorkeling Pulau Air harga belum pasti, diving Soft Coral, sepeda bentor, tanpa zona renang resmi, selesai konfirmasi dulu",
+      intro:{fromX:0,fromZ:118,toX:0,toZ:106,yawFrom:3.14,yawTo:3.14,
+        camX:-62,camY:66,camZ:176,rotY:0.55}},
+  cipanas:{spots:CIPANAS_SPOTS,name:"Istana Cipanas",title:"Istana Cipanas Cianjur \u00b7 Istura Gratis, Serambi Gedung Induk & Gedung Bentol",
+      note:"Ikuti riset 25 Des 2026: Istana Kepresidenan Cipanas Jl. Raya Cipanas No. 105 Cipanas Kab. Cianjur kaki Gunung Gede ±1.100 mdpl ±26 ha, istana presiden tertua asal 1740/pembangunan 1742-1746 berselisih. Kunjungan publik Istura gratis berpemandu pra-daftar rombongan bukan walk-in: jadwal resmi terakhir Setneg 15 Jul 2022 Sel-Kam 09.00-12.00 WIB daftar online H-2 isturacipanas.istanapresiden.go.id, protap surat H-5, Istura masih gratis per DPR 21 May 2026 dan rombongan terdokumentasi 26 Feb 2025, jadwal terkini 2025/2026 belum terverifikasi, minimum rombongan tidak ditemukan, solo belum terverifikasi. Publik TIDAK masuk Gedung Induk 982 m2, hanya serambi depan/kiri/kanan menurut video resmi 2020, interior tur ini virtual saja. Alur resmi 2017 Gedung Induk, Pemandian Air Panas, Gedung Bentol, Herbalia, Museum terakhir. Paviliun Pandawa interior belum terverifikasi, Abimanyu dan Antareja berselisih/belum pasti, belerang air panas diklaim dua arah, berendam/renang/pancing belum terverifikasi, Bentol 1954 interior publik belum terverifikasi, museum aturan anak 2017 kini belum pasti, masjid Baiturrahim internal, hutan lindung 2,5 ha Telaga Kahit embung kandang ±19 kuda grounds akses belum pasti, View 360 Setneg kosong terverifikasi live 25 Des 2026, jam sekunder dan parkir berselisih jangan dipakai, TBN dan Pasar Cipanas terpisah harga TBN Rp50rb vs Rp68.175 berselisih. Denah rekonstruksi jarak dipadatkan.",
+      objective:"Istura gratis rombongan pra-daftar Sel-Kam 09.00-12.00 acuan Setneg 2022 terkini belum terverifikasi — gerbang Jl Raya Cipanas 105 titip ponsel?, Gedung Induk serambi saja tidak masuk 1740 vs 1742, interior virtual sanering 1965, serambi belakang Gede-Pangrango, paviliun Pandawa interior?, air panas belerang berselisih, kolam?, Bentol 1954?, Herbalia 300+, museum akhir alur 2017, masjid internal, hutan lindung embung, kandang 19 kuda, sejarah 1953-2010, TBN pasar terpisah, 360 kosong cek resmi, selesai",
       intro:{fromX:0,fromZ:118,toX:0,toZ:106,yawFrom:3.14,yawTo:3.14,
         camX:-62,camY:66,camZ:176,rotY:0.55}},
   ambarawa:{spots:AMBARAWA_SPOTS,name:"Museum Kereta Api Ambarawa",title:"Museum Kereta Api Ambarawa \u00b7 Willem I, Rel Gigi & Kereta Tuntang",
@@ -7009,6 +7015,13 @@ if(tour.extras&&tour.place==="tmii"&&!REDUCED){
     if(bdx9.flags)bdx9.flags.forEach(function(fl,i){fl.rotation.y=Math.sin(t*2.6+i*1.6)*0.3;});
     if(bdx9.butterflies)bdx9.butterflies.forEach(function(bf,i){bf.position.x=bf.userData.x0+Math.sin(t*0.9+i*2.1)*5;bf.position.z=bf.userData.z0+Math.cos(t*0.7+i*1.7)*4;bf.position.y=bf.userData.y0+Math.sin(t*2.3+i)*1.6;bf.rotation.y=Math.sin(t*0.9+i)*0.9;});
   }
+  if(tour.extras&&tour.place==="cipanas"&&!REDUCED){
+    var cpx9=tour.extras;
+    if(cpx9.cpSteam)cpx9.cpSteam.forEach(function(sm){sm.position.y=(sm.userData.y0||6)+Math.sin(t*1.6+(sm.userData.ph||0))*0.35;});
+    if(cpx9.cpLeds)cpx9.cpLeds.forEach(function(led,i){var s3=1+Math.sin(t*3+i*1.2)*0.16;led.scale.set(s3,s3,s3);});
+    if(cpx9.flags)cpx9.flags.forEach(function(fl,i){fl.rotation.y=Math.sin(t*2.6+i*1.6)*0.3;});
+    if(cpx9.butterflies)cpx9.butterflies.forEach(function(bf,i){bf.position.x=bf.userData.x0+Math.sin(t*0.9+i*2.1)*5;bf.position.z=bf.userData.z0+Math.cos(t*0.7+i*1.7)*4;bf.position.y=bf.userData.y0+Math.sin(t*2.3+i)*1.6;bf.rotation.y=Math.sin(t*0.9+i)*0.9;});
+  }
   if(tour.extras&&tour.place==="pramuka"&&!REDUCED){
     var pmx9=tour.extras;
     if(pmx9.pmWaves)pmx9.pmWaves.forEach(function(wv){wv.position.y=wv.userData.y0+Math.sin(t*1.8+wv.userData.ph)*0.12;});
@@ -7412,6 +7425,7 @@ if(tour.place==="istiqlal")return ikGround(x,z); if(tour.place==="seribu")return
   if(tour.place==="bantenlama")return bantenlamaGround(x,z);
   if(tour.place==="bidadari")return bidadariGround(x,z);
   if(tour.place==="pramuka")return pramukaGround(x,z);
+  if(tour.place==="cipanas")return cipanasGround(x,z);
   if(tour.place==="ambarawa")return ambarawaGround(x,z);
   if(tour.place==="keratonsolo")return keratonsoloGround(x,z);
   if(tour.place==="mangkunegaran")return mangkunegaranGround(x,z);
@@ -7607,6 +7621,7 @@ if(tour.place==="istiqlal")return ikBlocked(x,z,curH); if(tour.place==="seribu")
   if(tour.place==="bantenlama")return bantenlamaBlocked(x,z,curH);
   if(tour.place==="bidadari")return bidadariBlocked(x,z,curH);
   if(tour.place==="pramuka")return pramukaBlocked(x,z,curH);
+  if(tour.place==="cipanas")return cipanasBlocked(x,z,curH);
   if(tour.place==="ambarawa")return ambarawaBlocked(x,z,curH);
   if(tour.place==="keratonsolo")return keratonsoloBlocked(x,z,curH);
   if(tour.place==="mangkunegaran")return mangkunegaranBlocked(x,z,curH);
@@ -7853,6 +7868,7 @@ if(tour.place==="istiqlal")return drawIkMap(); if(tour.place==="seribu")return d
   if(tour.place==="bantenlama")return drawBantenlamaMap();
   if(tour.place==="bidadari")return drawBidadariMap();
   if(tour.place==="pramuka")return drawPramukaMap();
+  if(tour.place==="cipanas")return drawCipanasMap();
   if(tour.place==="ambarawa")return drawAmbarawaMap();
   if(tour.place==="keratonsolo")return drawKeratonsoloMap();
   if(tour.place==="mangkunegaran")return drawMangkunegaranMap();
@@ -9514,6 +9530,7 @@ if(tour.place==="istiqlal")return{x0:-112,x1:112,z0:-112,z1:112};
   if(tour.place==="bantenlama")return{x0:-96,x1:96,z0:-118,z1:124};
   if(tour.place==="bidadari")return{x0:-96,x1:96,z0:-118,z1:124};
   if(tour.place==="pramuka")return{x0:-96,x1:96,z0:-118,z1:124};
+  if(tour.place==="cipanas")return{x0:-96,x1:96,z0:-118,z1:124};
   if(tour.place==="ambarawa")return{x0:-96,x1:96,z0:-118,z1:124};
   if(tour.place==="elingbening")return{x0:-96,x1:96,z0:-118,z1:124};
   if(tour.place==="dusunsemilir")return{x0:-96,x1:96,z0:-118,z1:124};
@@ -10174,6 +10191,7 @@ function drawBigMap(){
   else if(tour.place==="bantenlama")drawBantenlamaDenah(g,cv.width,cv.height,true,mapView.scale);
   else if(tour.place==="bidadari")drawBidadariDenah(g,cv.width,cv.height,true,mapView.scale);
   else if(tour.place==="pramuka")drawPramukaDenah(g,cv.width,cv.height,true,mapView.scale);
+  else if(tour.place==="cipanas")drawCipanasDenah(g,cv.width,cv.height,true,mapView.scale);
   else if(tour.place==="ambarawa")drawAmbarawaDenah(g,cv.width,cv.height,true,mapView.scale);
   else if(tour.place==="keratonsolo")drawKeratonsoloDenah(g,cv.width,cv.height,true,mapView.scale);
   else if(tour.place==="mangkunegaran")drawMangkunegaranDenah(g,cv.width,cv.height,true,mapView.scale);
@@ -31302,6 +31320,13 @@ var SPOT_MEDIA={
     pmSnorkel:{id:"L2DyRkXsC7w",start:603,end:663,label:"snorkeling Pulau Air Gusung Patrick, chapter terverifikasi live 10:03-12:35",date:"YouTube terverifikasi live riset 25 Des 2026, terbit 25 Agu 2026, klip segmen terverifikasi"},
     pmKeramba:{id:"mVVBaRk-OD8",start:1266,end:1326,label:"checkout menuju Nusa Keramba saat sunset, segmen terverifikasi live 21:06-22:33",date:"YouTube terverifikasi live riset 25 Des 2026, terbit 2 Okt 2026, klip segmen terverifikasi"},
     pmLanes:{id:"3ENr3udvSk8",label:"jalan pagi kampung homestay atap merah pepohonan motor, hanya pembukaan terverifikasi live",date:"YouTube terverifikasi live riset 25 Des 2026, sekitar 1 tahun sebelumnya, segmen internal belum terverifikasi - tautan saja, tanpa lisensi semat"}
+  },
+  cipanas:{
+    cpInduk:{id:"OiQhWzLo51A",start:0,end:56,label:"Istana Cipanas resmi: Istura Virtual Gedung Induk - publik tidak masuk, lihat dari serambi, segmen terverifikasi live 0:00-0:56",date:"YouTube terverifikasi live riset 25 Des 2026, terbit 25 Jul 2020, klip segmen terverifikasi"},
+    cpRooms:{id:"OiQhWzLo51A",start:109,end:357,label:"Istana Cipanas resmi: 11 tangga kaca patri, ruang tamu kenegaraan, ruang makan sanering, Jalan Seribu Pandang - interior virtual saja, segmen terverifikasi live 1:49-5:57",date:"YouTube terverifikasi live riset 25 Des 2026, terbit 25 Jul 2020, klip segmen terverifikasi"},
+    cpSerambi:{id:"OiQhWzLo51A",start:383,end:411,label:"Istana Cipanas resmi: serambi belakang, segmen terverifikasi live 6:23-6:51",date:"YouTube terverifikasi live riset 25 Des 2026, terbit 25 Jul 2020, klip segmen terverifikasi"},
+    cpKuda:{id:"DJNAY9_ANag",start:84,end:248,label:"LEMBUR PAKUAN CHANNEL: instalasi kuda Istana Cipanas, 19 kuda Sandalwood/lokal, kandang direnovasi, segmen terverifikasi live 1:24-4:08",date:"YouTube terverifikasi live riset 25 Des 2026, sekitar May 2026, klip segmen terverifikasi"},
+    cpHutan:{id:"DJNAY9_ANag",label:"LEMBUR PAKUAN CHANNEL: hutan lindung Istana Cipanas dan sampah sungai - hanya 4 menit pertama terverifikasi, urutan sisanya ringkasan Bapenda tanpa cap waktu",date:"YouTube terverifikasi live riset 25 Des 2026, sekitar May 2026, segmen sesudah 4:08 belum terverifikasi - tautan saja, tanpa lisensi semat"}
   },
   majt:{
     mjArrival:{id:"VUCINgfgR5I",label:"MASJID AGUNG JAWA TENGAH | Wisata Religi Semarang (gud-id, 7:53, 4K)",date:"YouTube terverifikasi live riset 25 Des 2026, sekitar 1 tahun sebelumnya, segmen belum terverifikasi"},
@@ -129895,3 +129920,359 @@ function drawPramukaDenah(g,W,H,big,zoom){
   });
   drawMapSpots(m,big);
 }
+
+var CIPANAS_SPOTS=[{"id": "cpArrival", "x": 0, "z": 108, "npc": 1, "kicker": "Kedatangan · Istura Gratis, Rombongan Pra-Daftar", "title": "Istura: Gratis, Berpemandu, Bukan Walk-In", "body": "Selamat datang di miniatur Istana Kepresidenan Cipanas, Jl. Raya Cipanas No. 105, Cipanas, Kab. Cianjur, di kaki Gunung Gede ±1.100 mdpl, ±103 km dari Jakarta via Puncak, ±26 hektare. Kunjungan publiknya program Istura (Istana untuk Rakyat), gratis tanpa dipungut biaya, berpemandu dan pra-daftar sebagai rombongan — bukan datang langsung. Jadwal resmi terakhir yang ditemukan: Setneg 15 Jul 2022, Selasa–Kamis 09.00–12.00 WIB, daftar online paling lambat 2 hari kerja sebelumnya di isturacipanas.istanapresiden.go.id; prosedur surat lama di halaman ISTURA Setneg meminta permohonan tertulis diterima ≥5 hari kerja sebelumnya. Istura Cipanas masih dipromosikan gratis dalam laporan DPR RI 21 May 2026 dan kunjungan rombongan berpemandu terdokumentasi 26 Feb 2025, tetapi jadwal resmi 2025/2026 yang menggantikan aturan 2022 tidak ditemukan — jadwal terkini belum terverifikasi. Tidak ada jumlah minimum rombongan resmi yang ditemukan; akun 2025 menyebut datang sendiri akan ditolak, itu anekdot bukan aturan terbit. Istana aktif: seluruh kawasan tutup saat Presiden berkunjung.", "facts": ["Gratis, Istura berpemandu", "Sel–Kam 09.00–12.00 (Setneg 2022)", "Jadwal terkini belum terverifikasi"], "src": "Sumber: riset Istana Cipanas 25 Des 2026 — setneg.go.id/baca/index/program_istura_istana_cipanas_kembali_dibuka (Setneg 15 Jul 2022, Sel–Kam 9–12, H-2 online, gratis; indeks), setneg.go.id/baca/index/istura (protap surat ≥5 hari kerja; indeks), emedia.dpr.go.id 21 May 2026 (Istura gratis/aktif; indeks), jalanjalanbangbang.com Apr 2025 (kunjungan rombongan 26 Feb 2025; indeks). Situs pendaftaran terverifikasi live 25 Des 2026 tetapi terhalang tantangan Cloudflare, isinya belum terverifikasi.", "warn": "Jangan janjikan jadwal 2022 sebagai jadwal terkini; konfirmasi kanal resmi sebelum berangkat. Situs yang memungut biaya pendaftaran Istura patut dicurigai."}, {"id": "cpGate", "x": -38, "z": 88, "npc": 1, "kicker": "Gerbang · Jl. Raya Cipanas 105", "title": "Tiba di Gerbang Istana", "body": "Denah tur ini rekonstruksi urutan jalan dari urutan resmi berpemandu dan deskripsi spasial — denah publik resmi tidak ditemukan, jarak antar-gedung dipadatkan. Protap lama 2009 menyebut masuk via Pintu Gerbang III, parkir di area parkir istana, foto rombongan di serambi depan; akun 2025 menyebut parkir di seberang/depan, lapor kedatangan, menitipkan ponsel — rombongan hanya boleh membawa 1 ponsel + 1 kamera menurut akun itu, aturan ponsel/kamera terkini belum terverifikasi. Taman depan: air mancur kecil/kolam teratai dengan tiang bendera di depan Gedung Induk, termasuk tambahan era Megawati bersama kolam renang panas-dingin dan kolam pancing. Tarif parkir Rp5.000 motor/Rp10.000 mobil hanya klaim satu sumber sekunder, belum terverifikasi.", "facts": ["Jl. Raya Cipanas No. 105", "Denah rekonstruksi, bukan denah resmi", "Parkir belum terverifikasi"], "src": "Sumber: riset Istana Cipanas 25 Des 2026 — setneg.go.id (alamat, ±26 ha, ±1.100 m; indeks), protap 2009 via salinan SlideShare (Gerbang III; lama), jalanjalanbangbang.com 2025 (parkir, titip ponsel 1+1; indeks), jnewsonline.com (klaim parkir, tanpa sumber; indeks).", "warn": "Aturan gerbang, ponsel, dan parkir terkini belum terverifikasi — ikuti arahan petugas dan pemandu di lokasi."}, {"id": "cpInduk", "x": 38, "z": 88, "npc": 1, "kicker": "Gedung Induk · Eksterior & Serambi Saja", "title": "Gedung Induk: Publik Tidak Masuk", "body": "Gedung Induk 982 m², gedung terbesar, dinaiki 11 anak tangga berbingkai kaca patri timah menuju serambi depan. Penting: publik tidak masuk ke dalam Gedung Induk — video resmi Istana Cipanas 2020 menyatakan pengunjung langsung hanya melihat ruang-ruangnya dari serambi depan/kiri/kanan. Interior di spot berikutnya murni keistimewaan virtual. Sejarahnya berselisih: asal 1740 bangunan tuan tanah Belanda swasta (nama dieja Van Heots/Van Heuts/Van Hoots) pada masa Gubernur Jenderal Van Imhoff, versus narasi pembangunan mulai 1742 rumah musim panas Eropa yang diadaptasi tropis, tukang kayu dari Tegal/Banyumas, jati + besi cor, selesai 1746. Setneg 2022 dan DPR May 2026 menyebut dibangun 1742; Setneg 2017/2018 menyebut 1740. Pakai rumusan asal 1740 / pembangunan 1742 dan tandai selisihnya. Ini istana kepresidenan tertua di Indonesia; Van Imhoff wafat di Cipanas 1750.", "facts": ["982 m², 11 tangga, kaca patri", "Publik: serambi saja, tidak masuk", "1740 vs 1742–1746 berselisih"], "src": "Sumber: riset Istana Cipanas 25 Des 2026 — youtube.com/watch?v=OiQhWzLo51A (kanal resmi Istana Cipanas, 25 Jul 2020, 8:38, terverifikasi live: publik tidak masuk, lihat dari serambi), setneg.go.id 2017/2018/2022 (1740 vs 1742; indeks), dev-kepustakaanpresiden.perpusnas.go.id (tanah 1740; indeks), unpi-cianjur.ac.id (narasi 1742–1746; indeks).", "warn": "Jangan modelkan atau janjikan interior Gedung Induk sebagai akses publik; itu hanya tampilan virtual."}, {"id": "cpRooms", "x": -38, "z": 60, "npc": 1, "kicker": "Interior Virtual Saja · Bukan Akses Publik", "title": "Ruang-Ruang Gedung Induk (Virtual Saja)", "body": "Diorama potongan ini hanya bisa dilihat di tur virtual dan video resmi — pengunjung Istura sungguhan melihatnya dari serambi. Urutan ruang menurut video resmi 2020: serambi depan, ruang tamu kenegaraan berlantai kayu panggung (kursi Jepara 1984, lampu kristal Cekoslowakia sejak 1900, lukisan Basoeki Abdullah Merapi/Gede, karpet kujang Des 2019 menggantikan karpet Turki Soekarno), ruang makan yang juga ruang rapat presiden — di sinilah rapat kabinet 13 Des 1965 memutuskan sanering/redenominasi Rp1.000 menjadi Rp1, dan diklaim pertemuan MNLF–Filipina serta kunjungan Ratu Juliana 1971 — lalu koridor lukisan Jalan Seribu Pandang karya Soejono D.S. 1958 (judul varian beredar), ruang kerja Presiden, ruang rias Ibu Negara, kamar tidur Presiden/Wakil Presiden dan keluarga. Koleksi lukisan diklaim Basoeki Abdullah, Dullah, Soejono/Sudjojono, Lee Man Fong, Theo Meier, Affandi; hitungan 310 lukisan, 240 milik Soekarno, belum terverifikasi.", "facts": ["Virtual saja, bukan akses publik", "Sanering 13 Des 1965", "Jalan Seribu Pandang 1958"], "src": "Sumber: riset Istana Cipanas 25 Des 2026 — youtube.com/watch?v=OiQhWzLo51A (resmi, 2020, terverifikasi live, segmen ruang tamu–koridor), setneg.go.id 2017 (fasilitas/ruang; indeks). Video 2020 bukan kondisi terkini.", "warn": "Interior ini keistimewaan virtual; di lokasi asli rombongan tetap di serambi bersama pemandu."}, {"id": "cpSerambi", "x": 38, "z": 60, "npc": 1, "kicker": "Serambi Belakang · Pandang Gede-Pangrango", "title": "Serambi Belakang dan Halaman Belakang", "body": "Serambi belakang menghadap taman belakang, paviliun-paviliun, dan Gunung Gede-Pangrango — ujung urutan ruang Gedung Induk dalam video resmi 2020 (segmen 6:23–6:51). Dari sinilah alur resmi berpemandu 2017 berlanjut: Gedung Induk, lalu Pemandian Air Panas, Gedung Bentol, Taman Tanaman Hias/Herbalia, dan Museum terakhir. Fungsi Cipanas sejak awal tetirah kesehatan dan istirahat: Gubernur Jenderal, pejabat Jepang transit, lalu keluarga Presiden/Wakil Presiden sesudah kemerdekaan — analogi Camp David disebut Wikipedia. Hanya tiga Gubernur Jenderal awal abad ke-20 yang dinamai sebagai penghuni keluarga dalam satu sejarah: De Graeff, De Jonge, Tjarda van Starkenborgh-Stachouwer.", "facts": ["Pandang Gede-Pangrango", "Alur resmi 2017: Induk→Air Panas→Bentol→Herbalia→Museum"], "src": "Sumber: riset Istana Cipanas 25 Des 2026 — youtube.com/watch?v=OiQhWzLo51A segmen 6:23–6:51 (terverifikasi live), setneg.go.id/baca/index/pesona_nusantara_dalam_museum_istana_cipanas (urutan resmi 11 Sep 2017; indeks), id.wikipedia.org/wiki/Istana_Cipanas (fungsi tetirah; sekunder).", "warn": "Urutan 2017 adalah acuan alur; urutan kunjungan terkini belum terverifikasi."}, {"id": "cpPaviliun", "x": 0, "z": 38, "npc": 1, "kicker": "Paviliun Pandawa · Interior Belum Terverifikasi", "title": "Enam Paviliun Pandawa dan Tumaritis", "body": "Halaman belakang dikelilingi enam paviliun bernama Mahabharata/wayang: Yudhistira, Bima, Arjuna dibangun bertahap 1916 era Belanda, nama Pandawa diberikan Soekarno sesudah kemerdekaan; Nakula dan Sadewa paviliun kembar ±1983 era Soeharto; Abimanyu tanggalnya berselisih, dikelompokkan 1983 di sebagian sumber, sumber lain menyebut dibangun/direnovasi era Megawati ±2003. Ditambah Tumaritis I & II yang agak terpisah. Artikel Setneg 2018 juga menyebut Paviliun Antareja sebagai ruang rapat, tidak masuk enam standar — mungkin berganti nama atau tambahan, belum terverifikasi. Apakah pengunjung Istura biasa masuk interior paviliun atau hanya melihat dari luar belum terverifikasi; satu akun pengunjung mulai di Paviliun Bima dekat parkir tamu, tetapi itu kunjungan istimewa didampingi staf, bukan bukti rute standar.", "facts": ["Yudhistira·Bima·Arjuna 1916", "Nakula·Sadewa ±1983", "Interior paviliun belum terverifikasi"], "src": "Sumber: riset Istana Cipanas 25 Des 2026 — id.wikipedia.org/wiki/Istana_Cipanas dan en.wikipedia.org/wiki/Cipanas_Palace (paviliun; sekunder), setneg.go.id 2018 (Antareja; indeks), annienugraha.com (mulai Paviliun Bima, kunjungan istimewa; indeks).", "warn": "Jangan janjikan masuk paviliun; status Antareja dan tanggal Abimanyu belum terverifikasi."}, {"id": "cpAirPanas", "x": -38, "z": 14, "npc": 1, "kicker": "Pemandian Air Panas · Kandungan Belerang Berselisih", "title": "Sumber Air Panas: Berbelerang atau Tidak?", "body": "Nama Cipanas dari ci/cai (air) + panas. Pemandian tidak jauh dari paviliun: penampungan sumber air panas dan gedung pemandian berkolam panas serta bilik-bilik privat, dengan penyediaan VIP/VVVIP terpisah yang dideskripsikan; satu akun menyebut dua sumber air panas di tengah kompleks. Kandungan belerangnya berselisih dan ditampilkan apa adanya: panduan Setneg 2018 mengklaim air panas alami ini tidak mengandung belerang sehingga berendam lebih dari 1 jam diperbolehkan; sejarah resmi lama dan Wikipedia/etymologi menyebut sumbernya mengandung belerang (dan zat besi), Raffles dan du Bus menikmati pemandian belerang, Soeharto datang untuk mandi belerang. Kimianya jangan dinyatakan selesai. Apakah pengunjung Istura boleh berendam belum terverifikasi.", "facts": ["Ci + panas = air panas", "Belerang: dua klaim berlawanan", "Berendam publik belum terverifikasi"], "src": "Sumber: riset Istana Cipanas 25 Des 2026 — setneg.go.id/baca/index/menguak_7_keunikan_istana_kepresidenan_cipanas (2018, klaim tanpa belerang; indeks), dev-kepustakaanpresiden.perpusnas.go.id dan Wikipedia (klaim mengandung belerang/besi; indeks/sekunder).", "warn": "Tampilkan kedua klaim belerang; jangan janjikan berendam untuk rombongan Istura."}, {"id": "cpKolam", "x": 38, "z": 14, "npc": 1, "kicker": "Kolam · Pancing dan Renang Panas-Dingin", "title": "Kolam Pancing dan Kolam Renang", "body": "Di dekat pemandian ada kolam pancing terbuka/danau kecil, dan kolam renang air panas-dan-dingin tercantum di antara fasilitas, termasuk tambahan era Megawati bersama air mancur taman depan. Keduanya bagian dari kompleks istana aktif, bukan wahana publik: berenang atau memancing untuk pengunjung Istura belum terverifikasi, jangan dijanjikan. Spot ini titik lihat saja dalam rekonstruksi denah.", "facts": ["Kolam pancing dekat pemandian", "Renang publik belum terverifikasi"], "src": "Sumber: riset Istana Cipanas 25 Des 2026 — setneg.go.id 2017/2018 (fasilitas kolam; indeks), Wikipedia Istana Cipanas (sekunder).", "warn": "Jangan bawa perlengkapan renang/pancing berdasarkan tur ini; akses kolam belum terverifikasi."}, {"id": "cpBentol", "x": -38, "z": -12, "npc": 1, "kicker": "Gedung Bentol · Studio Soekarno 1954", "title": "Gedung Bentol, Tempat Tetirah Bung Karno", "body": "Gedung kecil, 45 m² menurut sebagian sumber, di belakang Gedung Induk sedikit ke utara/menanjak menghadap Gunung Gede-Pangrango. Dinding luar dan lantainya bertabur batu kali seperti bentol. Dibangun 1953–54/1954 atas keinginan Soekarno, arsitek R.M. Soedarsono dan F. Silaban; studio kontemplasi dan menulisnya, dengan meja, tempat tidur, kamar mandi, dan perlengkapan salat yang dideskripsikan sumber. Masuk interior untuk pengunjung Istura biasa belum terverifikasi — tamu resmi militer asing 20 Apr 2026 memang mengunjungi Gedung Benthol [sic] bersama Gedung Induk, Aula Utama, dan Museum, tetapi itu rute tamu resmi, bukan publik.", "facts": ["1953–54/1954, Soedarsono & Silaban", "Batu kali seperti bentol", "Interior publik belum terverifikasi"], "src": "Sumber: riset Istana Cipanas 25 Des 2026 — setneg.go.id/baca/index/mengintip_gedung_bentol_tempat_tetirah_bung_karno_di_istana_cipanas (1954, arsitek, interior; indeks), kodim0608cianjur.com 20 Apr 2026 (rute tamu resmi; indeks).", "warn": "Jangan janjikan masuk Gedung Bentol; yang terdokumentasi rute tamu resmi."}, {"id": "cpHerbalia", "x": 38, "z": -12, "npc": 1, "kicker": "Taman Herbalia · 300+ Koleksi Obat", "title": "Taman Herbalia Ani Yudhoyono", "body": "Taman Tanaman Hias/Herbalia adalah pemberhentian keempat alur resmi 2017 sebelum Museum. Taman Herbalia digagas Ani Bambang Yudhoyono dengan lebih dari 300 koleksi tanaman obat menurut Setneg 2022. Di sisi kiri halaman belakang Gedung Induk juga ada rumah kebun/pembibitan tanaman untuk desain taman dan hutan istana. Koleksi persis dan label tanamannya tidak dirinci riset ini, jadi miniatur menampilkannya sebagai bedeng-bedeng herbal berlabel zona, bukan daftar spesies.", "facts": [">300 koleksi tanaman obat (Setneg 2022)", "Digagas Ani Bambang Yudhoyono"], "src": "Sumber: riset Istana Cipanas 25 Des 2026 — setneg.go.id 2022 (Herbalia >300 koleksi; indeks), setneg.go.id 2017 (urutan alur; indeks).", "warn": "Daftar spesies persis belum terverifikasi; jangan petik tanaman di kawasan istana."}, {"id": "cpMuseum", "x": -38, "z": -38, "npc": 1, "kicker": "Museum · Penutup Alur Resmi 2017", "title": "Museum Istana Cipanas", "body": "Museum adalah pemberhentian terakhir alur resmi berpemandu 2017 dan interiornya terdokumentasi dikunjungi publik pada 2017: artefak Nusantara dikelompokkan Indonesia Barat/Tengah/Timur, hadiah kenegaraan, lukisan dan patung. Aturan 2017 membatasi museum untuk remaja/dewasa/orang tua, anak kecil tidak diajak masuk — status aturan itu sekarang belum terverifikasi. Perabot Jepara 1984 ada di Gedung Induk; ukiran Jepara termasuk koleksi istana. Jumlah lukisan 310 dengan 240 milik Soekarno adalah akun pemandu, belum terverifikasi.", "facts": ["Akhir alur resmi 2017", "Barat·Tengah·Timur, hadiah negara", "Aturan anak 2017, kini belum terverifikasi"], "src": "Sumber: riset Istana Cipanas 25 Des 2026 — setneg.go.id/baca/index/pesona_nusantara_dalam_museum_istana_cipanas (11 Sep 2017, urutan dan isi museum; indeks).", "warn": "Aturan usia museum terkini belum terverifikasi; tanyakan saat pendaftaran rombongan."}, {"id": "cpMasjid", "x": 38, "z": -38, "npc": 1, "kicker": "Masjid Baiturrahim · Internal Istana", "title": "Masjid Baiturrahim dan Kantor Kecil", "body": "Di sisi kiri halaman belakang Gedung Induk berdiri Masjid Baiturrahim bersama gedung-gedung kantor kecil dan rumah kebun/pembibitan. Ini masjid internal kompleks istana, bukan atraksi publik terpisah di dekat gerbang — riset ini tidak memverifikasi masjid publik terpisah dekat gerbang. Rombongan Istura mengikuti arahan pemandu soal area yang boleh dimasuki; jangan rencanakan salat berjamaah rombongan di sini tanpa konfirmasi pengelola.", "facts": ["Masjid internal istana", "Bukan atraksi publik terpisah"], "src": "Sumber: riset Istana Cipanas 25 Des 2026 — deskripsi spasial setneg.go.id/Wikipedia (masjid kiri belakang; indeks/sekunder). Masjid publik dekat gerbang tidak terverifikasi dalam riset ini.", "warn": "Konfirmasi kebutuhan salat rombongan ke pengelola sebelum berangkat."}, {"id": "cpHutan", "x": 0, "z": -52, "npc": 1, "kicker": "Hutan Lindung · Zona Perluasan, Akses Belum Pasti", "title": "Hutan Lindung, Telaga Kahit, dan Embung", "body": "Zona ini belum terverifikasi sebagai rute Istura standar, ditampilkan sebagai grounds dengan catatan akses. Hutan lindung ±2,5 hektare — satu-satunya istana dengan hutan lindung di dalam kompleks menurut Setneg 2018 — plus hutan pinus. Telaga Kahit disebut memiliki 15 mata air, pH ±8 diklaim; embung penampung hujan/Sungai Cisabuk dibangun mulai Okt 2017 bersama PUPR, dengan jogging track dan amfiteater, serta playground anak. May 2026 Gubernur Jawa Barat berjalan di hutan lindung: keluhannya Sungai Cisabuk dan Jalimun membawa sampah rumah tangga masuk istana, jeruji sampah jebol saat hujan deras, hotel/bangunan sekitar mengancam pemandangan dan keamanan, rencana Pergub membatasi tinggi/radius sekitar bangunan bersejarah (rencana, belum terverifikasi disahkan), pengendalian pinang aren berlebih, jembatan era Belanda masih berdiri.", "facts": ["Hutan lindung ±2,5 ha (Setneg 2018)", "Sampah sungai, May 2026", "Akses Istura belum terverifikasi"], "src": "Sumber: riset Istana Cipanas 25 Des 2026 — setneg.go.id 2018 (hutan lindung; indeks), bapenda.jabarprov.go.id 7–8 May 2026 (hutan, sampah, Telaga Kahit, Pergub rencana; indeks), youtube.com/watch?v=DJNAY9_ANag (May 2026, hanya ±4 menit pertama terverifikasi; sisanya ringkasan Bapenda tanpa cap waktu).", "warn": "Jangan janjikan hutan/Telaga Kahit/embung sebagai bagian rute rombongan."}, {"id": "cpKuda", "x": -38, "z": -76, "npc": 1, "kicker": "Kandang Kuda · ±19 Sandalwood", "title": "Kandang Kuda Istana", "body": "Kandang kuda menampung ±19 kuda, kebanyakan Sandalwood dari Sumbawa, per May 2026, dengan kandang baru/ditingkatkan ke standar kesejahteraan hewan, kolaborasi kedokteran hewan IPB disebut dalam transkrip video. Rombongan 2025 memang memberi makan kuda dalam kunjungan berpemandunya, dan Gubernur 2026 berjalan melewati kandang — tetapi memberi makan/menunggang untuk rombongan Istura pada umumnya belum terverifikasi sebagai hak kunjungan. Video May 2026 segmen 1:24–±4:08 terverifikasi menampilkan instalasi kuda dan kandang yang direnovasi.", "facts": ["±19 kuda, Sandalwood Sumbawa", "Kandang ditingkatkan May 2026", "Memberi makan belum tentu untuk semua"], "src": "Sumber: riset Istana Cipanas 25 Des 2026 — bapenda.jabarprov.go.id May 2026 dan youtube.com/watch?v=DJNAY9_ANag segmen 1:24–4:08 terverifikasi live 25 Des 2026, jalanjalanbangbang.com 2025 (rombongan memberi makan kuda; indeks).", "warn": "Ikuti pemandu di kandang; jangan dekati/beri makan kuda tanpa izin petugas."}, {"id": "cpSejarah", "x": 38, "z": -76, "npc": 1, "kicker": "Sejarah · Soekarno sampai Cagar Budaya", "title": "Lapisan Sejarah Cipanas", "body": "Soekarno sering tetirah mencari inspirasi pidato, terutama 17 Agustus, menamai paviliun Pandawa, menikahi Hartini di sini 7 Jul 1953 menurut video resmi (sumber lain hanya 1953), membangun Gedung Bentol 1954. Era Soeharto: Nakula/Sadewa 1983, perabot Jepara 1984. Era Megawati: renovasi/fasilitas ±2003, kaitan Abimanyu berselisih. Era SBY: pernikahan Ibas–Aliya di Cipanas 24 Nov 2011, akad di Paviliun Yudhistira menurut satu sumber, Taman Herbalia oleh Ani Yudhoyono. Penetapan cagar budaya 22 Jun 2010, SK Menteri PM.58/PW.007/MKP/2010 menurut sumber sekunder. Hitungan istana berselisih satu dari enam (lama) versus satu dari tujuh (Wikipedia kini) — Cipanasnya sendiri tidak terpengaruh. May 2026 Komisi XIII DPR mendorong anggaran dan SDM lebih kuat agar istana tidak terabaikan dan Istura diperluas — tekanan pemeliharaan, bukan penutupan; tidak ditemukan pengumuman penutupan Des 2026, tetapi pemakaian presiden bisa menutup kawasan tanpa jadwal publik.", "facts": ["Soekarno–Hartini 7 Jul 1953", "Cagar budaya 22 Jun 2010", "Tanpa pengumuman tutup Des 2026"], "src": "Sumber: riset Istana Cipanas 25 Des 2026 — youtube.com/watch?v=OiQhWzLo51A (resmi 2020), emedia.dpr.go.id 21 May 2026 (anggaran/SDM Istura; indeks), sumber sekunder penetapan cagar budaya 2010 (indeks).", "warn": "Tidak ada pengumuman tutup bukan jaminan buka; istana aktif bisa tutup untuk presiden."}, {"id": "cpSekitar", "x": -38, "z": -98, "npc": 1, "kicker": "Sekitar · Bukan Bagian Istana", "title": "Taman Bunga Nusantara dan Pasar Cipanas", "body": "Dua pemberhentian sekitar yang terpisah dari istana, tiket dan jamnya jangan dicampur. Taman Bunga Nusantara atraksi komersial terpisah, Jl. Mariwati KM 7, Kawungluwuk, Sukaresmi, ±35 hektare taman tematik. Harganya berselisih: Rp50.000/orang usia ≥4 menurut Instagram resmi via Tribun 5 Jan 2026 (Garden Tram Rp60.000, Ecotic/Exotic Tram Rp70.000, Wara-Wiri Rp20.000, Rumah Kaca Rp5.000, parkir motor Rp10.000/mobil Rp15.000/minibus Rp20.000/bus Rp25.000, jam 08.00–17.00 tiap hari) versus Rp68.175 tiket domestik di Tiket.com dicek 15 Dec 2026; halaman 2026 lain menyebut hari kerja 09.00–17.00, akhir pekan 08.00–17.00. Tampilkan rentangnya dan cek kanal resmi. Pasar Cipanas dekat istana di Jl. Raya Cipanas, jarak persis belum terverifikasi; akun lama: lantai bawah bahan basah, lantai atas bahan kering/pakaian/sekolah/rumah tangga. Kebun Raya Cibodas dan Gunung Gede-Pangrango juga di kawasan ini, tidak diriset mendalam di sini.", "facts": ["TBN terpisah, bukan istana", "TBN Rp50rb vs Rp68.175 berselisih", "Pasar Cipanas dekat gerbang"], "src": "Sumber: riset Istana Cipanas 25 Des 2026 — id.obnews.co (TBN Rp50rb Jan 2026 via IG resmi/Tribun; indeks), berangkat.biz.id (Tiket.com Rp68.175 dicek 15 Dec 2026; indeks), annienugraha.com (Pasar Cipanas; indeks).", "warn": "Harga/jam TBN belum selesai; cek kanal resmi TBN, jangan gabungkan dengan Istura gratis."}, {"id": "cpPraktis", "x": 38, "z": -98, "npc": 1, "kicker": "Praktis · 360 Resmi Kosong, Jam Sekunder Berselisih", "title": "Sebelum Berangkat: Cek Kanal Resmi", "body": "Tidak ada tur 360 resmi yang bisa dipakai: halaman Setneg View 360 Cipanas terverifikasi live 25 Des 2026 hanya menampilkan judul, tanpa isi 360. Kursus Setneg PINTAR yang diperbarui 7 Jul 2026 mencantumkan video Cipanas 12:46 dari pemandian sampai Gedung Bentol, tetapi akses publik dan apakah itu 360 belum terverifikasi. Jam-jam sekunder jangan dipakai tanpa konfirmasi: Sen–Jum 08.00–16.00/15.00 di halaman SEO 2026 tanpa sumber, Sel–Kam 09.00–14.00 plus parkir di JNEWS ±2025 tanpa sumber, Sel–Kam 08.00–15.00 plus Sab–Min 09.00–13.00 di blog vila Okt 2026. Kuota 100/hari dan syarat booster adalah aturan Jul 2022, kuota/vaksin 2025–26 belum terverifikasi, jangan tampilkan 100 sebagai terkini. Panduan Nataru Des 2026 secara eksplisit memperingatkan jangan menganggap istana buka seperti atraksi komersial.", "facts": ["View 360 Setneg kosong (live 25 Des 2026)", "Jam sekunder berselisih, jangan dipakai", "Kuota 2022 bukan kuota kini"], "src": "Sumber: riset Istana Cipanas 25 Des 2026 — setneg.go.id/baca/index/view_360 terverifikasi live kosong 25 Des 2026, pintar.setneg.go.id (video 12:46, akses belum terverifikasi; indeks), garudacitizen.com Dec 2026 (jadwal resmi terakhir 2022; indeks), jnewsonline.com (jam/parkir tanpa sumber; indeks).", "warn": "Satu-satunya pegangan: daftar rombongan lewat domain istanapresiden.go.id dan konfirmasi sebelum jalan."}, {"id": "cpFinish", "x": 0, "z": -112, "npc": 1, "kicker": "Selesai · Rekap Jujur", "title": "Selesai: Istana Tetirah, Bukan Taman Hiburan", "body": "Rekapnya: Istana Cipanas istana presiden aktif tertua, asal 1740/pembangunan 1742 berselisih, dikunjungi gratis lewat Istura berpemandu pra-daftar rombongan, jadwal resmi terakhir Sel–Kam 09.00–12.00 dari Setneg 2022 dan jadwal terkini belum terverifikasi. Publik melihat Gedung Induk dari serambi, tidak masuk; interior paviliun dan Gedung Bentol, berendam, berenang, dan memancing belum terverifikasi untuk Istura. Belerang sumber air panas diklaim dua arah. Museum menutup alur resmi 2017. Hutan lindung, Telaga Kahit, embung, dan kandang ±19 kuda adalah grounds dengan catatan akses. Taman Bunga Nusantara dan Pasar Cipanas pemberhentian terpisah berbayar/berbeda aturan. Denah tur ini rekonstruksi, jarak dipadatkan.", "facts": ["Gratis Istura, rombongan pra-daftar", "Gedung Induk serambi saja", "Banyak akses belum terverifikasi"], "src": "Sumber: riset Istana Cipanas 25 Des 2026 — seluruh sumber spot sebelumnya, dicek 25 Des 2026. Harga/jam adalah catatan terakhir dicek — verifikasi sebelum berangkat.", "warn": "Yang belum terverifikasi jangan dijanjikan ke rombongan; konfirmasi kanal resmi istana."}];
+var CIPANAS_GRAPH={"nodes": {"cpArrival": [0, 108, 1.2], "cpGate": [-38, 88, 1.2], "cpInduk": [38, 88, 1.2], "cpRooms": [-38, 60, 1.2], "cpSerambi": [38, 60, 1.2], "cpPaviliun": [0, 38, 1.2], "cpAirPanas": [-38, 14, 1.2], "cpKolam": [38, 14, 1.2], "cpBentol": [-38, -12, 1.2], "cpHerbalia": [38, -12, 1.2], "cpMuseum": [-38, -38, 1.2], "cpMasjid": [38, -38, 1.2], "cpHutan": [0, -52, 1.2], "cpKuda": [-38, -76, 1.2], "cpSejarah": [38, -76, 1.2], "cpSekitar": [-38, -98, 1.2], "cpPraktis": [38, -98, 1.2], "cpFinish": [0, -112, 1.2]}, "lines": [["cpArrival", "cpGate"], ["cpGate", "cpInduk"], ["cpInduk", "cpRooms"], ["cpRooms", "cpSerambi"], ["cpSerambi", "cpPaviliun"], ["cpPaviliun", "cpAirPanas"], ["cpAirPanas", "cpKolam"], ["cpKolam", "cpBentol"], ["cpBentol", "cpHerbalia"], ["cpHerbalia", "cpMuseum"], ["cpMuseum", "cpMasjid"], ["cpMasjid", "cpHutan"], ["cpHutan", "cpKuda"], ["cpKuda", "cpSejarah"], ["cpSejarah", "cpSekitar"], ["cpSekitar", "cpPraktis"], ["cpPraktis", "cpFinish"]]};
+function cipanasGround(x,z){return 0;}
+function cipanasBlocked(x,z,curH){
+  if(Math.abs(x)>92||z>122||z<-118)return true;
+  for(var j=0;j<tour.colliders.length;j++){
+    var c=tour.colliders[j];
+    if(c.y!=null&&Math.abs(c.y-curH)>2.6)continue;
+    if(Math.abs(x-c.x)<c.hw+0.45&&Math.abs(z-c.z)<c.hd+0.45)return true;
+  }
+  return false;
+}
+function drawCipanasMap(){
+  var cv=document.getElementById("tourMap");
+  drawCipanasDenah(cv.getContext("2d"),cv.width,cv.height,false,1);
+}
+function buildCipanasScene(){
+  var sc=new THREE.Scene();
+  sc.background=new THREE.Color(0x9fdcf5);
+  sc.fog=new THREE.Fog(0xcdeffd,480,1800);
+  tour.scene=sc;
+  tour.camera=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,0.1,3400);
+  tour.hemi=new THREE.HemisphereLight(0xd8f4ff,0x8a7a52,0.95);sc.add(tour.hemi);
+  tour.sun=new THREE.DirectionalLight(0xfff2d8,2.2);
+  tour.sun.position.set(-260,320,-200);tour.sun.castShadow=true;
+  tour.sun.shadow.mapSize.set(innerWidth<760?1024:2048,innerWidth<760?1024:2048);
+  tour.sun.shadow.camera.left=-440;tour.sun.shadow.camera.right=440;
+  tour.sun.shadow.camera.top=440;tour.sun.shadow.camera.bottom=-440;
+  tour.sun.shadow.camera.far=1800;tour.sun.shadow.bias=-0.0007;
+  sc.add(tour.sun);
+  tour.floodlights=[];tour.clouds=[];
+  var WHITE=0xffffff,CREAM=0xf7f1de,WOOD=0x8a6642,DWOOD=0x5d4630,TRUNK=0x4a3826,BLACK=0x1c1a24,
+      RED=0xc22e24,BRICK=0xa8432b,ORANGE=0xf26d21,YELLOW=0xffc531,TEAL=0x0e7c8c,PINK=0xf472b6,
+      GREEN=0x1e6b4a,LEAF=0x2f7a44,DLEAF=0x1d5233,STONE=0x8d8378,
+      GREY=0x9aa3ab,NAVY=0x14324a,PAVE=0xd9cba6,BROWN=0x7a4a2b,GOLD=0xd9a441,
+      WATER=0x1b7fa8,GLASS=0x7fd8f7,CONC=0xcfd4d8,ASPH=0x3f454d,
+      LAWN=0x57a85a,LAWN2=0x6cbb62,BLUE=0x2e6da4,ROCK=0x5d564c,ROOF=0x4a3b32;
+  var seedC=2026122531;
+  function crnd(){seedC=(seedC*16807)%2147483647;return (seedC-1)/2147483646;}
+  var flags=[],butterflies=[],leds=[],steam=[];
+  function flat(w,d,c,x,y,z,ry){var m=tBox(sc,w,0.18,d,c,x,y,z,ry||0);m.castShadow=false;return m;}
+  function collider(x,z,hw,hd){tour.colliders.push({x:x,z:z,hw:hw,hd:hd,y:0});}
+  function pathSeg(x1,z1,x2,z2,w,c){
+    var dx=x2-x1,dz=z2-z1,len=Math.sqrt(dx*dx+dz*dz),n=Math.max(2,Math.ceil(len/4));
+    for(var i=0;i<n;i++){var t=(i+0.5)/n;flat(len/n+0.4,w,c||PAVE,x1+dx*t,0.16,z1+dz*t,-Math.atan2(dz,dx));}
+  }
+  function signPost(lines,x,z,bg){
+    placeSign(sc,lines,76,6,x,13,z,0,bg||"#14324a","#ffffff","#ffc531");
+  }
+  function lampPost(x,z){
+    tCyl(sc,0.09,0.12,5.8,BLACK,x,2.9,z,7);
+    var bulb=tSph(sc,0.36,0xffe9a8,x,6,z);bulb.castShadow=false;leds.push(bulb);
+  }
+  function tree(x,z,s){
+    tCyl(sc,0.22*s,0.36*s,5.4*s,TRUNK,x,2.7*s,z,7);
+    var c1=tSph(sc,2.9*s,DLEAF,x,7.4*s,z);c1.scale.y=0.82;c1.castShadow=false;
+    var c2=tSph(sc,2.1*s,LEAF,x+1.6*s,8.8*s,z+0.8*s);c2.scale.y=0.8;c2.castShadow=false;
+    collider(x,z,0.7*s,0.7*s);
+  }
+  function pine(x,z,s){
+    tCyl(sc,0.18*s,0.3*s,6*s,TRUNK,x,3*s,z,7);
+    var c1=tCone(sc,2.6*s,7*s,DLEAF,x,8.5*s,z,8);c1.castShadow=false;
+    var c2=tCone(sc,1.8*s,5*s,LEAF,x,12*s,z,8);c2.castShadow=false;
+    collider(x,z,0.7*s,0.7*s);
+  }
+  function hipRoof(x,z,w,d,h,c){
+    var rf=tCone(sc,Math.max(w,d)*0.72,h,c||ROOF,x,0,z,4);
+    rf.rotation.y=Math.PI/4;rf.scale.set(w/Math.max(w,d),1,d/Math.max(w,d));
+    return rf;
+  }
+  function pavilion(x,z,name){
+    tBox(sc,13,6.5,10,WHITE,x,3.25,z);
+    var rf=hipRoof(x,z,15,12,3.4,ROOF);rf.position.y=8.2;
+    for(var i=-1;i<=1;i++)tCyl(sc,0.28,0.28,6.5,CREAM,x+i*4.6,3.25,z+5.6,7);
+    flat(14,3,PAVE,x,0.2,z+6.4);
+    tBox(sc,2.4,4,0.18,DWOOD,x,2,z+5.08).castShadow=false;
+    tBox(sc,2.2,2,0.16,GLASS,x-3.8,3.8,z+5.08).castShadow=false;
+    tBox(sc,2.2,2,0.16,GLASS,x+3.8,3.8,z+5.08).castShadow=false;
+    collider(x,z,7.2,5.6);
+  }
+  function figure(x,z,c){
+    tBox(sc,1.5,2.9,0.9,c,x,2.3,z).castShadow=false;
+    tSph(sc,0.62,0xf2c894,x,4.35,z).castShadow=false;
+    var hat=tCyl(sc,0.95,0.95,0.18,YELLOW,x,4.95,z,10);hat.castShadow=false;
+    tBox(sc,0.55,1.6,0.6,NAVY,x-0.4,0.8,z).castShadow=false;
+    tBox(sc,0.55,1.6,0.6,NAVY,x+0.4,0.8,z).castShadow=false;
+  }
+  /* grounds */
+  flat(196,256,LAWN,0,0.02,2);
+  flat(192,252,LAWN2,0,0.08,2);
+  flat(15,236,PAVE,0,0.14,-2);
+  flat(192,16,ASPH,0,0.14,116);
+  [88,60,38,14,-12,-38,-76,-98].forEach(function(z){flat(150,7,PAVE,0,0.13,z);});
+  /* mountain backdrop Gede-Pangrango */
+  var gede=tCone(sc,190,150,0x3d7a52,150,72,-330,9);gede.castShadow=false;
+  var pang=tCone(sc,160,125,0x2f6b47,-170,60,-350,9);pang.castShadow=false;
+  var gedeTop=tCone(sc,52,42,0x8d8378,150,132,-330,9);gedeTop.castShadow=false;
+  /* arrival + road */
+  signPost(["ISTANA CIPANAS","Istura gratis - rombongan pra-daftar"],0,100,"#14532d");
+  for(var i=0;i<5;i++){figure(-12+i*6,104,[ORANGE,TEAL,YELLOW,PINK,BLUE][i]);}
+  lampPost(-16,108);lampPost(16,108);
+  tree(-80,104,1.2);tree(80,104,1.2);tree(-84,70,1.1);tree(84,70,1.1);
+  /* gate + front garden fountain */
+  tBox(sc,2.6,10,2.6,WHITE,-50,5,88);tBox(sc,2.6,10,2.6,WHITE,-26,5,88);
+  tBox(sc,29,2.6,3,WHITE,-38,11.3,88);
+  var grf=hipRoof(-38,88,31,5,2.6,ROOF);grf.position.y=13.8;
+  collider(-50,88,1.8,1.8);collider(-26,88,1.8,1.8);
+  signPost(["GERBANG ISTANA","Jl. Raya Cipanas 105"],-38,78,"#14324a");
+  var fount=tCyl(sc,7,7.6,1.4,CONC,-66,0.7,84,18);
+  var fwater=tCyl(sc,6.2,6.2,0.5,WATER,-66,1.5,84,18);fwater.castShadow=false;
+  tCyl(sc,0.5,0.7,4.5,CONC,-66,3.4,84,8);
+  var ftop=tSph(sc,1.1,GLASS,-66,6.2,84);ftop.castShadow=false;steam.push(ftop);
+  collider(-66,84,7.6,7.6);
+  tCyl(sc,0.14,0.2,17,GREY,-66,8.5,72,7);
+  var flag=tBox(sc,6,3.4,0.14,RED,-62.8,15.2,72);flag.castShadow=false;flags.push(flag);
+  var flag2=tBox(sc,6,3.4,0.14,WHITE,-62.8,11.8,72);flag2.castShadow=false;flags.push(flag2);
+  /* Gedung Induk exterior */
+  tBox(sc,46,11,16,WHITE,58,5.5,94);
+  var irf=hipRoof(58,94,50,20,5,ROOF);irf.position.y=13.5;
+  flat(48,6,PAVE,58,0.9,84);
+  for(var ci=0;ci<9;ci++)tCyl(sc,0.42,0.42,9,CREAM,38+ci*5,5.4,82.5,8);
+  tBox(sc,48,1.2,7,CREAM,58,10.2,83.5);
+  for(var wi=0;wi<7;wi++){
+    tBox(sc,3,4.6,0.18,wi%2?GLASS:0xf2b544,40+wi*6,5.6,85.9).castShadow=false;
+  }
+  for(var st=0;st<5;st++)flat(12-st,1.6,CONC,58,0.3+st*0.22,79.5-st*0.9);
+  collider(58,94,23.6,8.6);
+  signPost(["GEDUNG INDUK 982 M2","Publik: serambi saja, tidak masuk"],38,74,"#7c2d1e");
+  tree(84,88,1.3);tree(30,96,1);
+  /* virtual interior diorama */
+  flat(52,30,WOOD,-58,0.3,60);
+  tBox(sc,52,13,1.4,CREAM,-58,6.5,46);
+  tBox(sc,1.4,13,30,CREAM,-83,6.5,60);
+  [[-74,0xf2b544],[-62,TEAL],[-50,RED],[-40,GREEN]].forEach(function(p){
+    tBox(sc,8,6,0.3,GOLD,p[0],8,46.9).castShadow=false;
+    tBox(sc,6.8,4.8,0.34,p[1],p[0],8,46.9).castShadow=false;
+  });
+  tBox(sc,20,1.2,6,DWOOD,-58,3.4,60);
+  for(var chi=0;chi<6;chi++){
+    tBox(sc,2.2,3.4,2.2,BRICK,-66+chi*3.4,1.7,55.6).castShadow=false;
+    tBox(sc,2.2,3.4,2.2,BRICK,-66+chi*3.4,1.7,64.4).castShadow=false;
+  }
+  var lamp=tSph(sc,1.8,0xffe9a8,-58,11,60);lamp.castShadow=false;leds.push(lamp);
+  collider(-58,60,10.6,3.6);collider(-58,46,26,1.4);
+  signPost(["INTERIOR VIRTUAL SAJA","Ruang tamu - ruang makan - koridor"],-38,74,"#14324a");
+  /* serambi belakang terrace */
+  flat(44,24,PAVE,58,0.5,58);
+  for(var ri=0;ri<9;ri++)tCyl(sc,0.22,0.22,3.4,WOOD,40+ri*4.5,2.2,47,6);
+  tBox(sc,40,0.5,0.5,WOOD,58,4,47);
+  for(var ci2=0;ci2<7;ci2++)tCyl(sc,0.4,0.4,8,CREAM,42+ci2*5.4,4.6,68,8);
+  tBox(sc,42,1.1,5,CREAM,58,9,68);
+  var srf=hipRoof(58,68,44,9,3,ROOF);srf.position.y=11;
+  figure(50,54,TEAL);figure(66,54,ORANGE);
+  collider(58,68,21,3);
+  signPost(["SERAMBI BELAKANG","Pandang Gede-Pangrango"],38,74-28,"#14532d");
+  /* pavilions row */
+  ["Yudhistira","Bima","Arjuna","Nakula","Sadewa","Abimanyu"].forEach(function(nm,pi){
+    pavilion(-62+pi*25,28,nm);
+  });
+  signPost(["PAVILIUN PANDAWA","Interior belum terverifikasi"],0,48,"#14324a");
+  tree(-84,38,1.2);tree(84,38,1.2);
+  /* hot spring bathhouse */
+  tBox(sc,24,8,14,CREAM,-64,4,20);
+  var brf=hipRoof(-64,20,27,17,3.6,TEAL);brf.position.y=9.8;
+  collider(-64,20,12.6,7.6);
+  [[-44,18,6],[-44,6,4.6],[-58,4,3.6]].forEach(function(p){
+    var rim=tCyl(sc,p[2],p[2]+0.5,1.3,STONE,p[0],0.65,p[1],16);
+    var w=tCyl(sc,p[2]-0.7,p[2]-0.7,0.5,0x7fd8f7,p[0],1.35,p[1],16);w.castShadow=false;
+    for(var si=0;si<3;si++){
+      var sm=tSph(sc,1.1+si*0.4,WHITE,p[0]-1.5+si*1.5,3+si*1.4,p[1]);
+      sm.castShadow=false;sm.userData={y0:3+si*1.4,ph:crnd()*6};steam.push(sm);
+    }
+    collider(p[0],p[1],p[2],p[2]);
+  });
+  signPost(["PEMANDIAN AIR PANAS","Belerang? dua klaim berselisih"],-38,26,"#0e5a74");
+  /* ponds */
+  var pond=tCyl(sc,15,15,0.6,WATER,62,0.4,16,20);pond.scale.z=0.72;pond.castShadow=false;
+  collider(62,16,14,10);
+  flat(20,11,GLASS,44,0.5,2);
+  flat(21.5,1.2,CONC,44,0.7,-3.8);flat(21.5,1.2,CONC,44,0.7,7.8);
+  figure(46,10,ORANGE);figure(78,8,TEAL);
+  tree(84,22,1.2);tree(34,22,1);
+  signPost(["KOLAM PANCING & RENANG","Akses publik belum terverifikasi"],38,26,"#0e5a74");
+  /* Gedung Bentol */
+  tBox(sc,18,7.5,13,0xd8cfc0,-60,3.75,-16);
+  var bentRf=hipRoof(-60,-16,20,15,3.2,ROOF);bentRf.position.y=9.1;
+  for(var bi=0;bi<26;bi++){
+    var bx=-68+crnd()*16,by=1+crnd()*6;
+    var bs=tSph(sc,0.55+crnd()*0.5,STONE,bx,by,-9.3);bs.castShadow=false;
+  }
+  tBox(sc,2.6,4.4,0.18,DWOOD,-60,2.2,-9.4).castShadow=false;
+  collider(-60,-16,9.6,7.1);
+  pine(-80,-8,1.1);pine(-42,-22,1);tree(-78,-24,1.1);
+  signPost(["GEDUNG BENTOL 1954","Studio Soekarno - interior ?"],-38,0,"#5d4630");
+  /* herbalia */
+  for(var hi=0;hi<4;hi++)for(var hj=0;hj<3;hj++){
+    flat(11,5.5,[LEAF,GREEN,0x7fbf4d,YELLOW][(hi+hj)%4],42+hi*13,0.55,-20+hj*8);
+    for(var hk=0;hk<4;hk++){
+      var hs=tSph(sc,0.9,DLEAF,38.5+hi*13+hk*2.4,1.5,-20+hj*8);hs.castShadow=false;
+    }
+  }
+  tBox(sc,1.6,8,1.6,WOOD,36,4,-6);tBox(sc,1.6,8,1.6,WOOD,52,4,-6);
+  tBox(sc,19,1.6,2,WOOD,44,8.6,-6);
+  collider(36,-6,1.2,1.2);collider(52,-6,1.2,1.2);
+  signPost(["TAMAN HERBALIA","300+ koleksi tanaman obat"],38,0,"#14532d");
+  /* museum */
+  tBox(sc,30,9,15,CREAM,-60,4.5,-44);
+  var mrf=hipRoof(-60,-44,33,18,3.8,BRICK);mrf.position.y=10.9;
+  for(var mi=0;mi<5;mi++)tCyl(sc,0.4,0.4,8,WHITE,-71+mi*5.5,4.6,-35.4,8);
+  tBox(sc,4,5.4,0.18,DWOOD,-60,2.7,-36.4).castShadow=false;
+  collider(-60,-44,15.6,8.1);
+  [[-74,-30],[-66,-30],[-54,-30],[-46,-30]].forEach(function(p,i){
+    tBox(sc,2.4,3,2.4,CONC,p[0],1.5,p[1]);
+    var art=tSph(sc,1.3,[GOLD,TEAL,BRICK,STONE][i],p[0],4.4,p[1]);art.castShadow=false;
+    collider(p[0],p[1],1.7,1.7);
+  });
+  signPost(["MUSEUM ISTANA","Barat - Tengah - Timur"],-38,-26,"#14324a");
+  /* mosque */
+  tBox(sc,20,8,15,WHITE,60,4,-44);
+  var dome=tSph(sc,7,TEAL,60,10.5,-44);dome.scale.y=0.85;
+  tCyl(sc,0.16,0.16,3,GOLD,60,17,-44,6);
+  tCyl(sc,1.1,1.4,17,WHITE,74,8.5,-50,9);
+  var mtop=tCone(sc,2,4,TEAL,74,19,-50,9);
+  collider(60,-44,10.6,8.1);collider(74,-50,1.8,1.8);
+  signPost(["MASJID BAITURRAHIM","Internal istana"],38,-26,"#14532d");
+  tree(42,-44,1.1);tree(82,-36,1.1);
+  /* forest + embung */
+  for(var fi=0;fi<16;fi++){
+    var fx=-84+crnd()*168;if(Math.abs(fx)<12)fx+=fx<0?-18:18;
+    pine(fx,-58+crnd()*16,0.9+crnd()*0.7);
+  }
+  flat(26,9,WATER,0,0.35,-64);
+  flat(30,2.4,STONE,0,0.6,-58.6);
+  signPost(["HUTAN LINDUNG 2,5 HA","Grounds - akses belum pasti"],0,-42,"#14532d");
+  /* stables + horses */
+  tBox(sc,26,7,12,WOOD,-64,3.5,-84);
+  var strf=hipRoof(-64,-84,29,15,3.4,ROOF);strf.position.y=8.7;
+  for(var di=0;di<4;di++)tBox(sc,3.4,4.6,0.18,DWOOD,-73+di*6,2.3,-77.9).castShadow=false;
+  collider(-64,-84,13.6,6.6);
+  for(var fe=0;fe<7;fe++){tBox(sc,0.4,2.6,0.4,WOOD,-78+fe*5,1.3,-68);tBox(sc,0.4,2.6,0.4,WOOD,-78+fe*5,1.3,-58);}
+  tBox(sc,31,0.4,0.4,WOOD,-63,2.4,-68);tBox(sc,31,0.4,0.4,WOOD,-63,2.4,-58);
+  function horse(x,z,c,ry){
+    var g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry||0;sc.add(g);
+    tBox(g,5.4,2.4,2,c,0,3.4,0);
+    var neck=tBox(g,2.6,1.1,1.1,c,3.4,4.6,0);neck.rotation.z=0.6;
+    tBox(g,2,1,0.9,c,4.9,5.6,0);
+    [[-2.1,-0.7],[2.1,-0.7],[-2.1,0.7],[2.1,0.7]].forEach(function(l){
+      tBox(g,0.55,2.6,0.55,c,l[0],1.3,l[1]).castShadow=false;
+    });
+    var tail=tBox(g,1.8,0.5,0.5,BLACK,-3.4,3.8,0);tail.rotation.z=-0.7;
+    collider(x,z,3.4,1.8);
+  }
+  horse(-68,-63,BROWN,0.3);horse(-56,-64,0x3a2a1c,-0.4);horse(-62,-70,0xc9a06a,2.8);
+  figure(-50,-66,TEAL);
+  signPost(["KANDANG KUDA","+-19 Sandalwood Sumbawa"],-38,-64,"#5d4630");
+  /* history plaza */
+  flat(44,26,PAVE,58,0.35,-76);
+  tCyl(sc,0.14,0.2,15,GREY,58,7.5,-84,7);
+  var hf=tBox(sc,5.4,3,0.14,RED,61,13.2,-84);hf.castShadow=false;flags.push(hf);
+  var hf2=tBox(sc,5.4,3,0.14,WHITE,61,10.2,-84);hf2.castShadow=false;flags.push(hf2);
+  [[42,-70,"1953"],[58,-68,"1965"],[74,-70,"2010"]].forEach(function(p){
+    tBox(sc,7,5,0.6,NAVY,p[0],3.4,p[1]);
+    collider(p[0],p[1],3.8,1);
+  });
+  signPost(["LAPISAN SEJARAH","1953 - 1965 - 2010"],38,-64,"#14324a");
+  /* surroundings: flower garden + market */
+  for(var gi=0;gi<5;gi++)flat(13,7,[PINK,RED,YELLOW,0xf2b544,0xa855f7][gi],-76+gi*15,0.5,-104);
+  for(var fi2=0;fi2<20;fi2++){
+    var fl=tSph(sc,0.55,[PINK,YELLOW,WHITE,RED][fi2%4],-80+crnd()*72,1.2,-107+crnd()*7);
+    fl.castShadow=false;
+  }
+  for(var si2=0;si2<3;si2++){
+    tBox(sc,9,4.6,7,CREAM,-70+si2*17,2.3,-90);
+    var srf2=hipRoof(-70+si2*17,-90,11,9,2.4,[ORANGE,TEAL,RED][si2]);srf2.position.y=5.8;
+    collider(-70+si2*17,-90,5.1,4.1);
+  }
+  signPost(["SEKITAR: TBN & PASAR","Terpisah, bukan istana"],-38,-86,"#a52a12");
+  /* practical info */
+  tBox(sc,24,8,13,WHITE,62,4,-102);
+  var prf=hipRoof(62,-102,27,16,3.4,TEAL);prf.position.y=9.7;
+  tBox(sc,12,5,0.3,NAVY,62,4.4,-95.3).castShadow=false;
+  collider(62,-102,12.6,7.1);
+  figure(50,-94,ORANGE);figure(56,-94,TEAL);figure(68,-94,YELLOW);
+  signPost(["CEK KANAL RESMI","360 kosong - jam berselisih"],38,-86,"#a52a12");
+  /* finish */
+  signPost(["SELESAI - ISTANA CIPANAS","Konfirmasi resmi sebelum berangkat"],0,-104,"#14532d");
+  tree(-24,-108,1.2);tree(24,-108,1.2);pine(-84,-112,1.2);pine(84,-112,1.2);
+  lampPost(-14,-98);lampPost(14,-98);lampPost(-14,38);lampPost(14,38);
+  for(var bfi=0;bfi<6;bfi++){
+    var bf=tSph(sc,0.55,0xf2b544,0,0,0);bf.scale.set(1.35,0.14,0.6);bf.castShadow=false;
+    var bx2=-50+bfi*20,bz2=70-bfi*32;
+    bf.position.set(bx2,9+bfi%3*2,bz2);
+    bf.userData={x0:bx2,z0:bz2,y0:9+bfi%3*2};
+    butterflies.push(bf);sc.add(bf);
+  }
+  for(var ci3=0;ci3<7;ci3++){
+    var cg=new THREE.Group();
+    cg.position.set(-320+crnd()*640,190+crnd()*40,-360+crnd()*560);
+    for(var cj=0;cj<4;cj++){
+      var cm=tSph(cg,7+crnd()*7,WHITE,cj*8-12,crnd()*2.4,crnd()*5);
+      cm.scale.y=0.42;cm.castShadow=false;
+    }
+    sc.add(cg);tour.clouds.push(cg);
+  }
+  addAmbient(sc,{type:"queue",x:-12,z:98,ry:3.14,shirt:0x0e7c8c,pants:0xffffff,say:"Istura gratis, tapi rombongan pra-daftar ya"});
+  addAmbient(sc,{type:"photo",x:14,z:76,ry:3.14,shirt:0xf26d21,pants:0x14324a,say:"Gedung Induk dari serambi saja, tidak masuk"});
+  addAmbient(sc,{type:"pose",x:-30,z:20,ry:0,shirt:0xffc531,pants:0x14324a,say:"Belerangnya diklaim dua arah, belum selesai"});
+  addAmbient(sc,{type:"sit",x:30,z:-70,ry:0,shirt:0x14532d,pants:0x334155,say:"Kudanya Sandalwood dari Sumbawa"});
+  addAmbient(sc,{type:"walk",path:[[0,100],[0,40],[0,-20],[0,-80],[0,-106]],shirt:0xf26d21,pants:0x14324a,speed:2.6,say:"Alur resmi berakhir di museum"});
+  tour.player=makePerson(0xf26d21,0x14324a,0xffc531);
+  tour.legL=tour.player.userData.legL;tour.legR=tour.player.userData.legR;
+  tour.armL=tour.player.userData.armL;tour.armR=tour.player.userData.armR;
+  tour.body=tour.player.userData.body;
+  sc.add(tour.player);
+  tour.extras={flags:flags,butterflies:butterflies,cpLeds:leds,cpSteam:steam};
+}
+function drawCipanasDenah(g,W,H,big,zoom){
+  var m=mapHelper(g,W,H,zoom);
+  g.fillStyle="#dff3e2";g.fillRect(0,0,W,H);
+  m.rect(0,2,196,256,"#8fbf7a");
+  m.rect(0,2,192,252,"#a8d89a");
+  m.rect(0,-2,15,236,"#d9cba6");
+  m.rect(0,116,192,16,"#3f454d");
+  m.rect(-58,88,76,34,"#d8f3dc");m.rect(58,88,76,34,"#ffffff");
+  m.rect(-58,60,76,34,"#e3dcf5");m.rect(58,60,76,34,"#d8f3dc");
+  m.rect(0,38,150,26,"#ffffff");
+  m.rect(-58,14,76,34,"#bfe9f7");m.rect(58,14,76,34,"#27a3b8");
+  m.rect(-58,-12,76,34,"#e8d9ae");m.rect(58,-12,76,34,"#7fbf4d");
+  m.rect(-58,-38,76,34,"#ffe9e5");m.rect(58,-38,76,34,"#d8f3dc");
+  m.rect(0,-54,170,26,"#1d5233");
+  m.rect(-58,-76,76,34,"#e8d9ae");m.rect(58,-76,76,34,"#d9cba6");
+  m.rect(-58,-98,76,34,"#ffd6e8");m.rect(58,-98,76,34,"#ffe9e5");
+  m.label("ISTANA CIPANAS (REKONSTRUKSI)",0,124,7,"#14532d");
+  m.label("GERBANG - TAMAN DEPAN",-58,74,6.5,"#14532d");
+  m.label("GEDUNG INDUK SERAMBI SAJA",58,74,6.5,"#7c2d1e");
+  m.label("INTERIOR VIRTUAL SAJA",-58,46,6.5,"#33565f");
+  m.label("SERAMBI BELAKANG",58,46,6.5,"#14532d");
+  m.label("PAVILIUN PANDAWA ?",0,24,6.5,"#33565f");
+  m.label("AIR PANAS BELERANG ?",-58,0,6.5,"#0e5a74");
+  m.label("KOLAM ?",58,0,6.5,"#ffffff");
+  m.label("GEDUNG BENTOL ?",-58,-26,6.5,"#5d4630");
+  m.label("TAMAN HERBALIA",58,-26,6.5,"#14532d");
+  m.label("MUSEUM",-58,-52,6.5,"#a52a12");
+  m.label("MASJID INTERNAL",58,-52,6.5,"#14532d");
+  m.label("HUTAN LINDUNG - EMBUNG",0,-66,6.5,"#ffffff");
+  m.label("KANDANG KUDA",-58,-92,6.5,"#5d4630");
+  m.label("SEJARAH",58,-92,6.5,"#33565f");
+  m.label("TBN & PASAR TERPISAH",-58,-116,6.5,"#a52a12");
+  m.label("CEK KANAL RESMI",58,-116,6.5,"#a52a12");
+  CIPANAS_GRAPH.lines.forEach(function(line){
+    m.path(line.map(function(id){return CIPANAS_GRAPH.nodes[id];}),"#ff5a3c",3);
+  });
+  drawMapSpots(m,big);
+}
+
