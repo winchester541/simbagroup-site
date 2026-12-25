@@ -1362,3 +1362,4 @@ function drawSampoernaDenah(g,W,H,big,zoom){
   SAMPOERNA_GRAPH.lines.forEach(function(line){m.path(line.map(function(id){return SAMPOERNA_GRAPH.nodes[id];}),"#ff5a3c",3);});
   drawMapSpots(m,big);
 }
+window.__chunkLoaded=(window.__chunkLoaded||{});window.__chunkLoaded["tour-c13.js"]=1;

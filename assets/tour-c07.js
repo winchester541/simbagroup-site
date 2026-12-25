@@ -12081,3 +12081,4 @@ function drawLaweyanMap(){
   var cv=document.getElementById("tourMap");
   drawLaweyanDenah(cv.getContext("2d"),cv.width,cv.height,false,1);
 }
+window.__chunkLoaded=(window.__chunkLoaded||{});window.__chunkLoaded["tour-c07.js"]=1;

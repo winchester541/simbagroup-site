@@ -636,7 +636,7 @@ var state={menu:"open",mode:"open",expanded:null,at:null,booking:null,people:2};
    avatar, camera travel, pins). Tours, data, panels and the render loop sit outside and are untouched.
    v2 adds: plan data fixes applied at runtime, merged meshes (fewer draw calls), chibi traveller avatar,
    and the Jogja sample: real regency outline, all 47 places pinned, detailed landmarks with 3 detail levels. */
-var SF={version:"8.77.1-qa",stats:{}};
+var SF={version:"8.78.2-qa",stats:{}};
 /* --- plan decisions 3-6: data fixes, applied here so the data block outside stays byte-identical --- */
 (function sfDataPatch(){
   var SOON="Virtual tour segera hadir \u2014 antrean riset & pembangunan Simba Trip.";
@@ -3395,41 +3395,67 @@ function updateTour(dt,t){}
 function updateTourMarkers(){}
 var TOUR_CHUNKS={"borobudur": [0, 0], "prambanan": [1, 1], "keraton": [1, 1], "tamansari": [1, 1], "malioboro": [1, 1], "merapi": [1, 1], "breksi": [1, 1], "heha": [1, 1], "obelix": [1, 1], "seaview": [1, 1], "pengger": [1, 1], "mangunan": [1, 1], "parangtritis": [1, 1], "timang": [1, 1], "jomblang": [1, 1], "pindul": [1, 1], "bintang": [1, 1], "alkid": [1, 1], "beringharjo": [1, 1], "ullen": [1, 2], "bhumi": [2, 2], "ibarbo": [2, 2], "suraloka": [2, 2], "ledok": [2, 2], "ratuboko": [2, 2], "candiijo": [2, 2], "indrayanti": [1, 1], "drini": [1, 1], "wediombo": [1, 1], "sadranan": [1, 1], "nglambor": [2, 2], "siung": [2, 2], "ngobaran": [2, 2], "srigethuk": [2, 2], "puncaksegoro": [2, 2], "kalibiru": [2, 2], "pulepayung": [2, 2], "waduksermo": [3, 3], "kiskendo": [3, 3], "sonobudoyo": [3, 3], "vredeburg": [3, 3], "tamanpintar": [3, 3], "jogjabay": [3, 3], "sambisari": [3, 3], "kalasan": [3, 3], "sari": [3, 3], "hehaocean": [3, 3], "dieng": [3, 3], "nepal": [3, 3], "menjer": [3, 3], "silancur": [3, 3], "bromo": [3, 3], "tumpak": [3, 3], "angkut": [3, 3], "jatim2": [3, 3], "santerra": [3, 3], "jatim1": [3, 3], "bns": [3, 3], "selecta": [4, 4], "cobanrondo": [4, 4], "jatim3": [4, 4], "cobanrais": [4, 4], "jodipan": [4, 4], "balekambang": [4, 4], "prigen": [4, 4], "petik": [4, 4], "farmhouse": [4, 4], "kawahputih": [4, 4], "greatasia": [4, 4], "floating": [4, 4], "tangkuban": [4, 4], "orchid": [4, 4], "dusun": [4, 4], "anyer": [4, 4], "carita": [4, 4], "tanjunglesung": [4, 4], "sawarna": [4, 4], "ujungkulon": [4, 5], "baduy": [5, 5], "krakatau": [5, 5], "kotatua": [5, 5], "monas": [5, 5], "tmii": [5, 5], "dufan": [5, 5], "istiqlal": [5, 5], "seribu": [5, 5], "ragunan": [5, 5], "bundaranhi": [5, 5], "gbk": [5, 5], "glodok": [5, 5], "museumgajah": [5, 5], "blokm": [5, 5], "pantjoran": [5, 5], "sundakelapa": [5, 5], "jis": [5, 5], "tebet": [5, 5], "velodrome": [5, 5], "setubabakan": [5, 5], "halim": [5, 5], "tanjungpriok": [5, 5], "tamansafari": [5, 5], "kebunraya": [5, 5], "istanabogor": [5, 5], "tugukujang": [5, 5], "curugnangka": [5, 5], "gunungmas": [5, 6], "cilember": [6, 6], "tamanbunga": [6, 6], "cibodas": [6, 6], "cibeureum": [6, 6], "gunungpadang": [6, 6], "pelabuhanratu": [6, 6], "cimaja": [6, 6], "ciletuh": [6, 6], "papandayan": [6, 6], "pangandaran": [6, 6], "greencanyon": [6, 6], "batukaras": [6, 6], "cipanasgarut": [6, 6], "darajat": [6, 6], "citumang": [6, 6], "kampungnaga": [6, 6], "masjidtasik": [6, 6], "kasepuhan": [6, 6], "sunyaragi": [6, 6], "sangcipta": [6, 6], "gunungjati": [6, 6], "trusmi": [6, 6], "kejawanan": [6, 6], "setupatok": [6, 6], "cicerem": [6, 6], "talagaremis": [6, 6], "linggarjati": [6, 6], "cibulan": [6, 7], "curugputri": [7, 7], "tamkot": [7, 7], "wadukdarma": [7, 7], "kertajati": [7, 7], "jatiwangi": [7, 7], "alimam": [7, 7], "panyaweuyan": [7, 7], "curugibun": [7, 7], "situcipanten": [7, 7], "talagamanggung": [7, 7], "cipasung": [7, 7], "lawangsewu": [7, 7], "kotalama": [7, 7], "sampookong": [7, 7], "gedongsongo": [7, 7], "saloka": [7, 7], "rawapening": [7, 7], "slamet": [7, 7], "telagasunyi": [7, 7], "cipendok": [7, 7], "alunalunpurwo": [7, 7], "museumbri": [9, 9], "banyumaslama": [9, 9], "sakatunggal": [9, 9], "sempor": [9, 9], "watukelir": [9, 9], "karangbolong": [9, 9], "pendem": [9, 9], "segaraanakan": [9, 9], "pertamina": [10, 10], "widarapayung": [10, 10], "bantenlama": [10, 10], "bidadari": [10, 10], "pramuka": [10, 10], "cipanas": [10, 10], "pandanwangi": [10, 10], "gedepangrango": [10, 10], "goalpara": [10, 10], "dairyland": [10, 10], "galunggung": [10, 10], "ciremai": [10, 10], "ulundanu": [10, 10], "tanahlot": [10, 10], "uluwatu": [10, 10], "gwk": [10, 10], "melasti": [10, 10], "pandawa": [10, 10], "jimbaran": [10, 10], "kuta": [10, 10], "nusadua": [10, 10], "sanur": [10, 10], "bajrasandhi": [10, 10], "monkeyforest": [10, 10], "tegalalang": [10, 10], "tirtaempul": [10, 10], "besakih": [10, 10], "kintamani": [10, 10], "lempuyang": [10, 10], "amed": [11, 11], "lovina": [11, 11], "jatiluwih": [11, 11], "sekumpul": [11, 11], "menjangan": [11, 11], "penida": [11, 11], "hiu": [11, 11], "karimunkota": [11, 11], "bukitlove": [11, 11], "tanjunggelam": [11, 11], "menjangankecil": [11, 11], "cemarabesar": [11, 11], "cemarakecil": [11, 11], "kemujan": [11, 11], "dewadaru": [11, 11], "rinjani": [11, 11], "trawangan": [11, 11], "meno": [11, 11], "giliair": [11, 11], "senggigi": [11, 11], "mandalika": [11, 11], "merese": [11, 11], "lumbung": [11, 11], "losari": [11, 11], "fortrotterdam": [11, 11], "rammang": [11, 11], "bantimurung": [11, 11], "tongkonan": [11, 11], "masjid99": [11, 11], "samalona": [11, 11], "transstudio": [11, 11], "bunaken": [11, 11], "manadotua": [11, 11], "siladen": [11, 11], "mantehage": [11, 11], "nain": [11, 11], "manadocity": [11, 11], "yesusmemberkati": [11, 11], "banhinkiong": [11, 11], "klabat": [11, 11], "lokon": [11, 11], "mahawu": [11, 11], "tomohon": [12, 12], "linow": [12, 12], "tondano": [12, 12], "bukitkasih": [12, 12], "ekayana": [12, 12], "woloan": [12, 12], "toba": [12, 12], "maimun": [12, 12], "almashun": [12, 12], "tjongafie": [12, 12], "mariamman": [12, 12], "belawan": [12, 12], "bukitlawang": [12, 12], "berastagi": [12, 12], "sibayak": [12, 12], "sinabung": [12, 12], "lumbini": [12, 12], "lingga": [12, 12], "sipisopiso": [12, 12], "samosir": [12, 12], "jamgadang": [12, 12], "masjidrayasumbar": [12, 12], "sianok": [12, 12], "harau": [12, 12], "maninjau": [12, 12], "singkarak": [12, 12], "mentawai": [12, 12], "marapi": [12, 12], "singgalang": [12, 12], "pagaruyung": [12, 12], "airmanis": [12, 12], "sitinurbaya": [12, 12], "ampera": [12, 12], "kutobesak": [12, 12], "kemaro": [12, 12], "masjidagungpalembang": [12, 12], "museumsmb": [12, 12], "jakabaring": [12, 12], "dempo": [12, 12], "komodo": [12, 12], "padar": [12, 12], "pinkbeach": [12, 12], "rinca": [12, 12], "mantapoint": [12, 12], "taka": [12, 12], "kanawa": [12, 12], "kelor": [12, 12], "kalong": [12, 12], "gililawa": [13, 13], "labuanbajo": [13, 13], "waecicu": [13, 13], "batucermin": [13, 13], "rangko": [13, 13], "sylvia": [13, 13], "amelia": [13, 13], "waringin": [13, 13], "parapuar": [13, 13], "piaynemo": [13, 13], "wayag": [13, 13], "arborek": [13, 13], "kabui": [13, 13], "pasirtimbul": [13, 13], "tugupahlawan": [13, 13], "sampoerna": [13, 13], "ambarawa": [7, 7], "keratonsolo": [7, 7], "mangkunegaran": [7, 7], "tjolomadoe": [7, 7], "zayed": [7, 7], "pasargede": [7, 7], "laweyan": [7, 8], "balekambangsolo": [8, 8], "sukuh": [8, 8], "cetho": [8, 8], "grojogansewu": [8, 8], "kemuning": [8, 8], "jumog": [8, 8], "ponggok": [8, 8], "plaosan": [8, 8], "sewu": [8, 8], "rawajombor": [8, 8], "baturraden": [8, 8], "jenggala": [8, 8], "menganti": [8, 8], "jatijajar": [8, 8], "telukpenyu": [8, 8], "nusakambangan": [8, 8], "suwuk": [8, 8], "logending": [8, 8], "petanahan": [8, 8], "guci": [8, 8], "pai": [8, 8], "cacaban": [8, 8], "cantel": [8, 8], "alunaluntegal": [8, 8], "monumenbahari": [8, 8], "purwahamba": [8, 8], "baronhill": [8, 8], "museumbatik": [8, 9], "pasirkencana": [9, 9], "jetayu": [9, 9], "slamaran": [9, 9], "pesindon": [9, 9], "kaumanbatik": [9, 9], "sigandu": [9, 9], "tehpoci": [9, 9], "widuri": [9, 9], "aljami": [9, 9], "mangrovepark": [9, 9], "blackcanyon": [9, 9], "bajing": [9, 9], "linggoasri": [9, 9], "pandansari": [9, 9], "ujungnegoro": [9, 9], "majt": [9, 9], "vanderwijck": [8, 8], "menarateratai": [8, 8], "elingbening": [7, 7], "dusunsemilir": [7, 7], "situgunung": [6, 6], "cimoryriverside": [6, 6], "attaawun": [6, 6], "trans": [4, 4], "angklung": [4, 4], "madaka": [4, 4]};
 var _tourScripts={};
-function tourScript(file){
-  if(_tourScripts[file])return _tourScripts[file];
-  _tourScripts[file]=new Promise(function(res,rej){
+function tourScript(file,retry){
+  /* Deploy (GitHub Pages) safety: load chunks SEQUENTIALLY after
+     tours.js, verify each chunk actually executed (marker global),
+     and retry once cache-busted. A stale/missing chunk must never
+     surface as "buildXScene is not defined" / "X_SPOTS is not defined". */
+  var key=file+(retry?"#retry":"");
+  if(_tourScripts[key])return _tourScripts[key];
+  _tourScripts[key]=new Promise(function(res,rej){
     var el=document.createElement("script");
-    el.src="assets/"+file+"?v="+SF.version;
-    el.onload=function(){res();};el.onerror=function(){delete _tourScripts[file];rej(new Error(file));};
+    el.src="assets/"+file+"?v="+SF.version+(retry?"&r="+Date.now():"");
+    el.onload=function(){
+      var ok=file==="tours.js"?!!window.__toursReady
+        :!!(window.__chunkLoaded&&window.__chunkLoaded[file]);
+      if(ok){
+        /* A stale cached chunk may have thrown (and shown #err) before the
+           cache-busted retry succeeded — clear that stale overlay. */
+        var errEl=document.getElementById("err");
+        if(errEl&&/is not defined/.test(errEl.textContent||"")){
+          errEl.style.display="none";errEl.textContent="";
+        }
+        res();
+      }
+      else if(!retry){delete _tourScripts[key];tourScript(file,true).then(res,rej);}
+      else{delete _tourScripts[key];rej(new Error(file+" tidak termuat (deploy/cache)"));}
+    };
+    el.onerror=function(){
+      if(!retry){delete _tourScripts[key];tourScript(file,true).then(res,rej);}
+      else{delete _tourScripts[key];rej(new Error(file));}
+    };
     document.body.appendChild(el);});
-  return _tourScripts[file];
+  return _tourScripts[key];
 }
 function tourChunkFiles(placeId){
   var r=TOUR_CHUNKS[placeId];if(!r)return null;
   var files=[];for(var c=r[0];c<=r[1];c++)if(c>0)files.push("tour-c"+(c<10?"0":"")+c+".js");
   return files;
 }
+function loadTourFiles(files){
+  return tourScript("tours.js").then(function(){
+    return files.reduce(function(p,f){
+      return p.then(function(){return tourScript(f);});
+    },Promise.resolve());
+  });
+}
 function preloadTour(placeId){
   var files=tourChunkFiles(placeId);if(!files)return;
-  tourScript("tours.js").then(function(){
-    return Promise.all(files.map(tourScript));
-  }).catch(function(){});
+  loadTourFiles(files).catch(function(){});
 }
 function startVirtualTour(placeId){
   var files=tourChunkFiles(placeId);
   if(!files){placeId="borobudur";files=[];}
-  if(window.__toursReady&&files.length===0){window.__startVirtualTourReal(placeId);return;}
-  document.getElementById("tourLoadingTitle").textContent="Memuat Virtual Tour…";
+  document.getElementById("tourLoadingTitle").textContent="Memuat Virtual Tour\u2026";
   document.getElementById("tourLoadingText").textContent="Mengunduh dunia 3D-nya. Sebentar ya.";
   document.getElementById("tourLoading").classList.add("show");
-  tourScript("tours.js").then(function(){
-    return Promise.all(files.map(tourScript));
-  }).then(function(){
+  loadTourFiles(files).then(function(){
     document.getElementById("tourLoading").classList.remove("show");
     if(window.__startVirtualTourReal)window.__startVirtualTourReal(placeId);
+    else toast("Virtual tour belum siap \u2014 ketuk lagi ya.");
   }).catch(function(){
     document.getElementById("tourLoading").classList.remove("show");
-    toast("Virtual tour gagal dimuat — koneksi tersendat, ketuk lagi ya.");
+    toast("Virtual tour gagal dimuat \u2014 koneksi tersendat, ketuk lagi ya.");
   });
 }
 

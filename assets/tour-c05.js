@@ -14461,3 +14461,4 @@ function drawGunungmasMap(){
   var cv=document.getElementById("tourMap");
   drawGunungmasDenah(cv.getContext("2d"),cv.width,cv.height,false,1);
 }
+window.__chunkLoaded=(window.__chunkLoaded||{});window.__chunkLoaded["tour-c05.js"]=1;

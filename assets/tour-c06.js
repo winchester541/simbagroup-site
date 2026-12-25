@@ -14620,3 +14620,4 @@ function drawCibulanMap(){
   var cv=document.getElementById("tourMap");
   drawCibulanDenah(cv.getContext("2d"),cv.width,cv.height,false,1);
 }
+window.__chunkLoaded=(window.__chunkLoaded||{});window.__chunkLoaded["tour-c06.js"]=1;

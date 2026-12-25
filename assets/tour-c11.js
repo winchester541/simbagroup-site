@@ -6806,12 +6806,7 @@ var RAMMANG_GRAPH={"nodes": {"rmLayout": [0, 108, 1.2], "rmPier": [-38, 88, 1.2]
 function rammangGround(x,z){return 0;}
 function rammangBlocked(x,z,curH){
   if(Math.abs(x)>92||z>122||z<-118)return true;
-  for(var j=0;j<tour.colliders.length;j++){
-    var c=tour.colliders[j];
-    if(c.y!=null&&Math.abs(c.y-curH)>2.6)continue;
-    if(Math.abs(x-c.x)<c.hw+0.45&&Math.abs(z-c.z)<c.hd+0.45)return true;
-  }
-  return false;
+  return colliderHit(x,z,curH);
 }
 function drawRammangMap(){
   var cv=document.getElementById("tourMap");
@@ -6845,6 +6840,7 @@ function buildRammangScene(){
   function collider(x,z,hw,hd){tour.colliders.push({x:x,z:z,hw:hw,hd:hd,y:0});}
   function signPost(lines,x,z,bg){placeSign(sc,lines,76,6,x,13,z,0,bg||"#14532d","#ffffff","#ffc531");}
   function lampPost(x,z){
+    collider(x,z,0.3,0.3);
     tCyl(sc,0.09,0.12,5.8,BLACK,x,2.9,z,7);
     var bulb=tSph(sc,0.36,0xffe9a8,x,6,z);bulb.castShadow=false;leds.push(bulb);
   }
@@ -6863,6 +6859,7 @@ function buildRammangScene(){
     collider(x,z,0.6*s,0.6*s);
   }
   function figure(x,z,shirt){
+    collider(x,z,0.55,0.55);
     tCyl(sc,0.42,0.52,2.6,shirt,x,2.5,z,8);
     tSph(sc,0.52,0xc98d64,x,4.4,z);
     tBox(sc,0.95,1.5,0.65,PURPLE,x,1.0,z);
@@ -6873,7 +6870,7 @@ function buildRammangScene(){
     var cap=tSph(sc,r*0.78,DLEAF,x,h+1,z);cap.scale.y=0.34;cap.castShadow=false;
     var mid=tCyl(sc,r*0.86,r*0.94,h*0.4,KARST2,x,h*0.62,z,7);
     mid.rotation.y=wrnd()*3;
-    collider(x,z,r*0.95,r*0.95);
+    collider(x,z,r*1.0,r*1.0);
   }
   function stilt(x,z,s,ry){
     var g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry||0;sc.add(g);
@@ -6888,6 +6885,7 @@ function buildRammangScene(){
     collider(x,z,4.4*s,3.4*s);
   }
   function jolloro(x,z,ry,c){
+    collider(x,z,1.7,11.2);
     var g=new THREE.Group();g.position.set(x,0.5,z);g.rotation.y=ry||0;sc.add(g);
     tBox(g,2.6,1.1,15,c||TEAL,0,0.6,0);
     var bow=tCone(g,1.5,4.4,c||TEAL,0,0.8,9.4,4);bow.rotation.x=Math.PI/2;bow.rotation.y=Math.PI/4;
@@ -6940,7 +6938,7 @@ function buildRammangScene(){
   jolloro(-30,30,0.04,RED);
   signPost(["DERMAGA 3 BERUA","Tiket 7rb domestik 15rb asing"],38,68,"#14532d");
   /* boardwalk over paddies */
-  flat(44,3.4,WOOD,28,0.8,40);
+  flat(44,3.4,WOOD,28,0.8,40);collider(28,40,22,1.7);
   for(var bw=0;bw<8;bw++)tCyl(sc,0.14,0.14,1.6,DWOOD,10+bw*5.4,0.4,40,6);
   /* Berua stilt houses */
   stilt(40,52,1,0);stilt(56,44,0.92,0.2);stilt(48,30,0.95,-0.15);stilt(64,58,0.88,0.1);
@@ -6948,7 +6946,7 @@ function buildRammangScene(){
   figure(38,44,TEAL);figure(52,52,PURPLE);
   /* Gua Berlian */
   karst(-52,8,11,38);
-  tBox(sc,7,9,2,BLACK,-44,4.5,8);
+  tBox(sc,7,9,2,BLACK,-44,4.5,8);collider(-44,8,3.5,1.2);
   for(var si=0;si<5;si++){
     var st=tCone(sc,0.55,3.2,YELLOW,-46.6+si*1.3,7.4,9.2,6);
     st.rotation.x=Math.PI;st.castShadow=false;
@@ -7000,7 +6998,7 @@ function buildRammangScene(){
   tree(24,96,1.05);tree(-58,100,1);tree(70,-48,1.05);tree(-64,-52,1);
   lampPost(-2,70);lampPost(18,70);lampPost(-2,-30);lampPost(18,-30);lampPost(-2,-98);lampPost(18,-98);
   for(var pf=0;pf<5;pf++){
-    tCyl(sc,0.12,0.12,9,WOOD,-8+pf*8,4.5,100,6);
+    tCyl(sc,0.12,0.12,9,WOOD,-8+pf*8,4.5,100,6);collider(-8+pf*8,100,0.3,0.3);
     var fl=tBox(sc,2.6,1.5,0.14,[RED,YELLOW,TEAL,PINK,ORANGE][pf],-6.6+pf*8,8.2,100);
     flags.push(fl);
   }
@@ -10840,3 +10838,4 @@ function drawMahawuDenah(g,W,H,big,zoom){
   });
   drawMapSpots(m,big);
 }
+window.__chunkLoaded=(window.__chunkLoaded||{});window.__chunkLoaded["tour-c11.js"]=1;

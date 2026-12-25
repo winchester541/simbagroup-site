@@ -15983,3 +15983,4 @@ var UK_GRAPH={
   ["ukTicket","ukHonje","ukHandeuleum","ukSafety"],
   ["ukSnorkel","ukKrakatau"]]
 };
+window.__chunkLoaded=(window.__chunkLoaded||{});window.__chunkLoaded["tour-c04.js"]=1;

@@ -12130,4 +12130,4 @@ function drawPulePayungDenah(g,W,H,big,zoom){
   });
   drawMapSpots(m,big);
 }
-
+window.__chunkLoaded=(window.__chunkLoaded||{});window.__chunkLoaded["tour-c02.js"]=1;

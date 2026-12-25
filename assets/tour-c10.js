@@ -9220,3 +9220,4 @@ function drawLempuyangDenah(g,W,H,big,zoom){
   });
   drawMapSpots(m,big);
 }
+window.__chunkLoaded=(window.__chunkLoaded||{});window.__chunkLoaded["tour-c10.js"]=1;

@@ -14826,3 +14826,4 @@ var ULLEN_GRAPH={
   ["kaswa","facilities","garden"],["inscription","boutique"],
  ["kaswa","inscription"],["kampung","back"],["photo","arcaE","djagadRamp"]]
 };
+window.__chunkLoaded=(window.__chunkLoaded||{});window.__chunkLoaded["tour-c01.js"]=1;
