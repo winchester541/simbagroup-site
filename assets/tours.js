@@ -2766,6 +2766,10 @@ function loadTourPlace(placeId){
     else if(placeId==="bidadari")buildBidadariScene();
     else if(placeId==="pramuka")buildPramukaScene();
     else if(placeId==="cipanas")buildCipanasScene();
+    else if(placeId==="pandanwangi")buildPandanwangiScene();
+    else if(placeId==="gedepangrango")buildGedepangrangoScene();
+    else if(placeId==="goalpara")buildGoalparaScene();
+    else if(placeId==="dairyland")buildDairylandScene();
     else if(placeId==="ambarawa")buildAmbarawaScene();
     else if(placeId==="keratonsolo")buildKeratonsoloScene();
     else if(placeId==="mangkunegaran")buildMangkunegaranScene();
@@ -2839,7 +2843,7 @@ function loadTourPlace(placeId){
       placeId==="merapi"?MERAPI_GRAPH:
       placeId==="breksi"?BREKSI_GRAPH:
       placeId==="heha"?HEHA_GRAPH:
-      placeId==="obelix"?OBELIX_GRAPH:placeId==="seaview"?SEAVIEW_GRAPH:placeId==="pengger"?PENGER_GRAPH:placeId==="mangunan"?MANGUNAN_GRAPH:placeId==="parangtritis"?PARANGTRITIS_GRAPH:placeId==="timang"?TIMANG_GRAPH:placeId==="jomblang"?JOMBLANG_GRAPH:placeId==="pindul"?PINDUL_GRAPH:placeId==="bintang"?BINTANG_GRAPH:placeId==="alkid"?ALKID_GRAPH:placeId==="beringharjo"?BERINGHARJO_GRAPH:placeId==="ullen"?ULLEN_GRAPH:placeId==="bhumi"?BHUMI_GRAPH:placeId==="ibarbo"?IBARBO_GRAPH:placeId==="suraloka"?SURALOKA_GRAPH:placeId==="ledok"?LEDOK_GRAPH:placeId==="ratuboko"?RATUBOKO_GRAPH:placeId==="candiijo"?CANDIIJO_GRAPH:placeId==="indrayanti"?INDRAYANTI_GRAPH:placeId==="drini"?DRINI_GRAPH:placeId==="wediombo"?WEDIOMBO_GRAPH:placeId==="sadranan"?SADRANAN_GRAPH:placeId==="nglambor"?NGLAMBOR_GRAPH:placeId==="siung"?SIUNG_GRAPH:placeId==="ngobaran"?NGOBARAN_GRAPH:placeId==="srigethuk"?SRIGETHUK_GRAPH:placeId==="puncaksegoro"?PUNCAKSEGORO_GRAPH:placeId==="kalibiru"?KALIBIRU_GRAPH:placeId==="pulepayung"?PULEPAYUNG_GRAPH:placeId==="waduksermo"?WADUKSERMO_GRAPH:placeId==="kiskendo"?KISKENDO_GRAPH:placeId==="sonobudoyo"?SONOBUDOYO_GRAPH:placeId==="vredeburg"?VREDEBURG_GRAPH:placeId==="tamanpintar"?TAMANPINTAR_GRAPH:placeId==="jogjabay"?JOGJABAY_GRAPH:placeId==="sambisari"?SAMBISARI_GRAPH:placeId==="kalasan"?KALASAN_GRAPH:placeId==="sari"?SARI_GRAPH:placeId==="hehaocean"?HEHAOCEAN_GRAPH:placeId==="dieng"?DIENG_GRAPH:placeId==="nepal"?NEPAL_GRAPH:placeId==="menjer"?MENJER_GRAPH:placeId==="silancur"?SILANCUR_GRAPH:placeId==="bromo"?BROMO_GRAPH:placeId==="tumpak"?TUMPAK_GRAPH:placeId==="angkut"?ANGKUT_GRAPH:placeId==="jatim2"?JATIM2_GRAPH:placeId==="santerra"?SANTERRA_GRAPH:placeId==="jatim1"?JATIM1_GRAPH:placeId==="bns"?BNS_GRAPH:placeId==="selecta"?SELECTA_GRAPH:placeId==="cobanrondo"?COBANRONDO_GRAPH:placeId==="jatim3"?JATIM3_GRAPH:placeId==="cobanrais"?COBANRAIS_GRAPH:placeId==="jodipan"?JODIPAN_GRAPH:placeId==="balekambang"?BALEKAMBANG_GRAPH:placeId==="prigen"?PRIGEN_GRAPH:placeId==="farmhouse"?FARM_GRAPH:placeId==="kawahputih"?KP_GRAPH:placeId==="greatasia"?GAA_GRAPH:placeId==="floating"?FLOAT_GRAPH:placeId==="petik"?PETIK_GRAPH:placeId==="madaka"?MADAKA_GRAPH:placeId==="tangkuban"?TP_GRAPH:placeId==="orchid"?ORCHID_GRAPH:placeId==="dusun"?DUSUN_GRAPH:placeId==="anyer"?ANYER_GRAPH:placeId==="carita"?CARITA_GRAPH:placeId==="tanjunglesung"?TL_GRAPH:placeId==="sawarna"?SW_GRAPH:placeId==="ujungkulon"?UK_GRAPH:placeId==="baduy"?BD_GRAPH:placeId==="krakatau"?KK_GRAPH:placeId==="kotatua"?KT_GRAPH:placeId==="monas"?MN_GRAPH:placeId==="tmii"?TM_GRAPH:placeId==="dufan"?DF_GRAPH:placeId==="istiqlal"?IK_GRAPH:placeId==="seribu"?SR_GRAPH:placeId==="ragunan"?RG_GRAPH:placeId==="bundaranhi"?BH_GRAPH:placeId==="gbk"?GB_GRAPH:placeId==="glodok"?GL_GRAPH:placeId==="museumgajah"?MG_GRAPH:placeId==="blokm"?BM_GRAPH:placeId==="pantjoran"?PJ_GRAPH:placeId==="sundakelapa"?SK_GRAPH:placeId==="jis"?JIS_GRAPH:placeId==="tebet"?TEBET_GRAPH:placeId==="velodrome"?VELODROME_GRAPH:placeId==="setubabakan"?SETUBABAKAN_GRAPH:placeId==="halim"?HALIM_GRAPH:placeId==="tanjungpriok"?TANJUNGPRIOK_GRAPH:placeId==="tamansafari"?TAMANSFARI_GRAPH:placeId==="kebunraya"?KEBUNRAYA_GRAPH:placeId==="istanabogor"?ISTANABOGOR_GRAPH:placeId==="tugukujang"?TUGUKUJANG_GRAPH:placeId==="curugnangka"?CURUGNANGKA_GRAPH:placeId==="gunungmas"?GUNUNGMAS_GRAPH:placeId==="cilember"?CILEMBER_GRAPH:placeId==="tamanbunga"?TAMANBUNGA_GRAPH:placeId==="cibodas"?CIBODAS_GRAPH:placeId==="pelabuhanratu"?PELABUHANRATU_GRAPH:placeId==="cimaja"?CIMAJA_GRAPH:placeId==="ciletuh"?CILETUH_GRAPH:placeId==="pangandaran"?PANGANDARAN_GRAPH:placeId==="greencanyon"?GREENCANYON_GRAPH:placeId==="batukaras"?BATUKARAS_GRAPH:placeId==="cipanasgarut"?CIPANASGARUT_GRAPH:placeId==="darajat"?DARAJAT_GRAPH:placeId==="citumang"?CITUMANG_GRAPH:placeId==="kampungnaga"?KAMPUNGNAGA_GRAPH:placeId==="masjidtasik"?MASJIDTASIK_GRAPH:placeId==="papandayan"?PAPANDAYAN_GRAPH:placeId==="gunungpadang"?GUNUNGPADANG_GRAPH:placeId==="cibeureum"?CIBEUREUM_GRAPH:placeId==="situgunung"?SITUGUNUNG_GRAPH:placeId==="cimoryriverside"?CIMORYRIVERSIDE_GRAPH:placeId==="attaawun"?ATTAAWUN_GRAPH:placeId==="trans"?TRANS_GRAPH:placeId==="angklung"?SAU_GRAPH:placeId==="kasepuhan"?KASEPUHAN_GRAPH:placeId==="sunyaragi"?SUNYARAGI_GRAPH:placeId==="sangcipta"?SANGCIPTA_GRAPH:placeId==="trusmi"?TRUSMI_GRAPH:placeId==="kejawanan"?KEJAWANAN_GRAPH:placeId==="setupatok"?SETUPATOK_GRAPH:placeId==="cibulan"?CIBULAN_GRAPH:placeId==="wadukdarma"?WADUKDARMA_GRAPH:placeId==="kertajati"?KERTAJATI_GRAPH:placeId==="jatiwangi"?JATIWANGI_GRAPH:placeId==="alimam"?ALIMAM_GRAPH:placeId==="panyaweuyan"?PANYAWEUYAN_GRAPH:placeId==="curugibun"?CURUGIBUN_GRAPH:placeId==="situcipanten"?SITUCIPANTEN_GRAPH:placeId==="talagamanggung"?TALAGAMANGGUNG_GRAPH:placeId==="saloka"?SALOKA_GRAPH:placeId==="slamet"?SLAMET_GRAPH:placeId==="telagasunyi"?TELAGASUNYI_GRAPH:placeId==="rawapening"?RAWAPENING_GRAPH:placeId==="ambarawa"?AMBARAWA_GRAPH:placeId==="keratonsolo"?KERATONSOLO_GRAPH:placeId==="mangkunegaran"?MANGKUNEGARAN_GRAPH:placeId==="tjolomadoe"?TJOLOMADOE_GRAPH:placeId==="zayed"?ZAYED_GRAPH:placeId==="pasargede"?PASARGEDE_GRAPH:placeId==="laweyan"?LAWEYAN_GRAPH:placeId==="balekambangsolo"?BALEKAMBANGSOLO_GRAPH:placeId==="sukuh"?SUKUH_GRAPH:placeId==="cetho"?CETHO_GRAPH:placeId==="grojogansewu"?GROJOGAN_GRAPH:placeId==="elingbening"?ELINGBENING_GRAPH:placeId==="dusunsemilir"?DUSUNSEMILIR_GRAPH:placeId==="gedongsongo"?GEDONGSONGO_GRAPH:placeId==="sampookong"?SAMPOOKONG_GRAPH:placeId==="kotalama"?KOTALAMA_GRAPH:placeId==="lawangsewu"?LAWANGSEWU_GRAPH:placeId==="cipasung"?CIPASUNG_GRAPH:placeId==="tamkot"?TAMKOT_GRAPH:placeId==="curugputri"?CURUGPUTRI_GRAPH:placeId==="linggarjati"?LINGGARJATI_GRAPH:placeId==="talagaremis"?TALAGAREMIS_GRAPH:placeId==="cicerem"?CICEREM_GRAPH:placeId==="gunungjati"?GUNUNGJATI_GRAPH:placeId==="kemuning"?KEMUNING_GRAPH:placeId==="jumog"?JUMOG_GRAPH:placeId==="ponggok"?PONGGOK_GRAPH:placeId==="plaosan"?PLAOSAN_GRAPH:placeId==="sewu"?SEWU_GRAPH:placeId==="baturraden"?BATURRADEN_GRAPH:placeId==="jenggala"?JENGGALA_GRAPH:placeId==="menganti"?MENGANTI_GRAPH:placeId==="jatijajar"?JATIJAJAR_GRAPH:placeId==="telukpenyu"?TELUKPENYU_GRAPH:placeId==="nusakambangan"?NUSAKAMBANGAN_GRAPH:placeId==="suwuk"?SUWUK_GRAPH:placeId==="logending"?LOGENDING_GRAPH:placeId==="petanahan"?PETANAHAN_GRAPH:placeId==="guci"?GUCI_GRAPH:placeId==="pai"?PAI_GRAPH:placeId==="cacaban"?CACABAN_GRAPH:placeId==="cantel"?CANTEL_GRAPH:placeId==="alunaluntegal"?ALUNALUNTEGAL_GRAPH:placeId==="monumenbahari"?MONUMENBAHARI_GRAPH:placeId==="purwahamba"?PURWAHAMBA_GRAPH:placeId==="baronhill"?BARONHILL_GRAPH:placeId==="vanderwijck"?VANDERWIJCK_GRAPH:placeId==="menarateratai"?MENARATERATAI_GRAPH:placeId==="rawajombor"?RAWAJOMBOR_GRAPH:placeId==="alunalunpurwo"?ALUNALUNPURWO_GRAPH:placeId==="museumbri"?MUSEUMBRI_GRAPH:placeId==="banyumaslama"?BANYUMASLAMA_GRAPH:placeId==="sakatunggal"?SAKATUNGGAL_GRAPH:placeId==="sempor"?SEMPOR_GRAPH:placeId==="watukelir"?WATUKELIR_GRAPH:placeId==="karangbolong"?KARANGBOLONG_GRAPH:placeId==="pendem"?PENDEM_GRAPH:placeId==="segaraanakan"?SEGARAANAKAN_GRAPH:placeId==="pertamina"?PERTAMINA_GRAPH:placeId==="widarapayung"?WIDARAPAYUNG_GRAPH:placeId==="bantenlama"?BANTENLAMA_GRAPH:BOROBUDUR_GRAPH);
+      placeId==="obelix"?OBELIX_GRAPH:placeId==="seaview"?SEAVIEW_GRAPH:placeId==="pengger"?PENGER_GRAPH:placeId==="mangunan"?MANGUNAN_GRAPH:placeId==="parangtritis"?PARANGTRITIS_GRAPH:placeId==="timang"?TIMANG_GRAPH:placeId==="jomblang"?JOMBLANG_GRAPH:placeId==="pindul"?PINDUL_GRAPH:placeId==="bintang"?BINTANG_GRAPH:placeId==="alkid"?ALKID_GRAPH:placeId==="beringharjo"?BERINGHARJO_GRAPH:placeId==="ullen"?ULLEN_GRAPH:placeId==="bhumi"?BHUMI_GRAPH:placeId==="ibarbo"?IBARBO_GRAPH:placeId==="suraloka"?SURALOKA_GRAPH:placeId==="ledok"?LEDOK_GRAPH:placeId==="ratuboko"?RATUBOKO_GRAPH:placeId==="candiijo"?CANDIIJO_GRAPH:placeId==="indrayanti"?INDRAYANTI_GRAPH:placeId==="drini"?DRINI_GRAPH:placeId==="wediombo"?WEDIOMBO_GRAPH:placeId==="sadranan"?SADRANAN_GRAPH:placeId==="nglambor"?NGLAMBOR_GRAPH:placeId==="siung"?SIUNG_GRAPH:placeId==="ngobaran"?NGOBARAN_GRAPH:placeId==="srigethuk"?SRIGETHUK_GRAPH:placeId==="puncaksegoro"?PUNCAKSEGORO_GRAPH:placeId==="kalibiru"?KALIBIRU_GRAPH:placeId==="pulepayung"?PULEPAYUNG_GRAPH:placeId==="waduksermo"?WADUKSERMO_GRAPH:placeId==="kiskendo"?KISKENDO_GRAPH:placeId==="sonobudoyo"?SONOBUDOYO_GRAPH:placeId==="vredeburg"?VREDEBURG_GRAPH:placeId==="tamanpintar"?TAMANPINTAR_GRAPH:placeId==="jogjabay"?JOGJABAY_GRAPH:placeId==="sambisari"?SAMBISARI_GRAPH:placeId==="kalasan"?KALASAN_GRAPH:placeId==="sari"?SARI_GRAPH:placeId==="hehaocean"?HEHAOCEAN_GRAPH:placeId==="dieng"?DIENG_GRAPH:placeId==="nepal"?NEPAL_GRAPH:placeId==="menjer"?MENJER_GRAPH:placeId==="silancur"?SILANCUR_GRAPH:placeId==="bromo"?BROMO_GRAPH:placeId==="tumpak"?TUMPAK_GRAPH:placeId==="angkut"?ANGKUT_GRAPH:placeId==="jatim2"?JATIM2_GRAPH:placeId==="santerra"?SANTERRA_GRAPH:placeId==="jatim1"?JATIM1_GRAPH:placeId==="bns"?BNS_GRAPH:placeId==="selecta"?SELECTA_GRAPH:placeId==="cobanrondo"?COBANRONDO_GRAPH:placeId==="jatim3"?JATIM3_GRAPH:placeId==="cobanrais"?COBANRAIS_GRAPH:placeId==="jodipan"?JODIPAN_GRAPH:placeId==="balekambang"?BALEKAMBANG_GRAPH:placeId==="prigen"?PRIGEN_GRAPH:placeId==="farmhouse"?FARM_GRAPH:placeId==="kawahputih"?KP_GRAPH:placeId==="greatasia"?GAA_GRAPH:placeId==="floating"?FLOAT_GRAPH:placeId==="petik"?PETIK_GRAPH:placeId==="madaka"?MADAKA_GRAPH:placeId==="tangkuban"?TP_GRAPH:placeId==="orchid"?ORCHID_GRAPH:placeId==="dusun"?DUSUN_GRAPH:placeId==="anyer"?ANYER_GRAPH:placeId==="carita"?CARITA_GRAPH:placeId==="tanjunglesung"?TL_GRAPH:placeId==="sawarna"?SW_GRAPH:placeId==="ujungkulon"?UK_GRAPH:placeId==="baduy"?BD_GRAPH:placeId==="krakatau"?KK_GRAPH:placeId==="kotatua"?KT_GRAPH:placeId==="monas"?MN_GRAPH:placeId==="tmii"?TM_GRAPH:placeId==="dufan"?DF_GRAPH:placeId==="istiqlal"?IK_GRAPH:placeId==="seribu"?SR_GRAPH:placeId==="ragunan"?RG_GRAPH:placeId==="bundaranhi"?BH_GRAPH:placeId==="gbk"?GB_GRAPH:placeId==="glodok"?GL_GRAPH:placeId==="museumgajah"?MG_GRAPH:placeId==="blokm"?BM_GRAPH:placeId==="pantjoran"?PJ_GRAPH:placeId==="sundakelapa"?SK_GRAPH:placeId==="jis"?JIS_GRAPH:placeId==="tebet"?TEBET_GRAPH:placeId==="velodrome"?VELODROME_GRAPH:placeId==="setubabakan"?SETUBABAKAN_GRAPH:placeId==="halim"?HALIM_GRAPH:placeId==="tanjungpriok"?TANJUNGPRIOK_GRAPH:placeId==="tamansafari"?TAMANSFARI_GRAPH:placeId==="kebunraya"?KEBUNRAYA_GRAPH:placeId==="istanabogor"?ISTANABOGOR_GRAPH:placeId==="tugukujang"?TUGUKUJANG_GRAPH:placeId==="curugnangka"?CURUGNANGKA_GRAPH:placeId==="gunungmas"?GUNUNGMAS_GRAPH:placeId==="cilember"?CILEMBER_GRAPH:placeId==="tamanbunga"?TAMANBUNGA_GRAPH:placeId==="cibodas"?CIBODAS_GRAPH:placeId==="pelabuhanratu"?PELABUHANRATU_GRAPH:placeId==="cimaja"?CIMAJA_GRAPH:placeId==="ciletuh"?CILETUH_GRAPH:placeId==="pangandaran"?PANGANDARAN_GRAPH:placeId==="greencanyon"?GREENCANYON_GRAPH:placeId==="batukaras"?BATUKARAS_GRAPH:placeId==="cipanasgarut"?CIPANASGARUT_GRAPH:placeId==="darajat"?DARAJAT_GRAPH:placeId==="citumang"?CITUMANG_GRAPH:placeId==="kampungnaga"?KAMPUNGNAGA_GRAPH:placeId==="masjidtasik"?MASJIDTASIK_GRAPH:placeId==="papandayan"?PAPANDAYAN_GRAPH:placeId==="gunungpadang"?GUNUNGPADANG_GRAPH:placeId==="cibeureum"?CIBEUREUM_GRAPH:placeId==="situgunung"?SITUGUNUNG_GRAPH:placeId==="cimoryriverside"?CIMORYRIVERSIDE_GRAPH:placeId==="attaawun"?ATTAAWUN_GRAPH:placeId==="trans"?TRANS_GRAPH:placeId==="angklung"?SAU_GRAPH:placeId==="kasepuhan"?KASEPUHAN_GRAPH:placeId==="sunyaragi"?SUNYARAGI_GRAPH:placeId==="sangcipta"?SANGCIPTA_GRAPH:placeId==="trusmi"?TRUSMI_GRAPH:placeId==="kejawanan"?KEJAWANAN_GRAPH:placeId==="setupatok"?SETUPATOK_GRAPH:placeId==="cibulan"?CIBULAN_GRAPH:placeId==="wadukdarma"?WADUKDARMA_GRAPH:placeId==="kertajati"?KERTAJATI_GRAPH:placeId==="jatiwangi"?JATIWANGI_GRAPH:placeId==="alimam"?ALIMAM_GRAPH:placeId==="panyaweuyan"?PANYAWEUYAN_GRAPH:placeId==="curugibun"?CURUGIBUN_GRAPH:placeId==="situcipanten"?SITUCIPANTEN_GRAPH:placeId==="talagamanggung"?TALAGAMANGGUNG_GRAPH:placeId==="saloka"?SALOKA_GRAPH:placeId==="slamet"?SLAMET_GRAPH:placeId==="telagasunyi"?TELAGASUNYI_GRAPH:placeId==="rawapening"?RAWAPENING_GRAPH:placeId==="ambarawa"?AMBARAWA_GRAPH:placeId==="keratonsolo"?KERATONSOLO_GRAPH:placeId==="mangkunegaran"?MANGKUNEGARAN_GRAPH:placeId==="tjolomadoe"?TJOLOMADOE_GRAPH:placeId==="zayed"?ZAYED_GRAPH:placeId==="pasargede"?PASARGEDE_GRAPH:placeId==="laweyan"?LAWEYAN_GRAPH:placeId==="balekambangsolo"?BALEKAMBANGSOLO_GRAPH:placeId==="sukuh"?SUKUH_GRAPH:placeId==="cetho"?CETHO_GRAPH:placeId==="grojogansewu"?GROJOGAN_GRAPH:placeId==="elingbening"?ELINGBENING_GRAPH:placeId==="dusunsemilir"?DUSUNSEMILIR_GRAPH:placeId==="gedongsongo"?GEDONGSONGO_GRAPH:placeId==="sampookong"?SAMPOOKONG_GRAPH:placeId==="kotalama"?KOTALAMA_GRAPH:placeId==="lawangsewu"?LAWANGSEWU_GRAPH:placeId==="cipasung"?CIPASUNG_GRAPH:placeId==="tamkot"?TAMKOT_GRAPH:placeId==="curugputri"?CURUGPUTRI_GRAPH:placeId==="linggarjati"?LINGGARJATI_GRAPH:placeId==="talagaremis"?TALAGAREMIS_GRAPH:placeId==="cicerem"?CICEREM_GRAPH:placeId==="gunungjati"?GUNUNGJATI_GRAPH:placeId==="kemuning"?KEMUNING_GRAPH:placeId==="jumog"?JUMOG_GRAPH:placeId==="ponggok"?PONGGOK_GRAPH:placeId==="plaosan"?PLAOSAN_GRAPH:placeId==="sewu"?SEWU_GRAPH:placeId==="baturraden"?BATURRADEN_GRAPH:placeId==="jenggala"?JENGGALA_GRAPH:placeId==="menganti"?MENGANTI_GRAPH:placeId==="jatijajar"?JATIJAJAR_GRAPH:placeId==="telukpenyu"?TELUKPENYU_GRAPH:placeId==="nusakambangan"?NUSAKAMBANGAN_GRAPH:placeId==="suwuk"?SUWUK_GRAPH:placeId==="logending"?LOGENDING_GRAPH:placeId==="petanahan"?PETANAHAN_GRAPH:placeId==="guci"?GUCI_GRAPH:placeId==="pai"?PAI_GRAPH:placeId==="cacaban"?CACABAN_GRAPH:placeId==="cantel"?CANTEL_GRAPH:placeId==="alunaluntegal"?ALUNALUNTEGAL_GRAPH:placeId==="monumenbahari"?MONUMENBAHARI_GRAPH:placeId==="purwahamba"?PURWAHAMBA_GRAPH:placeId==="baronhill"?BARONHILL_GRAPH:placeId==="vanderwijck"?VANDERWIJCK_GRAPH:placeId==="menarateratai"?MENARATERATAI_GRAPH:placeId==="rawajombor"?RAWAJOMBOR_GRAPH:placeId==="alunalunpurwo"?ALUNALUNPURWO_GRAPH:placeId==="museumbri"?MUSEUMBRI_GRAPH:placeId==="banyumaslama"?BANYUMASLAMA_GRAPH:placeId==="sakatunggal"?SAKATUNGGAL_GRAPH:placeId==="sempor"?SEMPOR_GRAPH:placeId==="watukelir"?WATUKELIR_GRAPH:placeId==="karangbolong"?KARANGBOLONG_GRAPH:placeId==="pendem"?PENDEM_GRAPH:placeId==="segaraanakan"?SEGARAANAKAN_GRAPH:placeId==="pertamina"?PERTAMINA_GRAPH:placeId==="widarapayung"?WIDARAPAYUNG_GRAPH:placeId==="bantenlama"?BANTENLAMA_GRAPH:placeId==="bidadari"?BIDADARI_GRAPH:placeId==="pramuka"?PRAMUKA_GRAPH:placeId==="cipanas"?CIPANAS_GRAPH:placeId==="pandanwangi"?PANDANWANGI_GRAPH:placeId==="gedepangrango"?GEDEPangrango_GRAPH:placeId==="goalpara"?GOALPARA_GRAPH:placeId==="dairyland"?DAIRYLAND_GRAPH:BOROBUDUR_GRAPH);
     tour.beacon=makeBeacon(tour.scene);
     tour.built=true;
     cacheTourPlace();
@@ -2853,7 +2857,7 @@ function showTourLoading(title,text){
 function hideTourLoading(){
   document.getElementById("tourLoading").classList.remove("show");
 }
-var TOUR_PLACE_NAMES={borobudur:"Borobudur",prambanan:"Prambanan",keraton:"Keraton Jogja",tamansari:"Taman Sari",malioboro:"Malioboro",merapi:"Lava Tour Merapi",breksi:"Tebing Breksi",heha:"HeHa Sky View",obelix:"Obelix Hills",seaview:"Obelix Sea View",pengger:"Pinus Pengger",mangunan:"Hutan Pinus Mangunan",parangtritis:"Pantai Parangtritis",timang:"Pantai Timang",jomblang:"Goa Jomblang",pindul:"Goa Pindul & Sungai Oyo",bintang:"Bukit Bintang",alkid:"Alun-alun Kidul",beringharjo:"Pasar Beringharjo",ullen:"Museum Ullen Sentalu",bhumi:"Bhumi Merapi",ibarbo:"Ibarbo Park",suraloka:"Suraloka Interactive Zoo",ledok:"Ledok Sambi",ratuboko:"Ratu Boko",candiijo:"Candi Ijo",indrayanti:"Pantai Indrayanti",drini:"Pantai Drini",wediombo:"Pantai Wediombo",sadranan:"Pantai Sadranan",nglambor:"Pantai Nglambor",siung:"Pantai Siung",ngobaran:"Pantai Ngobaran",srigethuk:"Air Terjun Sri Gethuk",puncaksegoro:"Puncak Segoro",kalibiru:"Kalibiru",pulepayung:"Pule Payung",waduksermo:"Waduk Sermo",kiskendo:"Goa Kiskendo",sonobudoyo:"Museum Sonobudoyo",vredeburg:"Benteng Vredeburg",tamanpintar:"Taman Pintar",jogjabay:"Jogja Bay",sambisari:"Candi Sambisari",kalasan:"Candi Kalasan",sari:"Candi Sari",hehaocean:"HeHa Ocean View",dieng:"Dieng Plateau",nepal:"Nepal van Java",menjer:"Telaga Menjer",silancur:"Silancur Highland",bromo:"Bromo Tengger Semeru",tumpak:"Tumpak Sewu",angkut:"Museum Angkut",jatim2:"Jatim Park 2",santerra:"Santerra de Laponte",jatim1:"Jatim Park 1",bns:"Batu Night Spectacular",selecta:"Taman Rekreasi Selecta",cobanrondo:"Coban Rondo",jatim3:"Jatim Park 3",cobanrais:"Coban Rais",jodipan:"Kampung Warna-Warni Jodipan",balekambang:"Pantai Balekambang",prigen:"Taman Safari Prigen",madaka:"Air Terjun Madakaripura",petik:"Petik Apel Batu",farmhouse:"Farmhouse Susu Lembang",kawahputih:"Kawah Putih Ciwidey",greatasia:"Great Asia Afrika Lembang",floating:"Floating Market Lembang",tangkuban:"Tangkuban Perahu",orchid:"Orchid Forest Cikole",dusun:"Dusun Bambu Lembang",angklung:"Saung Angklung Udjo",trans:"Trans Studio Bandung",anyer:"Pantai Anyer",carita:"Pantai Carita",tanjunglesung:"Tanjung Lesung",sawarna:"Pantai Sawarna",ujungkulon:"Ujung Kulon",baduy:"Baduy · Saba Budaya",krakatau:"Krakatau (Virtual Saja)",kotatua:"Kota Tua Jakarta",monas:"Monas Jakarta",tmii:"TMII Jakarta",dufan:"Ancol & Dufan Jakarta",istiqlal:"Istiqlal & Katedral Jakarta",seribu:"Kepulauan Seribu Jakarta",ragunan:"Ragunan Jakarta",bundaranhi:"Bundaran HI Jakarta",gbk:"GBK Senayan Jakarta",glodok:"Glodok Jakarta",museumgajah:"Museum Nasional Jakarta",blokm:"Blok M Jakarta",pantjoran:"Pantjoran PIK Jakarta",sundakelapa:"Sunda Kelapa Jakarta",jis:"Jakarta International Stadium Jakarta",tebet:"Tebet Eco Park Jakarta",velodrome:"Velodrome Rawamangun Jakarta",setubabakan:"Setu Babakan Jakarta",halim:"Halim Perdanakusuma Jakarta",tanjungpriok:"Tanjung Priok Jakarta",tamansafari:"Taman Safari Bogor",kebunraya:"Kebun Raya Bogor",istanabogor:"Istana Bogor",tugukujang:"Tugu Kujang Bogor",curugnangka:"Curug Nangka Bogor",gunungmas:"Kebun Teh Gunung Mas Puncak",attaawun:"Masjid Atta'awun Puncak",cilember:"Curug Cilember Puncak Bogor",cimoryriverside:"Cimory Riverside · Dairyland Riverside Puncak",tamanbunga:"Taman Bunga Nusantara Cianjur",situgunung:"Situ Gunung Sukabumi",cibodas:"Kebun Raya Cibodas Cianjur",cibeureum:"Curug Cibeureum Cibodas Cianjur",gunungpadang:"Situs Gunung Padang Cianjur",pelabuhanratu:"Pelabuhanratu Sukabumi",cimaja:"Pantai Cimaja Sukabumi",ciletuh:"Geopark Ciletuh Sukabumi",papandayan:"Gunung Papandayan Garut",pangandaran:"Pantai Pangandaran",greencanyon:"Green Canyon Cukang Taneuh Pangandaran",batukaras:"Pantai Batu Karas Pangandaran",cipanasgarut:"Cipanas Garut",darajat:"Darajat Pass Garut",citumang:"Citumang Pangandaran",kampungnaga:"Kampung Naga Tasikmalaya",masjidtasik:"Masjid Agung Tasikmalaya",kasepuhan:"Keraton Kasepuhan Cirebon",sunyaragi:"Gua Sunyaragi Cirebon",sangcipta:"Masjid Agung Sang Cipta Rasa Cirebon",gunungjati:"Makam Sunan Gunung Jati Cirebon",trusmi:"Batik Trusmi Cirebon",kejawanan:"Pantai Kejawanan Cirebon",setupatok:"Setu Patok (Situ Patok) Cirebon",cicerem:"Telaga Biru Cicerem Kuningan",talagaremis:"Talaga Remis Kuningan",linggarjati:"Gedung Perundingan Linggarjati Kuningan",cibulan:"Cibulan Kuningan",curugputri:"Curug Putri Palutungan Kuningan",tamkot:"Taman Kota Kuningan (Tamkot)",wadukdarma:"Waduk Darma Kuningan",kertajati:"Bandara Kertajati Majalengka",jatiwangi:"Jatiwangi Genteng Majalengka",alimam:"Masjid Al-Imam & Alun-Alun Majalengka",panyaweuyan:"Terasering Panyaweuyan Majalengka",curugibun:"Curug Ibun Pelangi Majalengka",situcipanten:"Situ Cipanten Majalengka",talagamanggung:"Museum Talaga Manggung Majalengka",cipasung:"Kebun Teh Cipasung Majalengka",lawangsewu:"Lawang Sewu Semarang",kotalama:"Kota Lama Semarang & Gereja Blenduk",sampookong:"Sam Poo Kong Semarang",gedongsongo:"Candi Gedong Songo Bandungan",dusunsemilir:"Dusun Semilir Bawen",elingbening:"Eling Bening Ambarawa",saloka:"Saloka Theme Park Tuntang",rawapening:"Danau Rawa Pening Ambarawa",slamet:"Gunung Slamet Purwokerto",telagasunyi:"Telaga Sunyi Baturraden",ambarawa:"Museum Kereta Api Ambarawa",keratonsolo:"Keraton Solo",mangkunegaran:"Pura Mangkunegaran",tjolomadoe:"De Tjolomadoe",zayed:"Masjid Raya Sheikh Zayed Solo",pasargede:"Pasar Gede Hardjonagoro Solo",laweyan:"Kampung Batik Laweyan Solo",balekambangsolo:"Taman Balekambang Solo",sukuh:"Candi Sukuh Karanganyar",cetho:"Candi Cetho Karanganyar",grojogansewu:"Grojogan Sewu Tawangmangu",kemuning:"Kemuning Sky Hills Karanganyar",jumog:"Air Terjun Jumog Karanganyar",ponggok:"Umbul Ponggok Klaten",plaosan:"Candi Plaosan Klaten",sewu:"Candi Sewu Klaten",rawajombor:"Rawa Jombor Klaten",baturraden:"Baturraden Pancuran Pitu",jenggala:"Curug Jenggala",menarateratai:"Menara Pandang Teratai Purwokerto",vanderwijck:"Benteng Van der Wijck Gombong",menganti:"Pantai Menganti Kebumen",jatijajar:"Goa Jatijajar Kebumen",telukpenyu:"Pantai Teluk Penyu Cilacap",nusakambangan:"Pulau Nusakambangan Cilacap",suwuk:"Pantai Suwuk Kebumen",logending:"Pantai Logending Kebumen",petanahan:"Pantai Petanahan (Pandan Kuning) Kebumen",guci:"Guci Tegal Pancuran 13",pai:"Pantai Alam Indah (PAI) Tegal",cacaban:"Waduk Cacaban Tegal",cantel:"Curug Cantel Bumijawa Tegal",alunaluntegal:"Alun-alun Tegal & Masjid Agung",monumenbahari:"Monumen Bahari Tegal",purwahamba:"Pantai Purwahamba Indah (Purin) Tegal",baronhill:"Bukit Bintang & Baron Hill Guci Tegal",museumbatik:"Museum Batik Pekalongan",pasirkencana:"Pantai Pasir Kencana Pekalongan",jetayu:"Kota Lama Jetayu Pekalongan",slamaran:"Pantai Slamaran Pekalongan",pesindon:"Kampung Batik Pesindon Pekalongan",kaumanbatik:"Kampung Batik Kauman Pekalongan",sigandu:"Pantai Sigandu Batang",tehpoci:"Teh Poci & Warteg Tegal",cipendok:"Curug Cipendok Cilongok",majt:"Masjid Agung Jawa Tengah Semarang",alunalunpurwo:"Alun-alun Purwokerto & Pendopo Si Panji",museumbri:"Museum BRI Purwokerto",banyumaslama:"Banyumas Lama & Museum Wayang",sakatunggal:"Masjid Saka Tunggal Cikakak",sempor:"Waduk Sempor",watukelir:"Watu Kelir Seboro",karangbolong:"Pantai Karangbolong Kebumen",pendem:"Benteng Pendem Cilacap",segaraanakan:"Segara Anakan & Kampung Laut Cilacap",pertamina:"Kilang Pertamina Cilacap",widarapayung:"Muara Serayu & Widarapayung Cilacap",bantenlama:"Banten Lama & Serang"};
+var TOUR_PLACE_NAMES={borobudur:"Borobudur",prambanan:"Prambanan",keraton:"Keraton Jogja",tamansari:"Taman Sari",malioboro:"Malioboro",merapi:"Lava Tour Merapi",breksi:"Tebing Breksi",heha:"HeHa Sky View",obelix:"Obelix Hills",seaview:"Obelix Sea View",pengger:"Pinus Pengger",mangunan:"Hutan Pinus Mangunan",parangtritis:"Pantai Parangtritis",timang:"Pantai Timang",jomblang:"Goa Jomblang",pindul:"Goa Pindul & Sungai Oyo",bintang:"Bukit Bintang",alkid:"Alun-alun Kidul",beringharjo:"Pasar Beringharjo",ullen:"Museum Ullen Sentalu",bhumi:"Bhumi Merapi",ibarbo:"Ibarbo Park",suraloka:"Suraloka Interactive Zoo",ledok:"Ledok Sambi",ratuboko:"Ratu Boko",candiijo:"Candi Ijo",indrayanti:"Pantai Indrayanti",drini:"Pantai Drini",wediombo:"Pantai Wediombo",sadranan:"Pantai Sadranan",nglambor:"Pantai Nglambor",siung:"Pantai Siung",ngobaran:"Pantai Ngobaran",srigethuk:"Air Terjun Sri Gethuk",puncaksegoro:"Puncak Segoro",kalibiru:"Kalibiru",pulepayung:"Pule Payung",waduksermo:"Waduk Sermo",kiskendo:"Goa Kiskendo",sonobudoyo:"Museum Sonobudoyo",vredeburg:"Benteng Vredeburg",tamanpintar:"Taman Pintar",jogjabay:"Jogja Bay",sambisari:"Candi Sambisari",kalasan:"Candi Kalasan",sari:"Candi Sari",hehaocean:"HeHa Ocean View",dieng:"Dieng Plateau",nepal:"Nepal van Java",menjer:"Telaga Menjer",silancur:"Silancur Highland",bromo:"Bromo Tengger Semeru",tumpak:"Tumpak Sewu",angkut:"Museum Angkut",jatim2:"Jatim Park 2",santerra:"Santerra de Laponte",jatim1:"Jatim Park 1",bns:"Batu Night Spectacular",selecta:"Taman Rekreasi Selecta",cobanrondo:"Coban Rondo",jatim3:"Jatim Park 3",cobanrais:"Coban Rais",jodipan:"Kampung Warna-Warni Jodipan",balekambang:"Pantai Balekambang",prigen:"Taman Safari Prigen",madaka:"Air Terjun Madakaripura",petik:"Petik Apel Batu",farmhouse:"Farmhouse Susu Lembang",kawahputih:"Kawah Putih Ciwidey",greatasia:"Great Asia Afrika Lembang",floating:"Floating Market Lembang",tangkuban:"Tangkuban Perahu",orchid:"Orchid Forest Cikole",dusun:"Dusun Bambu Lembang",angklung:"Saung Angklung Udjo",trans:"Trans Studio Bandung",anyer:"Pantai Anyer",carita:"Pantai Carita",tanjunglesung:"Tanjung Lesung",sawarna:"Pantai Sawarna",ujungkulon:"Ujung Kulon",baduy:"Baduy · Saba Budaya",krakatau:"Krakatau (Virtual Saja)",kotatua:"Kota Tua Jakarta",monas:"Monas Jakarta",tmii:"TMII Jakarta",dufan:"Ancol & Dufan Jakarta",istiqlal:"Istiqlal & Katedral Jakarta",seribu:"Kepulauan Seribu Jakarta",ragunan:"Ragunan Jakarta",bundaranhi:"Bundaran HI Jakarta",gbk:"GBK Senayan Jakarta",glodok:"Glodok Jakarta",museumgajah:"Museum Nasional Jakarta",blokm:"Blok M Jakarta",pantjoran:"Pantjoran PIK Jakarta",sundakelapa:"Sunda Kelapa Jakarta",jis:"Jakarta International Stadium Jakarta",tebet:"Tebet Eco Park Jakarta",velodrome:"Velodrome Rawamangun Jakarta",setubabakan:"Setu Babakan Jakarta",halim:"Halim Perdanakusuma Jakarta",tanjungpriok:"Tanjung Priok Jakarta",tamansafari:"Taman Safari Bogor",kebunraya:"Kebun Raya Bogor",istanabogor:"Istana Bogor",tugukujang:"Tugu Kujang Bogor",curugnangka:"Curug Nangka Bogor",gunungmas:"Kebun Teh Gunung Mas Puncak",attaawun:"Masjid Atta'awun Puncak",cilember:"Curug Cilember Puncak Bogor",cimoryriverside:"Cimory Riverside · Dairyland Riverside Puncak",tamanbunga:"Taman Bunga Nusantara Cianjur",situgunung:"Situ Gunung Sukabumi",cibodas:"Kebun Raya Cibodas Cianjur",cibeureum:"Curug Cibeureum Cibodas Cianjur",gunungpadang:"Situs Gunung Padang Cianjur",pelabuhanratu:"Pelabuhanratu Sukabumi",cimaja:"Pantai Cimaja Sukabumi",ciletuh:"Geopark Ciletuh Sukabumi",papandayan:"Gunung Papandayan Garut",pangandaran:"Pantai Pangandaran",greencanyon:"Green Canyon Cukang Taneuh Pangandaran",batukaras:"Pantai Batu Karas Pangandaran",cipanasgarut:"Cipanas Garut",darajat:"Darajat Pass Garut",citumang:"Citumang Pangandaran",kampungnaga:"Kampung Naga Tasikmalaya",masjidtasik:"Masjid Agung Tasikmalaya",kasepuhan:"Keraton Kasepuhan Cirebon",sunyaragi:"Gua Sunyaragi Cirebon",sangcipta:"Masjid Agung Sang Cipta Rasa Cirebon",gunungjati:"Makam Sunan Gunung Jati Cirebon",trusmi:"Batik Trusmi Cirebon",kejawanan:"Pantai Kejawanan Cirebon",setupatok:"Setu Patok (Situ Patok) Cirebon",cicerem:"Telaga Biru Cicerem Kuningan",talagaremis:"Talaga Remis Kuningan",linggarjati:"Gedung Perundingan Linggarjati Kuningan",cibulan:"Cibulan Kuningan",curugputri:"Curug Putri Palutungan Kuningan",tamkot:"Taman Kota Kuningan (Tamkot)",wadukdarma:"Waduk Darma Kuningan",kertajati:"Bandara Kertajati Majalengka",jatiwangi:"Jatiwangi Genteng Majalengka",alimam:"Masjid Al-Imam & Alun-Alun Majalengka",panyaweuyan:"Terasering Panyaweuyan Majalengka",curugibun:"Curug Ibun Pelangi Majalengka",situcipanten:"Situ Cipanten Majalengka",talagamanggung:"Museum Talaga Manggung Majalengka",cipasung:"Kebun Teh Cipasung Majalengka",lawangsewu:"Lawang Sewu Semarang",kotalama:"Kota Lama Semarang & Gereja Blenduk",sampookong:"Sam Poo Kong Semarang",gedongsongo:"Candi Gedong Songo Bandungan",dusunsemilir:"Dusun Semilir Bawen",elingbening:"Eling Bening Ambarawa",saloka:"Saloka Theme Park Tuntang",rawapening:"Danau Rawa Pening Ambarawa",slamet:"Gunung Slamet Purwokerto",telagasunyi:"Telaga Sunyi Baturraden",ambarawa:"Museum Kereta Api Ambarawa",keratonsolo:"Keraton Solo",mangkunegaran:"Pura Mangkunegaran",tjolomadoe:"De Tjolomadoe",zayed:"Masjid Raya Sheikh Zayed Solo",pasargede:"Pasar Gede Hardjonagoro Solo",laweyan:"Kampung Batik Laweyan Solo",balekambangsolo:"Taman Balekambang Solo",sukuh:"Candi Sukuh Karanganyar",cetho:"Candi Cetho Karanganyar",grojogansewu:"Grojogan Sewu Tawangmangu",kemuning:"Kemuning Sky Hills Karanganyar",jumog:"Air Terjun Jumog Karanganyar",ponggok:"Umbul Ponggok Klaten",plaosan:"Candi Plaosan Klaten",sewu:"Candi Sewu Klaten",rawajombor:"Rawa Jombor Klaten",baturraden:"Baturraden Pancuran Pitu",jenggala:"Curug Jenggala",menarateratai:"Menara Pandang Teratai Purwokerto",vanderwijck:"Benteng Van der Wijck Gombong",menganti:"Pantai Menganti Kebumen",jatijajar:"Goa Jatijajar Kebumen",telukpenyu:"Pantai Teluk Penyu Cilacap",nusakambangan:"Pulau Nusakambangan Cilacap",suwuk:"Pantai Suwuk Kebumen",logending:"Pantai Logending Kebumen",petanahan:"Pantai Petanahan (Pandan Kuning) Kebumen",guci:"Guci Tegal Pancuran 13",pai:"Pantai Alam Indah (PAI) Tegal",cacaban:"Waduk Cacaban Tegal",cantel:"Curug Cantel Bumijawa Tegal",alunaluntegal:"Alun-alun Tegal & Masjid Agung",monumenbahari:"Monumen Bahari Tegal",purwahamba:"Pantai Purwahamba Indah (Purin) Tegal",baronhill:"Bukit Bintang & Baron Hill Guci Tegal",museumbatik:"Museum Batik Pekalongan",pasirkencana:"Pantai Pasir Kencana Pekalongan",jetayu:"Kota Lama Jetayu Pekalongan",slamaran:"Pantai Slamaran Pekalongan",pesindon:"Kampung Batik Pesindon Pekalongan",kaumanbatik:"Kampung Batik Kauman Pekalongan",sigandu:"Pantai Sigandu Batang",tehpoci:"Teh Poci & Warteg Tegal",cipendok:"Curug Cipendok Cilongok",majt:"Masjid Agung Jawa Tengah Semarang",alunalunpurwo:"Alun-alun Purwokerto & Pendopo Si Panji",museumbri:"Museum BRI Purwokerto",banyumaslama:"Banyumas Lama & Museum Wayang",sakatunggal:"Masjid Saka Tunggal Cikakak",sempor:"Waduk Sempor",watukelir:"Watu Kelir Seboro",karangbolong:"Pantai Karangbolong Kebumen",pendem:"Benteng Pendem Cilacap",segaraanakan:"Segara Anakan & Kampung Laut Cilacap",pertamina:"Kilang Pertamina Cilacap",widarapayung:"Muara Serayu & Widarapayung Cilacap",bantenlama:"Banten Lama & Serang",bidadari:"Pulau Bidadari",pramuka:"Pulau Pramuka",cipanas:"Istana Cipanas",widuri:"Pantai Widuri Pemalang",aljami:"Masjid Agung Al-Jami Kauman Pekalongan",mangrovepark:"Mangrove Park Pekalongan",blackcanyon:"Black Canyon Petungkriyono",bajing:"Curug Bajing Petungkriyono",linggoasri:"Linggoasri Kajen",pandansari:"Mangrove Pandansari",ujungnegoro:"Pantai Ujungnegoro",pandanwangi:"Cianjur & Sawah Pandanwangi",gedepangrango:"Gunung Gede-Pangrango",goalpara:"Sukabumi & Kebun Teh Goalpara",dairyland:"Cimory Dairyland Puncak"};
 function startVirtualTour(placeId){
   placeId=TOUR_PLACE_NAMES[placeId]?placeId:"borobudur";
   if(tour.loading)return;
@@ -3630,6 +3634,26 @@ function enterVirtualTour(placeId){
   pramuka:{spots:PRAMUKA_SPOTS,name:"Pulau Pramuka",title:"Pulau Pramuka Jakarta \u00b7 Ibu Kota Kabupaten, Penyu Sisik & Nusa Keramba",
       note:"Ikuti riset 25 Des 2026: Pulau Pramuka ibu kota kabupaten Kepulauan Seribu padat berpenghuni ±16-16,73 ha (9 ha lama berselisih), bukan resort. Dishub Kali Adem Zona II Rp54.000 + admin Rp5.000 berangkat ±08.10/08.20 JaketBoat H-1 jam pulang 11.00 vs 12.00-14.00 berselisih, speedboat Sunda Kelapa Rp205.000/240.000 vs Rp250.000, Marina Ancol Rp215.000-235.000 masih diiklankan dan keberangkatan resmi 23 Des 2026 tetapi klaim pindah Feb-May 2026 ke Sunda Kelapa - Marina tidak dijamin layanan publik reguler konfirmasi operator H-1, Baywalk belum terverifikasi. Dermaga utama barat kanopi diperbaiki Nov 2026 selesai belum pasti, Masjid Al Makmuriyah RSUD Balai Warga, Plaza Kabupaten Tugu Adipura 2024 kedekatan kantor-RPTRA belum persis, gang homestay Rp297.000-636.000/kamar warung ikan bakar, sekolah GOR selatan, Pantai Sunrise timur pasir karang, boardwalk mangrove Rp10.000 satuan belum jelas, penangkaran penyu sisik TN retribusi resmi Rp5.000/7.500 + PNBP snorkeling Rp15.000 diving Rp25.000 vs praktik Rp15.000 + peron Rp2.000 bundel belum terbukti jam belum terverifikasi, RPTRA Tanjung Elang posisi dan jalan 70 m belum pasti, Dermaga TPI 17 perahu ditertibkan Nov 2026, Pantai Sunset barat nama dermaga belum setara, Nusa Keramba keramba apung ±5 menit perahu saja tidak bisa jalan kaki, snorkeling Pulau Air Semak Daun Gusung Patrick harga rental mandiri belum terverifikasi karang ±50% memutih 2024, diving Soft Coral 2-18 m, sepeda tarif berselisih bentor Rp5.000, tanpa zona renang/lifeguard resmi ditemukan musim barat Des-Feb cek BMKG, tanpa tur 360 resmi khusus Pramuka hanya generik Smart City, denah sintesis perkiraan.",
       objective:"Kali Adem Rp54rb Sunda Kelapa Rp205-250rb Marina belum pasti konfirmasi H-1 - dermaga utama barat kanopi Nov 2026, Masjid Al Makmuriyah RSUD, Plaza Tugu Adipura, gang homestay warung, sekolah GOR, Pantai Sunrise pasir karang, mangrove boardwalk, penyu sisik retribusi berselisih, RPTRA belum persis, TPI nelayan, sunset barat, Nusa Keramba perahu saja, snorkeling Pulau Air harga belum pasti, diving Soft Coral, sepeda bentor, tanpa zona renang resmi, selesai konfirmasi dulu",
+      intro:{fromX:0,fromZ:118,toX:0,toZ:106,yawFrom:3.14,yawTo:3.14,
+        camX:-62,camY:66,camZ:176,rotY:0.55}},
+  dairyland:{spots:DAIRYLAND_SPOTS,name:"Cimory Dairyland Puncak",title:"Cimory Dairyland Puncak \u00b7 Megamendung, 3 Zona Combo Rp75.000",
+      note:"Ikuti riset 25 Des 2026: Dairyland Farm Theme Park Puncak di Cipayung Girang Megamendung, bukan Dairyland Riverside Cisarua. Tiga zona Dairyland, Magic Village di selatan, De Windmills di barat. Tiket online resmi Combo 3 Zona Rp75.000 anak di bawah 80 cm gratis, jam resmi Sen-Jum 08.00-17.30 akhir pekan dan libur 07.00-18.00 loket tutup 60 menit sebelumnya. Harga per zona sekunder berselisih belum terverifikasi, waterpark klaim sekunder belum terverifikasi dan tidak dimodelkan sebagai buka, tarif parkir belum pasti. Tur 360 resmi tidak ditemukan. Denah rekonstruksi peta resmi dan video, jarak dipadatkan.",
+      objective:"Megamendung bukan Cisarua: lobi combo 3 zona Rp75.000, jalur satwa, kandang sapi, Magic Village Hobbit, gerbang barat De Windmills kincir, Skyride dan GoKart",
+      intro:{fromX:0,fromZ:118,toX:0,toZ:106,yawFrom:3.14,yawTo:3.14,
+        camX:-62,camY:66,camZ:176,rotY:0.55}},
+  goalpara:{spots:GOALPARA_SPOTS,name:"Sukabumi & Kebun Teh Goalpara",title:"Sukabumi & Kebun Teh Goalpara \u00b7 Tea Park 2023 di Kebun Teh 1908",
+      note:"Ikuti riset 25 Des 2026: dua lapis jangan dicampur, kebun teh Goalpara berdiri 1908 kini PTPN I Regional 2 Kebun Gedeh, dan Goalpara Tea Park Desa Cisarua Sukaraja dibuka Des 2023 beroperasi Des 2026 dengan ulang tahun ke-3 pada 6 Des 2026. Tiket staf Okt 2026 dewasa Rp40.000 anak 3-10 Rp30.000 wahana ekstra, jam dilaporkan 09.00-17.00 lawan lama 10.00-17.00, situs resmi tidak menampilkan harga atau jam, konfirmasi sebelum berangkat. Posisi mountain coaster, water play, kopi ujung, dan Mini Zoo perkiraan. Water play anak dan danau perahu, kolam renang dewasa belum terverifikasi. Klaster kota Alun-alun gratis, Lapang Merdeka, Masjid Agung, museum, mochi. Tur 360 resmi tidak ditemukan. Denah rekonstruksi, jarak dipadatkan.",
+      objective:"Goalpara Tea Park tiket 40/30rb jam dilaporkan 09.00-17.00 konfirmasi: plaza air mancur, food court, resto, vila, Rainbow Slide, wahana atas posisi perkiraan, danau dan water play anak, lalu kota Sukabumi gratis",
+      intro:{fromX:0,fromZ:118,toX:0,toZ:106,yawFrom:3.14,yawTo:3.14,
+        camX:-62,camY:66,camZ:176,rotY:0.55}},
+  gedepangrango:{spots:GEDEPangrango_SPOTS,name:"Gunung Gede-Pangrango",title:"Gunung Gede-Pangrango \u00b7 Virtual Saja, Pendakian Ditutup Sejak Agu 2026",
+      note:"VIRTUAL SAJA mengikuti riset 25 Des 2026: seluruh pendakian puncak TNGGP DITUTUP sejak Agu 2026 berdasar SE.21/2026 tanggal 31 Agu 2026, siaran pers BBTNGGP 22 Des 2026 menegaskan masih tutup tanpa tanggal buka dan pelanggar bisa blacklist. Gunung Gede Level I Normal per 4 Des 2026; penutupan karena kebakaran 6-8 Agu 2026 dan risiko api serta pemulihan ekosistem, bukan erupsi. Jalur Cibodas bercabang di Kandang Badak ke Puncak Gede lalu Suryakencana, atau ke Puncak Pangrango lalu Mandalawangi; Suryakencana bukan di antara Gede dan Pangrango. Tarif terakhir terbit belum bisa dibeli saat tutup, kuota berselisih, zero waste, edelweiss jangan dipetik, Kawah Wadon jangan didekati 600 m. Tur 360 resmi tidak ditemukan. Denah rekonstruksi bercabang, jarak dipadatkan.",
+      objective:"Virtual saja, pendakian ditutup SE.21/2026 tanpa tanggal buka: Pos Cibodas, Telaga Biru, Air Panas, Kandang Badak bercabang ke Gede-Suryakencana atau Pangrango-Mandalawangi, zero waste dan edelweiss utuh",
+      intro:{fromX:0,fromZ:118,toX:0,toZ:106,yawFrom:3.14,yawTo:3.14,
+        camX:-62,camY:66,camZ:176,rotY:0.55}},
+  pandanwangi:{spots:PANDANWANGI_SPOTS,name:"Cianjur & Sawah Pandanwangi",title:"Cianjur & Sawah Pandanwangi \u00b7 Kampung Budaya Padi Rp7.000 & Alun-alun Gratis",
+      note:"Ikuti riset 25 Des 2026: dua klaster terpisah, bukan satu tiket. Kampung Budaya Padi Pandanwangi Warungkondang bertiket Rp7.000 menurut Disbudpar/pengelola 1-2 Nov 2026, jam berselisih 08.00-16.00 ringkasan Nov 2026 lawan 07.00-17.00 Maps/2025, konfirmasi sebelum berangkat. 12 ha sawah kaki Gunung Gede, tujuh rumah adat lima tipe atap, leuit, museum tani terkunci pada video sekitar Okt 2026, gedung edukasi dan calon restoran masih dibangun belum berfungsi, kereta gantung dan menara pandang baru rencana 2021 belum terbukti ada jangan dijanjikan. Alamat Kampung Cimanggu Tegalega/Tegallega lawan Maps Jl. Jambudipa Mekarwangi berselisih. Klaster kota Alun-alun, Masjid Agung dan Pendopo gratis eksterior, jam alun-alun berselisih, pendopo tanpa akses publik terverifikasi. Tur 360 resmi tidak ditemukan. Denah rekonstruksi, jarak antar-klaster dipadatkan.",
+      objective:"Dua klaster terpisah: Kampung Budaya Padi Pandanwangi bertiket Rp7.000 jam berselisih, lalu perjalanan terpisah ke Alun-alun Cianjur gratis, Masjid Agung dan Pendopo eksterior saja",
       intro:{fromX:0,fromZ:118,toX:0,toZ:106,yawFrom:3.14,yawTo:3.14,
         camX:-62,camY:66,camZ:176,rotY:0.55}},
   cipanas:{spots:CIPANAS_SPOTS,name:"Istana Cipanas",title:"Istana Cipanas Cianjur \u00b7 Istura Gratis, Serambi Gedung Induk & Gedung Bentol",
@@ -7022,6 +7046,35 @@ if(tour.extras&&tour.place==="tmii"&&!REDUCED){
     if(cpx9.flags)cpx9.flags.forEach(function(fl,i){fl.rotation.y=Math.sin(t*2.6+i*1.6)*0.3;});
     if(cpx9.butterflies)cpx9.butterflies.forEach(function(bf,i){bf.position.x=bf.userData.x0+Math.sin(t*0.9+i*2.1)*5;bf.position.z=bf.userData.z0+Math.cos(t*0.7+i*1.7)*4;bf.position.y=bf.userData.y0+Math.sin(t*2.3+i)*1.6;bf.rotation.y=Math.sin(t*0.9+i)*0.9;});
   }
+  if(tour.extras&&tour.place==="dairyland"&&!REDUCED){
+    var dlx9=tour.extras;
+    if(dlx9.dlWater)dlx9.dlWater.forEach(function(wv){wv.position.y=(wv.userData.y0||1)+Math.sin(t*1.8+(wv.userData.ph||0))*0.14;});
+    if(dlx9.dlSpin)dlx9.dlSpin.forEach(function(sp,i){sp.rotation.z=t*(0.7+i*0.13);});
+    if(dlx9.dlLeds)dlx9.dlLeds.forEach(function(led,i){var s3=1+Math.sin(t*3+i*1.2)*0.16;led.scale.set(s3,s3,s3);});
+    if(dlx9.flags)dlx9.flags.forEach(function(fl,i){fl.rotation.y=Math.sin(t*2.6+i*1.6)*0.3;});
+    if(dlx9.butterflies)dlx9.butterflies.forEach(function(bf,i){bf.position.x=bf.userData.x0+Math.sin(t*0.9+i*2.1)*5;bf.position.z=bf.userData.z0+Math.cos(t*0.7+i*1.7)*4;bf.position.y=bf.userData.y0+Math.sin(t*2.3+i)*1.6;bf.rotation.y=Math.sin(t*0.9+i)*0.9;});
+  }
+  if(tour.extras&&tour.place==="goalpara"&&!REDUCED){
+    var glx9=tour.extras;
+    if(glx9.glWater)glx9.glWater.forEach(function(wv){wv.position.y=(wv.userData.y0||1)+Math.sin(t*1.8+(wv.userData.ph||0))*0.14;});
+    if(glx9.glLeds)glx9.glLeds.forEach(function(led,i){var s3=1+Math.sin(t*3+i*1.2)*0.16;led.scale.set(s3,s3,s3);});
+    if(glx9.flags)glx9.flags.forEach(function(fl,i){fl.rotation.y=Math.sin(t*2.6+i*1.6)*0.3;});
+    if(glx9.butterflies)glx9.butterflies.forEach(function(bf,i){bf.position.x=bf.userData.x0+Math.sin(t*0.9+i*2.1)*5;bf.position.z=bf.userData.z0+Math.cos(t*0.7+i*1.7)*4;bf.position.y=bf.userData.y0+Math.sin(t*2.3+i)*1.6;bf.rotation.y=Math.sin(t*0.9+i)*0.9;});
+  }
+  if(tour.extras&&tour.place==="gedepangrango"&&!REDUCED){
+    var gpx9=tour.extras;
+    if(gpx9.gpSteam)gpx9.gpSteam.forEach(function(sm){sm.position.y=(sm.userData.y0||6)+Math.sin(t*1.6+(sm.userData.ph||0))*0.35;});
+    if(gpx9.gpLeds)gpx9.gpLeds.forEach(function(led,i){var s3=1+Math.sin(t*3+i*1.2)*0.16;led.scale.set(s3,s3,s3);});
+    if(gpx9.flags)gpx9.flags.forEach(function(fl,i){fl.rotation.y=Math.sin(t*2.6+i*1.6)*0.3;});
+    if(gpx9.butterflies)gpx9.butterflies.forEach(function(bf,i){bf.position.x=bf.userData.x0+Math.sin(t*0.9+i*2.1)*5;bf.position.z=bf.userData.z0+Math.cos(t*0.7+i*1.7)*4;bf.position.y=bf.userData.y0+Math.sin(t*2.3+i)*1.6;bf.rotation.y=Math.sin(t*0.9+i)*0.9;});
+  }
+  if(tour.extras&&tour.place==="pandanwangi"&&!REDUCED){
+    var pwx9=tour.extras;
+    if(pwx9.pwWater)pwx9.pwWater.forEach(function(wv){wv.position.y=wv.userData.y0+Math.sin(t*1.8+wv.userData.ph)*0.08;});
+    if(pwx9.pwLeds)pwx9.pwLeds.forEach(function(led,i){var s3=1+Math.sin(t*3+i*1.2)*0.16;led.scale.set(s3,s3,s3);});
+    if(pwx9.flags)pwx9.flags.forEach(function(fl,i){fl.rotation.y=Math.sin(t*2.6+i*1.6)*0.3;});
+    if(pwx9.butterflies)pwx9.butterflies.forEach(function(bf,i){bf.position.x=bf.userData.x0+Math.sin(t*0.9+i*2.1)*5;bf.position.z=bf.userData.z0+Math.cos(t*0.7+i*1.7)*4;bf.position.y=bf.userData.y0+Math.sin(t*2.3+i)*1.6;bf.rotation.y=Math.sin(t*0.9+i)*0.9;});
+  }
   if(tour.extras&&tour.place==="pramuka"&&!REDUCED){
     var pmx9=tour.extras;
     if(pmx9.pmWaves)pmx9.pmWaves.forEach(function(wv){wv.position.y=wv.userData.y0+Math.sin(t*1.8+wv.userData.ph)*0.12;});
@@ -7426,6 +7479,10 @@ if(tour.place==="istiqlal")return ikGround(x,z); if(tour.place==="seribu")return
   if(tour.place==="bidadari")return bidadariGround(x,z);
   if(tour.place==="pramuka")return pramukaGround(x,z);
   if(tour.place==="cipanas")return cipanasGround(x,z);
+  if(tour.place==="pandanwangi")return pandanwangiGround(x,z);
+  if(tour.place==="gedepangrango")return gedepangrangoGround(x,z);
+  if(tour.place==="goalpara")return goalparaGround(x,z);
+  if(tour.place==="dairyland")return dairylandGround(x,z);
   if(tour.place==="ambarawa")return ambarawaGround(x,z);
   if(tour.place==="keratonsolo")return keratonsoloGround(x,z);
   if(tour.place==="mangkunegaran")return mangkunegaranGround(x,z);
@@ -7622,6 +7679,10 @@ if(tour.place==="istiqlal")return ikBlocked(x,z,curH); if(tour.place==="seribu")
   if(tour.place==="bidadari")return bidadariBlocked(x,z,curH);
   if(tour.place==="pramuka")return pramukaBlocked(x,z,curH);
   if(tour.place==="cipanas")return cipanasBlocked(x,z,curH);
+  if(tour.place==="pandanwangi")return pandanwangiBlocked(x,z,curH);
+  if(tour.place==="gedepangrango")return gedepangrangoBlocked(x,z,curH);
+  if(tour.place==="goalpara")return goalparaBlocked(x,z,curH);
+  if(tour.place==="dairyland")return dairylandBlocked(x,z,curH);
   if(tour.place==="ambarawa")return ambarawaBlocked(x,z,curH);
   if(tour.place==="keratonsolo")return keratonsoloBlocked(x,z,curH);
   if(tour.place==="mangkunegaran")return mangkunegaranBlocked(x,z,curH);
@@ -7869,6 +7930,10 @@ if(tour.place==="istiqlal")return drawIkMap(); if(tour.place==="seribu")return d
   if(tour.place==="bidadari")return drawBidadariMap();
   if(tour.place==="pramuka")return drawPramukaMap();
   if(tour.place==="cipanas")return drawCipanasMap();
+  if(tour.place==="pandanwangi")return drawPandanwangiMap();
+  if(tour.place==="gedepangrango")return drawGedepangrangoMap();
+  if(tour.place==="goalpara")return drawGoalparaMap();
+  if(tour.place==="dairyland")return drawDairylandMap();
   if(tour.place==="ambarawa")return drawAmbarawaMap();
   if(tour.place==="keratonsolo")return drawKeratonsoloMap();
   if(tour.place==="mangkunegaran")return drawMangkunegaranMap();
@@ -9531,6 +9596,10 @@ if(tour.place==="istiqlal")return{x0:-112,x1:112,z0:-112,z1:112};
   if(tour.place==="bidadari")return{x0:-96,x1:96,z0:-118,z1:124};
   if(tour.place==="pramuka")return{x0:-96,x1:96,z0:-118,z1:124};
   if(tour.place==="cipanas")return{x0:-96,x1:96,z0:-118,z1:124};
+  if(tour.place==="pandanwangi")return{x0:-96,x1:96,z0:-118,z1:124};
+  if(tour.place==="gedepangrango")return{x0:-96,x1:96,z0:-118,z1:124};
+  if(tour.place==="goalpara")return{x0:-96,x1:96,z0:-118,z1:124};
+  if(tour.place==="dairyland")return{x0:-96,x1:96,z0:-118,z1:124};
   if(tour.place==="ambarawa")return{x0:-96,x1:96,z0:-118,z1:124};
   if(tour.place==="elingbening")return{x0:-96,x1:96,z0:-118,z1:124};
   if(tour.place==="dusunsemilir")return{x0:-96,x1:96,z0:-118,z1:124};
@@ -10192,6 +10261,10 @@ function drawBigMap(){
   else if(tour.place==="bidadari")drawBidadariDenah(g,cv.width,cv.height,true,mapView.scale);
   else if(tour.place==="pramuka")drawPramukaDenah(g,cv.width,cv.height,true,mapView.scale);
   else if(tour.place==="cipanas")drawCipanasDenah(g,cv.width,cv.height,true,mapView.scale);
+  else if(tour.place==="pandanwangi")drawPandanwangiDenah(g,cv.width,cv.height,true,mapView.scale);
+  else if(tour.place==="gedepangrango")drawGedepangrangoDenah(g,cv.width,cv.height,true,mapView.scale);
+  else if(tour.place==="goalpara")drawGoalparaDenah(g,cv.width,cv.height,true,mapView.scale);
+  else if(tour.place==="dairyland")drawDairylandDenah(g,cv.width,cv.height,true,mapView.scale);
   else if(tour.place==="ambarawa")drawAmbarawaDenah(g,cv.width,cv.height,true,mapView.scale);
   else if(tour.place==="keratonsolo")drawKeratonsoloDenah(g,cv.width,cv.height,true,mapView.scale);
   else if(tour.place==="mangkunegaran")drawMangkunegaranDenah(g,cv.width,cv.height,true,mapView.scale);
@@ -31320,6 +31393,43 @@ var SPOT_MEDIA={
     pmSnorkel:{id:"L2DyRkXsC7w",start:603,end:663,label:"snorkeling Pulau Air Gusung Patrick, chapter terverifikasi live 10:03-12:35",date:"YouTube terverifikasi live riset 25 Des 2026, terbit 25 Agu 2026, klip segmen terverifikasi"},
     pmKeramba:{id:"mVVBaRk-OD8",start:1266,end:1326,label:"checkout menuju Nusa Keramba saat sunset, segmen terverifikasi live 21:06-22:33",date:"YouTube terverifikasi live riset 25 Des 2026, terbit 2 Okt 2026, klip segmen terverifikasi"},
     pmLanes:{id:"3ENr3udvSk8",label:"jalan pagi kampung homestay atap merah pepohonan motor, hanya pembukaan terverifikasi live",date:"YouTube terverifikasi live riset 25 Des 2026, sekitar 1 tahun sebelumnya, segmen internal belum terverifikasi - tautan saja, tanpa lisensi semat"}
+  },
+  dairyland:{
+    dlArrival:{id:"FAQOy9te2b4",start:45,end:92,label:"Jalan Yuk Gaes: kedatangan dan lokasi Megamendung Dairyland Puncak, segmen transkrip terverifikasi live 0:45-1:32",date:"YouTube terverifikasi live riset 25 Des 2026, terbit 13 Mar 2026, klip segmen terverifikasi"},
+    dlGate:{id:"FAQOy9te2b4",start:92,end:133,label:"Jalan Yuk Gaes: tiket 3 zona, kartu, deposit Rp10.000 dan urutan zona, segmen transkrip terverifikasi live 1:32-2:13",date:"YouTube terverifikasi live riset 25 Des 2026, terbit 13 Mar 2026, klip segmen terverifikasi"},
+    dlCowBarn:{id:"FAQOy9te2b4",start:133,end:292,label:"Jalan Yuk Gaes: Dairyland peternakan, traktor, sapi, memberi makan, pony, alpaka, segmen transkrip terverifikasi live 2:13-4:52",date:"YouTube terverifikasi live riset 25 Des 2026, terbit 13 Mar 2026, klip segmen terverifikasi"},
+    dlMagic:{id:"FAQOy9te2b4",start:324,end:468,label:"Jalan Yuk Gaes: Magic Village rumah Hobbit, aliran, karusel, sewa kostum, sumur harapan, segmen transkrip terverifikasi live 5:24-7:48",date:"YouTube terverifikasi live riset 25 Des 2026, terbit 13 Mar 2026, klip segmen terverifikasi"},
+    dlConstruction:{id:"FAQOy9te2b4",start:468,end:738,label:"Jalan Yuk Gaes: sisa Dairyland, konstruksi terlihat, panahan, unta, playground, ATV, Rabbit Garden, segmen transkrip terverifikasi live 7:48-12:18",date:"YouTube terverifikasi live riset 25 Des 2026, terbit 13 Mar 2026, klip segmen terverifikasi"},
+    dlPinwheels:{id:"FAQOy9te2b4",start:762,end:931,label:"Jalan Yuk Gaes: De Windmills kincir, labu, kapal, Catch The Fish, Skyride, segmen transkrip terverifikasi live 12:42-15:31",date:"YouTube terverifikasi live riset 25 Des 2026, terbit 13 Mar 2026, klip segmen terverifikasi"},
+    dlAccess:{id:"WCaSxDdYprI",start:44,end:110,label:"Friska Yeni: identitas Megamendung, rute Gadog, parkir dan shuttle gratis, segmen transkrip terverifikasi live 0:44-1:50",date:"YouTube terverifikasi live riset 25 Des 2026, terbit 27 Nov 2026, klip segmen terverifikasi"}
+  },
+  goalpara:{
+    glArrival:{id:"HK9a6gB3EPg",start:0,end:90,label:"Kisah Dalam Sebuah Lensa: POV Walking Tour Goalpara Tea Park, bab Intro 0:00-1:30, terbit 16 Okt 2026",date:"YouTube bab terverifikasi live riset 25 Des 2026, klip segmen terverifikasi"},
+    glPlaza:{id:"HK9a6gB3EPg",start:90,end:300,label:"Kisah Dalam Sebuah Lensa: bab ASMR Walking Goalpara 1:30-5:00",date:"YouTube bab terverifikasi live riset 25 Des 2026, klip segmen terverifikasi"},
+    glHistory:{id:"HK9a6gB3EPg",start:300,end:480,label:"Kisah Dalam Sebuah Lensa: bab Mesin Waktu Estetik dari Kolonial ke Instagrammable 5:00-8:00",date:"YouTube bab terverifikasi live riset 25 Des 2026, klip segmen terverifikasi"},
+    glTeaWalk:{id:"HK9a6gB3EPg",start:480,end:600,label:"Kisah Dalam Sebuah Lensa: bab kabut tanpa bicara di kebun teh 8:00-10:00",date:"YouTube bab terverifikasi live riset 25 Des 2026, klip segmen terverifikasi"},
+    glVilla:{id:"HK9a6gB3EPg",start:600,end:750,label:"Kisah Dalam Sebuah Lensa: bab Romantisme Alam Goalpara 10:00-12:30",date:"YouTube bab terverifikasi live riset 25 Des 2026, klip segmen terverifikasi"},
+    glUpper:{id:"sDqAOHQ-oHI",label:"Dinas Pariwisata Kab. Sukabumi: promo Goalpara Tea Park 9 Sep 2026, deskripsi menyebut mountain coaster, Villa Hobbit, Nautica Kopi, tanpa bab",date:"YouTube terverifikasi live riset 25 Des 2026, tautan saja tanpa segmen"}
+  },
+  gedepangrango:{
+    gpGate:{id:"KuLhvPnBm_Q",start:58,end:156,label:"Mountain Encyclopedia: 3 Jalur Resmi Pendakian Gunung Gede Pangrango, bab Jalur 1 Cibodas 0:58-2:36, bukan resmi BBTNGGP",date:"YouTube bab deskripsi terverifikasi indeks riset 25 Des 2026, referensi rute 3D saja"},
+    gpPutri:{id:"KuLhvPnBm_Q",start:156,end:249,label:"Mountain Encyclopedia: bab Jalur 2 Gunung Putri 2:36-4:09, bukan resmi BBTNGGP",date:"YouTube bab deskripsi terverifikasi indeks riset 25 Des 2026, referensi rute 3D saja"},
+    gpSelabintana:{id:"KuLhvPnBm_Q",start:249,end:336,label:"Mountain Encyclopedia: bab Jalur 3 Selabintana 4:09-5:36, bukan resmi BBTNGGP",date:"YouTube bab deskripsi terverifikasi indeks riset 25 Des 2026, referensi rute 3D saja"}
+  },
+  pandanwangi:{
+    pwArrival:{id:"tSRacg7qMbo",start:28,end:79,label:"JEJAK NGABLU: depan Kampung Budaya Padi Pandan Wangi Warungkondang, segmen terverifikasi live 0:28-1:19",date:"YouTube terverifikasi live riset 25 Des 2026, unggahan sekitar Okt 2026, klip segmen terverifikasi"},
+    pwGate:{id:"tSRacg7qMbo",start:79,end:108,label:"JEJAK NGABLU: bangunan resepsionis dan parkir luas, segmen terverifikasi live 1:19-1:48",date:"YouTube terverifikasi live riset 25 Des 2026, unggahan sekitar Okt 2026, klip segmen terverifikasi"},
+    pwAula:{id:"tSRacg7qMbo",start:520,end:547,label:"JEJAK NGABLU: aula/hall kampung budaya, segmen terverifikasi live 8:40-9:07",date:"YouTube terverifikasi live riset 25 Des 2026, unggahan sekitar Okt 2026, klip segmen terverifikasi"},
+    pwStairs:{id:"tSRacg7qMbo",start:272,end:298,label:"JEJAK NGABLU: hamparan sawah hijau, Gunung Gede tertutup awan hari itu, segmen terverifikasi live 4:32-4:58",date:"YouTube terverifikasi live riset 25 Des 2026, unggahan sekitar Okt 2026, klip segmen terverifikasi"},
+    pwHousesEast:{id:"YENXyXdslcw",start:183,end:238,label:"Mang Kinoy TV: Imah Adat Sunda Badak Heuay, segmen terverifikasi live 3:03-3:58",date:"YouTube terverifikasi live riset 25 Des 2026, unggahan sekitar Feb 2026, klip segmen terverifikasi"},
+    pwHousesSouth:{id:"YENXyXdslcw",start:238,end:293,label:"Mang Kinoy TV: Lampu Gentur dan Imah Adat Parahu Kumureub, segmen terverifikasi live 3:58-4:53",date:"YouTube terverifikasi live riset 25 Des 2026, unggahan sekitar Feb 2026, klip segmen terverifikasi"},
+    pwMuseum:{id:"tSRacg7qMbo",start:547,end:574,label:"JEJAK NGABLU: museum dari luar, terkunci pada kunjungan itu, segmen terverifikasi live 9:07-9:34",date:"YouTube terverifikasi live riset 25 Des 2026, unggahan sekitar Okt 2026, klip segmen terverifikasi"},
+    pwBridge:{id:"tSRacg7qMbo",start:298,end:326,label:"JEJAK NGABLU: bangunan calon restoran di area bekas jembatan foto, segmen terverifikasi live 4:58-5:26",date:"YouTube terverifikasi live riset 25 Des 2026, unggahan sekitar Okt 2026, klip segmen terverifikasi"},
+    pwEdu:{id:"tSRacg7qMbo",start:326,end:385,label:"JEJAK NGABLU: gedung edukasi baru masih dibangun belum berfungsi, segmen terverifikasi live 5:26-6:25",date:"YouTube terverifikasi live riset 25 Des 2026, unggahan sekitar Okt 2026, klip segmen terverifikasi"},
+    pwStay:{id:"tSRacg7qMbo",start:414,end:520,label:"JEJAK NGABLU: interior rumah adat sewa, kamar dan kamar mandi modern, segmen terverifikasi live 6:54-8:40",date:"YouTube terverifikasi live riset 25 Des 2026, unggahan sekitar Okt 2026, klip segmen terverifikasi"},
+    cjAlunGate:{id:"1E5HiLpyz7E",start:276,end:329,label:"Syuka Jalan: narasi Alun-alun Cianjur di depan Masjid Agung, masuk gratis parkir di kantong parkir, segmen terverifikasi live 4:36-5:29",date:"YouTube terverifikasi live riset 25 Des 2026, unggahan sekitar Apr 2026, klip segmen terverifikasi"},
+    cjFood:{id:"1E5HiLpyz7E",start:409,end:438,label:"Syuka Jalan: kuliner sekitar alun-alun, geco tauco bubur ayam Cianjur, segmen terverifikasi live 6:49-7:18",date:"YouTube terverifikasi live riset 25 Des 2026, unggahan sekitar Apr 2026, klip segmen terverifikasi"},
+    cjFinish:{id:"4RH0CLBZko0",label:"Infocianjur: Walking Around Cianjur, jalan kaki pusat kota, hanya contoh segmen terverifikasi live, cap waktu alun-alun belum terverifikasi",date:"YouTube terverifikasi live riset 25 Des 2026, terbit 5 Jun 2026, tautan saja tanpa segmen alun-alun"}
   },
   cipanas:{
     cpInduk:{id:"OiQhWzLo51A",start:0,end:56,label:"Istana Cipanas resmi: Istura Virtual Gedung Induk - publik tidak masuk, lihat dari serambi, segmen terverifikasi live 0:00-0:56",date:"YouTube terverifikasi live riset 25 Des 2026, terbit 25 Jul 2020, klip segmen terverifikasi"},
@@ -130276,3 +130386,1447 @@ function drawCipanasDenah(g,W,H,big,zoom){
   drawMapSpots(m,big);
 }
 
+var PANDANWANGI_SPOTS=[{"id": "pwArrival", "x": 0, "z": 108, "npc": 1, "kicker": "Kedatangan · Dua Klaster Terpisah", "title": "Bukan Satu Tiket: Warungkondang dan Pusat Kota", "body": "Selamat datang di miniatur Cianjur & Sawah Pandanwangi. Ini dua klaster terpisah, bukan satu gerbang: Kampung Budaya Padi Pandanwangi di Warungkondang yang bertiket, dan kompleks Alun-alun, Masjid Agung, serta Pendopo di pusat kota yang gratis. Tidak ada sumber yang menggabungkan tiket Pandanwangi dengan alun-alun. Di tur ini keduanya dipadatkan dalam satu denah agar bisa dijelajahi jalan kaki; di dunia nyata keduanya perjalanan terpisah di luar pusat kota.", "facts": ["Dua klaster, bukan satu tiket", "Pandanwangi bertiket Rp7.000", "Alun-alun kota gratis"], "src": "Sumber: suaracianjur.com Nov 2026, penahukumnews.com 20 Des 2026, riset 25 Des 2026.", "warn": "Jangan jual sebagai satu tiket terusan; jarak dan waktu tempuh antar-klaster belum terverifikasi."}, {"id": "pwGate", "x": -38, "z": 88, "npc": 1, "kicker": "Gerbang Kampung Budaya · Resepsionis & Parkir", "title": "Tiket Rp7.000, Jam Masih Berselisih", "body": "Gerbang Kampung Budaya Padi Pandanwangi: bangunan resepsionis pertama dan parkir luas terlihat pada video kunjungan sekitar Okt 2026. Tiket masuk Rp7.000 per orang menurut Kepala Disbudpar dan pengelola pada 1-2 Nov 2026, buka setiap hari pada jam kerja. Jam pastinya berselisih: ringkasan Nov 2026 menyebut 08.00-16.00, sedangkan listing Maps dan Orami 2025 menyebut 07.00-17.00. Apakah parkir termasuk tiket belum terverifikasi untuk Des 2026; artikel lama menyebut termasuk, jangan dijanjikan.", "facts": ["Tiket Rp7.000, Nov 2026", "Jam 08.00-16.00 lawan 07.00-17.00", "Parkir termasuk? belum pasti"], "src": "Sumber: suaracianjur.com 1-2 Nov 2026, terpusat.com ringkasan Nov 2026, orami.co.id 24 Mar 2025, video JEJAK NGABLU terverifikasi live 25 Des 2026.", "warn": "Konfirmasi jam dan parkir sebelum berangkat; harga anak, rombongan, dan pemandu belum terverifikasi."}, {"id": "pwAula", "x": 38, "z": 88, "npc": 1, "kicker": "Aula Besar & Leuit Besar", "title": "Ambang Sebelum Deret Rumah Adat", "body": "Sebelum area rumah utama, pengunjung melewati aula besar semi-terbuka dan leuit besar, lumbung padi tradisional, lalu naik tangga di tengah sawah terasering. Aula terlihat pada video sekitar Okt 2026, dan pendopo mini termasuk fitur paling menarik dalam studi pengunjung 2022 bersama museum tani. Urutan jalan di tur ini rekonstruksi dari sumber dan urutan video, bukan peta rute resmi.", "facts": ["Aula semi-terbuka", "Leuit besar di ambang", "Rute rekonstruksi, bukan resmi"], "src": "Sumber: jabartourism.com 30 Jan 2025, jurnal.unsur.ac.id 2022, video JEJAK NGABLU terverifikasi live 25 Des 2026.", "warn": "Fungsi dan jadwal pemakaian aula untuk rombongan belum terverifikasi."}, {"id": "pwStairs", "x": -38, "z": 60, "npc": 1, "kicker": "Tangga Terasering Sawah", "title": "Pandanwangi: Padi Aroma Pandan Kaki Gede", "body": "Tangga naik membelah sawah terasering seluas sekitar 12 hektare di kaki Gunung Gede; pemandangan Gede hanya muncul saat cerah, pada video Okt 2026 tertutup awan. Varietas yang ditampilkan di kampung ini Pandanwangi saja: padi bulu aromatik Javanica, umur 150-165 hari, tinggi 150-170 cm, beraroma pandan dan pulen, optimal sekitar 700 mdpl di tujuh kecamatan termasuk Warungkondang. Perlindungannya berlapis: pelepasan varietas 2004, Perda Cianjur 19/2012, dan Indikasi Geografis terdaftar 16 Okt 2015 dipegang MP3C. Jangan labeli petak dengan Pandanputri atau Sintanur; tidak ada bukti varietas itu ditanam di sini.", "facts": ["12 ha kaki Gunung Gede", "150-165 hari, aroma pandan", "IG terdaftar 2015, MP3C"], "src": "Sumber: jabartourism.com 2025, orbitjabar.id Des 2026, terpusat.com profil GI, riset 25 Des 2026.", "warn": "Klaim uji tanam di luar Warungkondang tidak sama hasilnya adalah klaim pejabat Nov 2026, belum terverifikasi agronomis di sini."}, {"id": "pwHousesEast", "x": 38, "z": 60, "npc": 1, "kicker": "Deret Timur Rumah Adat", "title": "Empat Rumah Menghadap Timur, Leuit di Belakang", "body": "Empat rumah pertama berderet menghadap timur: Tagog Anjing, Badak Heuay, Heulang atau Julang Ngapak, dan Capit Gunting, dengan deret leuit di belakangnya. Tujuh rumah Sunda dari kayu rasamala dan bambu beratap ijuk atau kayu dibangun sejak 2017. Disbudpar Nov 2026 menyebut lima tipe atap: jolopong, julang ngapak, tagog anjing, badak heuay, capit gunting. Nama Badak Heuay terlihat jelas pada papan di video sekitar Feb 2026.", "facts": ["7 rumah, 5 tipe atap", "Dibangun sejak 2017", "Kayu rasamala, bambu, ijuk"], "src": "Sumber: jabartourism.com 30 Jan 2025, suaracianjur.com Nov 2026, video Mang Kinoy TV terverifikasi live 25 Des 2026.", "warn": "Urutan papan nama rumah demi rumah belum terverifikasi penuh; ejaan Heulang/Julang Ngapak berbeda antar-sumber."}, {"id": "pwHousesSouth", "x": -38, "z": 38, "npc": 1, "kicker": "Rumah Selatan & Aliran Kecil", "title": "Tiga Rumah Menghadap Selatan", "body": "Tiga rumah lain berdiri sekitar 10 meter dari deret timur, menghadap selatan dengan aliran kecil di depannya. Nama yang dilaporkan termasuk Parahu Kumureub, terlihat pada papan di video Feb 2026 bersama Lampu Gentur, dan Jolopong. Saluran air di area ini dilaporkan sedang diperbaiki pada video yang sama. Di akhir pekan rumah-rumah dipakai untuk saung dan foto.", "facts": ["3 rumah menghadap selatan", "Parahu Kumureub, Jolopong", "Aliran kecil di depan"], "src": "Sumber: jabartourism.com 2025, suaracianjur.com Nov 2026, video Mang Kinoy TV terverifikasi live 25 Des 2026.", "warn": "Urutan persis rumah selatan belum terverifikasi; jangan jadikan denah ini peta survei."}, {"id": "pwMuseum", "x": 38, "z": 38, "npc": 1, "kicker": "Museum Tani", "title": "Alat Pertanian dari Tanam sampai Pascapanen", "body": "Museum tani atau museum edukasi pertanian menyimpan alat dari penanaman sampai pascapanen, dan bersama pendopo mini menjadi dua fitur paling menarik dalam studi 2022. Tetapi pada kunjungan video sekitar Okt 2026 museum terkunci dan hanya bisa dilihat dari luar, sementara artikel Nov 2026 menyebut pemakaian edukasi. Pola buka museum belum terverifikasi: jangan janjikan interior museum ke rombongan tanpa konfirmasi pengelola.", "facts": ["Museum tani edukasi pertanian", "Terkunci di video Okt 2026", "Pola buka belum pasti"], "src": "Sumber: nativeindonesia.com 2024, jurnal.unsur.ac.id 2022, video JEJAK NGABLU terverifikasi live 25 Des 2026.", "warn": "Interior museum di tur ini tidak dimodelkan karena aksesnya belum terverifikasi."}, {"id": "pwBridge", "x": -38, "z": 14, "npc": 1, "kicker": "Titian Kayu & Area Foto", "title": "Jembatan Foto Lama Sudah Berubah", "body": "Dulu ada titian atau skywalk kayu di atas sawah berakhir lingkaran besar sebagai spot foto menghadap Gunung Gede. Video sekitar Okt 2026 menunjukkan area bekas jembatan foto itu berubah: ada bangunan baru yang akan menjadi restoran, dan beberapa bangunan lama hilang karena peningkatan kawasan. Bentuk titian saat ini belum terverifikasi, jadi di tur ini ia digambar sebagai sisa titian dengan papan peringatan, bukan janji spot foto yang sama.", "facts": ["Titian kayu spot foto lama", "Area berubah, calon restoran", "Bentuk kini belum pasti"], "src": "Sumber: nativeindonesia.com 2024, jurnal.unsur.ac.id 2022, video JEJAK NGABLU terverifikasi live 25 Des 2026.", "warn": "Restoran belum terbukti buka; perlakukan sebagai rencana atau dalam pembangunan."}, {"id": "pwEdu", "x": 38, "z": 14, "npc": 1, "kicker": "Gedung Edukasi Baru", "title": "Masih Dibangun, Belum Berfungsi", "body": "Gedung edukasi besar baru untuk kelas batik, musik tradisional, dan bertani masih dalam pembangunan dan belum berfungsi pada video sekitar Okt 2026. Kawasan ini memang sedang ditingkatkan, bukan tutup: tidak ditemukan pengumuman penutupan 2025-2026, dan penutupan pascagempa Cianjur 2022 adalah sejarah lama. Kereta gantung, menara pandang, dan greenhouse baru rencana anggaran 2021; tidak ada sumber 2025-2026 yang membuktikan sudah dibangun, jadi tidak dimodelkan di tur ini.", "facts": ["Gedung edukasi belum berfungsi", "Kawasan buka, sedang ditingkatkan", "Kereta gantung-menara: rencana saja"], "src": "Sumber: video JEJAK NGABLU terverifikasi live 25 Des 2026, ejournal.unma.ac.id BERNAS 2025, rekomendasi infrastruktur 2021 via scribd indeks.", "warn": "Jangan janjikan kelas batik, musik, kereta gantung, atau menara pandang ke pengunjung."}, {"id": "pwStay", "x": -38, "z": -12, "npc": 1, "kicker": "Rumah Sewa, Saung & Warung", "title": "Menginap di Rumah Adat Rp250.000", "body": "Rumah adat bisa disewa sekitar Rp250.000 per malam menurut Disbudpar dan pengelola Nov 2026 berdasarkan Perda; listing lama menyebut Rp150.000-200.000. Interior pada video Okt 2026 menunjukkan kamar tidur dengan spring bed dan lemari serta kamar mandi lebih modern di dalam bangunan bambu dan papan tradisional. Fasilitas yang konsisten dilaporkan: saung atau gazebo, mushola, toilet, warung makan-minum, dan parkir.", "facts": ["Sewa sekitar Rp250.000/malam", "Interior modern di rumah adat", "Saung, mushola, warung, toilet"], "src": "Sumber: suaracianjur.com Nov 2026, nativeindonesia.com 2024, video JEJAK NGABLU terverifikasi live 25 Des 2026.", "warn": "Ketersediaan, cara pesan, dan fasilitas per rumah belum terverifikasi; konfirmasi pengelola."}, {"id": "pwAccess", "x": 38, "z": -12, "npc": 1, "kicker": "Akses Warungkondang", "title": "Alamat Desa Masih Berselisih", "body": "Label lokasi yang jujur: Kampung Cimanggu, Tegallega atau Tegalega, Warungkondang, dengan alamat Maps Jl. Jambudipa, Mekarwangi, Warungkondang 43261. Sumber lokal dan akademik 2025-2026 menyebut Tegalega, listing Maps menyebut Mekarwangi; jangan diam-diam memilih satu desa. Rute lama: via Puncak turun di Terminal Jebrod Pasir Hayam atau pertigaan Tugu PandanWangi lalu angkot hijau nomor 41, atau kendaraan pribadi via Puncak melewati Tugu PandanWangi ke arah Pasar Warungkondang, juga via Jonggol. Jarak dari pusat kota berselisih, sekitar 20 km lawan 30 menit, belum terverifikasi.", "facts": ["Tegalega lawan Mekarwangi", "Angkot hijau 41, rute lama", "Jarak belum terverifikasi"], "src": "Sumber: suaracianjur.com Nov 2026, orami.co.id 2025, ejournal.unma.ac.id 2025, nativeindonesia.com 2024.", "warn": "Rute angkot dan jarak perlu dicek ulang sebelum diterbitkan sebagai panduan; papan penunjuk pernah dilaporkan terlewat meski memakai Maps."}, {"id": "cjPendopo", "x": -38, "z": -38, "npc": 1, "kicker": "Klaster Kota · Pendopo Kabupaten", "title": "Eksterior Saja, Tanpa Tiket Publik", "body": "Masuk klaster kota yang gratis dan terpisah dari tiket Pandanwangi. Pendopo Kabupaten Cianjur di Jl. Siti Jenab adalah pusat pemerintahan kabupaten di dekat alun-alun dan Masjid Agung, dibangun sekitar 1780 setelah gempa 1779 menghancurkan pendahulunya, dengan mata air Pangguyangan Badak Putih di kompleks bersejarahnya. Tidak ditemukan tiket publik, jam buka, atau akses tur interior: di tur ini pendopo hanya eksterior dari jalan.", "facts": ["Pendopo sekitar 1780", "Pusat pemerintahan kabupaten", "Interior tidak terverifikasi"], "src": "Sumber: direktoripariwisata.id direktori tanpa tanggal, cianjurekspres.id 2 Jul 2026, riset 25 Des 2026.", "warn": "Jangan masuk atau janjikan tur pendopo tanpa izin resmi."}, {"id": "cjAlunGate", "x": 38, "z": -38, "npc": 1, "kicker": "Gerbang Alun-alun Cianjur", "title": "Ruang Publik Gratis, Ramai 20 Des 2026", "body": "Alun-alun Cianjur di Jl. Siti Jenab, Pamoyanan, gratis dan ramai pada Minggu 20 Des 2026: keluarga, pedagang, trampolin, dan mobil mainan listrik, dengan jalan sehat pagi di depan Masjid Agung. Urutan jalan rekonstruksi: gerbang alun-alun, Tugu Kecapi Suling dan panggung, lalu pilar Asmaul Husna. Jam resmi alun-alun belum ditemukan dan aggregator berselisih antara 24 jam dan jam terbatas; sajikan sebagai ruang publik gratis, terbaik pagi atau sore-malam.", "facts": ["Gratis, ramai 20 Des 2026", "Tugu Kecapi Suling", "Jam resmi belum pasti"], "src": "Sumber: penahukumnews.com 20 Des 2026, telusuri.id perjalanan lama, video Syuka Jalan terverifikasi live 25 Des 2026.", "warn": "Masuk gratis, parkir di kantong parkir menurut video; tarif parkir belum terverifikasi."}, {"id": "cjPillars", "x": -38, "z": -64, "npc": 1, "kicker": "99 Pilar Asmaul Husna", "title": "Lapangan Sintetis, Amfiteater, Area Bermain", "body": "Sembilan puluh sembilan pilar Asmaul Husna menjadi spot foto khas alun-alun hasil revitalisasi, bersama lapangan rumput sintetis, amfiteater, dan area bermain anak. Ini wajah alun-alun modern sebagai ikon pusat kota di depan Masjid Agung. Jumlah pilar di miniatur ini disederhanakan agar ringan di ponsel, bukan hitungan survei.", "facts": ["99 pilar Asmaul Husna", "Rumput sintetis, amfiteater", "Area bermain anak"], "src": "Sumber: penahukumnews.com 20 Des 2026, telusuri.id, cianjurekspres.id 2026.", "warn": "Aturan acara, sewa area, dan jam lampu belum terverifikasi."}, {"id": "cjQuran", "x": 38, "z": -64, "npc": 1, "kicker": "Tugu Al-Qur'an", "title": "Ikon Besar di Alun-alun", "body": "Al-Qur'an besar atau Tugu Al-Qur'an berdiri sebagai ikon foto di alun-alun, seurutan dengan Tugu Kecapi Suling, Menara Pandang yang disebut dalam perjalanan lama, dan 99 pilar Asmaul Husna. Menara Pandang di sini konteks alun-alun kota dari sumber perjalanan lama, bukan menara rencana di Kampung Pandanwangi yang belum terbukti dibangun; keduanya jangan dicampur.", "facts": ["Tugu Al-Qur'an besar", "Spot foto alun-alun", "Beda dari rencana menara Pandanwangi"], "src": "Sumber: penahukumnews.com 20 Des 2026, telusuri.id perjalanan lama, riset 25 Des 2026.", "warn": "Akses naik menara alun-alun dan jamnya belum terverifikasi di riset ini."}, {"id": "cjMasjid", "x": -38, "z": -90, "npc": 1, "kicker": "Masjid Agung Cianjur", "title": "Sejak 1810, Sisi Barat Alun-alun", "body": "Masjid Agung Cianjur di sisi barat alun-alun menghadap timur ke lapangan, pertama dibangun 1810, kini sekitar 2.500 meter persegi untuk sekitar 4.000 jemaah. Alun-alun, pendopo, dan masjid adalah triad pusat kota Sunda tradisional. Aggregator mengklaim gratis dan 24 jam dengan alamat Jl. Siti Jenab nomor yang berselisih; perlakukan sebagai tempat ibadah dulu: pakaian sopan, hormati waktu salat, jam akses pengunjung belum terverifikasi resmi. Tender rehabilitasi masjid beredar dengan jadwal Okt 2026; pengaruhnya ke akses pengunjung Des 2026 belum terverifikasi.", "facts": ["Pertama dibangun 1810", "Sekitar 4.000 jemaah", "Tempat ibadah, jaga etiket"], "src": "Sumber: cianjurekspres.id 2 Jul 2026, orami.co.id 2025, indokontraktor.com tender indeks, riset 25 Des 2026.", "warn": "Jangan modelkan perancah atau penutupan dari tender saja; cek kondisi di tempat."}, {"id": "cjFood", "x": 38, "z": -90, "npc": 1, "kicker": "Kuliner Sekitar Alun-alun", "title": "Geco, Tauco, Bubur Ayam Cianjur", "body": "Di sekitar alun-alun berderet pedagang makanan: geco, tauco, bubur ayam Cianjur, dan jajanan tradisional disebut dalam video keliling kota, dan alun-alun 20 Des 2026 ramai pedagang. Ini penutup klaster kota yang gratis: jalan santai, foto pilar dan tugu, lalu kulineran, tanpa tiket masuk kawasan.", "facts": ["Geco dan tauco", "Bubur ayam Cianjur", "Pedagang sekitar alun-alun"], "src": "Sumber: video Syuka Jalan terverifikasi live 25 Des 2026, penahukumnews.com 20 Des 2026.", "warn": "Harga menu dan jam pedagang berubah-ubah; cek di tempat."}, {"id": "cjFinish", "x": 0, "z": -112, "npc": 1, "kicker": "Selesai · Ringkasan Praktis", "title": "Dua Klaster, Dua Cara Kunjung", "body": "Ringkasan jujur place 232: Kampung Budaya Padi Pandanwangi di Warungkondang bertiket Rp7.000 Nov 2026 dengan jam berselisih 08.00-16.00 lawan 07.00-17.00, rumah sewa sekitar Rp250.000, museum dan gedung edukasi belum bisa dijanjikan, kereta gantung dan menara baru rencana. Klaster kota Alun-alun, Masjid Agung, dan Pendopo gratis eksterior dengan jam dan akses yang sebagian belum terverifikasi. Tur 360 resmi tidak ditemukan. Konfirmasi jam, museum, dan sewa rumah ke pengelola sebelum berangkat.", "facts": ["Pandanwangi Rp7.000, jam cek lagi", "Kota gratis eksterior", "360 resmi tidak ditemukan"], "src": "Sumber: riset Cianjur dan Sawah Pandanwangi 25 Des 2026, seluruh sumber spot sebelumnya.", "warn": "Yang belum terverifikasi jangan dijanjikan ke rombongan."}];
+var PANDANWANGI_GRAPH={"nodes": {"pwArrival": [0, 108, 1.2], "pwGate": [-38, 88, 1.2], "pwAula": [38, 88, 1.2], "pwStairs": [-38, 60, 1.2], "pwHousesEast": [38, 60, 1.2], "pwHousesSouth": [-38, 38, 1.2], "pwMuseum": [38, 38, 1.2], "pwBridge": [-38, 14, 1.2], "pwEdu": [38, 14, 1.2], "pwStay": [-38, -12, 1.2], "pwAccess": [38, -12, 1.2], "cjPendopo": [-38, -38, 1.2], "cjAlunGate": [38, -38, 1.2], "cjPillars": [-38, -64, 1.2], "cjQuran": [38, -64, 1.2], "cjMasjid": [-38, -90, 1.2], "cjFood": [38, -90, 1.2], "cjFinish": [0, -112, 1.2]}, "lines": [["pwArrival", "pwGate"], ["pwGate", "pwAula"], ["pwAula", "pwStairs"], ["pwStairs", "pwHousesEast"], ["pwHousesEast", "pwHousesSouth"], ["pwHousesSouth", "pwMuseum"], ["pwMuseum", "pwBridge"], ["pwBridge", "pwEdu"], ["pwEdu", "pwStay"], ["pwStay", "pwAccess"], ["pwAccess", "cjPendopo"], ["cjPendopo", "cjAlunGate"], ["cjAlunGate", "cjPillars"], ["cjPillars", "cjQuran"], ["cjQuran", "cjMasjid"], ["cjMasjid", "cjFood"], ["cjFood", "cjFinish"]]};
+function pandanwangiGround(x,z){return 0;}
+function pandanwangiBlocked(x,z,curH){
+  if(Math.abs(x)>92||z>122||z<-118)return true;
+  for(var j=0;j<tour.colliders.length;j++){
+    var c=tour.colliders[j];
+    if(c.y!=null&&Math.abs(c.y-curH)>2.6)continue;
+    if(Math.abs(x-c.x)<c.hw+0.45&&Math.abs(z-c.z)<c.hd+0.45)return true;
+  }
+  return false;
+}
+function drawPandanwangiMap(){
+  var cv=document.getElementById("tourMap");
+  drawPandanwangiDenah(cv.getContext("2d"),cv.width,cv.height,false,1);
+}
+function buildPandanwangiScene(){
+  var sc=new THREE.Scene();
+  sc.background=new THREE.Color(0x9fdcf5);
+  sc.fog=new THREE.Fog(0xcdeffd,480,1800);
+  tour.scene=sc;
+  tour.camera=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,0.1,3400);
+  tour.hemi=new THREE.HemisphereLight(0xd8f4ff,0x8a7a52,0.95);sc.add(tour.hemi);
+  tour.sun=new THREE.DirectionalLight(0xfff2d8,2.2);
+  tour.sun.position.set(-260,320,-200);tour.sun.castShadow=true;
+  tour.sun.shadow.mapSize.set(innerWidth<760?1024:2048,innerWidth<760?1024:2048);
+  tour.sun.shadow.camera.left=-440;tour.sun.shadow.camera.right=440;
+  tour.sun.shadow.camera.top=440;tour.sun.shadow.camera.bottom=-440;
+  tour.sun.shadow.camera.far=1800;tour.sun.shadow.bias=-0.0007;
+  sc.add(tour.sun);
+  tour.floodlights=[];tour.clouds=[];
+  var WHITE=0xffffff,CREAM=0xf7f1de,WOOD=0x8a6642,DWOOD=0x5d4630,TRUNK=0x4a3826,BLACK=0x1c1a24,
+      RED=0xc22e24,BRICK=0xa8432b,ORANGE=0xf26d21,YELLOW=0xffc531,TEAL=0x0e7c8c,PINK=0xf472b6,
+      GREEN=0x1e6b4a,LEAF=0x2f7a44,DLEAF=0x1d5233,STONE=0x8d8378,IJUK=0x6b543a,
+      GREY=0x9aa3ab,NAVY=0x14324a,PAVE=0xd9cba6,BROWN=0x7a4a2b,GOLD=0xd9a441,
+      WATER=0x1b7fa8,GLASS=0x7fd8f7,CONC=0xcfd4d8,ASPH=0x3f454d,
+      LAWN=0x57a85a,LAWN2=0x6cbb62,BLUE=0x2e6da4,ROOF=0x4a3b32,
+      RICE1=0x7fbf4d,RICE2=0xa8d85a,RICE3=0xe3c04a,MIRROR=0x9fd8e8;
+  var seedC=2026122532;
+  function crnd(){seedC=(seedC*16807)%2147483647;return (seedC-1)/2147483646;}
+  var flags=[],butterflies=[],leds=[],waters=[];
+  function flat(w,d,c,x,y,z,ry){var m=tBox(sc,w,0.18,d,c,x,y,z,ry||0);m.castShadow=false;return m;}
+  function collider(x,z,hw,hd){tour.colliders.push({x:x,z:z,hw:hw,hd:hd,y:0});}
+  function signPost(lines,x,z,bg){
+    placeSign(sc,lines,76,6,x,13,z,0,bg||"#14532d","#ffffff","#ffc531");
+  }
+  function lampPost(x,z){
+    tCyl(sc,0.09,0.12,5.8,BLACK,x,2.9,z,7);
+    var bulb=tSph(sc,0.36,0xffe9a8,x,6,z);bulb.castShadow=false;leds.push(bulb);
+  }
+  function tree(x,z,s){
+    tCyl(sc,0.22*s,0.36*s,5.4*s,TRUNK,x,2.7*s,z,7);
+    var c1=tSph(sc,2.9*s,DLEAF,x,7.4*s,z);c1.scale.y=0.82;c1.castShadow=false;
+    var c2=tSph(sc,2.1*s,LEAF,x+1.6*s,8.8*s,z+0.8*s);c2.scale.y=0.8;c2.castShadow=false;
+    collider(x,z,0.7*s,0.7*s);
+  }
+  function hipRoof(x,z,w,d,h,c){
+    var rf=tCone(sc,Math.max(w,d)*0.72,h,c||ROOF,x,0,z,4);
+    rf.rotation.y=Math.PI/4;rf.scale.set(w/Math.max(w,d),1,d/Math.max(w,d));
+    return rf;
+  }
+  function figure(x,z,c){
+    tBox(sc,1.5,2.9,0.9,c,x,2.3,z).castShadow=false;
+    tSph(sc,0.62,0xf2c894,x,4.35,z).castShadow=false;
+    var hat=tCyl(sc,0.95,0.95,0.18,YELLOW,x,4.95,z,10);hat.castShadow=false;
+    tBox(sc,0.55,1.6,0.6,NAVY,x-0.4,0.8,z).castShadow=false;
+    tBox(sc,0.55,1.6,0.6,NAVY,x+0.4,0.8,z).castShadow=false;
+  }
+  function sawah(x,z,w,d,rows){
+    var cols=[RICE1,RICE2,MIRROR,RICE3,RICE1,RICE2];
+    for(var r=0;r<rows;r++){
+      var zz=z-d/2+(r+0.5)*(d/rows);
+      var p=flat(w,d/rows-0.7,cols[r%cols.length],x,0.32+r*0.16,zz);
+      if(cols[r%cols.length]===MIRROR){p.userData={y0:0.32+r*0.16,ph:crnd()*6};waters.push(p);}
+      flat(w,0.7,0x8a9a5b,x,0.42+r*0.16,zz-(d/rows)/2);
+      for(var k=0;k<7;k++){
+        var tuft=tCone(sc,0.55,1.7,cols[r%cols.length]===RICE3?0xd9a441:LEAF,
+          x-w/2+3+k*(w-6)/6+crnd()*1.4,1.1+r*0.16,zz+(crnd()-0.5)*2,6);
+        tuft.castShadow=false;
+      }
+    }
+  }
+  function rumahAdat(x,z,ry,roofC){
+    var g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry||0;sc.add(g);
+    [[-4.6,-3.4],[4.6,-3.4],[-4.6,3.4],[4.6,3.4],[0,-3.4],[0,3.4]].forEach(function(p){
+      tCyl(g,0.32,0.38,2.6,DWOOD,p[0],1.3,p[1],7);
+    });
+    tBox(g,11.5,0.7,8.6,WOOD,0,2.9,0);
+    tBox(g,10.4,4.4,7.6,0xc9a06a,0,5.4,0);
+    for(var i=0;i<6;i++)tBox(g,0.34,4.4,0.2,DWOOD,-4.4+i*1.76,5.4,3.86).castShadow=false;
+    tBox(g,2.2,3.4,0.2,DWOOD,0,4.9,3.9).castShadow=false;
+    tBox(g,1.8,1.8,0.18,GLASS,-3.4,5.9,3.9).castShadow=false;
+    tBox(g,1.8,1.8,0.18,GLASS,3.4,5.9,3.9).castShadow=false;
+    var rf=tCone(g,9.4,5.6,roofC||IJUK,0,10.4,0,4);
+    rf.rotation.y=Math.PI/4;rf.scale.set(1.18,1,0.86);
+    var ridge=tBox(g,7.6,0.5,1.1,DWOOD,0,13.1,0);ridge.castShadow=false;
+    for(var st=0;st<4;st++)tBox(g,3.4-st*0.3,0.42,1.1,WOOD,0,0.5+st*0.62,5.6-st*0.72).castShadow=false;
+    collider(x,z,6.4,5.2);
+  }
+  function leuit(x,z,s){
+    s=s||1;
+    [[-2.2,-1.6],[2.2,-1.6],[-2.2,1.6],[2.2,1.6]].forEach(function(p){
+      tCyl(sc,0.26*s,0.32*s,3*s,DWOOD,x+p[0]*s,1.5*s,z+p[1]*s,7);
+    });
+    tBox(sc,6.4*s,3.4*s,4.8*s,0xb98d55,x,4.6*s,z);
+    var rf=tCone(sc,5.6*s,3.6*s,IJUK,x,8.1*s,z,4);
+    rf.rotation.y=Math.PI/4;rf.scale.set(1.15,1,0.85);
+    collider(x,z,3.6*s,2.8*s);
+  }
+  function saung(x,z,c){
+    [[-3,-2.4],[3,-2.4],[-3,2.4],[3,2.4]].forEach(function(p){
+      tCyl(sc,0.24,0.3,3.6,DWOOD,x+p[0],1.8,z+p[1],7);
+    });
+    tBox(sc,7.4,0.6,6,WOOD,x,1.1,z);
+    var rf=tCone(sc,6.2,3,c||IJUK,x,5.2,z,4);
+    rf.rotation.y=Math.PI/4;rf.scale.set(1.15,1,0.9);
+    collider(x,z,3.9,3.2);
+  }
+  /* grounds: two clusters + divider road */
+  flat(196,256,LAWN,0,0.02,2);
+  flat(192,252,LAWN2,0,0.08,2);
+  flat(15,236,PAVE,0,0.14,-2);
+  flat(192,16,ASPH,0,0.14,116);
+  [88,60,38,14,-12,-38,-64,-90].forEach(function(z){flat(150,7,PAVE,0,0.13,z);});
+  flat(192,13,ASPH,0,0.2,-25);
+  for(var dx=-84;dx<=84;dx+=12)flat(6,0.9,WHITE,dx,0.32,-25);
+  /* Gunung Gede backdrop */
+  var gede=tCone(sc,200,165,0x3d7a52,140,80,-360,9);gede.castShadow=false;
+  var pang=tCone(sc,170,135,0x2f6b47,-180,65,-380,9);pang.castShadow=false;
+  var gedeTop=tCone(sc,54,44,0x8d8378,140,142,-360,9);gedeTop.castShadow=false;
+  /* arrival */
+  signPost(["CIANJUR & SAWAH PANDANWANGI","Dua klaster terpisah, bukan satu tiket"],0,100,"#14532d");
+  for(var i=0;i<5;i++){figure(-12+i*6,104,[ORANGE,TEAL,YELLOW,PINK,BLUE][i]);}
+  lampPost(-16,108);lampPost(16,108);
+  tree(-84,104,1.2);tree(84,104,1.2);
+  /* gate + reception + parking */
+  tBox(sc,26,8,15,CREAM,-62,4,94);
+  var grf=hipRoof(-62,94,29,18,3.8,TEAL);grf.position.y=9.9;
+  tBox(sc,10,4.6,0.3,NAVY,-62,4.6,86.3).castShadow=false;
+  collider(-62,94,13.6,8.1);
+  flat(44,20,ASPH,-58,0.24,74);
+  [[-72,70,RED],[-60,70,WHITE],[-48,70,BLUE],[-66,79,YELLOW],[-54,79,TEAL]].forEach(function(p){
+    tBox(sc,6.4,2.1,3.2,p[2],p[0],1.5,p[1]).castShadow=false;
+    tBox(sc,3.6,1.7,2.9,GLASS,p[0]-0.4,3.2,p[1]).castShadow=false;
+    collider(p[0],p[1],3.5,1.9);
+  });
+  tBox(sc,2.4,9,2.4,WOOD,-30,4.5,88);tBox(sc,2.4,9,2.4,WOOD,-14,4.5,88);
+  tBox(sc,20,2.2,2.6,WOOD,-22,9.8,88);
+  collider(-30,88,1.6,1.6);collider(-14,88,1.6,1.6);
+  signPost(["KAMPUNG BUDAYA PADI","Tiket Rp7.000 - jam cek lagi"],-38,64,"#14532d");
+  figure(-38,82,ORANGE);figure(-33,80,TEAL);
+  /* aula + leuit besar */
+  flat(46,26,PAVE,60,0.3,92);
+  [[42,84],[60,84],[78,84],[42,100],[60,100],[78,100]].forEach(function(p){
+    tCyl(sc,0.42,0.5,8.5,DWOOD,p[0],4.25,p[1],8);collider(p[0],p[1],0.9,0.9);
+  });
+  var arf=tCone(sc,30,7,IJUK,60,12.4,92,4);arf.rotation.y=Math.PI/4;arf.scale.set(1.35,1,0.8);
+  tBox(sc,16,1.1,5,DWOOD,60,2.2,92);
+  collider(60,92,8.6,3.1);
+  leuit(34,78,1.35);
+  signPost(["AULA & LEUIT BESAR","Ambang deret rumah adat"],38,64,"#5d4630");
+  /* stairs + terraces */
+  sawah(-62,52,52,34,5);
+  for(var st2=0;st2<9;st2++)flat(9,2.2,CONC,-30,0.5+st2*0.34,66-st2*2.6);
+  signPost(["SAWAH TERASERING 12 HA","Pandanwangi aroma pandan"],-38,36,"#14532d");
+  tree(-86,40,1.1);tree(-86,66,1.2);
+  /* east house row + leuit behind */
+  sawah(62,44,56,20,3);
+  rumahAdat(40,68,0,IJUK);rumahAdat(58,68,0,0x7a5c3e);rumahAdat(76,68,0,IJUK);
+  leuit(40,80,0.95);leuit(58,80,0.95);leuit(76,80,0.95);
+  signPost(["DERET TIMUR RUMAH ADAT","Tagog Anjing - Badak Heuay - Capit Gunting"],38,36,"#5d4630");
+  /* south houses + stream */
+  flat(58,5,WATER,-60,0.34,26);
+  flat(58,1.1,STONE,-60,0.5,23.2);flat(58,1.1,STONE,-60,0.5,28.8);
+  rumahAdat(-76,42,3.14,IJUK);rumahAdat(-58,42,3.14,0x7a5c3e);rumahAdat(-40,42,3.14,IJUK);
+  tCyl(sc,0.24,0.3,5.4,DWOOD,-30,2.7,32,7);
+  var gentur=tSph(sc,1.15,YELLOW,-30,5.9,32);gentur.castShadow=false;leds.push(gentur);
+  signPost(["RUMAH SELATAN","Parahu Kumureub - Jolopong - urutan ?"],-38,16,"#5d4630");
+  /* museum tani (exterior, locked sign) */
+  tBox(sc,28,8.5,15,0xd8cfc0,62,4.25,44);
+  var mrf=hipRoof(62,44,31,18,3.8,BRICK);mrf.position.y=10.4;
+  for(var mi=0;mi<5;mi++)tCyl(sc,0.4,0.4,7.6,WHITE,52+mi*5,4.4,35.6,8);
+  tBox(sc,4,5.2,0.2,DWOOD,62,2.6,36.4).castShadow=false;
+  tBox(sc,3.2,1.1,0.24,RED,62,6.4,36.3).castShadow=false;
+  collider(62,44,14.6,8.1);
+  [[48,30],[56,30],[70,30],[78,30]].forEach(function(p,pi){
+    tBox(sc,2.2,2.8,2.2,CONC,p[0],1.4,p[1]);
+    var art=tCone(sc,1.5,2.6,[GOLD,TEAL,BRICK,STONE][pi],p[0],4.1,p[1],7);art.castShadow=false;
+    collider(p[0],p[1],1.6,1.6);
+  });
+  signPost(["MUSEUM TANI","Terkunci di video Okt 2026"],38,16,"#a52a12");
+  /* titian remains + calon restoran */
+  sawah(-62,2,54,22,4);
+  for(var tp=0;tp<7;tp++){
+    flat(7,3.4,WOOD,-82+tp*6.4,2.6+tp*0.22,8);
+    tCyl(sc,0.24,0.3,2.8,DWOOD,-82+tp*6.4,1.4,6.6,6);
+    tCyl(sc,0.24,0.3,2.8,DWOOD,-82+tp*6.4,1.4,9.4,6);
+  }
+  var circ=tCyl(sc,6.4,6.4,0.7,WOOD,-38,4.2,8,18);circ.castShadow=false;
+  collider(-38,8,6.6,6.6);
+  tBox(sc,20,7.5,13,CONC,-64,3.75,-14);
+  var rrf=hipRoof(-64,-14,23,16,3.2,GREY);rrf.position.y=9.1;
+  tBox(sc,12,4,0.3,GLASS,-64,4.2,-7.3).castShadow=false;
+  collider(-64,-14,10.6,7.1);
+  signPost(["BEKAS JEMBATAN FOTO","Calon restoran - belum terbukti buka"],-38,-6,"#a52a12");
+  /* education building under construction (no cable car / tower) */
+  flat(44,26,0xe8d9ae,62,0.3,6);
+  [[46,-4],[62,-4],[78,-4],[46,16],[62,16],[78,16]].forEach(function(p){
+    tBox(sc,1.6,13,1.6,CONC,p[0],6.5,p[1]);collider(p[0],p[1],1.2,1.2);
+  });
+  tBox(sc,36,1.6,2,CONC,62,13.4,-4);tBox(sc,36,1.6,2,CONC,62,13.4,16);
+  tBox(sc,2,1.6,22,CONC,46,13.4,6);tBox(sc,2,1.6,22,CONC,78,13.4,6);
+  tBox(sc,36,1.2,22,0xd9cba6,62,7,6);
+  for(var scf=0;scf<5;scf++){
+    tCyl(sc,0.16,0.16,12,ORANGE,44+scf*9,6,19.5,6).castShadow=false;
+  }
+  tBox(sc,38,0.4,0.4,ORANGE,62,11.6,19.5).castShadow=false;
+  tBox(sc,38,0.4,0.4,ORANGE,62,6,19.5).castShadow=false;
+  collider(62,6,18.6,11.6);
+  signPost(["GEDUNG EDUKASI BARU","Masih dibangun - belum berfungsi"],38,-6,"#a52a12");
+  /* stay + saung + mushola + warung */
+  rumahAdat(-70,-14,0,IJUK);
+  saung(-48,-16,IJUK);saung(-34,-16,0x7a5c3e);
+  tBox(sc,11,6,9,WHITE,-84,3,-16);
+  var dome=tSph(sc,3.6,TEAL,-84,7.4,-16);dome.scale.y=0.85;
+  collider(-84,-16,6.1,5.1);
+  signPost(["RUMAH SEWA Rp250.000","Saung - mushola - warung"],-38,-34,"#14532d");
+  /* access info board */
+  tBox(sc,24,8,13,WHITE,64,4,-14);
+  var prf=hipRoof(64,-14,27,16,3.4,TEAL);prf.position.y=9.7;
+  tBox(sc,13,5,0.3,NAVY,64,4.4,-7.3).castShadow=false;
+  collider(64,-14,12.6,7.1);
+  figure(50,-8,ORANGE);figure(78,-8,YELLOW);
+  signPost(["AKSES WARUNGKONDANG","Alamat desa berselisih - cek rute"],38,-34,"#14324a");
+  /* divider */
+  signPost(["PERJALANAN TERPISAH","Warungkondang ke pusat kota Cianjur"],0,-25,"#a52a12");
+  /* pendopo exterior */
+  flat(52,30,PAVE,-60,0.3,-48);
+  tBox(sc,34,9,18,CREAM,-62,4.5,-52);
+  var pdf=tCone(sc,26,8,BRICK,-62,13.6,-52,4);pdf.rotation.y=Math.PI/4;pdf.scale.set(1.35,1,0.78);
+  var pdf2=tCone(sc,15,5,DWOOD,-62,18.6,-52,4);pdf2.rotation.y=Math.PI/4;pdf2.scale.set(1.3,1,0.8);
+  for(var pc=0;pc<7;pc++)tCyl(sc,0.42,0.42,8.4,WHITE,-76+pc*4.7,4.4,-41.8,8);
+  tBox(sc,4.4,5.6,0.2,DWOOD,-62,2.8,-42.8).castShadow=false;
+  collider(-62,-52,17.6,9.6);
+  var spring=tCyl(sc,4.6,5,1.1,STONE,-34,0.55,-44,14);
+  var sw=tCyl(sc,3.9,3.9,0.5,GLASS,-34,1.2,-44,14);sw.castShadow=false;
+  sw.userData={y0:1.2,ph:1.4};waters.push(sw);
+  collider(-34,-44,5,5);
+  tree(-86,-40,1.2);tree(-86,-62,1.1);
+  signPost(["PENDOPO KABUPATEN","Eksterior saja - tanpa tiket publik"],-38,-60,"#14324a");
+  /* alun-alun gate + Kecapi Suling */
+  flat(58,34,0x3fae5a,60,0.34,-48);
+  tBox(sc,2.6,11,2.6,WHITE,36,5.5,-36);tBox(sc,2.6,11,2.6,WHITE,52,5.5,-36);
+  tBox(sc,20,2.4,3,TEAL,44,11.8,-36);
+  collider(36,-36,1.8,1.8);collider(52,-36,1.8,1.8);
+  var kec=tBox(sc,4.6,9,1.6,BROWN,72,6.4,-44);kec.rotation.z=0.32;
+  tCyl(sc,0.34,0.34,11,0xd9b36a,77.5,7,-44,8).rotation.z=-0.18;
+  tBox(sc,9,2.2,6,CONC,74,1.1,-44);
+  collider(74,-44,5,3.6);
+  flat(24,10,CONC,60,0.5,-60);
+  for(var amp=0;amp<4;amp++)flat(24-amp*3,2,STONE,60,0.7+amp*0.5,-56-amp*2.1);
+  signPost(["ALUN-ALUN CIANJUR GRATIS","Tugu Kecapi Suling - jam ?"],38,-60,"#14532d");
+  figure(48,-46,ORANGE);figure(66,-52,TEAL);figure(56,-42,PINK);
+  /* 99 pillars + lawn + play */
+  flat(58,30,0x46b862,-60,0.34,-76);
+  for(var pr=0;pr<5;pr++)for(var pc2=0;pc2<9;pc2++){
+    var px=-84+pc2*6,pz=-86+pr*5;
+    tBox(sc,1.1,6.4,1.1,WHITE,px,3.2,pz).castShadow=false;
+    tBox(sc,1.5,0.7,1.5,GOLD,px,6.7,pz).castShadow=false;
+  }
+  collider(-60,-76,27,12);
+  var tramp=tCyl(sc,4.4,4.4,0.8,NAVY,-30,0.9,-70,14);tramp.castShadow=false;
+  collider(-30,-70,4.8,4.8);
+  [[-24,-80,RED],[-32,-84,YELLOW]].forEach(function(p){
+    tBox(sc,3.6,1.5,2.1,p[2],p[0],1.2,p[1]).castShadow=false;
+    collider(p[0],p[1],2.1,1.4);
+  });
+  signPost(["99 PILAR ASMAUL HUSNA","Lapangan sintetis - area bermain"],-38,-86,"#14532d");
+  /* Tugu Al-Quran */
+  flat(52,30,PAVE,60,0.3,-76);
+  tBox(sc,16,3,12,CONC,62,1.5,-80);
+  var bookL=tBox(sc,9,12,1.4,TEAL,57.6,9.4,-80);bookL.rotation.z=0.24;
+  var bookR=tBox(sc,9,12,1.4,TEAL,66.4,9.4,-80);bookR.rotation.z=-0.24;
+  var pageL=tBox(sc,7.6,10.6,0.5,CREAM,57.9,9.4,-79.1);pageL.rotation.z=0.24;pageL.castShadow=false;
+  var pageR=tBox(sc,7.6,10.6,0.5,CREAM,66.1,9.4,-79.1);pageR.rotation.z=-0.24;pageR.castShadow=false;
+  collider(62,-80,8.6,6.6);
+  lampPost(42,-68);lampPost(82,-68);
+  figure(50,-72,BLUE);figure(74,-72,ORANGE);
+  signPost(["TUGU AL-QUR'AN","Ikon foto alun-alun"],38,-86,"#0e5a74");
+  /* Masjid Agung */
+  tBox(sc,34,13,22,WHITE,-62,6.5,-104);
+  var mdome=tSph(sc,10.5,TEAL,-62,15.4,-104);mdome.scale.y=0.88;
+  tCyl(sc,0.22,0.22,4.4,GOLD,-62,25.6,-104,6);
+  var cres=tSph(sc,1.3,GOLD,-62,28.2,-104);cres.castShadow=false;leds.push(cres);
+  tCyl(sc,1.7,2.1,26,WHITE,-84,13,-110,10);
+  var mtop=tCone(sc,3.1,6,TEAL,-84,29,-110,10);
+  tCyl(sc,1.7,2.1,26,WHITE,-40,13,-110,10);
+  var mtop2=tCone(sc,3.1,6,TEAL,-40,29,-110,10);
+  for(var mw=0;mw<5;mw++){
+    tBox(sc,3,6,0.2,GLASS,-74+mw*6,6.4,-92.8).castShadow=false;
+  }
+  tBox(sc,5,7.4,0.24,DWOOD,-62,3.7,-92.8).castShadow=false;
+  collider(-62,-104,17.6,11.6);collider(-84,-110,2.6,2.6);collider(-40,-110,2.6,2.6);
+  tree(-86,-94,1.1);tree(-38,-94,1.1);
+  signPost(["MASJID AGUNG 1810","Tempat ibadah - jaga etiket"],-38,-112,"#14532d");
+  /* food carts */
+  flat(54,28,PAVE,60,0.3,-102);
+  [[42,-98,ORANGE],[58,-98,TEAL],[74,-98,RED],[50,-108,YELLOW],[68,-108,PINK]].forEach(function(p){
+    tBox(sc,8,4.4,5.4,CREAM,p[0],2.6,p[1]);
+    var crf=hipRoof(p[0],p[1],10,7,2.4,p[2]);crf.position.y=6;
+    tBox(sc,6,2.2,0.24,NAVY,p[0],3.4,p[1]+2.85).castShadow=false;
+    collider(p[0],p[1],4.6,3.3);
+  });
+  figure(46,-92,TEAL);figure(62,-92,ORANGE);figure(78,-92,BLUE);
+  signPost(["KULINER ALUN-ALUN","Geco - tauco - bubur ayam Cianjur"],38,-112,"#a52a12");
+  /* finish */
+  signPost(["SELESAI - CIANJUR","Konfirmasi jam dan museum dulu"],0,-104,"#14532d");
+  tree(-24,-108,1.2);tree(24,-108,1.2);tree(-84,14,1.1);tree(84,-38,1.1);
+  lampPost(-14,-98);lampPost(14,-98);lampPost(-14,38);lampPost(14,38);
+  for(var bfi=0;bfi<6;bfi++){
+    var bf=tSph(sc,0.55,0xf2b544,0,0,0);bf.scale.set(1.35,0.14,0.6);bf.castShadow=false;
+    var bx2=-50+bfi*20,bz2=70-bfi*32;
+    bf.position.set(bx2,9+bfi%3*2,bz2);
+    bf.userData={x0:bx2,z0:bz2,y0:9+bfi%3*2};
+    butterflies.push(bf);sc.add(bf);
+  }
+  for(var ci3=0;ci3<7;ci3++){
+    var cg=new THREE.Group();
+    cg.position.set(-320+crnd()*640,190+crnd()*40,-360+crnd()*560);
+    for(var cj=0;cj<4;cj++){
+      var cm=tSph(cg,7+crnd()*7,WHITE,cj*8-12,crnd()*2.4,crnd()*5);
+      cm.scale.y=0.42;cm.castShadow=false;
+    }
+    sc.add(cg);tour.clouds.push(cg);
+  }
+  addAmbient(sc,{type:"queue",x:-20,z:82,ry:3.14,shirt:0x0e7c8c,pants:0xffffff,say:"Tiketnya Rp7.000, jamnya cek lagi ya"});
+  addAmbient(sc,{type:"photo",x:20,z:52,ry:3.14,shirt:0xf26d21,pants:0x14324a,say:"Sawah Pandanwangi, aromanya pandan"});
+  addAmbient(sc,{type:"pose",x:-20,z:-44,ry:0,shirt:0xffc531,pants:0x14324a,say:"Alun-alun gratis, pendopo dari luar saja"});
+  addAmbient(sc,{type:"sit",x:24,z:-76,ry:0,shirt:0x14532d,pants:0x334155,say:"99 pilar Asmaul Husna, spot foto"});
+  addAmbient(sc,{type:"walk",path:[[0,100],[0,40],[0,-25],[0,-70],[0,-106]],shirt:0xf26d21,pants:0x14324a,speed:2.6,say:"Dua klaster, perjalanan terpisah"});
+  tour.player=makePerson(0xf26d21,0x14324a,0xffc531);
+  tour.legL=tour.player.userData.legL;tour.legR=tour.player.userData.legR;
+  tour.armL=tour.player.userData.armL;tour.armR=tour.player.userData.armR;
+  tour.body=tour.player.userData.body;
+  sc.add(tour.player);
+  tour.extras={flags:flags,butterflies:butterflies,pwLeds:leds,pwWater:waters};
+}
+function drawPandanwangiDenah(g,W,H,big,zoom){
+  var m=mapHelper(g,W,H,zoom);
+  g.fillStyle="#dff3e2";g.fillRect(0,0,W,H);
+  m.rect(0,2,196,256,"#8fbf7a");
+  m.rect(0,2,192,252,"#a8d89a");
+  m.rect(0,-2,15,236,"#d9cba6");
+  m.rect(0,116,192,16,"#3f454d");
+  m.rect(0,-25,192,13,"#3f454d");
+  m.rect(-58,88,76,34,"#ffe9e5");m.rect(58,88,76,34,"#e8d9ae");
+  m.rect(-58,60,76,34,"#7fbf4d");m.rect(58,60,76,34,"#d8f3dc");
+  m.rect(-58,38,76,30,"#d8f3dc");m.rect(58,38,76,30,"#ffe9e5");
+  m.rect(-58,14,76,30,"#a8d85a");m.rect(58,14,76,30,"#e8d9ae");
+  m.rect(-58,-12,76,24,"#d8f3dc");m.rect(58,-12,76,24,"#ffffff");
+  m.rect(-58,-48,76,32,"#d9cba6");m.rect(58,-48,76,32,"#3fae5a");
+  m.rect(-58,-76,76,30,"#46b862");m.rect(58,-76,76,30,"#d9cba6");
+  m.rect(-58,-102,76,28,"#ffffff");m.rect(58,-102,76,28,"#ffe9e5");
+  m.label("CIANJUR & SAWAH PANDANWANGI (REKONSTRUKSI)",0,124,7,"#14532d");
+  m.label("GERBANG Rp7.000 JAM ?",-58,74,6.5,"#14532d");
+  m.label("AULA & LEUIT BESAR",58,74,6.5,"#5d4630");
+  m.label("TERASERING PANDANWANGI",-58,46,6.5,"#14532d");
+  m.label("DERET TIMUR RUMAH ADAT",58,46,6.5,"#5d4630");
+  m.label("RUMAH SELATAN ?",-58,24,6.5,"#5d4630");
+  m.label("MUSEUM TERKUNCI ?",58,24,6.5,"#a52a12");
+  m.label("BEKAS JEMBATAN FOTO",-58,0,6.5,"#a52a12");
+  m.label("GEDUNG EDUKASI DIBANGUN",58,0,6.5,"#a52a12");
+  m.label("RUMAH SEWA & SAUNG",-58,-22,6.5,"#14532d");
+  m.label("AKSES WARUNGKONDANG ?",58,-22,6.5,"#14324a");
+  m.label("PERJALANAN TERPISAH KE KOTA",0,-25,6.5,"#ffffff");
+  m.label("PENDOPO EKSTERIOR",-58,-62,6.5,"#14324a");
+  m.label("ALUN-ALUN GRATIS",58,-62,6.5,"#14532d");
+  m.label("99 PILAR ASMAUL HUSNA",-58,-90,6.5,"#14532d");
+  m.label("TUGU AL-QUR'AN",58,-90,6.5,"#0e5a74");
+  m.label("MASJID AGUNG 1810",-58,-116,6.5,"#14532d");
+  m.label("KULINER ALUN-ALUN",58,-116,6.5,"#a52a12");
+  PANDANWANGI_GRAPH.lines.forEach(function(line){
+    m.path(line.map(function(id){return PANDANWANGI_GRAPH.nodes[id];}),"#ff5a3c",3);
+  });
+  drawMapSpots(m,big);
+}
+
+var GEDEPangrango_SPOTS=[{"id": "gpArrival", "x": 0, "z": 108, "npc": 1, "kicker": "Virtual Saja · Pendakian Ditutup", "title": "Ditutup Sejak Agustus 2026, Tanpa Tanggal Buka", "body": "Ini tur VIRTUAL. Seluruh pendakian puncak Taman Nasional Gunung Gede Pangrango ditutup sejak Agustus 2026 berdasarkan SE.21/2026 tanggal 31 Agu 2026, dan siaran pers BBTNGGP 22 Des 2026 menegaskan masih tutup tanpa tanggal buka; pelanggar dapat di-blacklist. Gunung Gede berstatus Level I Normal per 4 Des 2026, jadi penutupan bukan karena erupsi, melainkan kebakaran 6-8 Agu 2026, risiko api, dan pemulihan ekosistem. Jangan datang untuk mendaki, jangan percaya tawaran jalur tidak prosedural.", "facts": ["VIRTUAL saja, puncak ditutup", "SE.21/2026, tanpa tanggal buka", "Level I Normal, bukan erupsi"], "src": "Sumber: rp1.news 24 Des 2026 siaran pers BBTNGGP, mounture.com 4 Des 2026, riset 25 Des 2026.", "warn": "Tidak ada kuota, tiket, atau tombol pesan yang berlaku selama penutupan."}, {"id": "gpGate", "x": -38, "z": 88, "npc": 1, "kicker": "Pos Cibodas · Gerbang Resmi", "title": "Check-in Barcode Saat Buka, Kini Tutup", "body": "Pos Cibodas di Cipanas, Cianjur, di samping Kebun Raya Cibodas dan kantor BBTNGGP, adalah gerbang jalur paling populer dan paling landai. Saat buka, pendaftaran lewat booking.gedepangrango.org atau Hiking Organizer berizin, check-in barcode atau e-ticket di pos Cibodas, Gunung Putri, atau Selabintana pukul 07.30-14.00 WIB menurut SOP berlaku 1 Des 2025. Istilah SIMAKSI dalam SOP khusus kegiatan non-wisata seperti riset dan film; pendakian wisata memakai booking online yang sering disebut SIMAKSI. Sekarang pos ini tutup untuk pendakian puncak.", "facts": ["3 gerbang resmi saja", "Booking online, check-in barcode", "Kini tutup untuk puncak"], "src": "Sumber: gedepangrango.org SOP.1/T.2/TU/B/11/2025 dan peta pendakian resmi, indeks 25 Des 2026.", "warn": "Status buka area wisata harian Telaga Biru dan Curug Cibeureum pada 25 Des 2026 belum terverifikasi."}, {"id": "gpTariff", "x": 38, "z": 88, "npc": 1, "kicker": "Tarif & Kuota · Terakhir Terbit", "title": "Harga Terbit, Belum Bisa Dibeli", "body": "Tarif pendakian 2 hari 1 malam termasuk asuransi, konsisten 2025-2026 berdasar PP 36/2024: WNI Rp72.000 hari kerja dan Rp92.000 akhir pekan atau libur, rombongan pelajar WNI minimal 5 orang Rp52.000 dan Rp62.000, WNA Rp435.000. Wisata alam harian WNI Rp22.000 dan Rp32.000. Kuota berselisih: SOP Des 2025 kerangka 900 per hari, laporan pembukaan Apr 2026 menyebut 300 per hari total tiga gerbang plus uji gelang RFID. Sisa kuota live 25 Des 2026 tidak terverifikasi karena situs booking tidak menampilkan angka. Semua harga ini terakhir terbit, bukan bisa dibeli selama tutup.", "facts": ["WNI 72/92rb, WNA 435rb", "Kuota 300 lawan 900 berselisih", "Belum bisa dibeli saat tutup"], "src": "Sumber: mounture.com tarif dan ketentuan 2026, restindo.com Des 2026, SOP resmi, booking.gedepangrango.org terverifikasi live 25 Des 2026 tanpa angka kuota.", "warn": "Cek ulang tarif, kuota, dan prosedur RFID saat pembukaan kembali diumumkan resmi."}, {"id": "gpTelaga", "x": -38, "z": 60, "npc": 1, "kicker": "Telaga Biru ±1.525 Mdpl", "title": "Danau Kecil dan Cabang Curug Cibeureum", "body": "Telaga Biru danau kecil hijau-biru sekitar 1.525 mdpl, dilaporkan 30-45 menit dari gerbang, dilanjutkan Rawa Gayonggong sekitar 1.600 mdpl dan percabangan ke Curug Cibeureum. Curug itu cabang samping, bukan garis utama puncak, sekitar 2,8 km dari gerbang Cibodas atau 1-1,5 jam jalan menurut halaman resmi TNGGP, dan sudah punya tur tersendiri. Status buka area harian ini pada Des 2026 belum terverifikasi, jadi jangan nyatakan Telaga atau Curug pasti buka.", "facts": ["Telaga Biru ±1.525 mdpl", "Curug cabang samping 2,8 km", "Status harian belum pasti"], "src": "Sumber: infogepang.com peta dan panduan Cibodas, gedepangrango.org halaman Curug, indeks 25 Des 2026.", "warn": "Klaim wisata air buka lagi 21 Okt 2026 dari sumber sekunder belum terkonfirmasi resmi."}, {"id": "gpDenok", "x": 38, "z": 60, "npc": 1, "kicker": "Rawa Denok & Batu Kukus", "title": "Naik Bertahap ke ±1.875 Mdpl", "body": "Jalur Cibodas naik lewat Rawa Denok I sekitar 1.700 mdpl, Rawa Denok II sekitar 1.750, lalu Batu Kukus I sampai III sekitar 1.800-1.875 mdpl dan Pondok Pemandangan. Hanya jalur Cibodas yang sekitar 50 persen berpaving atau tertata batu; Putri dan Selabintana tidak berpaving dan rawan erosi menurut SOP. Grade jalurnya III sedang: sebagian terbuka sebagian tertutup, minimal satu malam, ada memanjat di beberapa tempat, tongkat trekking dianjurkan, pemula perlu persiapan dan pendampingan.", "facts": ["Grade III sedang", "Cibodas ±50 persen tertata", "Minimal satu malam"], "src": "Sumber: infogepang.com, SOP resmi TNGGP, indeks 25 Des 2026.", "warn": "Jangan pasarkan jalur asli sebagai ramah pemula tanpa persiapan; itu bertentangan dengan panduan Grade III SOP."}, {"id": "gpAirPanas", "x": -38, "z": 38, "npc": 1, "kicker": "Air Panas ±2.150 Mdpl", "title": "Sungai Belerang Menyeberangi Jalur Sempit", "body": "Air Panas sekitar 2.150 mdpl adalah aliran geotermal berbelerang yang menyeberangi jalur sempit; basah, licin, dan butuh konsentrasi penuh. Di tur ini ia digambar sebagai penyeberangan berbatu dengan uap, bukan tempat berendam, berenang, atau minum. Hindari mencuci peralatan di sungai dan memakai sabun atau deterjen di kawasan menurut SOP.", "facts": ["±2.150 mdpl, licin", "Jangan berendam atau minum", "Tanpa sabun di sungai"], "src": "Sumber: infogepang.com panduan Cibodas, SOP resmi TNGGP, indeks 25 Des 2026.", "warn": "Zona belerang bukan area kamp; kamp hanya di area yang ditentukan."}, {"id": "gpKandangBatu", "x": 38, "z": 38, "npc": 1, "kicker": "Kandang Batu ±2.250 Mdpl", "title": "Kamp Batu, Maksimal 30 Tenda", "body": "Kandang Batu sekitar 2.250 mdpl adalah tempat istirahat dan kamp berbatu dengan batas SOP maksimal 30 tenda, sebelum area air terjun Pancaweuleuh. Kamp dilarang di luar area yang ditentukan, di atas edelweiss, jalur satwa, aliran air, dan zona belerang. Membuat api dan membakar sampah dilarang, aturan yang sangat relevan setelah kebakaran Agu 2026.", "facts": ["±2.250 mdpl", "Maks 30 tenda SOP", "Tanpa api unggun"], "src": "Sumber: infogepang.com, SOP resmi TNGGP, indeks 25 Des 2026.", "warn": "Selama penutupan, kamp ini juga tidak untuk dipakai mendaki ilegal."}, {"id": "gpKandangBadak", "x": 0, "z": 14, "npc": 1, "kicker": "Kandang Badak ±2.400 Mdpl", "title": "Persimpangan: Gede atau Pangrango", "body": "Kandang Badak sekitar 2.400 mdpl adalah kamp pelana dan persimpangan utama, dilaporkan sekitar 6-7 jam dari gerbang Cibodas, batas SOP maksimal 30 tenda. Dari sini jalur BERCABANG: cabang A ke Puncak Gede lalu lanjut turun ke Alun-alun Suryakencana sisi Putri atau Selabintana; cabang B ke Puncak Pangrango lalu Mandalawangi. Suryakencana bukan di antara Gede dan Pangrango; ke Pangrango setelah Suryakencana harus balik melewati Gede ke Kandang Badak atau keluar via Putri atau Selabintana.", "facts": ["±2.400 mdpl, maks 30 tenda", "Persimpangan dua cabang", "Suryakencana bukan di tengah"], "src": "Sumber: infogepang.com peta jalur, peta resmi TNGGP, SOP resmi, indeks 25 Des 2026.", "warn": "Lintasan antar-jalur tanpa izin kena sanksi SOP; gerbang masuk-keluar harus sesuai tiket saat buka."}, {"id": "gpRantai", "x": -38, "z": -12, "npc": 1, "kicker": "Tanjakan Rantai / Setan ±2.650", "title": "Cabang A: Curam Menuju Puncak Gede", "body": "Cabang A dari Kandang Badak naik lewat Tanjakan Rantai atau Tanjakan Setan sekitar 2.650 mdpl, curam dan memanjat, dilaporkan sekitar 1,5-2,5 jam dari Kandang Badak ke Puncak Gede. Waktu total Cibodas ke puncak Gede dilaporkan berbeda-beda: 7,5-9 jam, 8-12 jam, dan 6-8 jam menurut panduan berbeda, jadi tampilkan rentang, bukan ketepatan palsu. Semua ini virtual selama penutupan.", "facts": ["Tanjakan curam memanjat", "1,5-2,5 jam dari Badak", "Total waktu berselisih"], "src": "Sumber: infogepang.com, restindo.com, wisata.satujam.com, indeks 25 Des 2026.", "warn": "Hipotermia dan AMS nyata di ketinggian ini; briefing keselamatan wajib saat buka."}, {"id": "gpGede", "x": -38, "z": -38, "npc": 1, "kicker": "Puncak Gede 2.958 Mdpl · Ditutup", "title": "Kawah Wadon: Jangan Dekati 600 Meter", "body": "Puncak Gede 2.958 mdpl, sebagian sumber dan peta menyebut 2.962, dengan kompleks Kawah Wadon, Ratu, dan Lanang beruap belerang. Rekomendasi tetap yang dilaporkan: jangan mendekati, turun, atau berkemah dalam 600 meter dari Kawah Wadon. Titik pandang virtual ini berhenti di pagar peringatan, tidak pernah turun ke kawah. Gede terakhir meletus 1957 dan berstatus Level I Normal, tetapi Level I bukan berarti aman masuk kawah atau jalur tutup.", "facts": ["2.958 lawan 2.962 mdpl", "Wadon jangan dekati 600 m", "Ditutup, virtual saja"], "src": "Sumber: infogepang.com, mounture.com daftar gunung normal 4 Des 2026, restindo.com, indeks 25 Des 2026.", "warn": "Video kolom abu viral Apr 2025 terbukti footage Marapi; jangan sebarkan sebagai Gede."}, {"id": "gpSurya", "x": -38, "z": -64, "npc": 1, "kicker": "Alun-alun Suryakencana ±2.750", "title": "Sabana Edelweiss ±50 Hektare, Jangan Dipetik", "body": "Alun-alun Suryakencana sekitar 2.750 mdpl seluas kurang lebih 50 hektare berada di sisi timur atau bawah Puncak Gede, dicapai dengan melanjutkan melewati puncak ke arah Putri atau Selabintana, sabana edelweiss dan kamp yang ditentukan untuk rute Putri dan Selabintana menurut SOP. Memetik, memotong, atau mengambil tanaman termasuk edelweiss tanpa izin tertulis dilarang; matriks SOP menyebut sanksi hukum dan blacklist 2 tahun untuk mengambil tanaman atau satwa. Kebakaran 6-8 Agu 2026 membakar rumput kering di Alun-alun Barat, luas dilaporkan berselisih sekitar 1 lawan 5 hektare total.", "facts": ["±50 ha sabana edelweiss", "Petik edelweiss: blacklist 2 thn", "Bekas kebakaran Agu 2026"], "src": "Sumber: infogepang.com, SOP resmi TNGGP, forestinsights.id, rctiplus.com, indeks 25 Des 2026.", "warn": "Jangan injak bedeng edelweiss untuk foto dan jangan nyalakan kompor atau api di padang kering."}, {"id": "gpPangrango", "x": 38, "z": -38, "npc": 1, "kicker": "Puncak Pangrango 3.019 Mdpl · Ditutup", "title": "Cabang B: Puncak Berhutan Tertinggi", "body": "Cabang B dari Kandang Badak menuju Puncak Pangrango 3.019 mdpl, peta menyebut 3.020 dan sebagian sumber 3.026, dilaporkan sekitar 3-4 jam dari Kandang Badak dengan sumber lama menyebut 2 jam. Puncaknya berhutan, berbeda dari kawah terbuka Gede. Ini titik tertinggi pasangan gunung ini, dan sama ditutupnya: virtual saja sampai BBTNGGP mengumumkan pembukaan resmi.", "facts": ["3.019 lawan 3.020/3.026", "3-4 jam dari Badak", "Ditutup, virtual saja"], "src": "Sumber: infogepang.com peta jalur, peta resmi TNGGP, indeks 25 Des 2026.", "warn": "Jangan percaya tanggal buka atau tawaran pendakian tidak prosedural yang beredar."}, {"id": "gpMandalawangi", "x": 38, "z": -64, "npc": 1, "kicker": "Lembah Mandalawangi Pangrango", "title": "Padang Edelweiss di Bawah Puncak", "body": "Alun-alun atau Lembah Mandalawangi berada tepat di bawah atau samping Puncak Pangrango, dilaporkan sekitar 5 menit, ketinggian berselisih sekitar 2.800-2.994 mdpl dengan turunan peta resmi 2.987, luas sekitar 4,39-5 hektare, edelweiss dan aliran kecil. Berkemah di sini populer diceritakan, tetapi daftar kamp yang ditentukan SOP tidak menyebut padang Mandalawangi; kamp Cibodas adalah Kandang Batu dan Kandang Badak. Jangan sajikan kamp padang puncak sebagai pasti diizinkan tanpa konfirmasi BBTNGGP.", "facts": ["Di bawah Puncak Pangrango", "Ketinggian dan luas berselisih", "Kamp belum tentu diizinkan"], "src": "Sumber: traveloka.com Mandalawangi, infogepang.com lembah Mandalawangi, SOP resmi, indeks 25 Des 2026.", "warn": "Jangan campur dengan Mandalawangi Camping Ground di kaki gunung Cibodas; itu tempat berbeda."}, {"id": "gpPutri", "x": -57, "z": -90, "npc": 1, "kicker": "Jalur Gunung Putri", "title": "Terpendek, Terjal, Air Sedikit", "body": "Jalur Gunung Putri dari Desa Gunung Putri, Pacet, Cianjur, gerbang sekitar 1.500 mdpl, adalah yang terpendek dan terjal dengan air sedikit: Pos 1 Informasi, Pos 2 Legok Leunca, Pos 3 Buntut Lutung, Pos 4 Lawang Saketeng atau Simpang Maleber dengan nama berbeda, Pos 5 Alun-alun Suryakencana Timur sekitar 2.750 mdpl. Waktu ke puncak Gede dilaporkan 5-8 jam tergantung sumber. Jalur ini juga ditutup; insiden keselamatan Des 2026 di jalur ini selama penutupan menegaskan masuk ilegal berbahaya dan bisa kena sanksi.", "facts": ["Gerbang ±1.500 mdpl", "5-8 jam ke Gede", "Ditutup, jangan masuk ilegal"], "src": "Sumber: infogepang.com, SOP resmi, rp1.news 24 Des 2026, indeks 25 Des 2026.", "warn": "Tanpa detail grafis: penutupan ditegakkan demi keselamatan."}, {"id": "gpSelabintana", "x": -19, "z": -90, "npc": 1, "kicker": "Jalur Selabintana Sukabumi", "title": "Terpanjang, Hutan Hujan, Pacet", "body": "Jalur Selabintana dari Sukabumi di selatan adalah yang terpanjang dan paling sepi: hutan hujan lebat, pacet dilaporkan, shelter kecil dan sedikit seperti Cigeber, Cileutik, dan Simpang Gumuruh menuju Suryakencana Barat sekitar 2.750 mdpl lalu Gede. Waktu dilaporkan 9,5-11 jam berbasis peta, sumber lain 8-10 dan 10-14 jam. Sama seperti dua jalur resmi lain, jalur ini ditutup untuk pendakian puncak.", "facts": ["Terpanjang dan paling sepi", "9,5-11 jam, sumber berselisih", "Hutan hujan dan pacet"], "src": "Sumber: infogepang.com, wisata.satujam.com, SOP resmi, indeks 25 Des 2026.", "warn": "Hanya tiga jalur resmi; jalur lain ilegal menurut SOP dan peta resmi."}, {"id": "gpBaseCamp", "x": 19, "z": -90, "npc": 1, "kicker": "Mandalawangi Camping Ground Cibodas", "title": "Bumi Perkemahan Kaki Gunung, Beda Tempat", "body": "Mandalawangi Camping Ground di Cibodas berada di kaki gunung di samping kantor BBTNGGP dan pintu keluar Kebun Raya Cibodas, perkemahan keluarga dengan danau dan terowongan patung komodo menurut situsnya. Ini BUKAN Lembah Mandalawangi di bawah Puncak Pangrango. Harga di situs-situs berselisih Rp27.500 lawan Rp52.000 dan Rp72.000 tanpa tanggal jelas, dan status bukanya 25 Des 2026 belum terverifikasi, jadi jangan terbitkan harga atau status tanpa cek langsung.", "facts": ["Di kaki gunung Cibodas", "Beda dari lembah puncak", "Harga dan status belum pasti"], "src": "Sumber: mandalawangicibodascampground.com, peta resmi TNGGP, indeks 25 Des 2026.", "warn": "Jangan jual paket kamp dasar ini sebagai kamp puncak."}, {"id": "gpRules", "x": 57, "z": -90, "npc": 1, "kicker": "Aturan SOP · Zero Waste", "title": "Sampah Turun, Edelweiss Utuh, Tanpa Api", "body": "Aturan SOP berlaku 1 Des 2025: arah zero waste, makanan dan minuman dalam wadah isi ulang diperiksa saat registrasi, dilarang membuang atau meninggalkan sampah termasuk sisa makanan, operator dan pemandu bertanggung jawab membawa turun sampah rombongan. Sanksi membuang sampah dari peringatan dan bersih-bersih sampai blacklist 1-6 bulan bila berulang atau besar. Dilarang api, kamp di luar area, alkohol, musik keras, memberi makan satwa, vandalisme, dan drone tanpa izin resmi; biaya drone dilaporkan Rp2.000.000 per unit per hari. Mendaki ilegal dalam matriks SOP bisa membayar 5 kali tiket masuk.", "facts": ["Zero waste, sampah turun", "Tanpa api, tanpa drone bebas", "Ilegal bisa 5x tiket"], "src": "Sumber: SOP resmi TNGGP gedepangrango.org, mounture.com tarif, indeks 25 Des 2026.", "warn": "Klaim blacklist edelweiss 10 tahun atau permanen dari situs sekunder bertentangan dengan SOP 2 tahun; ikuti SOP."}, {"id": "gpFinish", "x": 0, "z": -112, "npc": 1, "kicker": "Selesai · Virtual Saja", "title": "Tunggu Pengumuman Resmi BBTNGGP", "body": "Ringkasan jujur place 233: tur ini virtual karena pendakian puncak Gede-Pangrango ditutup sejak Agu 2026 tanpa tanggal buka. Rute Cibodas bercabang di Kandang Badak ke Gede-Suryakencana atau Pangrango-Mandalawangi, tarif terakhir terbit belum bisa dibeli, kuota berselisih, zero waste dan edelweiss utuh adalah aturan inti, Kawah Wadon jangan didekati 600 meter. Tur 360 resmi tidak ditemukan. Rencanakan hanya setelah BBTNGGP mengumumkan pembukaan dan cek booking.gedepangrango.org.", "facts": ["Virtual saja, ditutup", "Bercabang di Kandang Badak", "Cek BBTNGGP resmi"], "src": "Sumber: riset TNGGP 25 Des 2026, seluruh sumber spot sebelumnya.", "warn": "Yang belum terverifikasi jangan dijanjikan ke rombongan."}];
+var GEDEPangrango_GRAPH={"nodes": {"gpArrival": [0, 108, 1.2], "gpGate": [-38, 88, 1.2], "gpTariff": [38, 88, 1.2], "gpTelaga": [-38, 60, 1.2], "gpDenok": [38, 60, 1.2], "gpAirPanas": [-38, 38, 1.2], "gpKandangBatu": [38, 38, 1.2], "gpKandangBadak": [0, 14, 1.2], "gpRantai": [-38, -12, 1.2], "gpGede": [-38, -38, 1.2], "gpSurya": [-38, -64, 1.2], "gpPangrango": [38, -38, 1.2], "gpMandalawangi": [38, -64, 1.2], "gpPutri": [-57, -90, 1.2], "gpSelabintana": [-19, -90, 1.2], "gpBaseCamp": [19, -90, 1.2], "gpRules": [57, -90, 1.2], "gpFinish": [0, -112, 1.2]}, "lines": [["gpArrival", "gpGate"], ["gpGate", "gpTariff"], ["gpGate", "gpTelaga"], ["gpTelaga", "gpDenok"], ["gpDenok", "gpAirPanas"], ["gpAirPanas", "gpKandangBatu"], ["gpKandangBatu", "gpKandangBadak"], ["gpKandangBadak", "gpRantai"], ["gpRantai", "gpGede"], ["gpGede", "gpSurya"], ["gpKandangBadak", "gpPangrango"], ["gpPangrango", "gpMandalawangi"], ["gpSurya", "gpPutri"], ["gpMandalawangi", "gpSelabintana"], ["gpPutri", "gpBaseCamp"], ["gpSelabintana", "gpRules"], ["gpBaseCamp", "gpFinish"], ["gpRules", "gpFinish"]]};
+function gedepangrangoGround(x,z){return 0;}
+function gedepangrangoBlocked(x,z,curH){
+  if(Math.abs(x)>92||z>122||z<-118)return true;
+  for(var j=0;j<tour.colliders.length;j++){
+    var c=tour.colliders[j];
+    if(c.y!=null&&Math.abs(c.y-curH)>2.6)continue;
+    if(Math.abs(x-c.x)<c.hw+0.45&&Math.abs(z-c.z)<c.hd+0.45)return true;
+  }
+  return false;
+}
+function drawGedepangrangoMap(){
+  var cv=document.getElementById("tourMap");
+  drawGedepangrangoDenah(cv.getContext("2d"),cv.width,cv.height,false,1);
+}
+function buildGedepangrangoScene(){
+  var sc=new THREE.Scene();
+  sc.background=new THREE.Color(0x9fdcf5);
+  sc.fog=new THREE.Fog(0xcdeffd,480,1800);
+  tour.scene=sc;
+  tour.camera=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,0.1,3400);
+  tour.hemi=new THREE.HemisphereLight(0xd8f4ff,0x8a7a52,0.95);sc.add(tour.hemi);
+  tour.sun=new THREE.DirectionalLight(0xfff2d8,2.2);
+  tour.sun.position.set(-260,320,-200);tour.sun.castShadow=true;
+  tour.sun.shadow.mapSize.set(innerWidth<760?1024:2048,innerWidth<760?1024:2048);
+  tour.sun.shadow.camera.left=-440;tour.sun.shadow.camera.right=440;
+  tour.sun.shadow.camera.top=440;tour.sun.shadow.camera.bottom=-440;
+  tour.sun.shadow.camera.far=1800;tour.sun.shadow.bias=-0.0007;
+  sc.add(tour.sun);
+  tour.floodlights=[];tour.clouds=[];
+  var WHITE=0xffffff,CREAM=0xf7f1de,WOOD=0x8a6642,DWOOD=0x5d4630,TRUNK=0x4a3826,BLACK=0x1c1a24,
+      RED=0xc22e24,BRICK=0xa8432b,ORANGE=0xf26d21,YELLOW=0xffc531,TEAL=0x0e7c8c,PINK=0xf472b6,
+      GREEN=0x1e6b4a,LEAF=0x2f7a44,DLEAF=0x1d5233,STONE=0x8d8378,ROCK=0x5d564c,
+      GREY=0x9aa3ab,NAVY=0x14324a,PAVE=0xd9cba6,BROWN=0x7a4a2b,GOLD=0xd9a441,
+      WATER=0x1b7fa8,GLASS=0x7fd8f7,CONC=0xcfd4d8,ASPH=0x3f454d,
+      LAWN=0x57a85a,LAWN2=0x6cbb62,BLUE=0x2e6da4,ROOF=0x4a3b32,MEADOW=0xc9b96a;
+  var seedC=2026122533;
+  function crnd(){seedC=(seedC*16807)%2147483647;return (seedC-1)/2147483646;}
+  var flags=[],butterflies=[],leds=[],steam=[];
+  function flat(w,d,c,x,y,z,ry){var m=tBox(sc,w,0.18,d,c,x,y,z,ry||0);m.castShadow=false;return m;}
+  function collider(x,z,hw,hd){tour.colliders.push({x:x,z:z,hw:hw,hd:hd,y:0});}
+  function signPost(lines,x,z,bg){
+    placeSign(sc,lines,76,6,x,13,z,0,bg||"#14532d","#ffffff","#ffc531");
+  }
+  function lampPost(x,z){
+    tCyl(sc,0.09,0.12,5.8,BLACK,x,2.9,z,7);
+    var bulb=tSph(sc,0.36,0xffe9a8,x,6,z);bulb.castShadow=false;leds.push(bulb);
+  }
+  function tree(x,z,s){
+    tCyl(sc,0.22*s,0.36*s,5.4*s,TRUNK,x,2.7*s,z,7);
+    var c1=tSph(sc,2.9*s,DLEAF,x,7.4*s,z);c1.scale.y=0.82;c1.castShadow=false;
+    var c2=tSph(sc,2.1*s,LEAF,x+1.6*s,8.8*s,z+0.8*s);c2.scale.y=0.8;c2.castShadow=false;
+    collider(x,z,0.7*s,0.7*s);
+  }
+  function pine(x,z,s){
+    tCyl(sc,0.18*s,0.3*s,6*s,TRUNK,x,3*s,z,7);
+    var c1=tCone(sc,2.6*s,7*s,DLEAF,x,8.5*s,z,8);c1.castShadow=false;
+    var c2=tCone(sc,1.8*s,5*s,LEAF,x,12*s,z,8);c2.castShadow=false;
+    collider(x,z,0.7*s,0.7*s);
+  }
+  function hipRoof(x,z,w,d,h,c){
+    var rf=tCone(sc,Math.max(w,d)*0.72,h,c||ROOF,x,0,z,4);
+    rf.rotation.y=Math.PI/4;rf.scale.set(w/Math.max(w,d),1,d/Math.max(w,d));
+    return rf;
+  }
+  function figure(x,z,c){
+    tBox(sc,1.5,2.9,0.9,c,x,2.3,z).castShadow=false;
+    tSph(sc,0.62,0xf2c894,x,4.35,z).castShadow=false;
+    var hat=tCyl(sc,0.95,0.95,0.18,YELLOW,x,4.95,z,10);hat.castShadow=false;
+    tBox(sc,0.55,1.6,0.6,NAVY,x-0.4,0.8,z).castShadow=false;
+    tBox(sc,0.55,1.6,0.6,NAVY,x+0.4,0.8,z).castShadow=false;
+  }
+  function tent(x,z,c,ry){
+    var g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry||0;sc.add(g);
+    var t=tCone(g,4.6,3.6,c,0,1.8,0,4);t.rotation.y=Math.PI/4;t.scale.set(1.25,1,0.95);
+    tBox(g,1.7,2,0.2,DWOOD,0,1,2.35).castShadow=false;
+    collider(x,z,3.4,2.8);
+  }
+  function edelweiss(x,z,w,d,n){
+    flat(w,d,MEADOW,x,0.3,z);
+    for(var i=0;i<n;i++){
+      var ex=x-w/2+crnd()*w,ez=z-d/2+crnd()*d;
+      var st=tCyl(sc,0.07,0.09,0.9,0x9aa87a,ex,0.8,ez,5);st.castShadow=false;
+      var fl=tSph(sc,0.42,WHITE,ex,1.4,ez);fl.scale.y=0.55;fl.castShadow=false;
+    }
+  }
+  function steamPuff(x,y,z,s){
+    var sm=tSph(sc,s,WHITE,x,y,z);sm.castShadow=false;
+    sm.userData={y0:y,ph:crnd()*6};steam.push(sm);return sm;
+  }
+  /* grounds */
+  flat(196,256,LAWN,0,0.02,2);
+  flat(192,252,LAWN2,0,0.08,2);
+  flat(13,236,STONE,0,0.14,-2);
+  flat(192,16,ASPH,0,0.14,116);
+  [88,60,38,14,-12,-38,-64,-90].forEach(function(z){flat(150,6.4,PAVE,0,0.13,z);});
+  /* twin peaks backdrop: Gede crater left, Pangrango forest right */
+  var gede=tCone(sc,185,175,0x4a6b52,-150,84,-370,9);gede.castShadow=false;
+  var gedeTop=tCone(sc,58,48,0x8d8378,-150,152,-370,9);gedeTop.castShadow=false;
+  steamPuff(-150,182,-370,13);steamPuff(-138,192,-366,10);steamPuff(-162,200,-374,8);
+  var pang=tCone(sc,195,190,0x2f6b47,165,92,-385,9);pang.castShadow=false;
+  var pangTop=tCone(sc,66,54,DLEAF,165,168,-385,9);pangTop.castShadow=false;
+  /* arrival: closed gate */
+  signPost(["GUNUNG GEDE-PANGRANGO","VIRTUAL SAJA - pendakian DITUTUP"],0,100,"#a52a12");
+  tBox(sc,26,1.6,0.8,RED,0,5.4,96).castShadow=false;
+  tBox(sc,2,7,2,CONC,-14,3.5,96);tBox(sc,2,7,2,CONC,14,3.5,96);
+  collider(-14,96,1.4,1.4);collider(14,96,1.4,1.4);
+  for(var i=0;i<4;i++){figure(-9+i*6,104,[ORANGE,TEAL,YELLOW,PINK][i]);}
+  lampPost(-16,108);lampPost(16,108);
+  pine(-84,104,1.3);pine(84,104,1.3);
+  /* Cibodas gate post */
+  tBox(sc,28,9,16,CREAM,-62,4.5,94);
+  var grf=hipRoof(-62,94,31,19,4,TEAL);grf.position.y=11;
+  tBox(sc,12,5,0.3,NAVY,-62,5,85.8).castShadow=false;
+  collider(-62,94,14.6,8.6);
+  tBox(sc,2.4,10,2.4,WOOD,-32,5,88);tBox(sc,2.4,10,2.4,WOOD,-16,5,88);
+  tBox(sc,20,2.4,2.8,WOOD,-24,10.8,88);
+  collider(-32,88,1.6,1.6);collider(-16,88,1.6,1.6);
+  signPost(["POS CIBODAS - TUTUP","SE.21/2026 - tanpa tanggal buka"],-38,72,"#a52a12");
+  figure(-38,82,ORANGE);
+  /* tariff board */
+  tBox(sc,30,10,3,NAVY,62,6.4,94);
+  tBox(sc,26,7.6,0.4,WHITE,62,6.6,92.3).castShadow=false;
+  [[RED,8.8],[TEAL,6.8],[GOLD,4.8]].forEach(function(r){
+    tBox(sc,20,1.1,0.44,r[0],62,r[1],92.1).castShadow=false;
+  });
+  tCyl(sc,0.5,0.6,3.4,CONC,50,1.7,94,8);tCyl(sc,0.5,0.6,3.4,CONC,74,1.7,94,8);
+  collider(62,94,15.6,2.2);
+  signPost(["TARIF TERAKHIR TERBIT","Kuota berselisih - belum bisa dibeli"],38,72,"#14324a");
+  /* Telaga Biru + rawa boardwalk */
+  var tel=tCyl(sc,17,17,0.7,0x2e9db8,-60,0.4,56,20);tel.scale.z=0.74;tel.castShadow=false;
+  tel.userData={y0:0.4,ph:0.7};steam.push(tel);
+  collider(-60,56,16,11.5);
+  for(var bw=0;bw<6;bw++)flat(6.4,3.2,WOOD,-84+bw*7,0.9,42);
+  for(var rd=0;rd<10;rd++){
+    var reed=tCone(sc,0.5,2.6,LEAF,-78+crnd()*38,1.6,44+crnd()*5,6);reed.castShadow=false;
+  }
+  tree(-84,66,1.2);tree(-36,68,1);
+  signPost(["TELAGA BIRU +-1.525 MDPL","Cabang Curug Cibeureum terpisah"],-38,34,"#0e5a74");
+  /* Rawa Denok + Batu Kukus */
+  flat(52,24,0x7fae6a,60,0.3,58);
+  for(var bw2=0;bw2<5;bw2++)flat(7,3.4,WOOD,42+bw2*8,0.9,50);
+  [[48,66,4.4],[62,68,5.6],[76,64,3.8],[56,60,3]].forEach(function(p){
+    var rk=tSph(sc,p[2],ROCK,p[0],p[2]*0.55,p[1]);rk.scale.y=0.78;
+    steamPuff(p[0],p[2]*1.5+1.6,p[1],1.1);
+    collider(p[0],p[1],p[2]*0.9,p[2]*0.9);
+  });
+  pine(84,44,1.1);pine(38,70,1);
+  signPost(["RAWA DENOK - BATU KUKUS","+-1.700 sampai 1.875 mdpl"],38,34,"#14532d");
+  /* Air Panas crossing */
+  flat(56,13,0xd8c9a8,-60,0.32,36);
+  flat(56,6,0x9fd8e8,-60,0.5,36);
+  for(var ap=0;ap<6;ap++){
+    flat(5.4,7.4,STONE,-82+ap*9,0.85,36);
+    steamPuff(-82+ap*9,3+ap%3,36,1.5+ap%3*0.5);
+  }
+  tBox(sc,56,0.5,0.5,WOOD,-60,3.4,31.4).castShadow=false;
+  for(var rp=0;rp<7;rp++)tCyl(sc,0.2,0.24,3.4,WOOD,-86+rp*8.6,1.7,31.4,6);
+  collider(-60,31.4,28,0.9);
+  signPost(["AIR PANAS +-2.150 MDPL","Licin - jangan berendam/minum"],-38,22,"#a52a12");
+  /* Kandang Batu camp */
+  flat(52,26,PAVE,60,0.3,38);
+  tent(46,44,ORANGE,0.2);tent(60,46,TEAL,-0.3);tent(74,44,YELLOW,0.5);tent(53,32,RED,2.8);tent(68,32,BLUE,3.3);
+  [[42,52],[78,52]].forEach(function(p){pine(p[0],p[1],1.1);});
+  signPost(["KANDANG BATU +-2.250","Kamp maks 30 tenda SOP"],38,22,"#14532d");
+  /* Kandang Badak junction */
+  flat(64,30,MEADOW,0,0.32,6);
+  tent(-20,12,ORANGE,0.4);tent(-8,16,TEAL,-0.2);tent(16,14,YELLOW,0.9);tent(24,4,RED,2.6);
+  tCyl(sc,0.34,0.42,11,WOOD,0,5.5,2,8);
+  tBox(sc,15,2,0.5,RED,-8.6,9.4,2).castShadow=false;
+  tBox(sc,15,2,0.5,TEAL,8.6,7.6,2).castShadow=false;
+  collider(0,2,1.2,1.2);
+  pine(-30,0,1.2);pine(32,12,1.1);pine(-32,16,1);
+  signPost(["KANDANG BADAK +-2.400","Persimpangan Gede / Pangrango"],0,-6,"#a52a12");
+  figure(6,8,ORANGE);figure(-14,6,TEAL);
+  /* Tanjakan Rantai scramble */
+  for(var tr=0;tr<8;tr++){
+    var rk2=tSph(sc,3.4+crnd()*1.6,ROCK,-72+tr*5.4,1.8+tr*0.85,-16-tr*1.4);
+    rk2.scale.y=0.8;collider(-72+tr*5.4,-16-tr*1.4,3.2,3.2);
+    tCyl(sc,0.16,0.2,4.6,GREY,-70+tr*5.4,2.6+tr*0.85,-12.5-tr*1.4,6).castShadow=false;
+  }
+  var chain=tBox(sc,40,0.34,0.34,GREY,-53,7.6,-17.4);chain.rotation.z=0.17;chain.castShadow=false;
+  signPost(["TANJAKAN RANTAI / SETAN","+-2.650 - curam, memanjat"],-38,-26,"#a52a12");
+  /* Puncak Gede crater viewpoint + barrier */
+  var crater=tCyl(sc,19,23,7,ROCK,-62,3.5,-46,16);
+  var craterIn=tCyl(sc,13.5,13.5,1.2,0xe8d44a,-62,7.2,-46,16);craterIn.castShadow=false;
+  steamPuff(-62,11,-46,4.2);steamPuff(-56,14,-42,3.2);steamPuff(-68,16,-50,2.6);
+  collider(-62,-46,20,20);
+  tBox(sc,34,1,0.7,RED,-40,3.2,-32).castShadow=false;
+  for(var bp=0;bp<5;bp++)tCyl(sc,0.22,0.26,3.4,WOOD,-55+bp*7.5,1.7,-32,6);
+  collider(-40,-32,17,0.9);
+  tBox(sc,7,4.6,1.2,CONC,-30,2.3,-38);
+  collider(-30,-38,4,1.2);
+  signPost(["PUNCAK GEDE 2.958 MDPL","DITUTUP - Kawah Wadon 600 m"],-38,-56,"#a52a12");
+  /* Suryakencana edelweiss meadow */
+  edelweiss(-60,-72,54,26,46);
+  tent(-76,-80,ORANGE,0.3);tent(-46,-82,TEAL,-0.4);
+  tBox(sc,20,1,0.6,RED,-60,3,-60).castShadow=false;
+  signPost(["ALUN-ALUN SURYAKENCANA","Edelweiss jangan dipetik"],-38,-86,"#14532d");
+  /* Pangrango summit forest */
+  var psum=tCone(sc,26,17,DLEAF,62,8.5,-46,10);
+  collider(62,-46,20,20);
+  for(var pf=0;pf<12;pf++){
+    var ang=pf/12*Math.PI*2;
+    pine(62+Math.cos(ang)*24,-46+Math.sin(ang)*19,0.9+crnd()*0.5);
+  }
+  tBox(sc,7,4.6,1.2,CONC,40,2.3,-38);
+  collider(40,-38,4,1.2);
+  signPost(["PUNCAK PANGRANGO 3.019","DITUTUP - hutan puncak"],38,-56,"#a52a12");
+  /* Mandalawangi meadow */
+  edelweiss(60,-72,52,26,38);
+  flat(44,4.4,GLASS,60,0.55,-66);
+  tent(46,-80,YELLOW,0.6);
+  signPost(["MANDALAWANGI PANGRANGO","Kamp belum tentu diizinkan"],38,-86,"#14532d");
+  /* Putri trail */
+  for(var pt=0;pt<6;pt++){
+    flat(16-pt,2.6,STONE,-57,0.5+pt*0.55,-96+pt*2.2);
+  }
+  pine(-74,-92,1.2);pine(-42,-94,1.1);tree(-70,-84,1);
+  tBox(sc,12,7,9,CREAM,-57,3.5,-104);
+  var prf2=hipRoof(-57,-104,14,11,2.8,TEAL);prf2.position.y=8.4;
+  collider(-57,-104,6.6,5.1);
+  signPost(["JALUR GUNUNG PUTRI","Terpendek, curam, air sedikit"],-57,-112,"#14324a");
+  /* Selabintana rainforest */
+  for(var sf=0;sf<9;sf++){
+    tree(-32+crnd()*26,-84-crnd()*22,1+crnd()*0.7);
+  }
+  flat(5,30,0x6b543a,-19,0.32,-94);
+  tBox(sc,11,6.4,8.4,CREAM,-19,3.2,-106);
+  var srf=hipRoof(-19,-106,13,10,2.6,GREEN);srf.position.y=7.7;
+  collider(-19,-106,6.1,4.8);
+  signPost(["JALUR SELABINTANA","Terpanjang, hutan hujan, pacet"],-19,-112,"#14324a");
+  /* Mandalawangi base camping ground (different place) */
+  var blake=tCyl(sc,11,11,0.6,WATER,19,0.4,-96,16);blake.scale.z=0.72;blake.castShadow=false;
+  collider(19,-96,10.5,7.6);
+  tent(8,-86,ORANGE,0.4);tent(30,-86,TEAL,-0.5);tent(19,-108,YELLOW,3);
+  tree(6,-100,1);tree(32,-102,1.1);
+  signPost(["MANDALAWANGI CIBODAS","Bumi perkemahan kaki gunung"],19,-112,"#0e5a74");
+  /* rules board */
+  tBox(sc,24,11,2.6,GREEN,57,6.8,-100);
+  tBox(sc,20.6,8.4,0.4,WHITE,57,7,-98.5).castShadow=false;
+  [[RED,9.8],[ORANGE,7.6],[TEAL,5.4]].forEach(function(r){
+    tBox(sc,16,1.2,0.44,r[0],57,r[1],-98.3).castShadow=false;
+  });
+  tCyl(sc,0.5,0.6,3,CONC,48,1.5,-100,8);tCyl(sc,0.5,0.6,3,CONC,66,1.5,-100,8);
+  collider(57,-100,12.6,2);
+  figure(50,-92,ORANGE);figure(64,-92,TEAL);
+  signPost(["ZERO WASTE","Sampah turun - edelweiss utuh"],57,-112,"#14532d");
+  /* finish */
+  signPost(["SELESAI - VIRTUAL SAJA","Cek BBTNGGP sebelum merencanakan"],0,-104,"#a52a12");
+  pine(-84,-64,1.2);pine(84,-64,1.2);tree(-84,20,1.1);tree(84,20,1.1);
+  lampPost(-14,-98);lampPost(14,-98);lampPost(-14,38);lampPost(14,38);
+  for(var bfi=0;bfi<6;bfi++){
+    var bf=tSph(sc,0.55,0xf2b544,0,0,0);bf.scale.set(1.35,0.14,0.6);bf.castShadow=false;
+    var bx2=-50+bfi*20,bz2=70-bfi*32;
+    bf.position.set(bx2,9+bfi%3*2,bz2);
+    bf.userData={x0:bx2,z0:bz2,y0:9+bfi%3*2};
+    butterflies.push(bf);sc.add(bf);
+  }
+  for(var ci3=0;ci3<7;ci3++){
+    var cg=new THREE.Group();
+    cg.position.set(-320+crnd()*640,190+crnd()*40,-360+crnd()*560);
+    for(var cj=0;cj<4;cj++){
+      var cm=tSph(cg,7+crnd()*7,WHITE,cj*8-12,crnd()*2.4,crnd()*5);
+      cm.scale.y=0.42;cm.castShadow=false;
+    }
+    sc.add(cg);tour.clouds.push(cg);
+  }
+  addAmbient(sc,{type:"queue",x:-12,z:100,ry:3.14,shirt:0xa52a12,pants:0xffffff,say:"Pendakian ditutup, ini virtual saja ya"});
+  addAmbient(sc,{type:"photo",x:20,z:52,ry:3.14,shirt:0xf26d21,pants:0x14324a,say:"Telaga Biru, cabang Curug terpisah"});
+  addAmbient(sc,{type:"pose",x:-20,z:-70,ry:0,shirt:0xffc531,pants:0x14324a,say:"Edelweiss jangan dipetik, foto dari jalur"});
+  addAmbient(sc,{type:"sit",x:24,z:-70,ry:0,shirt:0x14532d,pants:0x334155,say:"Sampahku kubawa turun semua"});
+  addAmbient(sc,{type:"walk",path:[[0,100],[0,40],[0,6],[-30,-30],[-30,-80],[0,-106]],shirt:0xf26d21,pants:0x14324a,speed:2.6,say:"Kandang Badak itu persimpangan"});
+  tour.player=makePerson(0xf26d21,0x14324a,0xffc531);
+  tour.legL=tour.player.userData.legL;tour.legR=tour.player.userData.legR;
+  tour.armL=tour.player.userData.armL;tour.armR=tour.player.userData.armR;
+  tour.body=tour.player.userData.body;
+  sc.add(tour.player);
+  tour.extras={flags:flags,butterflies:butterflies,gpLeds:leds,gpSteam:steam};
+}
+function drawGedepangrangoDenah(g,W,H,big,zoom){
+  var m=mapHelper(g,W,H,zoom);
+  g.fillStyle="#dff3e2";g.fillRect(0,0,W,H);
+  m.rect(0,2,196,256,"#7fae6a");
+  m.rect(0,2,192,252,"#93c47d");
+  m.rect(0,-2,13,236,"#8d8378");
+  m.rect(0,116,192,16,"#3f454d");
+  m.rect(-58,88,76,34,"#ffe9e5");m.rect(58,88,76,34,"#ffffff");
+  m.rect(-58,60,76,34,"#bfe9f7");m.rect(58,60,76,34,"#d8f3dc");
+  m.rect(-58,38,76,30,"#e8d9ae");m.rect(58,38,76,30,"#ffe9e5");
+  m.rect(0,10,120,26,"#c9b96a");
+  m.rect(-58,-16,76,26,"#8d8378");m.rect(58,-16,76,26,"#1d5233");
+  m.rect(-58,-44,76,30,"#d9c9a8");m.rect(58,-44,76,30,"#2f6b47");
+  m.rect(-58,-72,76,28,"#c9b96a");m.rect(58,-72,76,28,"#c9b96a");
+  m.rect(0,-96,184,32,"#d8f3dc");
+  m.label("GEDE-PANGRANGO VIRTUAL - DITUTUP (REKONSTRUKSI)",0,124,7,"#a52a12");
+  m.label("POS CIBODAS TUTUP",-58,74,6.5,"#a52a12");
+  m.label("TARIF & KUOTA ?",58,74,6.5,"#14324a");
+  m.label("TELAGA BIRU",-58,46,6.5,"#0e5a74");
+  m.label("RAWA DENOK - BATU KUKUS",58,46,6.5,"#14532d");
+  m.label("AIR PANAS LICIN",-58,24,6.5,"#a52a12");
+  m.label("KANDANG BATU",58,24,6.5,"#14532d");
+  m.label("KANDANG BADAK PERSIMPANGAN",0,-2,6.5,"#a52a12");
+  m.label("TANJAKAN RANTAI",-58,-28,6.5,"#a52a12");
+  m.label("CABANG PANGRANGO",58,-28,6.5,"#ffffff");
+  m.label("PUNCAK GEDE - WADON 600 M",-58,-58,6.5,"#a52a12");
+  m.label("PUNCAK PANGRANGO",58,-58,6.5,"#ffffff");
+  m.label("SURYAKENCANA EDELWEISS",-58,-84,6.5,"#5d4630");
+  m.label("MANDALAWANGI MEADOW",58,-84,6.5,"#5d4630");
+  m.label("PUTRI | SELABINTANA | CAMP DASAR | ATURAN",0,-112,6.5,"#14324a");
+  GEDEPangrangoGraphLines(m);
+  drawMapSpots(m,big);
+}
+function GEDEPangrangoGraphLines(m){
+  GEDEPangrango_GRAPH.lines.forEach(function(line){
+    m.path(line.map(function(id){return GEDEPangrango_GRAPH.nodes[id];}),"#ff5a3c",3);
+  });
+}
+
+var GOALPARA_SPOTS=[{"id": "glArrival", "x": 0, "z": 108, "npc": 1, "kicker": "Kedatangan · Desa Cisarua Sukaraja", "title": "Tea Park 2023 di Kebun Teh 1908", "body": "Selamat datang di Goalpara Tea Park, Jl. Cisarua, Desa Cisarua, Kecamatan Sukaraja, Kabupaten Sukabumi. Ini dua lapis yang jangan dicampur: kebun teh Goalpara bersejarah berdiri 1908, dan taman keluarga Goalpara Tea Park di sebagian lahannya yang dibuka Desember 2023 dan masih beroperasi Desember 2026, ulang tahun ke-3 pada 6 Des 2026. Parkirnya luas; bangunan depan kanan beratap joglo berkaca untuk pemesanan vila Els's Resort, bangunan kiri loket tiket empat konter dengan anggrek di depan.", "facts": ["Tea Park dibuka Des 2023", "Beroperasi Des 2026", "Parkir luas, dua gedung depan"], "src": "Sumber: goalparateapark.com terverifikasi live 25 Des 2026, sigiku.com 7 Des 2026, henihikmayanifauzia.com kunjungan Des 2024 diperbarui 2026.", "warn": "Situs resmi tidak menampilkan harga, jam, atau tur 360; konfirmasi lewat kontak resmi."}, {"id": "glGate", "x": -38, "z": 88, "npc": 1, "kicker": "Loket Tiket · Harga & Jam", "title": "Dewasa Rp40.000, Jam Dilaporkan 09.00-17.00", "body": "Harga masuk terakhir yang dikutip staf pada Okt 2026: dewasa Rp40.000, anak usia 3-10 Rp30.000, wahana bayar ekstra. Listing 2025 menyebut parkir motor Rp5.000 dan mobil Rp10.000. Jam dilaporkan 09.00-17.00 setiap hari pada listing terbaru, sedangkan listing lama menyebut 10.00-17.00 dan akhir pekan 08.00. Situs resmi Des 2026 hanya menampilkan acara ulang tahun tanpa harga atau jam, jadi sajikan sebagai dilaporkan, konfirmasi sebelum berangkat. Di kiri sebelum area utama ada panahan, galeri suvenir, dan tenant minuman.", "facts": ["Dewasa 40rb, anak 30rb", "Jam 09.00-17.00 dilaporkan", "Wahana bayar ekstra"], "src": "Sumber: infokowasi.com 14 Okt 2026, nagantour.com 2025, wb-trans.id sekitar Des 2026, goalparateapark.com terverifikasi live.", "warn": "Harga bundel dan terusan saat ini belum terverifikasi; wahana dilaporkan berhenti saat hujan."}, {"id": "glHistory", "x": 38, "z": 88, "npc": 1, "kicker": "Kebun Teh Goalpara 1908", "title": "PTPN I Regional 2, Kebun Gedeh", "body": "Kebun Goalpara didirikan 1908 pada era Belanda, berhenti saat pendudukan Jepang 1942-45, dinasionalisasi 1958, melewati PPN dan PTPN VIII, lalu bergabung ke PTPN I akhir 2023 sebagai Regional 2 Kebun Gedeh Unit Goalpara. Manajer Kebun Gedeh menyebut HGU 1.322 hektare dengan sekitar 550 hektare teh aktif; luas kerja sama taman 5,85 hektare menurut PTPN, sedangkan blog 2025 menyebut taman 10 hektare. Teh hitam Goalpara masih dipasarkan dan diekspor menurut laporan DPR Des 2026.", "facts": ["Berdiri 1908, nasionalisasi 1958", "PTPN I Regional 2", "Luas taman 5,85 lawan 10 ha"], "src": "Sumber: etd.repository.ugm.ac.id, id.wikipedia.org Perkebunan Nusantara VIII, ekuatorial.com Jan-Feb 2026, indeks 25 Des 2026.", "warn": "Status HGU dan sengketa lahan sekitar diperselisihkan; jangan simpulkan taman tutup karenanya."}, {"id": "glPlaza", "x": -38, "z": 60, "npc": 1, "kicker": "Plaza Bundaran Air Mancur", "title": "Naik Tangga ke Lapangan Terbuka", "body": "Naik tangga pintu masuk menuju lapangan terbuka dengan bundaran air mancur warna-warni, papan foto Goalpara Tea Park sebelum area wahana, dan denah lokasi asli di sana yang tidak diterbitkan online. Denah tur ini rekonstruksi dari kunjungan lapangan dan video, bukan denah resmi. Di sekitar plaza ada ayunan, jungkat-jungkit, kereta anak, dan Rumah Kucing di sisi lain lapangan.", "facts": ["Bundaran air mancur warna", "Papan foto dan denah asli", "Denah tur rekonstruksi"], "src": "Sumber: henihikmayanifauzia.com kunjungan Des 2024 diperbarui 31 Mar 2026, video Dinas Pariwisata 9 Sep 2026 terverifikasi live.", "warn": "Posisi persis wahana baru tidak konsisten terdokumentasi; ditandai perkiraan di tur ini."}, {"id": "glKids", "x": 38, "z": 60, "npc": 1, "kicker": "Wahana Anak & Food Court", "title": "Atap Cangkang Kura-kura", "body": "Berhadapan dengan pintu masuk ada food court beratap mirip cangkang kura-kura, di sampingnya Kereta Labirin. Fasilitas lain yang dilaporkan: Taman Lalu Lintas, sepeda listrik dan bebek, Goalpara Ark, musala, dan toilet. Harga wahana 2025 contohnya Rainbow Slide Rp40.000 sekali atau Rp100.000 tanpa batas, flying fox Rp25.000, ATV Rp75.000, UTV Rp100.000, mini golf Rp50.000, perahu dayung Rp30.000 per 20 menit; sumber lain memberi angka berbeda, jadi semua harga wahana perlu dicek di loket.", "facts": ["Food court atap kura-kura", "Kereta Labirin, Taman Lalu Lintas", "Harga wahana berselisih"], "src": "Sumber: henihikmayanifauzia.com, nagantour.com 2025, goersapp.com 23 Jan 2025, indeks 25 Des 2026.", "warn": "Jangan janjikan harga wahana 2025 sebagai harga Des 2026."}, {"id": "glResto", "x": -38, "z": 38, "npc": 1, "kicker": "Greenland Resto", "title": "Restoran di Atas Plaza, Ejaan Berselisih", "body": "Di belakang dan di atas plaza ada Greenland Resto; ejaan Greenlane juga beredar untuk restoran dan jalur jalan teh, jadi nama persisnya belum konsisten antar-sumber. Jalur di samping restoran menuju vila dan spot foto yang dibuat khusus di tengah teh. Dinas Pariwisata Sep 2026 juga menyebut Greenland Restaurant dan Nautica Kopi berbentuk perahu.", "facts": ["Restoran di atas plaza", "Greenland lawan Greenlane", "Jalur samping ke vila"], "src": "Sumber: henihikmayanifauzia.com, video Dinas Pariwisata Kab. Sukabumi 9 Sep 2026 terverifikasi live.", "warn": "Menu, harga, dan jam restoran belum terverifikasi."}, {"id": "glVilla", "x": 38, "z": 38, "npc": 1, "kicker": "Vila Els's Resort & Spot Foto", "title": "22 Vila Dilaporkan, Tarif Tanya Pengelola", "body": "Els's Resort dilaporkan punya 22 vila. Tipe era pembukaan contohnya Palembang untuk 2 orang dan Manado rumah panggung untuk 4 orang termasuk sarapan dan dua wahana kecuali ATV dan flying fox; rentang 2025 disebut Rp2-7 juta per malam. Dinas Pariwisata Sep 2026 menyebut tipologi lebih baru: Luxury Cabin, Deluxe Room, Villa Hobbit, dan Suite, tanpa tarif terverifikasi saat ini, dan artikel Okt 2026 secara eksplisit menyarankan tanya pengelola. Jangan terbitkan harga vila Des 2026.", "facts": ["22 vila dilaporkan", "Villa Hobbit dan Suite 2026", "Tarif kini tanya pengelola"], "src": "Sumber: henihikmayanifauzia.com, jajandolan.com Des 2023, nagantour.com 2025, video Dinas Pariwisata Sep 2026.", "warn": "Harga vila lama jangan dijanjikan; ketersediaan cek pengelola."}, {"id": "glBridge", "x": -38, "z": 14, "npc": 1, "kicker": "Jembatan Panjang & Rainbow Slide", "title": "Warung Teh Hangat di Dekat Jembatan", "body": "Rainbow Slide dicapai dengan berjalan melewati jembatan yang cukup panjang, ada warung teh hangat di atau dekat jembatan. Panjang Rainbow Slide sekitar 200 meter dan flying fox sekitar 170 meter menurut sumber era pembukaan 2023; perlakukan sebagai angka lama. Harga Rainbow Slide berselisih antar-sumber 2025, Rp40.000 atau tanpa batas Rp100.000 lawan Rp30.000 atau Rp70.000.", "facts": ["Jembatan cukup panjang", "Rainbow Slide ±200 m lama", "Harga berselisih"], "src": "Sumber: henihikmayanifauzia.com, nativeindonesia.com 2023, nagantour.com dan goersapp.com 2025.", "warn": "Wahana dilaporkan berhenti saat hujan; cek cuaca dan status di lokasi."}, {"id": "glUpper", "x": 38, "z": 14, "npc": 1, "kicker": "Wahana Atas · Posisi Perkiraan", "title": "ATV, Flying Fox, Mini Golf, Coaster", "body": "Area atas di belakang restoran berisi ATV dan UTV dua putaran melewati teh menurut satu kunjungan, mini golf, mini outbound, dan flying fox yang terkonfirmasi banyak sumber termasuk Dinas Pariwisata Sep 2026 dan kutipan staf Okt 2026. Dinas juga menyebut Mountain Coaster dan Super UTV. Posisi persis mountain coaster dan menara flying fox tidak konsisten terdokumentasi, jadi klaster ini ditandai perkiraan di denah tur.", "facts": ["Flying fox terkonfirmasi", "Mountain Coaster disebut Dinas", "Posisi perkiraan"], "src": "Sumber: henihikmayanifauzia.com, infokowasi.com Okt 2026, video Dinas Pariwisata 9 Sep 2026 terverifikasi live.", "warn": "Syarat usia, berat, dan harga tiap wahana cek di lokasi."}, {"id": "glTeaWalk", "x": -38, "z": -12, "npc": 1, "kicker": "Tea Bridge & Greenlane", "title": "Jalan di Tengah Hamparan Teh", "body": "Tea Bridge membentang di atas kebun teh dan Greenlane adalah jalur jalan di tengah teh; Rumah Hobbit juga dilaporkan di area ini. Listing lama menyebut Tea Bridge gratis, tetapi status dan harga saat ini belum terverifikasi. Kabut pagi adalah suasana khasnya pada video jalan kaki Okt 2026, dan curah hujan sangat tinggi diramalkan Des 2026 sampai Jan 2027 di Sukabumi, jadi siapkan jas hujan.", "facts": ["Tea Bridge di atas teh", "Greenlane jalur jalan teh", "Kabut dan hujan sering"], "src": "Sumber: goersapp.com 2025, nagantour.com 2025, video Kisah Dalam Sebuah Lensa 16 Okt 2026 terverifikasi live, kdp.sukabumikota.go.id Des 2026.", "warn": "Ujung persis Tea Bridge belum terverifikasi; posisi di tur perkiraan."}, {"id": "glLake", "x": 38, "z": -12, "npc": 1, "kicker": "Danau Perahu & Water Play Anak", "title": "Bukan Kolam Renang Dewasa", "body": "Ada kolam atau danau untuk perahu dayung dan sepeda bebek, dan area water play atau water park anak dengan seluncuran warna-warni terlihat pada thumbnail video dan aerial Dinas. Kolam renang dewasa atau kolam lap TIDAK terverifikasi; satu listing menyebut kolam renang dan De Tani Waterpark di Sukamekar dekat sini adalah tempat berbeda yang mungkin jadi sumber kebingungan. Di tur ini hanya water play anak dan danau perahu yang dimodelkan, tanpa kolam dewasa.", "facts": ["Perahu dayung dan bebek", "Water play anak saja", "Kolam dewasa belum terbukti"], "src": "Sumber: goersapp.com, nagantour.com, video Dinas Pariwisata Sep 2026, pencarian YouTube terverifikasi live 25 Des 2026.", "warn": "Jangan jual paket renang dewasa di Goalpara tanpa bukti baru."}, {"id": "glCoffee", "x": -38, "z": -38, "npc": 1, "kicker": "Kopi Ujung & Mini Zoo · Belum Pasti", "title": "Posisi dan Hubungan Nama Belum Terverifikasi", "body": "Sukha Kopi dilaporkan Aug 2026 berada di ujung terjauh taman, sedangkan Dinas Pariwisata Sep 2026 menyebut Nautica Kopi berbentuk perahu; hubungan keduanya belum terverifikasi dan posisi persisnya perkiraan. Mini Zoo juga konflik: satu kunjungan menyebut di bawah area parkir terpisah dengan mobil shuttle siaga, artikel yang sama kemudian menyebutnya di belakang Greenland Resto lebih ke atas. Di tur ini keduanya ditandai belum pasti, bukan ditempatkan definitif.", "facts": ["Sukha lawan Nautica Kopi", "Mini Zoo posisi konflik", "Keduanya perkiraan"], "src": "Sumber: binanews.id Aug 2026 indeks saja, video Dinas Pariwisata Sep 2026, henihikmayanifauzia.com.", "warn": "Harga Mini Zoo berselisih Rp20.000 lawan Rp50.000 di sumber 2025."}, {"id": "skAlun", "x": 38, "z": -38, "npc": 1, "kicker": "Klaster Kota · Alun-Alun Sukabumi", "title": "Gratis, Ramai Sore sampai Malam", "body": "Masuk klaster kota Sukabumi yang terpisah dari Goalpara. Alun-Alun Kota Sukabumi di Jl. Perintis Kemerdekaan, Gunungparang, Cikole, gratis dan terdaftar buka 24 jam, ada area bermain anak dan pedagang kaki lima, ramai sore sampai malam. Masjid Agung menghadap alun-alun dan Lapang Merdeka terintegrasi dengannya, jadi ketiganya satu klaster jalan kaki.", "facts": ["Gratis, listing 24 jam", "Area bermain dan kuliner", "Satu klaster dengan masjid"], "src": "Sumber: tempatasik.id, Traveloka listing, indeks 25 Des 2026.", "warn": "Jam 24 jam dari listing, bukan pengumuman resmi yang dibaca di riset ini."}, {"id": "skLapang", "x": -38, "z": -64, "npc": 1, "kicker": "Lapang Merdeka & Tugu Kujang", "title": "Direvitalisasi, Diresmikan 8 Jan 2022", "body": "Lapang Merdeka terintegrasi dengan Alun-Alun, direvitalisasi dan diresmikan 8 Jan 2022 dengan bantuan provinsi Rp22 miliar untuk keduanya: trek jogging, roller, dan skate, basket, futsal, GOR Merdeka, food court UMKM Titik Juara, serta Tugu Kujang dengan tulisan Sukabumi. Ini ruang olahraga dan kumpul warga, bukan bertiket wisata.", "facts": ["Diresmikan 8 Jan 2022", "Trek jogging dan skate", "Tugu Kujang Sukabumi"], "src": "Sumber: jabarprov.go.id peresmian Alun-Alun dan Lapangan Merdeka, indeks 25 Des 2026.", "warn": "Jadwal acara dan sewa lapangan cek pengelola kota."}, {"id": "skMasjid", "x": 38, "z": -64, "npc": 1, "kicker": "Masjid Agung Kota Sukabumi", "title": "Kubah Emas, Tahun Berdiri Diperselisihkan", "body": "Masjid Agung di Jl. Alun-Alun Utara No.4B menghadap Alun-Alun, terdaftar 24 jam, campuran Timur Tengah dan Sunda dengan kubah dan menara emas, ornamen kujang, 8 pilar Asmaul Husna, luas sekitar 3.779 meter persegi, kapasitas 2.000-3.000 jemaah. Tahun berdirinya diperselisihkan: 1836 menurut Wikipedia, sekitar 1890 menurut tesis UIN, dan 1935 menurut situs masjid sendiri via VisitSukabumi. Perlakukan sebagai tempat ibadah dulu dan jaga etiket.", "facts": ["Menghadap alun-alun", "Kapasitas 2.000-3.000", "1836 lawan 1890 lawan 1935"], "src": "Sumber: id.wikipedia.org Masjid Agung Sukabumi, visitsukabumi.com, indeks 25 Des 2026.", "warn": "Jangan tetapkan satu tahun berdiri sebagai fakta tunggal."}, {"id": "skMuseums", "x": -38, "z": -90, "npc": 1, "kicker": "Museum Pegadaian & Prabu Siliwangi", "title": "Satu Gratis, Satu Harga Berselisih", "body": "Museum Pegadaian di Jl. Pelabuan II, Citamiang, gratis Selasa-Minggu 08.00-17.00 menurut kutipan koordinator Mar 2026; Pegadaian pertama di Indonesia 1 Apr 1901, ada buku panduan pegawai 1933 dan peralatan gadai lama. Museum Prabu Siliwangi di Ponpes Dzikir Al-Fath, Karangtengah, Gunungpuyuh, sekitar 1.500 koleksi dalam 3 ruang, didirikan 2011; blog Des 2026 menyebut Rp10.000 umum dan Rp5.000 pelajar dengan jam berbeda per hari, sedangkan listing lain menyebut gratis atau donasi. Keduanya bukan di alun-alun, perlu perjalanan lanjutan.", "facts": ["Pegadaian gratis Sel-Min", "Siliwangi 10/5rb lawan gratis", "Keduanya di luar alun-alun"], "src": "Sumber: radarjabar.com Mar 2026, lisenzia.com Des 2026, indeks 25 Des 2026.", "warn": "Alamat Jl. Siliwangi No.25 dari satu itinerary asing salah menurut sumber lokal; jangan pakai."}, {"id": "skMochi", "x": 38, "z": -90, "npc": 1, "kicker": "Mochi Kaswari Lampion", "title": "Sejak 1983, Datang Sebelum 13.00", "body": "Mochi Kaswari Lampion sejak 1983, harga dicek Des 2026 Rp47.600-80.000 per kotak, tahan 2-3 hari di suhu ruang, toko utama Jl. Bhayangkara Gg. Kaswari No.1, Selabatu, Cikole. Jam dan alamat berselisih: 07.00-21.00 lawan 08.00-21.00, alamat juga disebut Gg. Kaswari II No.9 atau 19. Saran sumbernya datang sebelum 13.00 karena bisa habis.", "facts": ["Sejak 1983", "Rp47.600-80.000 per kotak", "Jam dan alamat berselisih"], "src": "Sumber: gununggeuliscampsite.id harga dicek Des 2026, indeks 25 Des 2026.", "warn": "Harga mochi alternatif A. Yani sangat berselisih dan belum terverifikasi."}, {"id": "glFinish", "x": 0, "z": -112, "npc": 1, "kicker": "Selesai · Ringkasan Praktis", "title": "Cek Harga, Jam, dan Cuaca Dulu", "body": "Ringkasan jujur place 234: Goalpara Tea Park beroperasi Des 2026 di kebun teh 1908, tiket dilaporkan dewasa Rp40.000 anak Rp30.000 dan jam 09.00-17.00 tetapi situs resmi tidak menampilkan keduanya, posisi wahana baru perkiraan, water play anak bukan kolam dewasa, tarif vila tanya pengelola. Klaster kota Alun-alun, Lapang Merdeka, dan Masjid Agung gratis, museum dan mochi dengan harga serta jam yang sebagian berselisih. Tur 360 resmi tidak ditemukan. Hujan deras dan banjir lumpur jalan Goalpara pernah dilaporkan; kausalitasnya diperselisihkan, cek kondisi jalan sebelum berangkat.", "facts": ["Tea Park beroperasi Des 2026", "Harga dan jam konfirmasi", "360 resmi tidak ditemukan"], "src": "Sumber: riset Sukabumi dan Goalpara 25 Des 2026, seluruh sumber spot sebelumnya.", "warn": "Yang belum terverifikasi jangan dijanjikan ke rombongan."}];
+var GOALPARA_GRAPH={"nodes": {"glArrival": [0, 108, 1.2], "glGate": [-38, 88, 1.2], "glHistory": [38, 88, 1.2], "glPlaza": [-38, 60, 1.2], "glKids": [38, 60, 1.2], "glResto": [-38, 38, 1.2], "glVilla": [38, 38, 1.2], "glBridge": [-38, 14, 1.2], "glUpper": [38, 14, 1.2], "glTeaWalk": [-38, -12, 1.2], "glLake": [38, -12, 1.2], "glCoffee": [-38, -38, 1.2], "skAlun": [38, -38, 1.2], "skLapang": [-38, -64, 1.2], "skMasjid": [38, -64, 1.2], "skMuseums": [-38, -90, 1.2], "skMochi": [38, -90, 1.2], "glFinish": [0, -112, 1.2]}, "lines": [["glArrival", "glGate"], ["glGate", "glHistory"], ["glHistory", "glPlaza"], ["glPlaza", "glKids"], ["glKids", "glResto"], ["glResto", "glVilla"], ["glVilla", "glBridge"], ["glBridge", "glUpper"], ["glUpper", "glTeaWalk"], ["glTeaWalk", "glLake"], ["glLake", "glCoffee"], ["glCoffee", "skAlun"], ["skAlun", "skLapang"], ["skLapang", "skMasjid"], ["skMasjid", "skMuseums"], ["skMuseums", "skMochi"], ["skMochi", "glFinish"]]};
+function goalparaGround(x,z){return 0;}
+function goalparaBlocked(x,z,curH){
+  if(Math.abs(x)>92||z>122||z<-118)return true;
+  for(var j=0;j<tour.colliders.length;j++){
+    var c=tour.colliders[j];
+    if(c.y!=null&&Math.abs(c.y-curH)>2.6)continue;
+    if(Math.abs(x-c.x)<c.hw+0.45&&Math.abs(z-c.z)<c.hd+0.45)return true;
+  }
+  return false;
+}
+function drawGoalparaMap(){
+  var cv=document.getElementById("tourMap");
+  drawGoalparaDenah(cv.getContext("2d"),cv.width,cv.height,false,1);
+}
+function buildGoalparaScene(){
+  var sc=new THREE.Scene();
+  sc.background=new THREE.Color(0x9fdcf5);
+  sc.fog=new THREE.Fog(0xcdeffd,480,1800);
+  tour.scene=sc;
+  tour.camera=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,0.1,3400);
+  tour.hemi=new THREE.HemisphereLight(0xd8f4ff,0x8a7a52,0.95);sc.add(tour.hemi);
+  tour.sun=new THREE.DirectionalLight(0xfff2d8,2.2);
+  tour.sun.position.set(-260,320,-200);tour.sun.castShadow=true;
+  tour.sun.shadow.mapSize.set(innerWidth<760?1024:2048,innerWidth<760?1024:2048);
+  tour.sun.shadow.camera.left=-440;tour.sun.shadow.camera.right=440;
+  tour.sun.shadow.camera.top=440;tour.sun.shadow.camera.bottom=-440;
+  tour.sun.shadow.camera.far=1800;tour.sun.shadow.bias=-0.0007;
+  sc.add(tour.sun);
+  tour.floodlights=[];tour.clouds=[];
+  var WHITE=0xffffff,CREAM=0xf7f1de,WOOD=0x8a6642,DWOOD=0x5d4630,TRUNK=0x4a3826,BLACK=0x1c1a24,
+      RED=0xc22e24,BRICK=0xa8432b,ORANGE=0xf26d21,YELLOW=0xffc531,TEAL=0x0e7c8c,PINK=0xf472b6,
+      GREEN=0x1e6b4a,LEAF=0x2f7a44,DLEAF=0x1d5233,STONE=0x8d8378,TEA=0x3f9142,TEA2=0x57a85a,
+      GREY=0x9aa3ab,NAVY=0x14324a,PAVE=0xd9cba6,BROWN=0x7a4a2b,GOLD=0xd9a441,
+      WATER=0x1b7fa8,GLASS=0x7fd8f7,CONC=0xcfd4d8,ASPH=0x3f454d,
+      LAWN=0x57a85a,LAWN2=0x6cbb62,BLUE=0x2e6da4,ROOF=0x4a3b32,PURPLE=0xa855f7;
+  var seedC=2026122534;
+  function crnd(){seedC=(seedC*16807)%2147483647;return (seedC-1)/2147483646;}
+  var flags=[],butterflies=[],leds=[],waters=[];
+  function flat(w,d,c,x,y,z,ry){var m=tBox(sc,w,0.18,d,c,x,y,z,ry||0);m.castShadow=false;return m;}
+  function collider(x,z,hw,hd){tour.colliders.push({x:x,z:z,hw:hw,hd:hd,y:0});}
+  function signPost(lines,x,z,bg){
+    placeSign(sc,lines,76,6,x,13,z,0,bg||"#14532d","#ffffff","#ffc531");
+  }
+  function lampPost(x,z){
+    tCyl(sc,0.09,0.12,5.8,BLACK,x,2.9,z,7);
+    var bulb=tSph(sc,0.36,0xffe9a8,x,6,z);bulb.castShadow=false;leds.push(bulb);
+  }
+  function tree(x,z,s){
+    tCyl(sc,0.22*s,0.36*s,5.4*s,TRUNK,x,2.7*s,z,7);
+    var c1=tSph(sc,2.9*s,DLEAF,x,7.4*s,z);c1.scale.y=0.82;c1.castShadow=false;
+    var c2=tSph(sc,2.1*s,LEAF,x+1.6*s,8.8*s,z+0.8*s);c2.scale.y=0.8;c2.castShadow=false;
+    collider(x,z,0.7*s,0.7*s);
+  }
+  function hipRoof(x,z,w,d,h,c){
+    var rf=tCone(sc,Math.max(w,d)*0.72,h,c||ROOF,x,0,z,4);
+    rf.rotation.y=Math.PI/4;rf.scale.set(w/Math.max(w,d),1,d/Math.max(w,d));
+    return rf;
+  }
+  function figure(x,z,c){
+    tBox(sc,1.5,2.9,0.9,c,x,2.3,z).castShadow=false;
+    tSph(sc,0.62,0xf2c894,x,4.35,z).castShadow=false;
+    var hat=tCyl(sc,0.95,0.95,0.18,YELLOW,x,4.95,z,10);hat.castShadow=false;
+    tBox(sc,0.55,1.6,0.6,NAVY,x-0.4,0.8,z).castShadow=false;
+    tBox(sc,0.55,1.6,0.6,NAVY,x+0.4,0.8,z).castShadow=false;
+  }
+  function teaRows(x,z,w,d,rows){
+    for(var r=0;r<rows;r++){
+      var zz=z-d/2+(r+0.5)*(d/rows);
+      flat(w,d/rows-0.8,r%2?TEA:TEA2,x,0.34+r*0.14,zz);
+      for(var k=0;k<9;k++){
+        var bush=tSph(sc,1.15,r%2?LEAF:TEA2,x-w/2+3+k*(w-6)/8,1+r*0.14,zz);
+        bush.scale.y=0.62;bush.castShadow=false;
+      }
+    }
+  }
+  function joglo(x,z,w,d,c){
+    tBox(sc,w,6.5,d,GLASS,x,3.25,z);
+    tBox(sc,w+1,1,d+1,WOOD,x,6.8,z);
+    var rf=tCone(sc,Math.max(w,d)*0.78,5.4,c||DWOOD,x,10,z,4);
+    rf.rotation.y=Math.PI/4;rf.scale.set(w/Math.max(w,d),1,d/Math.max(w,d));
+    collider(x,z,w/2+0.6,d/2+0.6);
+  }
+  /* grounds + divider */
+  flat(196,256,LAWN,0,0.02,2);
+  flat(192,252,LAWN2,0,0.08,2);
+  flat(14,236,PAVE,0,0.14,-2);
+  flat(192,16,ASPH,0,0.14,116);
+  [88,60,38,14,-12,-38,-64,-90].forEach(function(z){flat(150,6.6,PAVE,0,0.13,z);});
+  flat(192,12,ASPH,0,0.2,-25);
+  for(var dx=-84;dx<=84;dx+=12)flat(6,0.9,WHITE,dx,0.32,-25);
+  teaRows(-62,74,52,16,3);teaRows(62,74,52,16,3);
+  var gede=tCone(sc,190,160,0x3d7a52,-170,76,-370,9);gede.castShadow=false;
+  var pang=tCone(sc,165,140,0x2f6b47,180,66,-390,9);pang.castShadow=false;
+  /* arrival parking */
+  signPost(["GOALPARA TEA PARK","Kebun teh 1908 - taman keluarga 2023"],0,100,"#14532d");
+  flat(70,18,ASPH,0,0.24,108);
+  [[-26,108,RED],[-14,108,WHITE],[14,108,BLUE],[26,108,YELLOW]].forEach(function(p){
+    tBox(sc,6.4,2.1,3.2,p[2],p[0],1.5,p[1]).castShadow=false;
+    tBox(sc,3.6,1.7,2.9,GLASS,p[0]-0.4,3.2,p[1]).castShadow=false;
+    collider(p[0],p[1],3.5,1.9);
+  });
+  for(var i=0;i<4;i++){figure(-9+i*6,98,[ORANGE,TEAL,YELLOW,PINK][i]);}
+  lampPost(-16,100);lampPost(16,100);
+  /* ticket office left + Els resort right */
+  joglo(-62,92,26,15,DWOOD);
+  for(var tc=0;tc<4;tc++)tBox(sc,4,3.4,0.3,NAVY,-71+tc*6,3,84.2).castShadow=false;
+  for(var orc=0;orc<6;orc++){
+    var ofl=tSph(sc,0.55,[PINK,PURPLE,WHITE][orc%3],-74+orc*4.6,1.1,82);ofl.castShadow=false;
+  }
+  joglo(-34,92,18,13,TEAL);
+  signPost(["LOKET TIKET","Dewasa 40rb - anak 30rb, cek lagi"],-38,74,"#14532d");
+  /* estate history board + tea factory silhouette */
+  tBox(sc,30,10,16,CREAM,62,5,94);
+  var frf=hipRoof(62,94,33,19,4,BRICK);frf.position.y=12;
+  tCyl(sc,1.8,2.2,19,BRICK,80,9.5,98,10);
+  collider(62,94,15.6,8.6);collider(80,98,2.6,2.6);
+  teaRows(62,78,52,12,3);
+  signPost(["KEBUN GOALPARA 1908","PTPN I Regional 2 Kebun Gedeh"],38,74,"#5d4630");
+  /* fountain plaza */
+  flat(54,30,PAVE,-60,0.3,56);
+  var fount=tCyl(sc,9,9.8,1.5,CONC,-60,0.75,56,20);
+  var fw=tCyl(sc,8.2,8.2,0.5,WATER,-60,1.6,56,20);fw.castShadow=false;
+  fw.userData={y0:1.6,ph:0.5};waters.push(fw);
+  tCyl(sc,0.6,0.8,6,CONC,-60,4,56,8);
+  [RED,ORANGE,YELLOW,TEAL,BLUE,PURPLE].forEach(function(c,ci){
+    var jet=tSph(sc,0.8,c,-60+Math.cos(ci)*4.6,5.6+ci%2,-60+56+Math.sin(ci)*4.6-56+56);
+    jet.position.set(-60+Math.cos(ci*1.05)*4.6,5.4+(ci%2)*1.2,56+Math.sin(ci*1.05)*4.6);
+    jet.castShadow=false;waters.push(jet);jet.userData={y0:jet.position.y,ph:ci};
+  });
+  collider(-60,56,10,10);
+  tBox(sc,16,4.6,1.2,TEAL,-38,3.4,46);
+  collider(-38,46,8.6,1.2);
+  signPost(["PLAZA AIR MANCUR","Denah ada di lokasi asli"],-38,38,"#0e5a74");
+  /* kids rides + food court turtle roof */
+  flat(54,30,PAVE,60,0.3,56);
+  tBox(sc,24,7,16,CREAM,68,3.5,64);
+  var turtle=tSph(sc,13,TEAL,68,7.6,64);turtle.scale.set(1.15,0.5,0.78);
+  collider(68,64,13,8.6);
+  for(var tr=0;tr<4;tr++){
+    tBox(sc,5.4,2.8,3.2,[RED,YELLOW,TEAL,PINK][tr],42+tr*6.4,2,46).castShadow=false;
+    collider(42+tr*6.4,46,3,2);
+  }
+  flat(30,2.4,GREY,52,0.5,42);
+  tBox(sc,12,6,10,PINK,44,3,66);
+  var crf=hipRoof(44,66,14,12,3,RED);crf.position.y=7.5;
+  collider(44,66,6.6,5.6);
+  figure(56,52,ORANGE);figure(76,50,TEAL);
+  signPost(["WAHANA ANAK & FOOD COURT","Rumah Kucing - Kereta Labirin"],38,38,"#a52a12");
+  /* Greenland resto uphill */
+  flat(50,26,PAVE,-60,0.5,34);
+  tBox(sc,32,9,18,WHITE,-62,5,38);
+  var grf=hipRoof(-62,38,35,21,4.4,GREEN);grf.position.y=11.7;
+  for(var gw=0;gw<5;gw++)tBox(sc,3.6,4.6,0.24,GLASS,-74+gw*6,5.4,28.8).castShadow=false;
+  collider(-62,38,16.6,9.6);
+  teaRows(-60,20,52,10,2);
+  signPost(["GREENLAND RESTO","Ejaan Greenlane juga beredar"],-38,16,"#14532d");
+  /* villas + hobbit + photo spots */
+  teaRows(62,30,54,26,4);
+  [[46,42],[62,44],[78,42]].forEach(function(p,vi){
+    tBox(sc,12,6.4,10,CREAM,p[0],3.2,p[1]);
+    var vrf=hipRoof(p[0],p[1],14,12,3.4,[DWOOD,TEAL,BRICK][vi]);vrf.position.y=8.1;
+    collider(p[0],p[1],6.6,5.6);
+  });
+  var hob=tSph(sc,6.4,LEAF,62,2.4,24);hob.scale.y=0.72;
+  tCyl(sc,2.2,2.2,0.6,DWOOD,62,2.6,18.2,14).rotation.x=Math.PI/2;
+  collider(62,24,6.8,6.8);
+  tBox(sc,10,5,0.8,PINK,80,3.4,24).castShadow=false;
+  signPost(["VILA & SPOT FOTO TEH","Tarif kini tanya pengelola"],38,16,"#5d4630");
+  /* long bridge + rainbow slide */
+  teaRows(-62,2,54,22,4);
+  for(var br=0;br<8;br++){
+    flat(7,4,WOOD,-84+br*6.6,3+br*0.24,12);
+    tCyl(sc,0.24,0.3,3.2,DWOOD,-84+br*6.6,1.6,10.2,6);
+    tCyl(sc,0.24,0.3,3.2,DWOOD,-84+br*6.6,1.6,13.8,6);
+  }
+  tBox(sc,7,4.4,6,CREAM,-58,2.2,4);
+  var srf2=hipRoof(-58,4,9,8,2.4,ORANGE);srf2.position.y=5.6;
+  collider(-58,4,4.1,3.6);
+  [RED,ORANGE,YELLOW,TEAL,BLUE,PURPLE].forEach(function(c,si){
+    var slide=tBox(sc,3,0.7,26,c,-44+si*3.1,5.4,-4);
+    slide.rotation.x=0.52;slide.castShadow=false;
+  });
+  tBox(sc,20,9,3,CONC,-36,4.5,6);
+  collider(-36,0,11,9);
+  signPost(["JEMBATAN & RAINBOW SLIDE","Harga wahana berselisih"],-38,-14,"#a52a12");
+  /* upper rides approx */
+  teaRows(62,2,54,24,4);
+  flat(40,14,0xc9a06a,60,0.45,10);
+  [[50,10,RED],[66,12,TEAL]].forEach(function(p){
+    tBox(sc,5.6,2,3.4,p[2],p[0],1.8,p[1]).castShadow=false;
+    tBox(sc,3,1.6,3,BLACK,p[0],3.4,p[1]).castShadow=false;
+    collider(p[0],p[1],3.2,2.2);
+  });
+  tCyl(sc,0.4,0.5,17,WOOD,42,8.5,-8,8);tCyl(sc,0.4,0.5,11,WOOD,80,5.5,-8,8);
+  var cable=tBox(sc,39,0.3,0.3,GREY,61,14.6,-8);cable.rotation.z=-0.15;cable.castShadow=false;
+  figure(58,12,ORANGE);
+  flat(20,12,LEAF,74,0.5,-2);
+  tCyl(sc,0.3,0.3,1.2,WHITE,70,1,-2,8).castShadow=false;
+  signPost(["WAHANA ATAS +-POSISI","ATV - flying fox - coaster ?"],38,-14,"#a52a12");
+  /* tea bridge walk */
+  teaRows(-62,-24,54,20,4);
+  for(var tb=0;tb<8;tb++){
+    flat(7,3.6,WOOD,-84+tb*6.6,2.8,-20);
+    tCyl(sc,0.22,0.28,2.8,DWOOD,-84+tb*6.6,1.4,-21.6,6);
+  }
+  tBox(sc,54,0.4,0.4,WOOD,-61,4.4,-18.2).castShadow=false;
+  signPost(["TEA BRIDGE & GREENLANE","Jalan di tengah kebun teh"],-38,-36,"#14532d");
+  /* lake rowboat + kids water play (no adult pool) */
+  var lake=tCyl(sc,16,16,0.7,WATER,58,0.4,-20,20);lake.scale.z=0.74;lake.castShadow=false;
+  lake.userData={y0:0.4,ph:1.1};waters.push(lake);
+  collider(58,-20,15.5,11.5);
+  [[50,-18,RED],[64,-23,YELLOW]].forEach(function(p){
+    var boat=tBox(sc,6.4,1.6,3,p[2],p[0],1.3,p[1]);boat.castShadow=false;
+    figure(p[0],p[1],TEAL);
+  });
+  flat(22,13,GLASS,80,0.55,-6);
+  var kslide=tBox(sc,3,0.7,12,ORANGE,76,3.4,-6);kslide.rotation.x=0.5;kslide.castShadow=false;
+  var kslide2=tBox(sc,3,0.7,12,PINK,84,3.4,-6);kslide2.rotation.x=0.5;kslide2.castShadow=false;
+  collider(80,-6,11.5,7);
+  signPost(["DANAU & WATER PLAY ANAK","Kolam dewasa belum terverifikasi"],38,-36,"#0e5a74");
+  /* coffee far end + mini zoo uncertain */
+  teaRows(-62,-52,54,20,4);
+  var hull=tBox(sc,18,3.4,7,BROWN,-62,2.2,-50);
+  var bow=tCone(sc,3.6,8,BROWN,-50,2.2,-50,4);bow.rotation.z=-Math.PI/2;bow.scale.z=0.95;
+  tBox(sc,12,5,6,CREAM,-64,6.2,-50);
+  var crf3=hipRoof(-64,-50,14,8,2.6,TEAL);crf3.position.y=10.1;
+  collider(-60,-50,11,4.6);
+  tBox(sc,14,6,10,CREAM,-38,3,-62);
+  var mzrf=hipRoof(-38,-62,16,12,3,GREEN);mzrf.position.y=7.5;
+  collider(-38,-62,7.6,5.6);
+  signPost(["KOPI UJUNG & MINI ZOO ?","Posisi belum pasti"],-38,-70,"#a52a12");
+  /* city divider */
+  signPost(["PERJALANAN KE KOTA SUKABUMI","Alun-alun dan museum terpisah"],0,-25,"#14324a");
+  /* alun-alun */
+  flat(54,30,0x3fae5a,60,0.34,-52);
+  flat(40,18,PAVE,60,0.45,-52);
+  for(var vp=0;vp<4;vp++){
+    tBox(sc,7,4,5,[ORANGE,TEAL,RED,YELLOW][vp],42+vp*12,2.4,-64);
+    collider(42+vp*12,-64,4.1,3.1);
+  }
+  tree(40,-42,1.1);tree(80,-42,1.1);tree(80,-60,1);
+  figure(52,-50,ORANGE);figure(68,-54,TEAL);
+  signPost(["ALUN-ALUN SUKABUMI","Gratis, listing 24 jam"],38,-70,"#14532d");
+  /* lapang merdeka + tugu kujang */
+  flat(54,30,0xb8573f,-60,0.34,-80);
+  flat(44,20,0x3fae5a,-60,0.45,-80);
+  tBox(sc,3,17,3,WHITE,-60,8.5,-80);
+  var blade=tCone(sc,2.6,9,GOLD,-60,21,-80,4);blade.rotation.z=0.28;
+  collider(-60,-80,2.4,2.4);
+  tBox(sc,18,3.4,1.2,NAVY,-60,2.4,-68).castShadow=false;
+  signPost(["LAPANG MERDEKA","Tugu Kujang Sukabumi"],-38,-92,"#14324a");
+  /* masjid agung */
+  tBox(sc,34,13,22,WHITE,62,6.5,-84);
+  var dome=tSph(sc,10.5,GOLD,62,15.4,-84);dome.scale.y=0.88;
+  tCyl(sc,0.22,0.22,4.4,TEAL,62,25.6,-84,6);
+  tCyl(sc,1.7,2.1,25,WHITE,40,12.5,-90,10);
+  var mt=tCone(sc,3.1,6,TEAL,40,28,-90,10);
+  tCyl(sc,1.7,2.1,25,WHITE,84,12.5,-90,10);
+  var mt2=tCone(sc,3.1,6,TEAL,84,28,-90,10);
+  for(var mw=0;mw<5;mw++)tBox(sc,3,6,0.2,GLASS,50+mw*6,6.4,-72.8).castShadow=false;
+  collider(62,-84,17.6,11.6);collider(40,-90,2.6,2.6);collider(84,-90,2.6,2.6);
+  signPost(["MASJID AGUNG SUKABUMI","Tahun berdiri diperselisihkan"],38,-92,"#14532d");
+  /* museums */
+  tBox(sc,24,9,15,CREAM,-68,4.5,-102);
+  var mrf=hipRoof(-68,-102,27,18,3.6,BRICK);mrf.position.y=10.8;
+  collider(-68,-102,12.6,8.1);
+  tBox(sc,22,8.4,14,WHITE,-38,4.2,-102);
+  var mrf2=hipRoof(-38,-102,25,17,3.4,TEAL);mrf2.position.y=10.1;
+  collider(-38,-102,11.6,7.6);
+  signPost(["DUA MUSEUM KOTA","Pegadaian gratis - Siliwangi ?"],-38,-112,"#14324a");
+  /* mochi shop */
+  tBox(sc,28,8,15,CREAM,62,4,-102);
+  var srf3=hipRoof(62,-102,31,18,3.6,RED);srf3.position.y=9.8;
+  tBox(sc,16,4.4,0.3,PINK,62,5,-94.3).castShadow=false;
+  for(var mb=0;mb<5;mb++)tBox(sc,3.4,2,3.4,[WHITE,PINK,YELLOW,TEAL,ORANGE][mb],50+mb*6,1.4,-90).castShadow=false;
+  collider(62,-102,14.6,8.1);
+  figure(54,-88,ORANGE);figure(70,-88,TEAL);
+  signPost(["MOCHI KASWARI LAMPION","Datang sebelum 13.00, bisa habis"],38,-112,"#a52a12");
+  /* finish */
+  signPost(["SELESAI - GOALPARA & SUKABUMI","Cek harga dan jam sebelum berangkat"],0,-104,"#14532d");
+  tree(-84,20,1.1);tree(84,20,1.1);tree(-24,-108,1.2);tree(24,-108,1.2);
+  lampPost(-14,-98);lampPost(14,-98);lampPost(-14,38);lampPost(14,38);
+  for(var bfi=0;bfi<6;bfi++){
+    var bf=tSph(sc,0.55,0xf2b544,0,0,0);bf.scale.set(1.35,0.14,0.6);bf.castShadow=false;
+    var bx2=-50+bfi*20,bz2=70-bfi*32;
+    bf.position.set(bx2,9+bfi%3*2,bz2);
+    bf.userData={x0:bx2,z0:bz2,y0:9+bfi%3*2};
+    butterflies.push(bf);sc.add(bf);
+  }
+  for(var ci3=0;ci3<7;ci3++){
+    var cg=new THREE.Group();
+    cg.position.set(-320+crnd()*640,190+crnd()*40,-360+crnd()*560);
+    for(var cj=0;cj<4;cj++){
+      var cm=tSph(cg,7+crnd()*7,WHITE,cj*8-12,crnd()*2.4,crnd()*5);
+      cm.scale.y=0.42;cm.castShadow=false;
+    }
+    sc.add(cg);tour.clouds.push(cg);
+  }
+  addAmbient(sc,{type:"queue",x:-20,z:82,ry:3.14,shirt:0x0e7c8c,pants:0xffffff,say:"Tiket dewasa 40 ribu, cek lagi ya"});
+  addAmbient(sc,{type:"photo",x:20,z:44,ry:3.14,shirt:0xf26d21,pants:0x14324a,say:"Kebun teh Goalpara sejak 1908"});
+  addAmbient(sc,{type:"pose",x:-20,z:-18,ry:0,shirt:0xffc531,pants:0x14324a,say:"Water play anak, bukan kolam dewasa"});
+  addAmbient(sc,{type:"sit",x:24,z:-52,ry:0,shirt:0x14532d,pants:0x334155,say:"Alun-alun Sukabumi gratis"});
+  addAmbient(sc,{type:"walk",path:[[0,100],[0,40],[0,-25],[0,-70],[0,-106]],shirt:0xf26d21,pants:0x14324a,speed:2.6,say:"Posisi wahana atas masih perkiraan"});
+  tour.player=makePerson(0xf26d21,0x14324a,0xffc531);
+  tour.legL=tour.player.userData.legL;tour.legR=tour.player.userData.legR;
+  tour.armL=tour.player.userData.armL;tour.armR=tour.player.userData.armR;
+  tour.body=tour.player.userData.body;
+  sc.add(tour.player);
+  tour.extras={flags:flags,butterflies:butterflies,glLeds:leds,glWater:waters};
+}
+function drawGoalparaDenah(g,W,H,big,zoom){
+  var m=mapHelper(g,W,H,zoom);
+  g.fillStyle="#dff3e2";g.fillRect(0,0,W,H);
+  m.rect(0,2,196,256,"#8fbf7a");
+  m.rect(0,2,192,252,"#a8d89a");
+  m.rect(0,-2,14,236,"#d9cba6");
+  m.rect(0,116,192,16,"#3f454d");
+  m.rect(0,-25,192,12,"#3f454d");
+  m.rect(-58,88,76,34,"#d8f3dc");m.rect(58,88,76,34,"#3f9142");
+  m.rect(-58,60,76,34,"#bfe9f7");m.rect(58,60,76,34,"#ffe9e5");
+  m.rect(-58,38,76,30,"#d8f3dc");m.rect(58,38,76,30,"#3f9142");
+  m.rect(-58,14,76,30,"#57a85a");m.rect(58,14,76,30,"#e8d9ae");
+  m.rect(-58,-12,76,24,"#3f9142");m.rect(58,-12,76,24,"#bfe9f7");
+  m.rect(-58,-50,76,40,"#57a85a");m.rect(58,-50,76,40,"#3fae5a");
+  m.rect(-58,-80,76,28,"#b8573f");m.rect(58,-80,76,28,"#ffffff");
+  m.rect(-58,-102,76,24,"#d9cba6");m.rect(58,-102,76,24,"#ffd6e8");
+  m.label("GOALPARA & SUKABUMI (REKONSTRUKSI)",0,124,7,"#14532d");
+  m.label("LOKET 40/30RB ?",-58,74,6.5,"#14532d");
+  m.label("KEBUN TEH 1908",58,74,6.5,"#ffffff");
+  m.label("PLAZA AIR MANCUR",-58,46,6.5,"#0e5a74");
+  m.label("WAHANA ANAK & FOOD COURT",58,46,6.5,"#a52a12");
+  m.label("GREENLAND RESTO",-58,24,6.5,"#14532d");
+  m.label("VILA & SPOT FOTO",58,24,6.5,"#ffffff");
+  m.label("RAINBOW SLIDE",-58,0,6.5,"#ffffff");
+  m.label("WAHANA ATAS +-POSISI",58,0,6.5,"#a52a12");
+  m.label("TEA BRIDGE",-58,-22,6.5,"#ffffff");
+  m.label("DANAU & WATER PLAY ANAK",58,-22,6.5,"#0e5a74");
+  m.label("KOPI & MINI ZOO ?",-58,-68,6.5,"#a52a12");
+  m.label("ALUN-ALUN GRATIS",58,-68,6.5,"#14532d");
+  m.label("LAPANG MERDEKA",-58,-92,6.5,"#ffffff");
+  m.label("MASJID AGUNG ?",58,-92,6.5,"#14532d");
+  m.label("DUA MUSEUM",-58,-116,6.5,"#14324a");
+  m.label("MOCHI KASWARI",58,-116,6.5,"#a52a12");
+  GOALPARA_GRAPH.lines.forEach(function(line){
+    m.path(line.map(function(id){return GOALPARA_GRAPH.nodes[id];}),"#ff5a3c",3);
+  });
+  drawMapSpots(m,big);
+}
+
+var DAIRYLAND_SPOTS=[{"id": "dlArrival", "x": 0, "z": 108, "npc": 1, "kicker": "Kedatangan · Megamendung, Bukan Cisarua", "title": "Dairyland Farm Theme Park Puncak", "body": "Selamat datang di Dairyland Farm Theme Park Puncak, dulu Cimory Dairyland Puncak, di Jl. Raya Puncak, Cipayung Girang, Kecamatan Megamendung, Kabupaten Bogor. Ini BUKAN Dairyland Riverside atau Mountain View di Cisarua Leuwimalang; banyak halaman sekunder salah menggabungkan alamat No.435 Leuwimalang ke situs ini. Tiga zona bertiket dalam satu kawasan menyatu: Dairyland peternakan dan petting zoo, Magic Village desa Hobbit di sisi selatan Dairyland, dan De Windmills ladang kincir di barat dengan GoKart, Skyride, dan ATV.", "facts": ["Megamendung, bukan Cisarua", "3 zona satu kawasan", "Dairyland, Magic Village, De Windmills"], "src": "Sumber: cimorydairyland.com estate Farm Theme Park Puncak terverifikasi live 25 Des 2026.", "warn": "Teks resmi yang menyebut tepi sungai tampak tersalin dari properti lain; jangan pakai untuk geografi."}, {"id": "dlGate", "x": -38, "z": 88, "npc": 1, "kicker": "Lobi, Loket & Toko", "title": "Combo 3 Zona Online Rp75.000", "body": "Lobi utama, loket, toko, Chocomory, musala, dan toilet ada di pintu masuk timur laut, parkir besar di barat laut dan timur laut. Tiket online resmi Des 2026 hanya Combo 3 Zona A Rp75.000 dari Rp120.000, berlaku hari apa saja mulai H+1 pembelian sampai 30 Jun 2027, termasuk yogurt stick gratis dan voucher produk, belum termasuk deposit kartu aktivitas Rp10.000 yang bisa kembali; anak di bawah 80 cm gratis. Tambahan resmi: bundling pakan Rp45.000, GoKart beli 1 gratis 1 Rp50.000, Kids Fun Pack Rp59.000, Family Playtime Pack Rp79.000 dan Plus Rp110.000.", "facts": ["Combo 3 Zona Rp75.000 online", "Anak <80 cm gratis", "Deposit kartu Rp10.000"], "src": "Sumber: cimorydairyland.com tiket destinasi Farm Theme Park terverifikasi live 25 Des 2026.", "warn": "Tidak ada tiket satu atau dua zona di halaman resmi pada 25 Des 2026."}, {"id": "dlHours", "x": 38, "z": 88, "npc": 1, "kicker": "Jam Resmi & Harga Per Zona", "title": "Harga Per Zona Berselisih, Belum Terverifikasi", "body": "Jam resmi: Senin-Jumat 08.00-17.30, Sabtu-Minggu dan libur nasional 07.00-18.00, loket tutup 60 menit sebelum tutup. Harga per zona dari sumber sekunder berselisih dan belum terverifikasi untuk Des 2026: Dairyland saja Rp30.000-35.000 hari kerja dan Rp40.000-45.000 akhir pekan, Magic Village Rp30.000, De Windmills Rp30.000, dua zona Rp55.000 dan Rp65.000, tiga zona Rp75.000 dan Rp85.000. Satu sumber 9 Des 2026 menyebut Combo 2 Zona online Rp65.000, mungkin habis atau dihapus. Pakai harga combo resmi online sebagai acuan.", "facts": ["Sen-Jum 08.00-17.30", "Akhir pekan 07.00-18.00", "Per zona berselisih"], "src": "Sumber: cimorydairyland.com terverifikasi live, panduanwisata.id 9 Des 2026, gununggeuliscampsite.id indeks.", "warn": "Jam toko dan restoran serta harga liburan sekolah dan akhir tahun bisa berubah; cek resmi."}, {"id": "dlEntrance", "x": -38, "z": 60, "npc": 1, "kicker": "Jalur Satwa Masuk", "title": "Egg Garden, Angsa, Merak, Domba Garut", "body": "Jalur masuk ke barat daya melewati Egg Garden, angsa, bebek, dan air terjun, merak, Dove Castle dan snack bar, domba Garut, kambing pygmy, mara Patagonia, dan wallaby menurut peta ilustrasi resmi. Urutan tur ini sintesis peta resmi dan video kunjungan 2026, bukan rute resmi tunggal; zona tidak dimodelkan sebagai tiga blok berurutan kaku karena Magic Village dicapai lewat sisi selatan Dairyland.", "facts": ["Egg Garden dan angsa", "Merak dan Dove Castle", "Domba Garut, kambing pygmy"], "src": "Sumber: peta area wisata resmi cimorydairyland.com dibaca visual 25 Des 2026.", "warn": "Label kecil di peta resmi tidak semua terbaca; posisi satwa bisa berubah."}, {"id": "dlCentre", "x": 38, "z": 60, "npc": 1, "kicker": "Tengah Kawasan", "title": "Restoran, Musala, dan Buaya di Peta", "body": "Di tengah-utara ada titik YOU ARE HERE, buaya, musala, restoran, dan toilet menurut peta resmi. Fasilitas yang didukung peta dan materi pengunjung terbaru: parkir mobil dan bus wisata, toko susu, Chocomory, restoran, kafe, snack bar, beberapa musala, toilet, playground, spot foto, area duduk, dan interaksi memberi makan satwa. Caping petani gratis dan shuttle gratis parkir ke lobi dilaporkan 2025-2026; pertunjukan satwa pukul 11.00 dan klaim lebih 90 spesies dari satu rantai sumber, belum terverifikasi mandiri.", "facts": ["Restoran dan musala tengah", "Caping dan shuttle dilaporkan", "Show 11.00 satu sumber"], "src": "Sumber: peta resmi, materi pengunjung Nov-Des 2026 indeks, riset 25 Des 2026.", "warn": "Makanan dan minuman luar dilaporkan dilarang; akses kursi roda dan sewa stroller belum terverifikasi."}, {"id": "dlCowBarn", "x": -38, "z": 38, "npc": 1, "kicker": "Kandang Sapi & Traktor", "title": "Pony, Kuda Raksasa, Tour de Farm", "body": "Lingkaran peternakan tengah-selatan berisi Mini Pony Land, pony riding, domba, kandang sapi, Tractor Tour de Farm, cow riding, dan giant horse riding menurut peta resmi. Aktivitas berbayar yang dilaporkan Nov-Des 2026: berkuda dan pony Rp30.000, Moo Moo Train Rp25.000, pakan Rp10.000 per cup; semuanya sekunder dan perlu dicek di loket. Bundling pakan resmi online Rp45.000 mencakup pakan susu, merpati, bebek, wortel, dan sayur.", "facts": ["Kandang sapi dan traktor", "Pony dan kuda raksasa", "Pakan bundling resmi 45rb"], "src": "Sumber: peta resmi, cimorydairyland.com tiket terverifikasi live, materi pengunjung 2026 indeks.", "warn": "Harga aktivitas sekunder jangan dijanjikan sebagai harga resmi."}, {"id": "dlPetting", "x": 38, "z": 38, "npc": 1, "kicker": "Petting Zoo Barat", "title": "Alpaka, Keledai Mini, Unta, Beo", "body": "Sisi barat dan barat laut Dairyland berisi Moo Moo Train, foto dengan beo dan reptil, alpaka, keledai mini, unta, ATV, karnival dan panahan, playground, label Sky Ride, dan pameran satwa kecil menurut peta resmi. Video Mar 2026 menunjukkan memberi susu, bebek, dan domba, pony riding, dan alpaka di urutan Dairyland. Hujan gerimis mengurangi satwa yang terlihat pada video itu; itu catatan kondisi, bukan penutupan.", "facts": ["Alpaka, unta, keledai mini", "Foto beo dan reptil", "Moo Moo Train"], "src": "Sumber: peta resmi, video Jalan Yuk Gaes 13 Mar 2026 terverifikasi live.", "warn": "Satwa bisa dipindah atau istirahat; tidak semua selalu tampil."}, {"id": "dlCarnival", "x": -38, "z": 14, "npc": 1, "kicker": "Karnival, Panahan & Rabbit Garden", "title": "Shoot The Moo dan Playground", "body": "Area karnival berisi panahan, Shoot The Moo, playground dan mini playground, serta Rabbit Garden yang terlihat pada video Mar 2026 sekitar menit 11.27-11.59. Kids Fun Pack resmi online Rp59.000 mencakup Ferris Wheel, Tractor, Mini Pony, Shoot The Moo, dan Animal Bike, harus menyertai tiket De Windmills atau 3 zona. Posisi persis Ferris Wheel tidak jelas berlabel di peta De Windmills resmi, jadi status dan lokasinya belum terverifikasi.", "facts": ["Panahan dan Shoot The Moo", "Rabbit Garden", "Ferris Wheel lokasi ?"], "src": "Sumber: cimorydairyland.com tiket dan peta terverifikasi live, video Mar 2026 terverifikasi live.", "warn": "Mini Coaster disebut gratis untuk anak di satu video; statusnya hati-hati."}, {"id": "dlMagic", "x": 38, "z": 14, "npc": 1, "kicker": "Magic Village · Desa Hobbit", "title": "Rumah Miniatur di Sisi Selatan", "body": "Magic Village atau Hobbit Village ada di selatan-tengah, dicapai melalui sisi selatan Dairyland, bukan gerbang terpisah yang urutannya pasti. Video Mar 2026 menunjukkan rumah Hobbit, aliran kecil, burung hantu dan ular, staf berkostum, karusel, sewa kostum, dan sumur harapan. Sewa kostum Eropa dilaporkan Rp25.000 oleh sumber sekunder. Urutan kreator video menyebut Dairyland, lalu Magic Village, De Windmills terakhir, tetapi suntingannya mencampur Magic Village dengan sisa Dairyland.", "facts": ["Rumah Hobbit selatan-tengah", "Aliran dan sumur harapan", "Bukan gerbang terpisah pasti"], "src": "Sumber: peta resmi, video Jalan Yuk Gaes 13 Mar 2026 terverifikasi live.", "warn": "Harga sewa kostum dan foto belum terverifikasi resmi."}, {"id": "dlCarousel", "x": -38, "z": -12, "npc": 1, "kicker": "Jalur Selatan & Karusel", "title": "Makau, Kuskus, Kura-kura Sulcata", "body": "Jalur sisi selatan berisi makau, sugar glider, karusel, musang luwak, monyet, ular, kakatua, iguana, prairie dog, garangan Jawa, Kids Art Corner, horse riding, Rabbit Garden, binturong, nutria, kura-kura, rhea putih, burung unta, landak Sunda, dan kura-kura Sulcata menurut peta resmi. Karusel termasuk daftar aktivitas resmi halaman estate. Ini jalur satwa panjang; siapkan waktu dan alas kaki nyaman.", "facts": ["Karusel jalur selatan", "Banyak satwa kecil", "Kids Art Corner"], "src": "Sumber: peta area wisata resmi dan halaman estate cimorydairyland.com terverifikasi live 25 Des 2026.", "warn": "Daftar satwa peta bisa berubah mengikuti koleksi."}, {"id": "dlConstruction", "x": 38, "z": -12, "npc": 1, "kicker": "Area Konstruksi · Belum Terverifikasi", "title": "Waterpark Tidak Dimodelkan sebagai Buka", "body": "Video Mar 2026 menunjukkan konstruksi dekat transisi Magic Village dan Dairyland sekitar menit 7.59-8.06. Review sekunder Okt 2025 mengklaim playground diperbarui dan waterpark baru dibangun di belakang Magic Village, tetapi belum terverifikasi dari video asli atau sumber resmi. Di tur ini area itu hanya pagar konstruksi dengan papan peringatan; waterpark TIDAK dimodelkan sebagai buka dan jangan dijual ke pengunjung.", "facts": ["Konstruksi terlihat Mar 2026", "Waterpark klaim sekunder", "Tidak dimodelkan buka"], "src": "Sumber: video Jalan Yuk Gaes terverifikasi live, ruangbicara.co.id Okt 2025 indeks.", "warn": "Tidak ada bukti penutupan seluruh taman atau zona pada 2025-2026."}, {"id": "dlWestGate", "x": 0, "z": -38, "npc": 1, "kicker": "Gerbang Barat", "title": "Menuju De Windmills", "body": "Di ujung barat ada snack bar dan papan MENUJU DE WINDMILLS ke arah barat; peta De Windmills sebaliknya bertuliskan MENUJU DAIRYLAND. De Windmills adalah zona ladang kincir dan spot foto di barat dengan GoKart, Skyride, dan ATV. Video 360 pada peta De Windmills adalah atraksi foto di lokasi, bukan tur virtual online; tur 360 resmi online tidak ditemukan.", "facts": ["Papan Menuju De Windmills", "Zona kincir di barat", "Video 360 hanya di lokasi"], "src": "Sumber: dua peta ilustrasi resmi cimorydairyland.com terverifikasi live 25 Des 2026.", "warn": "Urutan gerbang persis antar-zona di luar ini belum terverifikasi."}, {"id": "dlPinwheels", "x": -38, "z": -64, "npc": 1, "kicker": "Ladang Kincir De Windmills", "title": "Giant Pinwheels dan Cow Parade", "body": "Peta De Windmills dari barat ke timur kurang lebih: snack bar, Butterfly Hallway, Dairyland Sky Ride, Giant Pinwheels, Cow Parade, Pumpkin Cart, spot foto, Magic Tree, kapal layar, Paper Crane Hallway, Video 360, Catch The Fish, snack bar timur, lalu GoKart Grand Prix di ujung timur, dengan trek ATV di selatan dan pintu keluar barat daya. Video Mar 2026 menunjukkan kincir, labu, rumah kincir, dan kapal layar di urutan De Windmills.", "facts": ["Giant Pinwheels warna-warni", "Cow Parade dan Pumpkin Cart", "Butterfly Hallway"], "src": "Sumber: peta De Windmills resmi, video Jalan Yuk Gaes 13 Mar 2026 terverifikasi live.", "warn": "GoKart dan Skyride bukan wahana baru 2025; keduanya ada di materi lebih lama dan peta resmi."}, {"id": "dlPhoto", "x": 38, "z": -64, "npc": 1, "kicker": "Spot Foto De Windmills", "title": "Magic Tree, Kapal, Lorong Bangau Kertas", "body": "Spot foto De Windmills mencakup Magic Tree, kapal layar, Paper Crane Hallway, Pumpkin Cart, rumah kincir, dan atraksi Video 360 di lokasi. Foto cetak dan digital Rp175.000 dilaporkan satu sumber sekunder, belum terverifikasi. Taman ini meraih juara 3 Toilet Bersih Terbaik Wonderful Indonesia Awards 2025 pada acara 5 Des 2025 menurut sumber provinsi dan Indonesia.travel.", "facts": ["Magic Tree dan kapal layar", "Paper Crane Hallway", "Juara 3 toilet bersih 2025"], "src": "Sumber: peta resmi, jabarprov.go.id dan indonesia.travel indeks, riset 25 Des 2026.", "warn": "Harga foto dan kostum cek di lokasi."}, {"id": "dlSkyride", "x": -38, "z": -90, "npc": 1, "kicker": "Catch The Fish & Skyride", "title": "Aktivitas Keluarga Ujung Timur", "body": "Catch The Fish dan Skyride ada di sisi timur De Windmills menurut peta dan video; Skyride terlihat pada video Mar 2026 menit 14.59-15.31, Catch The Fish dilaporkan Rp15.000 oleh video Nov 2026. Family Playtime Pack resmi online Rp79.000 mencakup GoKart, Archery, Skyride, Shoot The Moo, dan Catch The Fish, harus menyertai tiket De Windmills atau 3 zona.", "facts": ["Catch The Fish dilaporkan 15rb", "Skyride di video 2026", "Family Pack resmi 79rb"], "src": "Sumber: peta resmi, cimorydairyland.com tiket terverifikasi live, video 2026 terverifikasi live.", "warn": "Syarat usia dan tinggi tiap aktivitas cek loket."}, {"id": "dlGokart", "x": 38, "z": -90, "npc": 1, "kicker": "GoKart Grand Prix & ATV", "title": "Ujung Timur, Syarat Berlaku", "body": "GoKart Grand Prix ada di ujung timur De Windmills dan trek ATV di sepanjang selatan menurut peta resmi. Promo resmi online beli 1 gratis 1 GoKart Rp50.000 untuk pengendara maksimal 100 kg dan minimal 130 cm, harus menyertai tiket combo. Sumber sekunder melaporkan GoKart Rp50.000 untuk 5 putaran dan panahan Rp10.000; hujan membuat kreator video Mar 2026 tidak naik GoKart hari itu.", "facts": ["GoKart ujung timur", "Maks 100 kg, min 130 cm", "ATV trek selatan"], "src": "Sumber: peta resmi, cimorydairyland.com tiket terverifikasi live, video 2026 terverifikasi live.", "warn": "Harga putaran dan syarat ATV cek loket; wahana bisa berhenti saat hujan."}, {"id": "dlAccess", "x": -38, "z": -112, "npc": 1, "kicker": "Akses & Parkir", "title": "Gadog ke Raya Puncak, Tarif Parkir ?", "body": "Akses mobil: Tol Jagorawi keluar Gadog, lalu Jalan Raya Puncak ke arah Puncak sekitar 5 km dari Simpang Gadog, lokasi di kanan menurut artikel rute resmi lama dan materi pengunjung Des 2026. Parkir luas menampung bus wisata dan shuttle gratis dari parkir jauh ke lobi dilaporkan Nov-Des 2026, tetapi tarif parkir berselisih dan belum terverifikasi, jadi tidak diterbitkan di sini. Transportasi umum: KRL ke Stasiun Bogor, lanjut Trans Pakuan atau angkot ke Sukasari, lalu angkot biru 02A Sukasari-Cisarua via Gadog dan Megamendung, turun di Jl. Raya Puncak. Sistem ganjil-genap dan satu arah Puncak bisa memengaruhi akses; jadwal resmi Des 2026 belum terverifikasi.", "facts": ["Keluar Gadog, ±5 km", "Shuttle parkir dilaporkan", "Tarif parkir belum pasti"], "src": "Sumber: cimorydairyland.com artikel rute indeks, gununggeuliscampsite.id rute KRL angkot indeks, video Nov 2026 terverifikasi live.", "warn": "Artikel resmi lama soal turun di Polsek Cisarua tampak keliru untuk situs Megamendung; jangan pakai."}, {"id": "dlFinish", "x": 38, "z": -112, "npc": 1, "kicker": "Selesai · Keluar via Toko", "title": "Ringkasan Tiga Zona", "body": "Ringkasan jujur place 235: Dairyland Farm Theme Park Puncak di Megamendung, bukan Cisarua, tiga zona Dairyland, Magic Village, dan De Windmills, tiket online resmi Combo 3 Zona Rp75.000, jam resmi hari kerja 08.00-17.30 dan akhir pekan 07.00-18.00, harga per zona berselisih, waterpark belum terverifikasi dan tidak dimodelkan, tur 360 resmi tidak ditemukan. Keluar lewat toko dan Chocomory seperti urutan video kunjungan. Cek tiket dan jam resmi sebelum berangkat, terutama libur akhir tahun.", "facts": ["Megamendung, 3 zona", "Combo resmi Rp75.000", "360 resmi tidak ditemukan"], "src": "Sumber: riset Dairyland Puncak 25 Des 2026, seluruh sumber spot sebelumnya.", "warn": "Yang belum terverifikasi jangan dijanjikan ke rombongan."}];
+var DAIRYLAND_GRAPH={"nodes": {"dlArrival": [0, 108, 1.2], "dlGate": [-38, 88, 1.2], "dlHours": [38, 88, 1.2], "dlEntrance": [-38, 60, 1.2], "dlCentre": [38, 60, 1.2], "dlCowBarn": [-38, 38, 1.2], "dlPetting": [38, 38, 1.2], "dlCarnival": [-38, 14, 1.2], "dlMagic": [38, 14, 1.2], "dlCarousel": [-38, -12, 1.2], "dlConstruction": [38, -12, 1.2], "dlWestGate": [0, -38, 1.2], "dlPinwheels": [-38, -64, 1.2], "dlPhoto": [38, -64, 1.2], "dlSkyride": [-38, -90, 1.2], "dlGokart": [38, -90, 1.2], "dlAccess": [-38, -112, 1.2], "dlFinish": [38, -112, 1.2]}, "lines": [["dlArrival", "dlGate"], ["dlGate", "dlHours"], ["dlHours", "dlEntrance"], ["dlEntrance", "dlCentre"], ["dlCentre", "dlCowBarn"], ["dlCowBarn", "dlPetting"], ["dlPetting", "dlCarnival"], ["dlCarnival", "dlMagic"], ["dlMagic", "dlCarousel"], ["dlCarousel", "dlConstruction"], ["dlConstruction", "dlWestGate"], ["dlWestGate", "dlPinwheels"], ["dlPinwheels", "dlPhoto"], ["dlPhoto", "dlSkyride"], ["dlSkyride", "dlGokart"], ["dlGokart", "dlAccess"], ["dlAccess", "dlFinish"]]};
+function dairylandGround(x,z){return 0;}
+function dairylandBlocked(x,z,curH){
+  if(Math.abs(x)>92||z>122||z<-118)return true;
+  for(var j=0;j<tour.colliders.length;j++){
+    var c=tour.colliders[j];
+    if(c.y!=null&&Math.abs(c.y-curH)>2.6)continue;
+    if(Math.abs(x-c.x)<c.hw+0.45&&Math.abs(z-c.z)<c.hd+0.45)return true;
+  }
+  return false;
+}
+function drawDairylandMap(){
+  var cv=document.getElementById("tourMap");
+  drawDairylandDenah(cv.getContext("2d"),cv.width,cv.height,false,1);
+}
+function buildDairylandScene(){
+  var sc=new THREE.Scene();
+  sc.background=new THREE.Color(0x9fdcf5);
+  sc.fog=new THREE.Fog(0xcdeffd,480,1800);
+  tour.scene=sc;
+  tour.camera=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,0.1,3400);
+  tour.hemi=new THREE.HemisphereLight(0xd8f4ff,0x8a7a52,0.95);sc.add(tour.hemi);
+  tour.sun=new THREE.DirectionalLight(0xfff2d8,2.2);
+  tour.sun.position.set(-260,320,-200);tour.sun.castShadow=true;
+  tour.sun.shadow.mapSize.set(innerWidth<760?1024:2048,innerWidth<760?1024:2048);
+  tour.sun.shadow.camera.left=-440;tour.sun.shadow.camera.right=440;
+  tour.sun.shadow.camera.top=440;tour.sun.shadow.camera.bottom=-440;
+  tour.sun.shadow.camera.far=1800;tour.sun.shadow.bias=-0.0007;
+  sc.add(tour.sun);
+  tour.floodlights=[];tour.clouds=[];
+  var WHITE=0xffffff,CREAM=0xf7f1de,WOOD=0x8a6642,DWOOD=0x5d4630,TRUNK=0x4a3826,BLACK=0x1c1a24,
+      RED=0xc22e24,BRICK=0xa8432b,ORANGE=0xf26d21,YELLOW=0xffc531,TEAL=0x0e7c8c,PINK=0xf472b6,
+      GREEN=0x1e6b4a,LEAF=0x2f7a44,DLEAF=0x1d5233,STONE=0x8d8378,
+      GREY=0x9aa3ab,NAVY=0x14324a,PAVE=0xd9cba6,BROWN=0x7a4a2b,GOLD=0xd9a441,
+      WATER=0x1b7fa8,GLASS=0x7fd8f7,CONC=0xcfd4d8,ASPH=0x3f454d,
+      LAWN=0x57a85a,LAWN2=0x6cbb62,BLUE=0x2e6da4,ROOF=0x4a3b32,PURPLE=0xa855f7;
+  var seedC=2026122535;
+  function crnd(){seedC=(seedC*16807)%2147483647;return (seedC-1)/2147483646;}
+  var flags=[],butterflies=[],leds=[],waters=[],spinners=[];
+  function flat(w,d,c,x,y,z,ry){var m=tBox(sc,w,0.18,d,c,x,y,z,ry||0);m.castShadow=false;return m;}
+  function collider(x,z,hw,hd){tour.colliders.push({x:x,z:z,hw:hw,hd:hd,y:0});}
+  function signPost(lines,x,z,bg){
+    placeSign(sc,lines,76,6,x,13,z,0,bg||"#a52a12","#ffffff","#ffc531");
+  }
+  function lampPost(x,z){
+    tCyl(sc,0.09,0.12,5.8,BLACK,x,2.9,z,7);
+    var bulb=tSph(sc,0.36,0xffe9a8,x,6,z);bulb.castShadow=false;leds.push(bulb);
+  }
+  function tree(x,z,s){
+    tCyl(sc,0.22*s,0.36*s,5.4*s,TRUNK,x,2.7*s,z,7);
+    var c1=tSph(sc,2.9*s,DLEAF,x,7.4*s,z);c1.scale.y=0.82;c1.castShadow=false;
+    var c2=tSph(sc,2.1*s,LEAF,x+1.6*s,8.8*s,z+0.8*s);c2.scale.y=0.8;c2.castShadow=false;
+    collider(x,z,0.7*s,0.7*s);
+  }
+  function hipRoof(x,z,w,d,h,c){
+    var rf=tCone(sc,Math.max(w,d)*0.72,h,c||ROOF,x,0,z,4);
+    rf.rotation.y=Math.PI/4;rf.scale.set(w/Math.max(w,d),1,d/Math.max(w,d));
+    return rf;
+  }
+  function figure(x,z,c){
+    tBox(sc,1.5,2.9,0.9,c,x,2.3,z).castShadow=false;
+    tSph(sc,0.62,0xf2c894,x,4.35,z).castShadow=false;
+    var hat=tCyl(sc,0.95,0.95,0.18,YELLOW,x,4.95,z,10);hat.castShadow=false;
+    tBox(sc,0.55,1.6,0.6,NAVY,x-0.4,0.8,z).castShadow=false;
+    tBox(sc,0.55,1.6,0.6,NAVY,x+0.4,0.8,z).castShadow=false;
+  }
+  function fence(x,z,w,d){
+    for(var i=0;i<=6;i++){
+      tBox(sc,0.34,2.2,0.34,WHITE,x-w/2+i*w/6,1.1,z-d/2).castShadow=false;
+      tBox(sc,0.34,2.2,0.34,WHITE,x-w/2+i*w/6,1.1,z+d/2).castShadow=false;
+    }
+    tBox(sc,w,0.34,0.3,WHITE,x,1.9,z-d/2).castShadow=false;
+    tBox(sc,w,0.34,0.3,WHITE,x,1.9,z+d/2).castShadow=false;
+    tBox(sc,0.3,0.34,d,WHITE,x-w/2,1.9,z).castShadow=false;
+    tBox(sc,0.3,0.34,d,WHITE,x+w/2,1.9,z).castShadow=false;
+    collider(x,z-d/2,w/2,0.7);collider(x,z+d/2,w/2,0.7);
+    collider(x-w/2,z,0.7,d/2);collider(x+w/2,z,0.7,d/2);
+  }
+  function cow(x,z,c,ry){
+    var g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry||0;sc.add(g);
+    tBox(g,5.6,2.8,2.6,c||WHITE,0,3.2,0);
+    [[-1.6,1.35],[1.4,-1.35],[0.2,1.35]].forEach(function(p){
+      var spot=tSph(g,0.95,BLACK,p[0],3.6,p[1]);spot.scale.z=0.32;spot.castShadow=false;
+    });
+    tBox(g,2,1.8,1.8,PINK,3.8,3.8,0);
+    tBox(g,1.2,1,1.4,0xf2a7bb,4.9,3.2,0).castShadow=false;
+    [[-2.2,-0.9],[2.2,-0.9],[-2.2,0.9],[2.2,0.9]].forEach(function(l){
+      tBox(g,0.6,2.4,0.6,c||WHITE,l[0],1.2,l[1]).castShadow=false;
+    });
+    collider(x,z,3.6,2);
+  }
+  function sheep(x,z,c){
+    var body=tSph(sc,1.9,c||WHITE,x,2,z);body.scale.set(1.25,0.85,0.9);
+    tSph(sc,0.75,BLACK,x+2.2,2.3,z).castShadow=false;
+    [[-1.2,-0.6],[1.2,-0.6],[-1.2,0.6],[1.2,0.6]].forEach(function(l){
+      tBox(sc,0.42,1.6,0.42,BLACK,x+l[0],0.8,z+l[1]).castShadow=false;
+    });
+    collider(x,z,2.4,1.6);
+  }
+  function pinwheel(x,z,s,c){
+    tCyl(sc,0.16*s,0.22*s,7*s,WHITE,x,3.5*s,z,7);
+    var g=new THREE.Group();g.position.set(x,7.4*s,z+0.5);sc.add(g);
+    for(var i=0;i<6;i++){
+      var blade=tBox(g,0.9*s,3.2*s,0.16,c,0,1.9*s,0);
+      var holder=new THREE.Group();holder.rotation.z=i*Math.PI/3;
+      g.remove(blade);holder.add(blade);g.add(holder);
+      blade.castShadow=false;
+    }
+    var hub=tSph(g,0.55*s,YELLOW,0,0,0.2);hub.castShadow=false;
+    spinners.push(g);
+    collider(x,z,0.8,0.8);
+  }
+  /* grounds */
+  flat(196,256,LAWN,0,0.02,2);
+  flat(192,252,LAWN2,0,0.08,2);
+  flat(14,236,PAVE,0,0.14,-2);
+  flat(192,16,ASPH,0,0.14,116);
+  [88,60,38,14,-12,-38,-64,-90].forEach(function(z){flat(150,6.6,PAVE,0,0.13,z);});
+  var gede=tCone(sc,185,155,0x3d7a52,-175,74,-375,9);gede.castShadow=false;
+  var pang=tCone(sc,160,135,0x2f6b47,185,64,-395,9);pang.castShadow=false;
+  /* arrival parking */
+  signPost(["DAIRYLAND FARM THEME PARK","Megamendung, bukan Cisarua"],0,100,"#a52a12");
+  flat(76,18,ASPH,0,0.24,108);
+  [[-28,108,RED],[-16,108,WHITE],[16,108,BLUE],[28,108,YELLOW]].forEach(function(p){
+    tBox(sc,6.4,2.1,3.2,p[2],p[0],1.5,p[1]).castShadow=false;
+    tBox(sc,3.6,1.7,2.9,GLASS,p[0]-0.4,3.2,p[1]).castShadow=false;
+    collider(p[0],p[1],3.5,1.9);
+  });
+  for(var i=0;i<4;i++){figure(-9+i*6,98,[ORANGE,TEAL,YELLOW,PINK][i]);}
+  lampPost(-16,100);lampPost(16,100);
+  /* lobby ticket shop */
+  tBox(sc,34,10,18,CREAM,-60,5,92);
+  var lrf=hipRoof(-60,92,37,21,4.6,RED);lrf.position.y=12.3;
+  for(var lw=0;lw<5;lw++)tBox(sc,4,5,0.26,GLASS,-72+lw*6,5,82.8).castShadow=false;
+  collider(-60,92,17.6,9.6);
+  tBox(sc,20,8,14,WHITE,-30,4,92);
+  var srf=hipRoof(-30,92,23,17,3.6,BRICK);srf.position.y=9.8;
+  collider(-30,92,10.6,7.6);
+  signPost(["LOBI & LOKET TIKET","Combo 3 Zona online Rp75.000"],-38,74,"#a52a12");
+  figure(-44,82,ORANGE);figure(-38,80,TEAL);
+  /* hours board + zones */
+  tBox(sc,30,11,3,NAVY,62,6.8,92);
+  tBox(sc,26,8.4,0.4,WHITE,62,7,90.3).castShadow=false;
+  [[RED,9.6],[TEAL,7.2],[GOLD,4.8]].forEach(function(r){
+    tBox(sc,20,1.3,0.44,r[0],62,r[1],90.1).castShadow=false;
+  });
+  collider(62,92,15.6,2.2);
+  signPost(["JAM RESMI","Sen-Jum 08.00-17.30, akhir pekan 07.00-18.00"],38,74,"#14324a");
+  /* entrance animal path */
+  var pond=tCyl(sc,13,13,0.7,WATER,-62,0.4,56,18);pond.scale.z=0.74;pond.castShadow=false;
+  pond.userData={y0:0.4,ph:0.6};waters.push(pond);
+  collider(-62,56,12.5,9.5);
+  [[-66,54],[-58,58]].forEach(function(p){
+    var swan=tSph(sc,1.5,WHITE,p[0],1.7,p[1]);swan.scale.set(1.3,0.8,0.9);swan.castShadow=false;
+    tCyl(sc,0.24,0.3,1.8,WHITE,p[0]+1.5,2.8,p[1],6).castShadow=false;
+    tCone(sc,0.42,1,ORANGE,p[0]+2.2,3.5,p[1],6).rotation.z=-1.2;
+  });
+  fence(-38,62,20,14);
+  sheep(-42,62,WHITE);sheep(-34,60,0xe8dcc8);
+  fence(-62,40,26,12);
+  var goat=tSph(sc,1.5,0xd8cfc0,-66,1.9,40);goat.scale.set(1.25,0.85,0.9);
+  tSph(sc,0.7,GREY,-63.8,2.4,40).castShadow=false;
+  var pea=tSph(sc,1.3,TEAL,-38,2.2,46);pea.castShadow=false;
+  var tail=tCone(sc,3.4,6,LEAF,-40.5,4.4,46,8);tail.rotation.z=0.7;tail.castShadow=false;
+  signPost(["JALUR SATWA MASUK","Angsa - merak - domba Garut"],-38,30,"#14532d");
+  /* central resto musholla croc */
+  tBox(sc,32,9,18,WHITE,62,4.5,62);
+  var rrf=hipRoof(62,62,35,21,4.2,GREEN);rrf.position.y=11.1;
+  for(var rw=0;rw<5;rw++)tBox(sc,3.8,4.8,0.24,GLASS,50+rw*6,5,52.8).castShadow=false;
+  collider(62,62,16.6,9.6);
+  tBox(sc,13,6.4,11,WHITE,38,3.2,76);
+  var dome=tSph(sc,4.2,TEAL,38,8,76);dome.scale.y=0.85;
+  collider(38,76,7.1,6.1);
+  flat(24,12,WATER,62,0.4,44);
+  var croc=tBox(sc,9,1.2,2.6,DLEAF,62,1,44);croc.castShadow=false;
+  tCone(sc,1.4,5,DLEAF,55.5,1,44,6).rotation.z=Math.PI/2;
+  collider(62,44,12.5,6.5);
+  signPost(["RESTORAN & MUSALA TENGAH","Buaya di peta resmi"],38,30,"#14532d");
+  /* cow barn tractor pony */
+  tBox(sc,36,11,20,BRICK,-60,5.5,18);
+  var brf=hipRoof(-60,18,39,23,5,DWOOD);brf.position.y=13.5;
+  tBox(sc,12,7.6,0.4,DWOOD,-60,3.8,7.8).castShadow=false;
+  collider(-60,18,18.6,10.6);
+  fence(-34,14,22,16);
+  cow(-40,14,WHITE,0.4);cow(-29,17,0xf2e3c8,-0.7);
+  tBox(sc,7,3,4.4,RED,-74,2.6,2);
+  tBox(sc,3.6,3.4,3.8,GLASS,-76,5.6,2);
+  [[-77,-0.6,2.2],[-71,-0.6,2.2],[-77,4.6,1.5],[-71,4.6,1.5]].forEach(function(p){
+    var wheel=tCyl(sc,p[2],p[2],1,BLACK,p[0],p[2],p[1],12);wheel.rotation.x=Math.PI/2;
+  });
+  collider(-74,2,4.6,3.4);
+  signPost(["KANDANG SAPI & TRAKTOR","Pony dan kuda raksasa"],-38,-2,"#a52a12");
+  /* petting alpaca camel donkey parrot */
+  fence(52,20,30,18);
+  [[44,20,CREAM],[54,23,WHITE]].forEach(function(p){
+    var alp=tSph(sc,2,p[2],p[0],2.8,p[1]);alp.scale.set(1.2,0.95,0.9);
+    tCyl(sc,0.42,0.5,3.4,p[2],p[0]+2.4,5,p[1],7);
+    tSph(sc,0.8,p[2],p[0]+2.7,6.9,p[1]).castShadow=false;
+    collider(p[0],p[1],3,2);
+  });
+  var camel=tSph(sc,2.8,0xc9a06a,68,3.8,18);camel.scale.set(1.35,0.95,0.9);
+  var hump=tSph(sc,1.5,0xb98d55,67,6.2,18);hump.castShadow=false;
+  tCyl(sc,0.5,0.62,4.4,0xc9a06a,72,6,18,7).rotation.z=-0.4;
+  collider(68,18,4.4,2.6);
+  tCyl(sc,0.3,0.4,7,WOOD,38,3.5,34,7);
+  var parrot=tSph(sc,1.1,RED,38,7.6,34);parrot.scale.y=1.3;parrot.castShadow=false;
+  tCone(sc,0.5,2.6,BLUE,38,5.6,34,6).castShadow=false;
+  signPost(["PETTING ZOO","Alpaka - unta - keledai - beo"],38,-2,"#14532d");
+  /* carnival archery playground rabbit */
+  flat(52,24,PAVE,-60,0.35,-16);
+  for(var tg=0;tg<3;tg++){
+    tCyl(sc,2.6,2.6,0.5,WHITE,-76+tg*10,3.4,-22,14).rotation.x=Math.PI/2;
+    tCyl(sc,1.7,1.7,0.56,RED,-76+tg*10,3.4,-21.7,14).rotation.x=Math.PI/2;
+    tCyl(sc,0.8,0.8,0.62,YELLOW,-76+tg*10,3.4,-21.4,12).rotation.x=Math.PI/2;
+    collider(-76+tg*10,-22,3,1.4);
+  }
+  tBox(sc,14,2,8,TEAL,-46,1.6,-10);
+  var slide=tBox(sc,3,0.7,13,ORANGE,-40,3.6,-10);slide.rotation.x=0.5;slide.castShadow=false;
+  fence(-66,-6,20,10);
+  [[-70,-6],[-64,-4],[-60,-8]].forEach(function(p){
+    var rab=tSph(sc,0.95,WHITE,p[0],1.1,p[1]);rab.castShadow=false;
+    tBox(sc,0.34,1.5,0.2,PINK,p[0]-0.3,2.3,p[1]).castShadow=false;
+    tBox(sc,0.34,1.5,0.2,PINK,p[0]+0.3,2.3,p[1]).castShadow=false;
+  });
+  signPost(["KARNIVAL & RABBIT GARDEN","Panahan - Shoot The Moo"],-38,-28,"#a52a12");
+  /* magic village hobbit */
+  flat(54,28,LEAF,60,0.35,-16);
+  [[44,-10,RED],[60,-14,TEAL],[76,-10,YELLOW]].forEach(function(p){
+    var hill=tSph(sc,7.4,LEAF,p[0],2.6,p[1]);hill.scale.y=0.72;
+    tCyl(sc,2.5,2.5,0.7,p[2],p[0],2.8,p[1]+6.4,14).rotation.x=Math.PI/2;
+    tCyl(sc,0.9,0.9,0.7,GLASS,p[0]-3.6,4.2,p[1]+5.6,10).rotation.x=Math.PI/2;
+    collider(p[0],p[1],7.8,7.8);
+  });
+  flat(6,24,GLASS,52,0.5,-22);
+  tree(84,-22,1.1);tree(36,-24,1);
+  signPost(["MAGIC VILLAGE","Rumah Hobbit di sisi selatan"],38,-28,"#14532d");
+  /* carousel costume wishing well */
+  var carBase=tCyl(sc,10,10.6,1.2,CONC,-60,0.6,-44,18);
+  tCyl(sc,0.8,1,11,GOLD,-60,6,-44,10);
+  var carRoof=tCone(sc,12,5,RED,-60,13.6,-44,12);
+  for(var ch=0;ch<6;ch++){
+    var ang=ch/6*Math.PI*2;
+    var horse=tBox(sc,3.4,1.8,1.4,[WHITE,PINK,YELLOW,TEAL,ORANGE,PURPLE][ch],
+      -60+Math.cos(ang)*7.4,3.4+(ch%2)*0.9,-44+Math.sin(ang)*7.4);
+    horse.rotation.y=-ang;horse.castShadow=false;
+  }
+  spinners.push(carRoof);
+  collider(-60,-44,10.8,10.8);
+  tCyl(sc,3.4,3.8,2.6,STONE,-36,1.3,-38,12);
+  tBox(sc,0.6,6,0.6,WOOD,-39.4,3,-38);tBox(sc,0.6,6,0.6,WOOD,-32.6,3,-38);
+  var wrf=hipRoof(-36,-38,10,8,2.6,TEAL);wrf.position.y=7.3;
+  collider(-36,-38,4.2,4.2);
+  signPost(["KARUSEL & SUMUR HARAPAN","Sewa kostum Eropa dilaporkan"],-38,-56,"#a52a12");
+  /* construction fence, no waterpark */
+  flat(48,24,0xe8d9ae,62,0.35,-42);
+  for(var cf=0;cf<7;cf++)tBox(sc,6.4,5.4,0.4,cf%2?ORANGE:WHITE,42+cf*6.8,2.7,-32).castShadow=false;
+  tBox(sc,16,7,12,CONC,62,3.5,-48);
+  collider(62,-48,8.6,6.6);collider(62,-32,24,1);
+  signPost(["AREA KONSTRUKSI ?","Waterpark belum terverifikasi"],38,-56,"#a52a12");
+  /* west gate */
+  tBox(sc,2.6,11,2.6,WOOD,-16,5.5,-64);tBox(sc,2.6,11,2.6,WOOD,16,5.5,-64);
+  tBox(sc,36,2.6,3,TEAL,0,11.8,-64);
+  collider(-16,-64,1.8,1.8);collider(16,-64,1.8,1.8);
+  signPost(["MENUJU DE WINDMILLS","Zona barat kincir warna"],0,-56,"#0e5a74");
+  /* pinwheel field */
+  flat(54,28,LAWN2,-60,0.35,-80);
+  pinwheel(-78,-84,1.5,RED);pinwheel(-64,-76,1.25,TEAL);pinwheel(-50,-86,1.4,YELLOW);
+  pinwheel(-72,-70,1,PINK);pinwheel(-44,-72,1.1,PURPLE);
+  cow(-58,-90,WHITE,0.8);
+  tBox(sc,9,4,6,ORANGE,-82,2.6,-72);
+  var prf=hipRoof(-82,-72,11,8,2.6,DWOOD);prf.position.y=5.9;
+  collider(-82,-72,5.1,3.6);
+  signPost(["DE WINDMILLS","Kincir raksasa - Cow Parade"],-38,-92,"#a52a12");
+  /* photo spots magic tree sailboat */
+  flat(52,28,PAVE,60,0.35,-80);
+  tree(46,-86,1.7);
+  [RED,YELLOW,TEAL,PINK].forEach(function(c,ci){
+    var orb=tSph(sc,0.8,c,42+ci*3,10.5-ci%2,-86);orb.castShadow=false;leds.push(orb);
+  });
+  var hull=tBox(sc,15,3,5.4,BROWN,68,2,-84);
+  tCyl(sc,0.3,0.4,13,WOOD,68,8.5,-84,7);
+  var sail=tCone(sc,5.4,10,WHITE,70.6,9.4,-84,3);sail.scale.z=0.18;sail.castShadow=false;
+  collider(68,-84,8.4,3.6);
+  for(var crane=0;crane<5;crane++){
+    var cr=tCone(sc,1.1,2.6,WHITE,50+crane*6,6.4,-70,4);
+    cr.rotation.z=1.2;cr.castShadow=false;
+  }
+  signPost(["SPOT FOTO DE WINDMILLS","Magic Tree - kapal - Video 360 lokasi"],38,-92,"#0e5a74");
+  /* catch fish skyride */
+  flat(30,14,WATER,-62,0.45,-102);
+  for(var fs=0;fs<7;fs++){
+    var fish=tCone(sc,0.8,2.4,[ORANGE,YELLOW,TEAL][fs%3],-72+crnd()*20,1.1,-106+crnd()*8,6);
+    fish.rotation.z=Math.PI/2;fish.castShadow=false;waters.push(fish);
+    fish.userData={y0:1.1,ph:fs};
+  }
+  collider(-62,-102,15.5,7.5);
+  tCyl(sc,0.5,0.6,16,WOOD,-84,8,-96,8);tCyl(sc,0.5,0.6,16,WOOD,-40,8,-96,8);
+  tBox(sc,46,0.4,0.4,GREY,-62,16.2,-96).castShadow=false;
+  [[-74,RED],[-62,YELLOW],[-50,TEAL]].forEach(function(p){
+    tCyl(sc,0.16,0.16,3.4,GREY,p[0],14.4,-96,6).castShadow=false;
+    tBox(sc,3.6,2.6,3,p[1],p[0],11.4,-96).castShadow=false;
+  });
+  signPost(["CATCH THE FISH & SKYRIDE","Harga aktivitas cek loket"],-38,-112,"#14532d");
+  /* gokart ATV */
+  flat(54,26,ASPH,60,0.35,-102);
+  flat(44,16,LAWN2,60,0.48,-102);
+  [[44,-96,RED],[58,-108,TEAL],[74,-96,YELLOW]].forEach(function(p){
+    tBox(sc,5,1.5,3,p[2],p[0],1.4,p[1]).castShadow=false;
+    tBox(sc,2.4,1.6,2.4,BLACK,p[0],2.8,p[1]).castShadow=false;
+    collider(p[0],p[1],2.9,2);
+  });
+  for(var tyre=0;tyre<8;tyre++){
+    var ty=tCyl(sc,1.5,1.5,1.1,tyre%2?RED:WHITE,38+tyre*6.4,0.8,-90,10);
+    ty.castShadow=false;
+  }
+  signPost(["GOKART GRAND PRIX & ATV","Syarat tinggi dan berat berlaku"],38,-112,"#a52a12");
+  /* finish */
+  signPost(["SELESAI - DAIRYLAND PUNCAK","Keluar via toko dan Chocomory"],0,-104,"#a52a12");
+  tree(-84,34,1.1);tree(84,34,1.1);tree(-24,-108,1.2);tree(24,-108,1.2);
+  lampPost(-14,-98);lampPost(14,-98);lampPost(-14,38);lampPost(14,38);
+  for(var bfi=0;bfi<6;bfi++){
+    var bf=tSph(sc,0.55,0xf2b544,0,0,0);bf.scale.set(1.35,0.14,0.6);bf.castShadow=false;
+    var bx2=-50+bfi*20,bz2=70-bfi*32;
+    bf.position.set(bx2,9+bfi%3*2,bz2);
+    bf.userData={x0:bx2,z0:bz2,y0:9+bfi%3*2};
+    butterflies.push(bf);sc.add(bf);
+  }
+  for(var ci3=0;ci3<7;ci3++){
+    var cg=new THREE.Group();
+    cg.position.set(-320+crnd()*640,190+crnd()*40,-360+crnd()*560);
+    for(var cj=0;cj<4;cj++){
+      var cm=tSph(cg,7+crnd()*7,WHITE,cj*8-12,crnd()*2.4,crnd()*5);
+      cm.scale.y=0.42;cm.castShadow=false;
+    }
+    sc.add(cg);tour.clouds.push(cg);
+  }
+  addAmbient(sc,{type:"queue",x:-20,z:82,ry:3.14,shirt:0xa52a12,pants:0xffffff,say:"Combo 3 zona online 75 ribu ya"});
+  addAmbient(sc,{type:"photo",x:20,z:44,ry:3.14,shirt:0xf26d21,pants:0x14324a,say:"Ini Megamendung, bukan Riverside"});
+  addAmbient(sc,{type:"pose",x:-20,z:-44,ry:0,shirt:0xffc531,pants:0x14324a,say:"Rumah Hobbit di Magic Village"});
+  addAmbient(sc,{type:"sit",x:24,z:-80,ry:0,shirt:0x14532d,pants:0x334155,say:"Kincir warnanya De Windmills"});
+  addAmbient(sc,{type:"walk",path:[[0,100],[0,40],[0,-20],[0,-64],[0,-106]],shirt:0xf26d21,pants:0x14324a,speed:2.6,say:"Tiga zona satu kawasan"});
+  tour.player=makePerson(0xf26d21,0x14324a,0xffc531);
+  tour.legL=tour.player.userData.legL;tour.legR=tour.player.userData.legR;
+  tour.armL=tour.player.userData.armL;tour.armR=tour.player.userData.armR;
+  tour.body=tour.player.userData.body;
+  sc.add(tour.player);
+  tour.extras={flags:flags,butterflies:butterflies,dlLeds:leds,dlWater:waters,dlSpin:spinners};
+}
+function drawDairylandDenah(g,W,H,big,zoom){
+  var m=mapHelper(g,W,H,zoom);
+  g.fillStyle="#dff3e2";g.fillRect(0,0,W,H);
+  m.rect(0,2,196,256,"#8fbf7a");
+  m.rect(0,2,192,252,"#a8d89a");
+  m.rect(0,-2,14,236,"#d9cba6");
+  m.rect(0,116,192,16,"#3f454d");
+  m.rect(-58,88,76,34,"#ffe9e5");m.rect(58,88,76,34,"#ffffff");
+  m.rect(-58,60,76,34,"#bfe9f7");m.rect(58,60,76,34,"#d8f3dc");
+  m.rect(-58,38,76,30,"#e8d9ae");m.rect(58,38,76,30,"#d8f3dc");
+  m.rect(-58,14,76,30,"#ffe9e5");m.rect(58,14,76,30,"#a8d89a");
+  m.rect(-58,-16,76,28,"#ffd6e8");m.rect(58,-16,76,28,"#7fbf4d");
+  m.rect(-58,-44,76,28,"#ffe9e5");m.rect(58,-44,76,28,"#e8d9ae");
+  m.rect(0,-64,150,14,"#0e5a74");
+  m.rect(-58,-80,76,26,"#a8d85a");m.rect(58,-80,76,26,"#d9cba6");
+  m.rect(-58,-102,76,24,"#bfe9f7");m.rect(58,-102,76,24,"#3f454d");
+  m.label("DAIRYLAND PUNCAK MEGAMENDUNG (REKONSTRUKSI)",0,124,7,"#a52a12");
+  m.label("LOBI COMBO 75RB",-58,74,6.5,"#a52a12");
+  m.label("JAM RESMI",58,74,6.5,"#14324a");
+  m.label("JALUR SATWA MASUK",-58,46,6.5,"#14532d");
+  m.label("RESTO & MUSALA",58,46,6.5,"#14532d");
+  m.label("KANDANG SAPI",-58,24,6.5,"#a52a12");
+  m.label("PETTING ZOO",58,24,6.5,"#14532d");
+  m.label("KARNIVAL & KELINCI",-58,0,6.5,"#a52a12");
+  m.label("MAGIC VILLAGE",58,0,6.5,"#14532d");
+  m.label("KARUSEL",-58,-58,6.5,"#a52a12");
+  m.label("KONSTRUKSI ?",58,-58,6.5,"#a52a12");
+  m.label("MENUJU DE WINDMILLS",0,-64,6.5,"#ffffff");
+  m.label("KINCIR WARNA",-58,-92,6.5,"#a52a12");
+  m.label("SPOT FOTO",58,-92,6.5,"#0e5a74");
+  m.label("SKYRIDE & IKAN",-58,-116,6.5,"#14532d");
+  m.label("GOKART & ATV",58,-116,6.5,"#ffffff");
+  DAIRYLAND_GRAPH.lines.forEach(function(line){
+    m.path(line.map(function(id){return DAIRYLAND_GRAPH.nodes[id];}),"#ff5a3c",3);
+  });
+  drawMapSpots(m,big);
+}
