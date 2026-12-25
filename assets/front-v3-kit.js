@@ -6276,6 +6276,10 @@ window.SimbaKit=function(THREE,sfBake,LOWFX,sfFlatten){
     var w=P(g,cy(1.38,1.42,0.1,lod===0?40:22),WATER(0x35d0dc),0,0.23,0.35);w.scale.z=0.82;
     crFall(g,0,1.15,-0.55,0.42,0.85,lod);
     K.rocks(g,lod===0?22:10,1.8,1.15,0x8d8378,seed+3,lod,0.1,0.3,0.14);
+    if(lod<2){var cv2=P(g,dd(0.42),0x2a3a2e,-1.55,0.55,-0.55);cv2.scale.set(1.1,0.85,0.7);
+      var of=P(g,bx(0.3,0.05,1.5),WATER(0x35c4d6),1.15,0.2,1.15);of.rotation.y=0.45;
+      for(var ri3=0;ri3<6;ri3++){P(g,bx(0.05,0.3,0.05),ri3%2?0x1c1a24:0xffc531,1.62,0.42,-0.75+ri3*0.34);}
+      var rail=P(g,bx(0.05,0.05,1.85),0xffc531,1.62,0.58,0.1);}
     if(lod<2){var dk=G(g);dk.position.set(1.25,0.18,1.35);dk.rotation.y=-0.6;
       P(dk,bx(1.15,0.07,0.45),0xa8794a,0,0.22,0);
       [[-0.45,-0.16],[0.45,-0.16],[-0.45,0.16],[0.45,0.16]].forEach(function(q){
