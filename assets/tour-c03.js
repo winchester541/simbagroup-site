@@ -145,6 +145,13 @@ function waduksermoBlocked(x,z,curH){
   if(ex*ex+ez*ez<1&&x>-46)return true; /* badan air surut */
   var h=waduksermoGround(x,z);
   if(Math.abs(h-curH)>1.9)return true;
+  /* skillset rollout: builder had no colliders and this fn ignored
+     them, so pavilion/vehicle colliders could never block */
+  for(var i=0;i<tour.colliders.length;i++){
+    var c=tour.colliders[i];
+    if(c.y!=null&&Math.abs(curH-c.y)>3.2)continue;
+    if(Math.abs(x-c.x)<c.hw+0.45&&Math.abs(z-c.z)<c.hd+0.45)return true;
+  }
   return false;
 }
 function drawWadukSermoMap(){
@@ -599,6 +606,13 @@ function kiskendoBlocked(x,z,curH){
   if(x<-88&&z<-6)return true;
   var h=kiskendoGround(x,z);
   if(Math.abs(h-curH)>1.9)return true;
+  /* skillset rollout: builder had no colliders and this fn ignored
+     them, so pavilion/vehicle colliders could never block */
+  for(var i=0;i<tour.colliders.length;i++){
+    var c=tour.colliders[i];
+    if(c.y!=null&&Math.abs(curH-c.y)>3.2)continue;
+    if(Math.abs(x-c.x)<c.hw+0.45&&Math.abs(z-c.z)<c.hd+0.45)return true;
+  }
   return false;
 }
 function drawKiskendoMap(){
@@ -702,12 +716,20 @@ function buildKiskendoScene(){
   }
   /* warung loket + motor sepi, TANPA bus besar */
   hut(70,-38,10,6,3.6,CREAM,RED,0);
+  /* grouped (skillset rollout) so parked motor/mobil are drivable */
   [[82,-40],[86,-37]].forEach(function(q){
-    tBox(sc,2.2,0.7,0.7,0x1e7fc2,q[0],0.75,q[1]).castShadow=false;
-    tCyl(sc,0.42,0.42,0.24,BLACK,q[0]-0.8,0.42,q[1],10).rotation.x=Math.PI/2;
-    tCyl(sc,0.42,0.42,0.24,BLACK,q[0]+0.8,0.42,q[1],10).rotation.x=Math.PI/2;
+    var mg=new THREE.Group();mg.position.set(q[0],0,q[1]);sc.add(mg);
+    tBox(mg,2.2,0.7,0.7,0x1e7fc2,0,0.75,0).castShadow=false;
+    tCyl(mg,0.42,0.42,0.24,BLACK,-0.8,0.42,0,10).rotation.x=Math.PI/2;
+    tCyl(mg,0.42,0.42,0.24,BLACK,0.8,0.42,0,10).rotation.x=Math.PI/2;
   });
-  tBox(sc,5,2.2,2.4,WHITE,92,1.25,-34).castShadow=false;
+  (function mobilParkir(){
+    var g=new THREE.Group();g.position.set(92,0,-34);sc.add(g);
+    tBox(g,5,2.2,2.4,WHITE,0,1.25,0).castShadow=false;
+    tBox(g,4.3,0.9,2.45,0xdff4fb,0,1.9,0).castShadow=false;
+    [[-1.7,-1.15],[1.7,-1.15],[-1.7,1.15],[1.7,1.15]].forEach(function(q){
+      var w=tCyl(g,0.5,0.5,0.3,BLACK,q[0],0.5,q[1],10);w.rotation.x=Math.PI/2;});
+  })();
   placeSign(sc,["JALAN MENOREH CURAM","Berkelok · ruas bergelombang"],17,3.2,98,7.4,-54,0.4,"#7a1f24","#ffffff","#ffc531");
   placeSign(sc,["BUS BESAR ? BELUM TERVERIFIKASI","Parkir & drop-off konfirmasi pengelola"],18,3.3,86,7.6,-42,0,"#7a1f24","#ffffff","#ffc531");
   placeSign(sc,["LOKET WARUNG KISKENDO","Tiket Rp10rb · motor Rp2rb · mobil Rp5rb?"],18,3.3,74,7.6,-30,0,"#14532d","#ffffff","#ffc531");
@@ -1156,6 +1178,13 @@ function sonobudoyoBlocked(x,z,curH){
   }
   var h=sonobudoyoGroundAt(x,z,curH);
   if(Math.abs(h-curH)>1.9)return true;
+  /* skillset rollout: builder had no colliders and this fn ignored
+     them, so pavilion/vehicle colliders could never block */
+  for(var i=0;i<tour.colliders.length;i++){
+    var c=tour.colliders[i];
+    if(c.y!=null&&Math.abs(curH-c.y)>3.2)continue;
+    if(Math.abs(x-c.x)<c.hw+0.45&&Math.abs(z-c.z)<c.hd+0.45)return true;
+  }
   return false;
 }
 function drawSonobudoyoMap(){
@@ -1338,10 +1367,12 @@ function buildSonobudoyoScene(){
   })();
   /* papan bus + shuttle kecil, TANPA bus besar di dalam */
   (function busSign(){
-    tBox(sc,6.5,2.6,2.6,WHITE,74,1.55,58).castShadow=false;
-    tBox(sc,6.7,0.9,2.7,GLASS,74,2.25,58).castShadow=false;
-    [[71.8,59.35],[76.2,59.35]].forEach(function(q){
-      var w=tCyl(sc,0.55,0.55,0.3,BLACK,q[0],0.55,q[1],12);w.rotation.x=Math.PI/2;});
+    /* grouped (skillset rollout) so shuttle/mobil/motor are drivable */
+    var sg=new THREE.Group();sg.position.set(74,0,58);sc.add(sg);
+    tBox(sg,6.5,2.6,2.6,WHITE,0,1.55,0).castShadow=false;
+    tBox(sg,6.7,0.9,2.7,GLASS,0,2.25,0).castShadow=false;
+    [[-2.2,1.35],[2.2,1.35],[-2.2,-1.35],[2.2,-1.35]].forEach(function(q){
+      var w=tCyl(sg,0.55,0.55,0.3,BLACK,q[0],0.55,q[1],12);w.rotation.x=Math.PI/2;});
     placeSign(sc,["BUS BESAR: NGABEAN / MENARA KOPI","Senopati & Titik Nol uji coba larangan 2026"],19,3.4,80,8,57,0,"#7a1f24","#ffffff","#ffc531");
     placeSign(sc,["TKP BUS BESAR Rp75rb/3 JAM","Permanen? belum terverifikasi"],17,3.2,80,4.6,57,0,"#334155","#ffffff","#ffc531");
   })();
@@ -1361,15 +1392,17 @@ function buildSonobudoyoScene(){
     placeSign(sc,["LOKET SONOBUDOYO","Dewasa Rp10rb · anak Rp5rb · asing Rp20rb"],18,3.3,26,7.8,44,0,"#14532d","#ffffff","#ffc531");
     placeSign(sc,["SELASA-MINGGU 08.00-21.00","Tiket terakhir 20.00 · Senin tutup"],17,3.2,26,4.4,44,0,"#334155","#ffffff","#ffc531");
     [[52,44,0x1e7fc2],[58,44,0xd93a2b],[52,38,0xf2c230]].forEach(function(q){
-      tBox(sc,4.6,1.3,2.1,q[2],q[0],0.95,q[1]).castShadow=false;
-      tBox(sc,2.4,1.0,1.9,GLASS,q[0]-0.3,1.95,q[1]).castShadow=false;
+      var cg=new THREE.Group();cg.position.set(q[0],0,q[1]);sc.add(cg);
+      tBox(cg,4.6,1.3,2.1,q[2],0,0.95,0).castShadow=false;
+      tBox(cg,2.4,1.0,1.9,GLASS,-0.3,1.95,0).castShadow=false;
       [[-1.6,-1.05],[1.6,-1.05],[-1.6,1.05],[1.6,1.05]].forEach(function(o){
-        var w=tCyl(sc,0.48,0.48,0.28,BLACK,q[0]+o[0],0.48,q[1]+o[1],10);w.rotation.x=Math.PI/2;});
+        var w=tCyl(cg,0.48,0.48,0.28,BLACK,o[0],0.48,o[1],10);w.rotation.x=Math.PI/2;});
     });
     [[36,40],[39,40],[36,37]].forEach(function(q){
-      tBox(sc,2.1,0.65,0.65,BLACK,q[0],0.75,q[1]).castShadow=false;
-      var w1=tCyl(sc,0.4,0.4,0.22,BLACK,q[0]-0.8,0.4,q[1],10);w1.rotation.x=Math.PI/2;
-      var w2=tCyl(sc,0.4,0.4,0.22,BLACK,q[0]+0.8,0.4,q[1],10);w2.rotation.x=Math.PI/2;
+      var mg=new THREE.Group();mg.position.set(q[0],0,q[1]);sc.add(mg);
+      tBox(mg,2.1,0.65,0.65,BLACK,0,0.75,0).castShadow=false;
+      var w1=tCyl(mg,0.4,0.4,0.22,BLACK,-0.8,0.4,0,10);w1.rotation.x=Math.PI/2;
+      var w2=tCyl(mg,0.4,0.4,0.22,BLACK,0.8,0.4,0,10);w2.rotation.x=Math.PI/2;
     });
     placeSign(sc,["PARKIR MOBIL / MOTOR","Bus besar di kantong luar"],16,3.1,50,7.4,40,0,"#334155","#ffffff","#ffc531");
     placeSign(sc,["TUNJUKKAN TIKET","Pemanduan gratis"],14,3,10,6.8,38,0,"#2e7d4f","#ffffff","#ffc531");
@@ -1961,6 +1994,13 @@ function vredeburgBlocked(x,z,curH){
     if(x>=s[0]&&x<=s[1]&&z>=s[2]&&z<=s[3])return true;}
   var h=vredeburgGroundAt(x,z,curH);
   if(Math.abs(h-curH)>1.9)return true;
+  /* skillset rollout: builder had no colliders and this fn ignored
+     them, so pavilion/vehicle colliders could never block */
+  for(var i=0;i<tour.colliders.length;i++){
+    var c=tour.colliders[i];
+    if(c.y!=null&&Math.abs(curH-c.y)>3.2)continue;
+    if(Math.abs(x-c.x)<c.hw+0.45&&Math.abs(z-c.z)<c.hd+0.45)return true;
+  }
   return false;
 }
 function drawVredeburgMap(){
@@ -2115,11 +2155,13 @@ function buildVredeburgScene(){
     placeSign(sc,["TITIK NOL JOGJA","Vredeburg di timur laut"],16,3.1,-84,8.4,62,0,"#063b4d","#ffffff","#ffc531");
     placeSign(sc,["BUS: NGABEAN / EKS-MENARA KOPI","Senopati & Titik Nol uji coba larangan 2026"],19,3.4,-78,8,50,0,"#7a1f24","#ffffff","#ffc531");
     placeSign(sc,["SHUTTLE KE VREDEBURG ?","Belum terverifikasi · tarif bus konflik"],17,3.2,-78,4.6,50,0,"#334155","#ffffff","#ffc531");
+    /* grouped (skillset rollout) so mobil/foodtruck are drivable */
     [[-70,66,0x1e7fc2],[-64,66,0xf2c230]].forEach(function(q){
-      tBox(sc,4.6,1.3,2.1,q[2],q[0],0.95,q[1]).castShadow=false;
-      tBox(sc,2.4,1.0,1.9,GLASS,q[0]-0.3,1.95,q[1]).castShadow=false;
+      var cg=new THREE.Group();cg.position.set(q[0],0,q[1]);sc.add(cg);
+      tBox(cg,4.6,1.3,2.1,q[2],0,0.95,0).castShadow=false;
+      tBox(cg,2.4,1.0,1.9,GLASS,-0.3,1.95,0).castShadow=false;
       [[-1.6,-1.05],[1.6,-1.05],[-1.6,1.05],[1.6,1.05]].forEach(function(o){
-        var w=tCyl(sc,0.48,0.48,0.28,BLACK,q[0]+o[0],0.48,q[1]+o[1],10);w.rotation.x=Math.PI/2;});
+        var w=tCyl(cg,0.48,0.48,0.28,BLACK,o[0],0.48,o[1],10);w.rotation.x=Math.PI/2;});
     });
   })();
   /* halte Trans Jogja */
@@ -2442,11 +2484,12 @@ function buildVredeburgScene(){
   /* halaman timur: foodtruck musiman + Gedung D */
   (function eastYard(){
     [[76,-8,0xe86a2a],[82,4,0x1e7fc2],[76,16,0x2e7d4f]].forEach(function(q){
-      tBox(sc,7.5,3.0,3.0,q[2],q[0],1.9,q[1]).castShadow=false;
-      tBox(sc,7.7,0.9,3.2,WHITE,q[0],3.8,q[1]).castShadow=false;
-      tBox(sc,5.6,1.3,0.25,GLASS,q[0],2.3,q[1]+1.6).castShadow=false;
+      var fg=new THREE.Group();fg.position.set(q[0],0,q[1]);sc.add(fg);
+      tBox(fg,7.5,3.0,3.0,q[2],0,1.9,0).castShadow=false;
+      tBox(fg,7.7,0.9,3.2,WHITE,0,3.8,0).castShadow=false;
+      tBox(fg,5.6,1.3,0.25,GLASS,0,2.3,1.6).castShadow=false;
       [[-2.6,1.55],[2.6,1.55],[-2.6,-1.55],[2.6,-1.55]].forEach(function(o){
-        var w=tCyl(sc,0.55,0.55,0.3,BLACK,q[0]+o[0],0.55,q[1]+o[1],11);w.rotation.x=Math.PI/2;});
+        var w=tCyl(fg,0.55,0.55,0.3,BLACK,o[0],0.55,o[1],11);w.rotation.x=Math.PI/2;});
     });
     [[70,10],[72,-2],[86,12]].forEach(function(q){
       tCyl(sc,0.12,0.12,2.6,TEAK,q[0],1.3,q[1],7);
@@ -2763,6 +2806,13 @@ function tamanpintarBlocked(x,z,curH){
   if(Math.hypot(x+24,z-32)<3.4)return true;  /* gong */
   var h=tamanpintarGroundAt(x,z,curH);
   if(Math.abs(h-curH)>1.9)return true;
+  /* skillset rollout: builder had no colliders and this fn ignored
+     them, so pavilion/vehicle colliders could never block */
+  for(var i=0;i<tour.colliders.length;i++){
+    var c=tour.colliders[i];
+    if(c.y!=null&&Math.abs(curH-c.y)>3.2)continue;
+    if(Math.abs(x-c.x)<c.hw+0.45&&Math.abs(z-c.z)<c.hd+0.45)return true;
+  }
   return false;
 }
 function drawTamanPintarMap(){
@@ -2937,7 +2987,13 @@ function buildTamanPintarScene(){
     return g;
   }
   bus(100,58,TEAL);bus(100,76,ORANGE);
-  tBox(sc,3,2.2,6.5,WHITE,100,1.5,40);tBox(sc,3.1,0.9,6,GLASS,100,2.1,40).castShadow=false;
+  /* grouped (skillset rollout) so shuttle is drivable */
+  (function shuttle(){
+    var g=new THREE.Group();g.position.set(100,0,40);sc.add(g);
+    tBox(g,3,2.2,6.5,WHITE,0,1.5,0);tBox(g,3.1,0.9,6,GLASS,0,2.1,0).castShadow=false;
+    [[-1.45,-2.2],[1.45,-2.2],[-1.45,2.2],[1.45,2.2]].forEach(function(o){
+      var w=tCyl(g,0.55,0.55,0.3,BLACK,o[0],0.55,o[1],11);w.rotation.z=Math.PI/2;});
+  })();
   placeSign(sc,["DROP ZONE SRIWEDANI","2-3 bus · parkir Ngabean/Menara Kopi"],20,3.6,92,9,64,Math.PI/2,"#7a1f24","#ffffff","#ffc531");
   placeSign(sc,["SHUTTLE ROMBONGAN TERDAFTAR","Gratis · ±60 orang/trip"],17,3.2,92,6.4,42,Math.PI/2,"#14532d","#ffffff","#ffc531");
   /* pintu masuk + maskot hantu oranye */
@@ -3593,6 +3649,13 @@ function jogjabayBlocked(x,z,curH){
   for(var i=0;i<solid.length;i++){var s=solid[i];
     if(x>=s[0]&&x<=s[1]&&z>=s[2]&&z<=s[3])return true;}
   if(Math.hypot(x+30,z-14)<7)return true;  /* kolam Ziggy */
+  /* skillset rollout: builder had no colliders and this fn ignored
+     them, so pavilion/vehicle colliders could never block */
+  for(var i=0;i<tour.colliders.length;i++){
+    var c=tour.colliders[i];
+    if(c.y!=null&&Math.abs(curH-c.y)>3.2)continue;
+    if(Math.abs(x-c.x)<c.hw+0.45&&Math.abs(z-c.z)<c.hd+0.45)return true;
+  }
   return false;
 }
 function drawJogjaBayMap(){
@@ -3779,8 +3842,12 @@ function buildJogjaBayScene(){
   for(var carI=0;carI<10;carI++){
     var cx=-84+carI*6.2;
     if(Math.abs(cx)<10)continue;
-    tBox(sc,2,0.85,4.2,RAINBOW[carI%7],cx,0.65,95).castShadow=false;
-    tBox(sc,1.8,0.7,2.2,GLASS,cx,1.35,95).castShadow=false;
+    /* grouped (skillset rollout) so parked mobil are drivable */
+    var cg=new THREE.Group();cg.position.set(cx,0,95);sc.add(cg);
+    tBox(cg,2,0.85,4.2,RAINBOW[carI%7],0,0.65,0).castShadow=false;
+    tBox(cg,1.8,0.7,2.2,GLASS,0,1.35,0).castShadow=false;
+    [[-0.95,-1.4],[0.95,-1.4],[-0.95,1.4],[0.95,1.4]].forEach(function(o){
+      var w=tCyl(cg,0.45,0.45,0.28,BLACK,o[0],0.45,o[1],10);w.rotation.z=Math.PI/2;});
   }
   (function shuttle(){
     var g=new THREE.Group();g.position.set(7,0,72);g.rotation.y=Math.PI;sc.add(g);
@@ -4504,6 +4571,13 @@ function sambisariBlocked(x,z,curH){
   if(Math.abs(z+31)<0.8&&Math.abs(x)<39)return true;                      /* dinding utara tertutup */
   if(Math.abs(x+39)<0.8&&Math.abs(z)<31&&Math.abs(z)>=3.5)return true;   /* dinding barat */
   if(Math.abs(x-39)<0.8&&Math.abs(z)<31&&Math.abs(z)>=3.5)return true;   /* dinding timur */
+  /* skillset rollout: builder had no colliders and this fn ignored
+     them, so pavilion/vehicle colliders could never block */
+  for(var i=0;i<tour.colliders.length;i++){
+    var c=tour.colliders[i];
+    if(c.y!=null&&Math.abs(curH-c.y)>3.2)continue;
+    if(Math.abs(x-c.x)<c.hw+0.45&&Math.abs(z-c.z)<c.hd+0.45)return true;
+  }
   return false;
 }
 function drawSambisariMap(){
@@ -4608,8 +4682,12 @@ function buildSambisariScene(){
   bus(-52,88,WHITE,"PARIWISATA");bus(52,88,YELLOW,"PARIWISATA");
   for(var carI=0;carI<8;carI++){
     var cx=-56+carI*7;if(Math.abs(cx)<9)continue;
-    tBox(sc,2,0.85,4.2,[RED,BLUE,YELLOW,TEAL][carI%4],cx,0.65,96).castShadow=false;
-    tBox(sc,1.8,0.7,2.2,GLASS,cx,1.35,96).castShadow=false;
+    /* grouped (skillset rollout) so parked mobil are drivable */
+    var cg=new THREE.Group();cg.position.set(cx,0,96);sc.add(cg);
+    tBox(cg,2,0.85,4.2,[RED,BLUE,YELLOW,TEAL][carI%4],0,0.65,0).castShadow=false;
+    tBox(cg,1.8,0.7,2.2,GLASS,0,1.35,0).castShadow=false;
+    [[-0.95,-1.4],[0.95,-1.4],[-0.95,1.4],[0.95,1.4]].forEach(function(o){
+      var w=tCyl(cg,0.45,0.45,0.28,BLACK,o[0],0.45,o[1],10);w.rotation.z=Math.PI/2;});
   }
   placeSign(sc,["PARKIR CANDI SAMBISARI","Tarif bus belum terverifikasi · konfirmasi di gerbang"],28,4.4,0,9.5,76,0,"#7a1f24","#ffffff","#ffc531");
   [-12,12].forEach(function(x,i){
@@ -5073,6 +5151,13 @@ function kalasanBlocked(x,z,curH){
     if(x>=s[0]&&x<=s[1]&&z>=s[2]&&z<=s[3])return true;}
   if(z>58)return true;                                     /* rumah warga selatan */
   if(z<-56&&x<58)return true;                              /* jalan raya utara */
+  /* skillset rollout: builder had no colliders and this fn ignored
+     them, so pavilion/vehicle colliders could never block */
+  for(var i=0;i<tour.colliders.length;i++){
+    var c=tour.colliders[i];
+    if(c.y!=null&&Math.abs(curH-c.y)>3.2)continue;
+    if(Math.abs(x-c.x)<c.hw+0.45&&Math.abs(z-c.z)<c.hd+0.45)return true;
+  }
   return false;
 }
 function drawKalasanMap(){
@@ -5188,16 +5273,21 @@ function buildKalasanScene(){
   bus(72,36,YELLOW,"SIMBA TRIP");
   placeSign(sc,["PARKIR CANDI KALASAN","Bus: tarif & kapasitas belum terverifikasi"],27,4.4,78,9.5,2,0,"#7a1f24","#ffffff","#ffc531");
   placeSign(sc,["TARIF PARKIR KONFLIK","Motor Rp2rb/Rp5rb · mobil Rp10-20rb"],23,4,66,7.5,48,0.3,"#7a1f24","#ffffff","#ffffff");
+  /* grouped (skillset rollout) so parked mobil/motor are drivable */
   for(var carI=0;carI<7;carI++){
     var cx=60+carI*6.4;
-    tBox(sc,2,0.85,4.2,[RED,WHITE,YELLOW,TEAL][carI%4],cx,0.65,14).castShadow=false;
-    tBox(sc,1.8,0.7,2.2,GLASS,cx,1.35,14).castShadow=false;
+    var cg=new THREE.Group();cg.position.set(cx,0,14);sc.add(cg);
+    tBox(cg,2,0.85,4.2,[RED,WHITE,YELLOW,TEAL][carI%4],0,0.65,0).castShadow=false;
+    tBox(cg,1.8,0.7,2.2,GLASS,0,1.35,0).castShadow=false;
+    [[-0.95,-1.4],[0.95,-1.4],[-0.95,1.4],[0.95,1.4]].forEach(function(o){
+      var w=tCyl(cg,0.45,0.45,0.28,BLACK,o[0],0.45,o[1],10);w.rotation.z=Math.PI/2;});
   }
   for(var moI=0;moI<9;moI++){
     var mx=58+moI*3.4;
-    tBox(sc,0.55,0.8,2,[RED,BLUE,BLACK,ORANGE][moI%4],mx,0.65,44).castShadow=false;
-    tCyl(sc,0.34,0.34,0.16,BLACK,mx,0.34,43.1,10).rotation.z=Math.PI/2;
-    tCyl(sc,0.34,0.34,0.16,BLACK,mx,0.34,44.9,10).rotation.z=Math.PI/2;
+    var mg=new THREE.Group();mg.position.set(mx,0,44);sc.add(mg);
+    tBox(mg,0.55,0.8,2,[RED,BLUE,BLACK,ORANGE][moI%4],0,0.65,0).castShadow=false;
+    tCyl(mg,0.34,0.34,0.16,BLACK,0,0.34,-0.9,10).rotation.z=Math.PI/2;
+    tCyl(mg,0.34,0.34,0.16,BLACK,0,0.34,0.9,10).rotation.z=Math.PI/2;
   }
   /* ===== loket joglo kayu + batu belum terpasang di sampingnya ===== */
   (function loket(){
@@ -5730,6 +5820,13 @@ function sariBlocked(x,z,curH){
   for(var i=0;i<solid.length;i++){var s=solid[i];
     if(x>=s[0]&&x<=s[1]&&z>=s[2]&&z<=s[3])return true;}
   if(z>60)return true;                                     /* jalan raya selatan */
+  /* skillset rollout: builder had no colliders and this fn ignored
+     them, so pavilion/vehicle colliders could never block */
+  for(var i=0;i<tour.colliders.length;i++){
+    var c=tour.colliders[i];
+    if(c.y!=null&&Math.abs(curH-c.y)>3.2)continue;
+    if(Math.abs(x-c.x)<c.hw+0.45&&Math.abs(z-c.z)<c.hd+0.45)return true;
+  }
   return false;
 }
 function drawSariMap(){
@@ -5841,16 +5938,21 @@ function buildSariScene(){
   vehicle(44,44,TEAL,"MINIBUS",0,9);
   placeSign(sc,["PARKIR CANDI SARI","Bus besar: kapasitas & tarif belum terverifikasi"],28,4.4,52,9.5,20,0,"#7a1f24","#ffffff","#ffc531");
   placeSign(sc,["TARIF PARKIR BELUM PASTI","Klaim minibus Rp10rb · bus Rp20rb basi"],25,4,62,7.5,28,0.3,"#7a1f24","#ffffff","#ffffff");
+  /* grouped (skillset rollout) so parked mobil/motor are drivable */
   for(var carI=0;carI<6;carI++){
     var cx=38+carI*6.2;
-    tBox(sc,2,0.85,4.2,[RED,WHITE,YELLOW,TEAL][carI%4],cx,0.65,28).castShadow=false;
-    tBox(sc,1.8,0.7,2.2,GLASS,cx,1.35,28).castShadow=false;
+    var cg=new THREE.Group();cg.position.set(cx,0,28);sc.add(cg);
+    tBox(cg,2,0.85,4.2,[RED,WHITE,YELLOW,TEAL][carI%4],0,0.65,0).castShadow=false;
+    tBox(cg,1.8,0.7,2.2,GLASS,0,1.35,0).castShadow=false;
+    [[-0.95,-1.4],[0.95,-1.4],[-0.95,1.4],[0.95,1.4]].forEach(function(o){
+      var w=tCyl(cg,0.45,0.45,0.28,BLACK,o[0],0.45,o[1],10);w.rotation.z=Math.PI/2;});
   }
   for(var moI=0;moI<8;moI++){
     var mx=38+moI*3.4;
-    tBox(sc,0.55,0.8,2,[RED,BLUE,BLACK,ORANGE][moI%4],mx,0.65,50).castShadow=false;
-    tCyl(sc,0.34,0.34,0.16,BLACK,mx,0.34,49.1,10).rotation.z=Math.PI/2;
-    tCyl(sc,0.34,0.34,0.16,BLACK,mx,0.34,50.9,10).rotation.z=Math.PI/2;
+    var mg=new THREE.Group();mg.position.set(mx,0,50);sc.add(mg);
+    tBox(mg,0.55,0.8,2,[RED,BLUE,BLACK,ORANGE][moI%4],0,0.65,0).castShadow=false;
+    tCyl(mg,0.34,0.34,0.16,BLACK,0,0.34,-0.9,10).rotation.z=Math.PI/2;
+    tCyl(mg,0.34,0.34,0.16,BLACK,0,0.34,0.9,10).rotation.z=Math.PI/2;
   }
   placeSign(sc,["TUR 3D REALISTIS BELUM ADA","Peta UGM blok pink · bukan tur masuk"],24,4,44,7,24,0.3,"#7a1f24","#ffffff","#ffffff");
   /* ===== loket timur ===== */
@@ -6351,6 +6453,13 @@ function hehaoceanBlocked(x,z,curH){
    [78,94,-56,-50]];
   for(var i=0;i<solid.length;i++){var s=solid[i];
     if(x>=s[0]&&x<=s[1]&&z>=s[2]&&z<=s[3])return true;}
+  /* skillset rollout: builder had no colliders and this fn ignored
+     them, so pavilion/vehicle colliders could never block */
+  for(var i=0;i<tour.colliders.length;i++){
+    var c=tour.colliders[i];
+    if(c.y!=null&&Math.abs(curH-c.y)>3.2)continue;
+    if(Math.abs(x-c.x)<c.hw+0.45&&Math.abs(z-c.z)<c.hd+0.45)return true;
+  }
   return false;
 }
 function drawHehaoceanMap(){
@@ -6483,17 +6592,20 @@ function buildHehaoceanScene(){
   for(var pi=0;pi<8;pi++)flat(0.35,15,WHITE,-72+pi*8,-68,0.07);
   buildBus(sc,-60,-68,0,0x0e7c8c,"SIMBA TRIP · BUS MEDIUM");
   buildBus(sc,34,-66,0,0xff5a3c,"SHUTTLE GRATIS HEHA");
+  /* grouped (skillset rollout) so parked mobil/motor are drivable */
   [[-34,-70,0xd93a2b],[-26,-70,0x1e7fc2],[-18,-70,0xf59a23],[-10,-70,0xffffff]].forEach(function(q){
-    tBox(sc,4.4,1.1,2.0,q[2],q[0],0.85,q[1]);
-    tBox(sc,2.4,0.85,1.85,0x1d3a4a,q[0]-0.2,1.75,q[1]).castShadow=false;
+    var cg=new THREE.Group();cg.position.set(q[0],0,q[1]);sc.add(cg);
+    tBox(cg,4.4,1.1,2.0,q[2],0,0.85,0);
+    tBox(cg,2.4,0.85,1.85,0x1d3a4a,-0.2,1.75,0).castShadow=false;
     [[-1.5,-0.95],[1.5,-0.95],[-1.5,0.95],[1.5,0.95]].forEach(function(o){
-      var wh=tCyl(sc,0.42,0.42,0.3,BLACK,q[0]+o[0],0.42,q[1]+o[1],12);
+      var wh=tCyl(cg,0.42,0.42,0.3,BLACK,o[0],0.42,o[1],12);
       wh.rotation.x=Math.PI/2;});
   });
   for(var mi=0;mi<7;mi++){
-    tBox(sc,1.9,0.8,0.55,[RED,BLUE,YELLOW,GREEN,PURPLE,ORANGE,BLACK][mi],2+mi*2.4,0.65,-71);
-    tCyl(sc,0.34,0.34,0.2,BLACK,1.3+mi*2.4,0.34,-71,10).rotation.x=Math.PI/2;
-    tCyl(sc,0.34,0.34,0.2,BLACK,2.7+mi*2.4,0.34,-71,10).rotation.x=Math.PI/2;
+    var mg=new THREE.Group();mg.position.set(2+mi*2.4,0,-71);sc.add(mg);
+    tBox(mg,1.9,0.8,0.55,[RED,BLUE,YELLOW,GREEN,PURPLE,ORANGE,BLACK][mi],0,0.65,0);
+    tCyl(mg,0.34,0.34,0.2,BLACK,-0.7,0.34,0,10).rotation.x=Math.PI/2;
+    tCyl(mg,0.34,0.34,0.2,BLACK,0.7,0.34,0,10).rotation.x=Math.PI/2;
   }
   placeSign(sc,["PARKIR HEHA OCEAN VIEW","MOTOR Rp3rb · MOBIL Rp10rb · BUS MEDIUM Rp25rb"],
     17,2.6,-30,3.4,-60,0,"#063b4d","#ffffff","#ffc531");
@@ -6521,11 +6633,12 @@ function buildHehaoceanScene(){
   /* jeep adventure */
   (function(){
     var jx=44,jz=-53;
-    tBox(sc,4.8,1.0,2.2,GREEN,jx,1.0,jz);
-    tBox(sc,2.6,1.1,2.0,0x1d3a4a,jx-0.3,1.95,jz).castShadow=false;
-    tBox(sc,4.9,0.35,2.3,BLACK,jx,2.65,jz);
+    var jg=new THREE.Group();jg.position.set(jx,0,jz);sc.add(jg);
+    tBox(jg,4.8,1.0,2.2,GREEN,0,1.0,0);
+    tBox(jg,2.6,1.1,2.0,0x1d3a4a,-0.3,1.95,0).castShadow=false;
+    tBox(jg,4.9,0.35,2.3,BLACK,0,2.65,0);
     [[-1.7,-1.05],[1.7,-1.05],[-1.7,1.05],[1.7,1.05]].forEach(function(o){
-      var wh=tCyl(sc,0.55,0.55,0.35,BLACK,jx+o[0],0.55,jz+o[1],14);
+      var wh=tCyl(jg,0.55,0.55,0.35,BLACK,o[0],0.55,o[1],14);
       wh.rotation.x=Math.PI/2;});
     placeSign(sc,["HEHA JEEP ADVENTURE","WOHKUDU-KESIRAT Rp550rb · NGUYAHAN-NGOBARAN Rp750rb/JEEP"],
       16,2.5,44,4.2,-48.5,0,"#14532d","#ffffff","#ffc531");
