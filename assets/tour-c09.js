@@ -5575,8 +5575,12 @@ function buildMajtScene(){
     collider(x,z,4.2,2);
   }
   function motor(x,z,c){
-    tBox(sc,0.7,1.1,2.6,c,x,0.85,z).castShadow=false;
-    tBox(sc,0.6,0.5,1.1,NAVY,x,1.55,z-0.3).castShadow=false;
+    /* grouped (skillset rollout) so parked motor are drivable */
+    var g=new THREE.Group();g.position.set(x,0,z);sc.add(g);
+    tBox(g,0.7,1.1,2.6,c,0,0.85,0).castShadow=false;
+    tBox(g,0.6,0.5,1.1,NAVY,0,1.55,-0.3).castShadow=false;
+    [-0.95,0.95].forEach(function(pz){
+      var w=tCyl(g,0.42,0.42,0.3,0x222222,0,0.42,pz,10);w.rotation.z=1.57;});
   }
   /* ---- tanah, jalan, plaza ---- */
   flat(330,250,GRASS,0,-0.12,5);

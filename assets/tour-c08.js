@@ -103,9 +103,13 @@ function buildLaweyanScene(){
   flat(196,20,WATER,0,0.08,-106);
   flat(196,3,STONE,0,0.22,-95);
   /* bus arrival */
-  tBox(sc,17,5.2,7.4,TEAL,-16,3.2,112);collider(-16,112,8.9,4.1);
-  tBox(sc,17.4,0.7,7.8,WHITE,-16,6.1,112);
-  placeSign(sc,["SIMBA TRIP SOLO","Kampung Batik Laweyan - masuk gratis"],34,3.6,-16,3.6,107.8,3.14,"#0e7c8c","#ffffff","#ffc531");
+  /* grouped (skillset rollout) so parked bus/mobil are drivable */
+  var bg=new THREE.Group();bg.position.set(-16,0,112);sc.add(bg);
+  tBox(bg,17,5.2,7.4,TEAL,0,3.2,0);collider(-16,112,8.9,4.1);
+  tBox(bg,17.4,0.7,7.8,WHITE,0,6.1,0);
+  [[-5,-3.4],[5,-3.4],[-5,3.4],[5,3.4]].forEach(function(p){
+    var wh=tCyl(bg,1.05,1.05,0.7,BLACK,p[0],1.05,p[1],12);wh.rotation.x=1.57;});
+  placeSign(bg,["SIMBA TRIP SOLO","Kampung Batik Laweyan - masuk gratis"],13,1.7,0,3.6,-4,3.14,"#0e7c8c","#ffffff","#ffc531");
   /* ---- Titik Nol gold wall ---- */
   tBox(sc,26,9,2,NAVY,14,4.5,100);collider(14,100,13.6,1.6);
   placeSign(sc,["TITIK NOL LAWEYAN","Kampung batik tertua - mulai di sini"],56,5,14,6.4,98.8,3.14,"#14324a","#ffd76a","#ffc531");
@@ -269,7 +273,10 @@ function buildLaweyanScene(){
   signPost(["10 PENGINAPAN","Villa Tria - Roemahkoe - Zigna"],46,4.2,-68,24,3.14,"#14324a","#ffffff","#ffc531");
   /* ---- finish parking ---- */
   [[-66,96,RED],[-54,96,BLUE],[-66,86,WHITE],[-42,96,YELLOW]].forEach(function(c){
-    tBox(sc,5.4,1.7,2.6,c[2],c[0],1.15,c[1]);tBox(sc,2.8,1.3,2.3,NAVY,c[0],2.5,c[1]);
+    var mg=new THREE.Group();mg.position.set(c[0],0,c[1]);sc.add(mg);
+    tBox(mg,5.4,1.7,2.6,c[2],0,1.15,0);tBox(mg,2.8,1.3,2.3,NAVY,0,2.5,0);
+    [[-1.9,-1.25],[1.9,-1.25],[-1.9,1.25],[1.9,1.25]].forEach(function(q){
+      var w=tCyl(mg,0.55,0.55,0.35,BLACK,q[0],0.55,q[1],10);w.rotation.x=1.57;});
     collider(c[0],c[1],3.1,1.7);});
   signPost(["PARKIR + OLEH-OLEH","Tarif berselisih - cek papan lokasi"],50,4.4,-54,84,3.14,"#14532d","#ffffff","#ffc531");
   /* trees, lamps, flags */
@@ -483,11 +490,18 @@ function buildBalekambangsoloScene(){
   }
   pathSeg(0,108,-64,90,6);pathSeg(18,78,44,52,6);pathSeg(-34,28,-58,-38,6);
   /* ---- arrival south: bus, gate, pendopo kedatangan, loket ---- */
-  tBox(sc,17,5.2,7.4,TEAL,-20,3.2,114);collider(-20,114,8.9,4.1);
-  tBox(sc,17.4,0.7,7.8,WHITE,-20,6.1,114);
-  placeSign(sc,["SIMBA TRIP SOLO","Taman Balekambang - Manahan"],34,3.6,-20,3.6,110,3.14,"#0e7c8c","#ffffff","#ffc531");
+  /* grouped (skillset rollout) so parked bus/mobil are drivable */
+  var bg=new THREE.Group();bg.position.set(-20,0,114);sc.add(bg);
+  tBox(bg,17,5.2,7.4,TEAL,0,3.2,0);collider(-20,114,8.9,4.1);
+  tBox(bg,17.4,0.7,7.8,WHITE,0,6.1,0);
+  [[-5,-3.4],[5,-3.4],[-5,3.4],[5,3.4]].forEach(function(p){
+    var wh=tCyl(bg,1.05,1.05,0.7,BLACK,p[0],1.05,p[1],12);wh.rotation.x=1.57;});
+  placeSign(bg,["SIMBA TRIP SOLO","Taman Balekambang - Manahan"],13,1.7,0,3.6,-4,3.14,"#0e7c8c","#ffffff","#ffc531");
   [[52,112,RED],[64,112,BLUE],[76,112,WHITE],[-52,112,YELLOW]].forEach(function(c){
-    tBox(sc,5.4,1.7,2.6,c[2],c[0],1.15,c[1]);tBox(sc,2.8,1.3,2.3,NAVY,c[0],2.5,c[1]);
+    var mg=new THREE.Group();mg.position.set(c[0],0,c[1]);sc.add(mg);
+    tBox(mg,5.4,1.7,2.6,c[2],0,1.15,0);tBox(mg,2.8,1.3,2.3,NAVY,0,2.5,0);
+    [[-1.9,-1.25],[1.9,-1.25],[-1.9,1.25],[1.9,1.25]].forEach(function(q){
+      var w=tCyl(mg,0.55,0.55,0.35,BLACK,q[0],0.55,q[1],10);w.rotation.x=1.57;});
     collider(c[0],c[1],3.1,1.7);});
   tBox(sc,1.6,9,1.6,STONE,-9,4.5,100);tBox(sc,1.6,9,1.6,STONE,9,4.5,100);
   collider(-9,100,1.2,1.2);collider(9,100,1.2,1.2);
@@ -995,12 +1009,19 @@ function buildSukuhScene(){
     tBox(sc,0.5,1.5,0.5,DSTONE,fx,sukuhGround(fx,40)+0.75,40);
   }
   /* ---- arrival: bus, loket, pendopo, mushola, stalls ---- */
-  tBox(sc,17,5.2,7.4,TEAL,-94,3.2,18);collider(-94,18,8.9,4.1,0);
-  tBox(sc,17.4,0.7,7.8,WHITE,-94,6.1,18);
-  placeSign(sc,["SIMBA TRIP SOLO","Candi Sukuh - Karanganyar"],34,3.6,-94,3.6,14,3.14,"#0e7c8c","#ffffff","#ffc531");
+  /* grouped (skillset rollout) so parked bus/mobil are drivable */
+  var bg=new THREE.Group();bg.position.set(-94,0,18);sc.add(bg);
+  tBox(bg,17,5.2,7.4,TEAL,0,3.2,0);collider(-94,18,8.9,4.1);
+  tBox(bg,17.4,0.7,7.8,WHITE,0,6.1,0);
+  [[-5,-3.4],[5,-3.4],[-5,3.4],[5,3.4]].forEach(function(p){
+    var wh=tCyl(bg,1.05,1.05,0.7,BLACK,p[0],1.05,p[1],12);wh.rotation.x=1.57;});
+  placeSign(bg,["SIMBA TRIP SOLO","Candi Sukuh - Karanganyar"],13,1.7,0,3.6,-4,3.14,"#0e7c8c","#ffffff","#ffc531");
   [[-92,-16,RED],[-92,-26,BLUE],[-80,-34,WHITE]].forEach(function(c){
-    tBox(sc,5.4,1.7,2.6,c[2],c[0],1.15,c[1]);tBox(sc,2.8,1.3,2.3,NAVY,c[0],2.5,c[1]);
-    collider(c[0],c[1],3.1,1.7,0);});
+    var mg=new THREE.Group();mg.position.set(c[0],0,c[1]);sc.add(mg);
+    tBox(mg,5.4,1.7,2.6,c[2],0,1.15,0);tBox(mg,2.8,1.3,2.3,NAVY,0,2.5,0);
+    [[-1.9,-1.25],[1.9,-1.25],[-1.9,1.25],[1.9,1.25]].forEach(function(q){
+      var w=tCyl(mg,0.55,0.55,0.35,BLACK,q[0],0.55,q[1],10);w.rotation.x=1.57;});
+    collider(c[0],c[1],3.1,1.7);});
   tBox(sc,1.6,9,1.6,STONE,-72,4.5,-8);tBox(sc,1.6,9,1.6,STONE,-72,4.5,8);
   collider(-72,-8,1.2,1.2,0);collider(-72,8,1.2,1.2,0);
   jogloRoof(-72,0,7,24,9.4,ROOF,DROOF);
@@ -1464,12 +1485,19 @@ function buildCethoScene(){
   flat(30,14,ASPH,-112,0.12,0);
   for(var dx=-124;dx<=-100;dx+=6)flat(3.4,0.7,WHITE,dx,0.26,0);
   /* ---- arrival: bus, loket, poleng point, warungs, mushola ---- */
-  tBox(sc,17,5.2,7.4,TEAL,-110,3.2,20);collider(-110,20,8.9,4.1,0);
-  tBox(sc,17.4,0.7,7.8,WHITE,-110,6.1,20);
-  placeSign(sc,["SIMBA TRIP SOLO","Candi Cetho - Karanganyar"],34,3.6,-110,3.6,16,3.14,"#0e7c8c","#ffffff","#ffc531");
+  /* grouped (skillset rollout) so parked bus/mobil are drivable */
+  var bg=new THREE.Group();bg.position.set(-110,0,20);sc.add(bg);
+  tBox(bg,17,5.2,7.4,TEAL,0,3.2,0);collider(-110,20,8.9,4.1);
+  tBox(bg,17.4,0.7,7.8,WHITE,0,6.1,0);
+  [[-5,-3.4],[5,-3.4],[-5,3.4],[5,3.4]].forEach(function(p){
+    var wh=tCyl(bg,1.05,1.05,0.7,BLACK,p[0],1.05,p[1],12);wh.rotation.x=1.57;});
+  placeSign(bg,["SIMBA TRIP SOLO","Candi Cetho - Karanganyar"],13,1.7,0,3.6,-4,3.14,"#0e7c8c","#ffffff","#ffc531");
   [[-108,-16,RED],[-98,32,BLUE],[-84,34,WHITE]].forEach(function(c){
-    tBox(sc,5.4,1.7,2.6,c[2],c[0],1.15,c[1]);tBox(sc,2.8,1.3,2.3,NAVY,c[0],2.5,c[1]);
-    collider(c[0],c[1],3.1,1.7,0);});
+    var mg=new THREE.Group();mg.position.set(c[0],0,c[1]);sc.add(mg);
+    tBox(mg,5.4,1.7,2.6,c[2],0,1.15,0);tBox(mg,2.8,1.3,2.3,NAVY,0,2.5,0);
+    [[-1.9,-1.25],[1.9,-1.25],[-1.9,1.25],[1.9,1.25]].forEach(function(q){
+      var w=tCyl(mg,0.55,0.55,0.35,BLACK,q[0],0.55,q[1],10);w.rotation.x=1.57;});
+    collider(c[0],c[1],3.1,1.7);});
   tBox(sc,1.6,9,1.6,STONE,-84,4.5,-8);tBox(sc,1.6,9,1.6,STONE,-84,4.5,8);
   collider(-84,-8,1.2,1.2,0);collider(-84,8,1.2,1.2,0);
   polengBand(-84,2.2,-8,1.25);polengBand(-84,2.2,8,1.25);

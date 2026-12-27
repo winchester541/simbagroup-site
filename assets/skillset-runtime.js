@@ -13,7 +13,7 @@
    zoned static merge (draw calls down). Per-tour config in CONFIG. */
 (function(){
 "use strict";
-var DONE={borobudur:1,prambanan:1,keraton:1,tamansari:1,malioboro:1,merapi:1,breksi:1,heha:1,obelix:1,seaview:1,pengger:1,mangunan:1,timang:1,jomblang:1,pindul:1,bintang:1,beringharjo:1,ullen:1,bhumi:1,ibarbo:1,suraloka:1,ledok:1,ratuboko:1,candiijo:1,indrayanti:1,drini:1,wediombo:1,sadranan:1,nglambor:1,siung:1,ngobaran:1,srigethuk:1,puncaksegoro:1,kalibiru:1,pulepayung:1,waduksermo:1,kiskendo:1,sonobudoyo:1,vredeburg:1,tamanpintar:1,jogjabay:1,sambisari:1,kalasan:1,sari:1,hehaocean:1,dieng:1,nepal:1,menjer:1};
+var DONE={borobudur:1,prambanan:1,keraton:1,tamansari:1,malioboro:1,merapi:1,breksi:1,heha:1,obelix:1,seaview:1,pengger:1,mangunan:1,timang:1,jomblang:1,pindul:1,bintang:1,beringharjo:1,ullen:1,bhumi:1,ibarbo:1,suraloka:1,ledok:1,ratuboko:1,candiijo:1,indrayanti:1,drini:1,wediombo:1,sadranan:1,nglambor:1,siung:1,ngobaran:1,srigethuk:1,puncaksegoro:1,kalibiru:1,pulepayung:1,waduksermo:1,kiskendo:1,sonobudoyo:1,vredeburg:1,tamanpintar:1,jogjabay:1,sambisari:1,kalasan:1,sari:1,hehaocean:1,dieng:1,nepal:1,menjer:1,silancur:1,lawangsewu:1,kotalama:1,sampookong:1,dusunsemilir:1,saloka:1,gedongsongo:1,elingbening:1,rawapening:1,ambarawa:1,majt:1,keratonsolo:1,mangkunegaran:1,tjolomadoe:1,zayed:1,pasargede:1,laweyan:1,balekambangsolo:1,sukuh:1,cetho:1};
 var CONFIG={
   borobudur:{
     bounds:[-72,142,-68,72],
@@ -1266,6 +1266,258 @@ var CONFIG={
        menjerBlocked reads c.f (not c.y): carry both */
     extraColliders:function(){return [[64.5, -44.5, 3.63], [3.5, -102.5, 6.22], [7.5, -90.5, 8.45], [11.5, -78.5, 9.73], [19.5, -64.5, 9.03], [33.5, -66.5, 9.88], [39.5, -78.5, 12.1], [-38.5, -80.5, 9.83], [49.5, -75.5, 12.21], [59.5, -92.5, 13.47], [69.5, -98.5, 12.87], [57.5, -77.5, 12.55]].map(function(q){
       return{x:q[0],z:q[1],hw:1.7,hd:1.7,y:q[2],f:q[2]};});}},
+  /* GATE REPORT 2026-12-27 (51/359 applied/partial, headless, phone PENDING): vis 1816->1359, tris 354199->446327 (people+pavilions+backdrop; heaviest yet, phone perf NOT proven), spotBuild 30/30, people 11 + near-chibi avatar, parked 12 (4 mobil+jeep spawn shifted clear of slJeep spot+7 motor; animated minibus excluded), drive subset mobil 9.5-23.7m jeep 31.2m motor 30.3m, Turun exit 0.000m input cleared, blocked spots/nodes slMusholla/slTicket/slCafeDeck/slCafeLevels/slGlassCafe pre-existing (inside buildings). Runtime fixes: bbox/tris caches in apply (heavy-tour main-thread block), pavilion+vehicle colliders carry f, animated minibus excluded, pavilion collider skipped when real thing tagged. Gate: PARTIAL, not pass. */
+  silancur:{bounds:[-112,112,-92,100],
+    backdrop:{palette:[0x2e4a34,0x4a7d5a,0x9fc3b4],seed:223},
+    /* vehicle()/bike()/jeep front local +z (sign +z); terrain miny~1 so
+       auto-detection misses all: config-listed. Animated extras.minibus
+       excluded via moving list. silancurBlocked reads c.f: pavilion
+       colliders carry y+f (generic gy<3 + extraColliders gy>=3). */
+    vehicles:[[-26,74],[-20,82],[-30,84],[-14,76]].map(function(q){
+        return{at:q,kind:"mobil",label:"Mobil",forward:"+z",seat:[0.5,2.0,1.6]};})
+      .concat([{at:[-66,50],spawn:[-61,45,0.7],kind:"jeep",label:"Jeep Wisata",forward:"+z",seat:[0.5,1.9,1.2]}])
+      .concat([0,1,2,3,4,5,6].map(function(i){
+        return{at:[-50+i*2.2,72],kind:"motor",label:"Motor",forward:"+z",seat:[0,1.15,-0.25]};})),
+    pavilionAt:{slAccess:[-73.9,91.9],slParking:[-35.9,85.1],slMusholla:[-61.9,69.9],slSellers:[-18.1,71.9],slTicket:[-11.9,54.1],slHours:[4,65.5],slTurfStairs:[5.5,46],slFlowerGate:[-5.1,36.1],slTerraces:[-17.9,27.9],slPhotoSpots:[17.9,29.9],slLawnTables:[-22.1,8.1],slSwing:[-43.9,5.9],slWoodBridge:[-55.9,-4.1],slGardu:[-67.1,-17.9],slGlassBridge:[-73.9,-36.9],slTurquoiseWall:[-46.1,-35.1],slCafeLower:[10.9,5.9],slCafeDeck:[18.9,-16.1],slCafeLevels:[39.9,-24.1],slMenu:[31.9,-43.9],slGlassCafe:[8,-46.5],slCottages:[54.1,-2.1],slGlampingCyl:[71.1,-36.1],slGlampingPrices:[57.9,-51.9],slCamping:[81.9,10.1],slJeep:[-71.5,52],slVegTerraces:[-86.1,12.9],slSumbing:[-23.9,-54.1],slVisitors:[37.9,55.9],slReturn:[-52,93.5]},
+    extraColliders:function(){return [[5.5,46,4.01],[-5.1,36.1,5.15],[-17.9,27.9,6.02],[17.9,29.9,5.83],[-22.1,8.1,8.28],[-43.9,5.9,8.54],[-55.9,-4.1,9.82],[-67.1,-17.9,8.87],[-73.9,-36.9,11.2],[-46.1,-35.1,13.26],[10.9,5.9,8.68],[18.9,-16.1,11.54],[39.9,-24.1,13.33],[31.9,-43.9,15.27],[8,-46.5,14.87],[54.1,-2.1,10.74],[71.1,-36.1,15.56],[57.9,-51.9,16.84],[81.9,10.1,8.83],[-71.5,52,3.23],[-23.9,-54.1,15.53]].map(function(q){
+      return{x:q[0],z:q[1],hw:1.7,hd:1.7,y:q[2],f:q[2]};});}},
+  /* GATE REPORT 2026-12-27 (52/359 applied/partial, headless, phone PENDING): vis 796->1031, tris 81013->146818, spotBuild 16/16, people 6 + near-chibi avatar, parked 8 (bus+2 mobil+5 motor, loose meshes grouped in builder; bus sign width -44 builder bug fixed, was inflating bbox/footprint), drive subset bus 38.3m mobil 2.4m boxed by neighbour/100.6m motor 22.8-24m rev, Turun exit 0.000m, blocked spots/nodes lsCourtyard/lsBuildingC/lsImmersive/lsLibrary/lsLoco pre-existing. Gate: PARTIAL, not pass. */
+  lawangsewu:{bounds:[-90,90,-98,126],
+    backdrop:{palette:[0x5b6b5d,0x7d8f7a,0xa8b8a4],seed:227},
+    /* loose-mesh vehicles grouped in builder (skillset rollout);
+       bus/mobil/motor long axis x, mobil cabin -x = hood +x */
+    vehicles:[{at:[-44,108],kind:"bus",label:"Bus Simba Trip",forward:"-x",seat:[-6,2.6,0]}]
+      .concat([[-24,104],[-14,104]].map(function(q){
+        return{at:q,kind:"mobil",label:"Mobil",forward:"+x",seat:[1.8,2.4,0]};}))
+      .concat([0,1,2,3,4].map(function(i){
+        return{at:[-66+i*4.4,96],kind:"motor",label:"Motor",forward:"+x",seat:[0,1.35,0]};})),
+    pavilionAt:{lsArrival:[-47.9,92.1],lsTicket:[-20.1,68.9],lsFacade:[0,77.5],lsStair:[3.9,49.9],lsCorridor:[37.9,47.9],lsMuseum:[-37.9,47.9],lsLegend:[-53.1,16.1],lsCourtyard:[-5.1,6.1],lsBuildingB:[-23.9,-20.1],lsBasement:[20,-29.5],lsBuildingC:[50.1,-33.9],lsImmersive:[47.5,22.7],lsLibrary:[-69.9,-24.1],lsLoco:[48.1,89.1],lsNight:[14,82.5],lsFinish:[-65.9,115.9]}},
+  /* GATE REPORT 2026-12-27 (53/359 applied/partial, headless, phone PENDING): vis 786->1014, tris 85203->154514, spotBuild 17/17 (klMuseum/klGallery pavilion at spot inside building collider, no clear beside-spot), people 6 + near-chibi avatar, parked 3 (bus+2 mobil grouped in builder, bus sign width bug fixed), drive bus 30m mobil 2.4m boxed/38.9m, Turun exit 0.000m, blocked spots klMuseum/klPulpit/klOrgan/klSpiegel/klGallery/klSemawis + nodes cA/cE/cF pre-existing. Gate: PARTIAL, not pass. */
+  kotalama:{bounds:[-96,96,-98,128],
+    backdrop:{palette:[0x5b6b5d,0x7d8f7a,0xa8b8a4],seed:229},
+    vehicles:[{at:[-44,114],kind:"bus",label:"Bus Simba Trip",forward:"-x",seat:[-6,2.6,0]}]
+      .concat([[-24,112],[-14,112]].map(function(q){
+        return{at:q,kind:"mobil",label:"Mobil",forward:"+x",seat:[1.8,2.4,0]};})),
+    pavilionAt:{klArrival:[-55.9,109.1],klPolder:[-87.9,60.1],klMarba:[-16.1,55.9],klSrigunting:[3.9,29.9],klBlendukFront:[5.1,0.1],klDome:[-3.9,-33.9],klPulpit:[-24,-24.5],klOrgan:[-3.9,-59.9],klBalcony:[29.1,-32.1],klSuprapto:[44,23.5],klSpiegel:[61.9,-9.9],klKlitikan:[40.1,-47.9],klBerok:[-73.9,-55.9],klSemawis:[73.9,-66.1],klFinish:[-83.9,115.9]}},
+  /* GATE REPORT 2026-12-27 (54/359 applied/partial, headless, phone PENDING): vis 1079->1153, tris 98370->194948, spotBuild 17/17, people 6 + near-chibi avatar, parked 3 (bus spawn shifted clear of gate pillar+2 mobil, grouped in builder, bus sign width 56 bug fixed), drive bus 10.2m mobil 22.6-27m, Turun exit 0.000m, blocked spStage/spHarmony/spPohonRantai pre-existing. Runtime fix: spawn-shifted vehicle static collider dropped within 9m size-match. Gate: PARTIAL, not pass. */
+  sampookong:{bounds:[-92,92,-122,122],
+    backdrop:{palette:[0x4a5d3a,0x6b8a5a,0xa8b8a4],seed:233},
+    vehicles:[{at:[66,-100],spawn:[66,-94,0],kind:"bus",label:"Bus Simba Trip",forward:"-x",seat:[-6,2.6,0]}]
+      .concat([[66,-88],[54,-88]].map(function(q){
+        return{at:q,kind:"mobil",label:"Mobil",forward:"+x",seat:[1.8,2.4,0]};})),
+    pavilionAt:{spArrival:[52.1,-95.9],spStatue:[21.9,5.1],spCostume:[44.1,-46.1],spStage:[44.9,50.1],spHarmony:[63.3,-21.5],spThoTee:[-33.9,-75.9],spJuruMudi:[-24.5,-36],spMainHall:[-33.9,3.9],spGuaBatu:[-53.9,3.9],spRelief:[-22.5,22],spJangkar:[-35.1,35.9],spPohonRantai:[-8.9,51.9],spCundrik:[-33.9,77.9],spFushimi:[24,87.5],spSouvenir:[59.1,71.9],spSunset:[69.9,10.9],spFinish:[61.9,103.9]}},
+  /* GATE REPORT 2026-12-27 (55/359 applied/partial, headless, phone PENDING): vis 1535->1340, tris 156771->237336, spotBuild 20/20, people 6 + near-chibi avatar, parked 4 (bus+3 mobil grouped, bus/mobil spawn shifted clear of tree colliders, bus sign width 42 bug fixed), drive subset bus 12.5m mobil 8.4-13.5m, Turun exit 0.000m, blocked 9 spots pre-existing (dsSepoi cleared), nodes cB/cF pre-existing, headless scan slow/timeouts on this heavy tour. Gate: PARTIAL, not pass. */
+  dusunsemilir:{bounds:[-92,92,-114,122],
+    backdrop:{palette:[0x2e4a34,0x4a7d5a,0x9fc3b4],seed:239},
+    vehicles:[{at:[30,112],spawn:[28,112,0],kind:"bus",label:"Bus Simba Trip",forward:"-x",seat:[-6,2.8,0]}]
+      .concat([[-30,112],[-14,112],[52,108]].map(function(q,i){
+        return{at:q,spawn:i===0?[-30,115,0]:null,kind:"mobil",label:"Mobil",forward:"+x",seat:[1.8,2.4,0]};})),
+    pavilionAt:{dsArrival:[5.1,110.1],dsTicket:[-18.5,92],dsStupa:[3.9,77.9],dsGunungan:[18,51],dsSenggol:[-33.9,59.9],dsAlasTirta:[-46.9,31.9],dsProsotan:[-60.7,-8.5],dsSepoi:[-33.9,-19.9],dsKenangan:[-0.1,-2.9],dsEropa:[46.1,21.1],dsBanyuBiru:[58.7,-27.5],dsAlasAngon:[18.9,-50.1],dsKidz:[-0.9,-54.1],dsSalju:[-47.9,-48.1],dsDino:[-65.9,-80.1],dsSuwung:[-29.1,-83.9],dsGokart:[21.9,-91.9],dsBale:[59.9,-74.1],dsVillas:[38.9,-101.9],dsExit:[-67.9,87.9]},
+    extraColliders:function(){return[{x:-65.9,z:-80.1,hw:1.7,hd:1.7,y:3.13,f:3.13}];}},
+  /* GATE REPORT 2026-12-27 (56/359 applied/partial, headless, phone PENDING): vis 1097->1325, tris 101834->217234, spotBuild 20/20 (salJejogedan pavilion at spot), people 6 + near-chibi avatar, parked 5 (bus+4 mobil grouped, bus sign width 42 bug fixed; rides salWheel/salCarousel etc untouched), drive subset bus 19.7m mobil 8.4-34.3m, Turun exit 0.000m, blocked 7 spots pre-existing. Gate: PARTIAL, not pass. */
+  saloka:{bounds:[-92,92,-114,122],
+    backdrop:{palette:[0x2e4a34,0x4a7d5a,0x9fc3b4],seed:241},
+    vehicles:[{at:[34,112],kind:"bus",label:"Bus Simba Trip",forward:"-x",seat:[-6,2.8,0]}]
+      .concat([[-52,110],[-36,112],[60,108],[72,112]].map(function(q){
+        return{at:q,kind:"mobil",label:"Mobil",forward:"+x",seat:[1.8,2.4,0]};})),
+    pavilionAt:{salArrival:[3.9,111.9],salTicket:[-24,97.5],salCakrawala:[-57.1,64.1],salJenju:[34.9,61.9],salGalileo:[-36.1,28.1],salPasar:[49.1,38.1],salResi:[-60.1,-1.1],salAngon:[-29.9,-4.9],salKumbang:[-65.9,-28.1],salAduNyali:[-54.1,-54.1],salIjo:[-26,-58.5],salKamayayi:[13.5,-8],salKomidi:[22.1,-30.9],salPakuBumi:[61.9,9.9],salLikaLiku:[57.5,-26],salBengak:[66.1,-48.9],salSenggal:[36.1,-60.9],salGonjang:[2,-95.5],salDaimami:[-48.1,-84.9]}},
+  /* GATE REPORT 2026-12-27 (57/359 applied/partial, headless, phone PENDING): vis 1538->1231, tris 82112->152769, spotBuild 17/17, people 6 (near-chibi avatar async not captured this scan), parked 9 (bus+2 mobil+6 motor grouped, bus sign width 40 bug fixed), drive subset bus 86.4m mobil 5.5-64.6m motor 61.3m rev, Turun exit 0.000m, blocked spots none, nodes cF/cG/cH pre-existing. Gate: PARTIAL, not pass. */
+  gedongsongo:{bounds:[-92,92,-112,122],
+    backdrop:{palette:[0x2e4a34,0x4a7d5a,0x9fc3b4],seed:251},
+    vehicles:[{at:[62,110],kind:"bus",label:"Bus Simba Trip",forward:"-x",seat:[-6,2.6,0]}]
+      .concat([[24,110],[24,100]].map(function(q){
+        return{at:q,kind:"mobil",label:"Mobil",forward:"+x",seat:[1.8,2.4,0]};}))
+      .concat([0,1,2,3,4,5].map(function(i){
+        return{at:[32+i*4.2,116],kind:"motor",label:"Motor",forward:"+x",seat:[0,1.35,0]};})),
+    pavilionAt:{gsArrival:[47.9,107.9],gsTicket:[28.9,90.1],gsHorse:[63.1,79.9],gsAyanaz:[65.9,55.9],gsGedong1:[28.9,60.1],gsPath12:[33.1,29.9],gsGedong2:[27.1,7.9],gsGedong3Approach:[21.5,-12],gsGedong3:[-3.9,-18.1],gsSulfur:[-13.9,-32.9],gsHotSpring:[-26.5,-34],gsGedong4:[-38.1,-65.9],gsGedong5:[-59.1,-81.9],gsSummitView:[-40.1,-97.1],gsLegend:[-27.9,-72.1],gsReturn:[13.1,-64.1],gsExit:[12.9,98.1]},
+    extraColliders:function(){return [[63.1,79.9,3.37],[65.9,55.9,5.89],[28.9,60.1,5.45],[33.1,29.9,8.62],[27.1,7.9,10.93],[21.5,-12,13.02],[-3.9,-18.1,13.66],[-13.9,-32.9,15.41],[-26.5,-34,16.16],[-38.1,-65.9,20.08],[-59.1,-81.9,22.81],[-40.1,-97.1,23.46],[-27.9,-72.1,20.23],[13.1,-64.1,18.49]].map(function(q){
+      return{x:q[0],z:q[1],hw:1.7,hd:1.7,y:q[2],f:q[2]};});}},
+  /* GATE REPORT 2026-12-27 (58/359 applied/partial, headless, phone PENDING): vis 1135->1165, tris 154331->220152, spotBuild 15/15, people 6 + near-chibi avatar, parked 4 (bus+3 mobil grouped, bus sign width 42 bug fixed), drive subset bus 16.5m mobil 8.4-17.5m, Turun exit 0.000m, blocked spots/nodes none. Gate: PARTIAL, not pass. */
+  elingbening:{bounds:[-92,92,-114,122],
+    backdrop:{palette:[0x2e4a34,0x4a7d5a,0x9fc3b4],seed:257},
+    vehicles:[{at:[32,112],kind:"bus",label:"Bus Simba Trip",forward:"-x",seat:[-6,2.8,0]}]
+      .concat([[-34,112],[-18,112],[56,108]].map(function(q){
+        return{at:q,kind:"mobil",label:"Mobil",forward:"+x",seat:[1.8,2.4,0]};})),
+    pavilionAt:{ebArrival:[5.1,110.1],ebTicket:[-22,86.5],ebMainHall:[-5.5,74],ebGardenResto:[31.1,53.9],ebSignDeck:[2.1,34.9],ebDragon:[-37.9,25.9],ebSwings:[-55.9,-5.9],ebFlowerGarden:[-27.9,-27.9],ebAngelWings:[6.1,-12.9],ebLoveBridge:[33.9,-26.1],ebPool:[39.1,-52.1],ebPlayground:[0.1,-61.1],ebOutbound:[-43.9,-62.1],ebCamping:[-55.9,-95.9],ebSunsetDeck:[29.1,-94.1]},
+    extraColliders:function(){return [[5.1,110.1,17.5],[-22,86.5,15.51],[-5.5,74,14.45],[31.1,53.9,12.74],[2.1,34.9,11.13],[-37.9,25.9,10.36],[-55.9,-5.9,7.66],[-27.9,-27.9,5.79],[6.1,-12.9,7.06],[33.9,-26.1,5.94],[39.1,-52.1,3.73]].map(function(q){
+      return{x:q[0],z:q[1],hw:1.7,hd:1.7,y:q[2],f:q[2]};});}},
+  /* GATE REPORT 2026-12-27 (59/359 applied/partial, headless, phone PENDING): vis 941->1129, tris 105400->176289, spotBuild 16/16, people 6 (avatar async not captured), parked 11 (bus+3 mobil grouped + 7 perahu bow +x; rpJetski animated excluded, bus sign width 42 bug fixed), drive subset bus 18.5m mobil 8.4-35.5m perahu 12.6-33.4m, Turun exit 0.000m, blocked spots/nodes none. Gate: PARTIAL, not pass. */
+  rawapening:{bounds:[-92,92,-114,122],
+    backdrop:{palette:[0x2e5a6b,0x4a7d8a,0x9fc3b4],seed:263},
+    /* boat() bow +x, bobbing only; rpJetski circles (moving list) */
+    vehicles:[{at:[34,112],kind:"bus",label:"Bus Simba Trip",forward:"-x",seat:[-6,2.8,0]}]
+      .concat([[-52,110],[-36,112],[60,108]].map(function(q){
+        return{at:q,kind:"mobil",label:"Mobil",forward:"+x",seat:[1.8,2.4,0]};}))
+      .concat([[-40,48],[-30,66],[-52,4],[18,8],[-6,-18],[28,-34],[-18,16]].map(function(q){
+        return{at:q,kind:"perahu",label:"Perahu Wisata",forward:"+x",seat:[0,2.2,0]};})),
+    pavilionAt:{rpArrival:[5.1,110.1],rpEling:[-41.9,91.9],rpSumurup:[-77.5,48],rpTuntang:[-77.5,10],rpRadesa:[-61.9,-45.9],rpBukitGate:[-17.9,-72.9],rpBukitDeck:[21.9,-91.9],rpBukitLand:[63.1,-68.1],rpBukitWater:[77.5,-28],rpMidLake:[63.1,20.1],rpKampoeng:[28.9,55.9],rpKampoengRides:[67.9,87.9],rpHeritage:[26.1,93.1],rpLegend:[-13.1,55.9],rpTicket:[-22.1,86.1],rpSunset:[-3.9,30.1]}},
+  /* GATE REPORT 2026-12-27 (60/359 applied/partial, headless, phone PENDING): vis 1023->1143, tris 115385->166127, spotBuild 18/18, people 6 (avatar async not captured), parked 4 (bus+3 mobil grouped, bus sign width 42 bug fixed; museum locos exhibits, heritage train animated untouched), drive subset bus 21.5m mobil 8.4-32.5m, Turun exit 0.000m, blocked spots/nodes none. SEMARANG BATCH DONE 60/359, sync/deploy point. Gate: PARTIAL, not pass. */
+  ambarawa:{bounds:[-92,92,-114,122],
+    backdrop:{palette:[0x3d5a44,0x5f7d5a,0xa8b8a4],seed:271},
+    /* museum locos are exhibits; heritage train animated (kaTrain) */
+    vehicles:[{at:[34,112],kind:"bus",label:"Bus Simba Trip",forward:"-x",seat:[-6,2.8,0]}]
+      .concat([[-52,110],[-36,112],[60,108]].map(function(q){
+        return{at:q,kind:"mobil",label:"Mobil",forward:"+x",seat:[1.8,2.4,0]};})),
+    pavilionAt:{kaArrival:[2.1,113.1],kaTicket:[-28.1,78.9],kaAmenities:[31.1,86.1],kaHall:[-3.9,77.9],kaCanopy:[3.9,39.9],kaSteamRow:[-43.9,39.9],kaCC50:[45.1,33.9],kaB25:[-61.9,11.9],kaDiesel:[61.9,11.9],kaB5112:[-43.1,-15.9],kaCoaches:[43.1,-20.1],kaArtefact:[-26.1,-49.1],kaHalte:[26.1,-38.9],kaTurntable:[-51.9,-66.1],kaBoarding:[0,-64.5],kaWaterTower:[51.9,-66.1],kaTuntang:[-33.1,-93.9],kaBedono:[33.1,-93.9]}},
+  /* GATE REPORT 2026-12-27 (61/359 applied/partial, headless, phone PENDING): vis 778->1091, tris 110273->160042, spotBuild 16/16, people 8 + near-chibi avatar, parked 23 (9 mobil grouped + 14 motor grouped in builder; no bus in scene), drive subset mobil 6.2m motor 24.2/18.7m, Turun exit 0.000m input cleared, blocked spots/nodes none. Gate: PARTIAL, not pass. */
+  majt:{bounds:[-138,138,-96,120],
+    backdrop:{palette:[0x2e5a44,0x4a7d5a,0x9fc3b4],seed:277},
+    /* car() cabin -x = hood +x; motor() grouped in builder, long axis z */
+    vehicles:[[-78,84],[-64,84],[-50,84],[-78,94],[-62,94],[56,84],[70,84],
+      [84,94],[58,94]].map(function(q){
+        return{at:q,kind:"mobil",label:"Mobil",forward:"+x",seat:[1.8,2.4,0]};})
+      .concat([0,1,2,3,4,5,6,7,8].map(function(i){
+        return{at:[-34+i*2.6,94],kind:"motor",label:"Motor",forward:"+z",
+          seat:[0,1.5,-0.3]};}))
+      .concat([0,1,2,3,4].map(function(i){
+        return{at:[88+i*3,72],kind:"motor",label:"Motor",forward:"+z",
+          seat:[0,1.5,-0.3]};})),
+    pavilionAt:{mjArrival:[5.5,91.5],mjHistory:[-32.5,61.5],
+      mjQanathir:[5.5,58.5],mjPlaza:[5.5,13.5],mjRules:[31.5,-18.5],
+      mjSerambi:[5.5,-24.5],mjHall:[15.5,-50.5],mjQuran:[-10.5,-38.5],
+      mjBedug:[15.5,-59.5],mjMihrab:[-18.5,-52.5],mjLibrary:[-48.5,-24.5],
+      mjAuditorium:[59.5,-24.5],mjTowerBase:[97.5,37.5],
+      mjMuseum:[109.5,53.5],mjDeck:[125.5,37.5],mjPujasera:[-82.5,64.5]}},
+  /* GATE REPORT 2026-12-27 (62/359 applied/partial, headless, phone PENDING): vis 1037->1152, tris 150325->204366, spotBuild 18/18, people 6 + near-chibi avatar, parked 4 (bus+3 mobil grouped, bus sign width 42 bug fixed; Pagelaran cannons excluded), drive subset bus 14.5m mobil 8.4m, Turun exit 0.000m, blocked 5 spots/nodes pre-existing. Gate: PARTIAL, not pass. */
+  keratonsolo:{bounds:[-92,92,-122,128],
+    backdrop:{palette:[0x5b6b5d,0x7d8f7a,0xa8b8a4],seed:281},
+    /* cannons at Pagelaran are exhibits, not vehicles */
+    excludeVehiclesAt:[[-15,62],[15,62]],
+    vehicles:[{at:[34,112],kind:"bus",label:"Bus Simba Trip",forward:"-x",seat:[-6,2.8,0]}]
+      .concat([[-52,110],[-36,112],[60,108]].map(function(q){
+        return{at:q,kind:"mobil",label:"Mobil",forward:"+x",seat:[1.8,2.4,0]};})),
+    pavilionAt:{ksArrival:[5.5,103.5],ksAlunLor:[5.5,79.5],
+      ksMasjid:[-38.5,73.5],ksPagelaran:[0,59],ksSitiHinggil:[5.5,25.5],
+      ksLoket:[-20.5,9.5],ksKamandungan:[5.5,12.5],ksSriManganti:[5.5,-16.5],
+      ksMuseum:[-38.5,-38.5],ksCarriages:[-44,-59],
+      ksCollections:[-38.5,-74.5],ksSewaka:[-8.5,-31.5],
+      ksNdalem:[21.5,-42.5],ksHandrawina:[38.5,-34.5],
+      ksSanggaBuwana:[41.5,-53.5],ksMagangan:[5.5,-86.5],
+      ksKidul:[5.5,-100.5],ksAlunKidul:[5.5,-112.5]}},
+  /* GATE REPORT 2026-12-27 (63/359 applied/partial, headless, phone PENDING): vis 871->1124, tris 156117->203644, spotBuild 18/18, people 6 + near-chibi avatar, parked 4 (bus+3 mobil grouped, bus sign width 42 bug fixed), drive subset bus 14.5m mobil 8.4m, Turun exit 0.000m, blocked mgTicket/mgRules/mgPracimasana pre-existing. Gate: PARTIAL, not pass. */
+  mangkunegaran:{bounds:[-92,92,-114,122],
+    backdrop:{palette:[0x5b6b5d,0x7d8f7a,0xa8b8a4],seed:283},
+    vehicles:[{at:[34,112],kind:"bus",label:"Bus Simba Trip",forward:"-x",seat:[-6,2.8,0]}]
+      .concat([[-52,110],[-36,112],[60,108]].map(function(q){
+        return{at:q,kind:"mobil",label:"Mobil",forward:"+x",seat:[1.8,2.4,0]};})),
+    pavilionAt:{mgArrival:[5.5,103.5],mgPamedan:[5.5,83.5],
+      mgTicket:[-30.5,69.5],mgRules:[41.5,69.5],mgRekso:[49.5,47.5],
+      mgCourtyard:[5.5,59.5],mgPendhapa:[5.5,44.5],mgGamelan:[-30.5,29.5],
+      mgCeiling:[35.5,29.5],mgPringgitan:[5.5,7.5],mgDalem:[5.5,-9.5],
+      mgCollection:[-34.5,-24.5],mgPetanen:[32.5,-24.5],
+      mgKeputren:[5.5,-50.5],mgPracima:[-50.5,-0.5],
+      mgPracimasana:[-72,-18],mgPracimaloka:[-58.5,-56.5],
+      mgFinish:[-52.5,39.5]}},
+  /* GATE REPORT 2026-12-27 (64/359 applied/partial, headless, phone PENDING): vis 842->1106, tris 132677->182092, spotBuild 18/18, people 6 + near-chibi avatar, parked 4 (bus+3 mobil grouped, bus sign width 42 bug fixed), drive subset bus 14.5m mobil 8.4m, Turun exit 0.000m, blocked 5 spots/nodes pre-existing. Gate: PARTIAL, not pass. */
+  tjolomadoe:{bounds:[-92,92,-114,122],
+    backdrop:{palette:[0x5b6b5d,0x7d8f7a,0xa8b8a4],seed:293},
+    vehicles:[{at:[34,112],kind:"bus",label:"Bus Simba Trip",forward:"-x",seat:[-6,2.8,0]}]
+      .concat([[-52,110],[-36,112],[62,108]].map(function(q){
+        return{at:q,kind:"mobil",label:"Mobil",forward:"+x",seat:[1.8,2.4,0]};})),
+    pavilionAt:{dtArrival:[5.5,103.5],dtFacade:[5.5,83.5],
+      dtChimney:[51.5,79.5],dtTicket:[-32.5,82.5],dtHistory:[-50.5,51.5],
+      dtGilingan:[-22.5,35.5],dtKarbonatasi:[7.5,25.5],
+      dtDigital:[28.5,33.5],dtPenguapan:[52,17],dtKetelan:[57.5,-28.5],
+      dtBesali:[-48.5,0.5],dtRetail:[-24.5,-34.5],dtSarkara:[7.5,-42.5],
+      dtHall:[31,-56],dtRevitalisasi:[-34.5,-62.5],
+      dtAmphitheatre:[-71.5,-81.5],dtEvent:[73.5,-38.5],
+      dtFinish:[67.5,57.5]}},
+  /* GATE REPORT 2026-12-27 (65/359 applied/partial, headless, phone PENDING): vis 1025->1131, tris 171161->216676, spotBuild 18/18 (mzPool pool tagged), people 6 + near-chibi avatar, parked 5 (bus+4 mobil grouped, bus sign width 44 bug fixed), drive subset bus 14.5m mobil 8.4m, Turun exit 0.000m, blocked mzPool/mzMushaf pre-existing. Gate: PARTIAL, not pass. */
+  zayed:{bounds:[-92,92,-114,122],
+    backdrop:{palette:[0x3d5a44,0x5f7d5a,0xa8b8a4],seed:307},
+    /* mzPool spot is inside the reflection-pool collider: tag the pool */
+    tagAnyway:{mzPool:1},
+    vehicles:[{at:[36,112],kind:"bus",label:"Bus Simba Trip",forward:"-x",seat:[-6,2.8,0]}]
+      .concat([[-58,110],[-42,112],[-26,110],[62,108]].map(function(q){
+        return{at:q,kind:"mobil",label:"Mobil",forward:"+x",seat:[1.8,2.4,0]};})),
+    pavilionAt:{mzArrival:[5.5,103.5],mzParking:[-38.5,87.5],
+      mzGate:[5.5,83.5],mzCourtyard:[5.5,53.5],mzArcade:[-32.5,35.5],
+      mzMinaret:[57.5,35.5],mzHistory:[-46.5,9.5],mzBuilder:[46.5,5.5],
+      mzHall:[5.5,13.5],mzMihrab:[5.5,2.5],mzMushaf:[-40,-23],
+      mzWudhu:[-42.5,-48.5],mzLibrary:[49.5,-34.5],mzRules:[39.5,-62.5],
+      mzLighting:[-28.5,-66.5],mzVirtual:[5.5,-88.5],
+      mzFinish:[67.5,57.5]}},
+  /* GATE REPORT 2026-12-27 (66/359 applied/partial, headless, phone PENDING): vis 990->1171, tris 188789->236744, spotBuild 18/18, people 6 + near-chibi avatar, parked 5 (bus z-axis + 4 mobil grouped, bus sign width 30 bug fixed), drive subset mobil 6.4/13.6m (bus not subset-driven), Turun exit 0.000m, blocked pgKlenteng pre-existing. Gate: PARTIAL, not pass. */
+  pasargede:{bounds:[-92,92,-114,122],
+    backdrop:{palette:[0x5b6b5d,0x7d8f7a,0xa8b8a4],seed:311},
+    /* bus long axis z at arrival; mobil in Gedung Parkir Ketandan */
+    vehicles:[{at:[-15,112],kind:"bus",label:"Bus Simba Trip",forward:"-z",seat:[0,2.8,-6]}]
+      .concat([[64,96],[76,96],[64,106],[80,106]].map(function(q){
+        return{at:q,kind:"mobil",label:"Mobil",forward:"+x",seat:[1.4,2.2,0]};})),
+    pavilionAt:{pgArrival:[5.5,103.5],pgParking:[63.5,87.5],
+      pgEastAisle:[43.5,59.5],pgDawet:[63.5,39.5],pgLenjongan:[25.5,35.5],
+      pgTahok:[63.5,13.5],pgTimlo:[79.5,-10.5],pgSpice:[21.5,-16.5],
+      pgMeat:[43.5,-38.5],pgHistory:[75.5,-56.5],pgKarsten:[43.5,-66.5],
+      pgKopi:[32.5,-92.5],pgFruit:[-32.5,39.5],pgWestUp:[-32.5,3.5],
+      pgPanorama:[-52.5,-28.5],pgKlenteng:[-46.5,79.5],
+      pgKalipepe:[-66.5,99.5],pgFinish:[-10.5,59.5]}},
+  /* GATE REPORT 2026-12-27 (67/359 applied/partial, headless, phone PENDING): vis 731->1116, tris 113103->164690, spotBuild 18/18, people 6 + near-chibi avatar, parked 5 (bus+4 mobil grouped, bus sign width 34 bug fixed; mobil spawn shifted clear of TIC collider), drive subset bus 14.5m mobil 6.4m, 1 mobil boxed 0m at spawn, Turun exit 0.000m, blocked lwFinish pre-existing. Gate: PARTIAL, not pass. */
+  laweyan:{bounds:[-92,92,-114,122],
+    backdrop:{palette:[0x5b6b5d,0x7d8f7a,0xa8b8a4],seed:313},
+    vehicles:[{at:[-16,112],kind:"bus",label:"Bus Simba Trip",forward:"-x",seat:[-6,2.8,0]}]
+      /* mobil row overlaps TIC hall collider edge: spawn clear north */
+      .concat([[-66,96],[-54,96],[-66,86],[-42,96]].map(function(q){
+        return{at:q,spawn:[q[0],102,0],kind:"mobil",label:"Mobil",
+          forward:"+x",seat:[1.4,2.2,0]};})),
+    pavilionAt:{lwArrival:[5.5,103.5],lwTic:[-36.5,83.5],
+      lwSidoluhur:[5.5,67.5],lwWorkshop:[47.5,53.5],lwShowroom:[47.5,29.5],
+      lwMural:[19.5,17.5],lwTigaNegeri:[5.5,1.5],lwNdalem:[-36.5,-6.5],
+      lwBunker:[-52.5,-32.5],lwMakamDowo:[-22.5,-46.5],
+      lwLanggar:[2.5,-38.5],lwMasjid:[47.5,-56.5],
+      lwMakamHenis:[69.5,-76.5],lwBandar:[33.5,-90.5],
+      lwNitik:[-12.5,-82.5],lwFood:[-46.5,-66.5],lwLodging:[-62.5,9.5],
+      lwFinish:[-62,98]}},
+  /* GATE REPORT 2026-12-27 (68/359 applied/partial, headless, phone PENDING): vis 910->1179, tris 138163->194302, spotBuild 18/18 (bkKolamPartini pond tagged), people 6 + near-chibi avatar, parked 5 (bus+4 mobil grouped, bus sign width 34 bug fixed), drive subset bus 14.5m mobil 6.4m, Turun exit 0.000m, blocked 5 spots/nodes pre-existing. Gate: PARTIAL, not pass. */
+  balekambangsolo:{bounds:[-96,96,-118,124],
+    backdrop:{palette:[0x2e5a44,0x4a7d5a,0x9fc3b4],seed:317},
+    tagAnyway:{bkKolamPartini:1},
+    vehicles:[{at:[-20,114],kind:"bus",label:"Bus Simba Trip",forward:"-x",seat:[-6,2.8,0]}]
+      .concat([[52,112],[64,112],[76,112],[-52,112]].map(function(q){
+        return{at:q,kind:"mobil",label:"Mobil",forward:"+x",seat:[1.4,2.2,0]};})),
+    pavilionAt:{bkArrival:[5.5,103.5],bkPiniji:[-24.5,79.5],
+      bkAmphitheatre:[-50.5,51.5],bkPangenggar:[-70.5,25.5],
+      bkIndoor:[-78.5,6.5],bkPartinah:[-28.5,23.5],bkSkywalk:[5.5,1.5],
+      bkBaleApung:[-74.5,-66.5],bkTirtayasa:[-38.5,-76.5],
+      bkParametrik:[-2.5,-48.5],bkHeritage:[27.5,-34.5],
+      bkBojana:[52.5,-38.5],bkMinapadi:[67.5,13.5],bkDeer:[49.5,47.5],
+      bkSeasonal:[23.5,73.5],bkPalereman:[-58.5,85.5],
+      bkFinish:[35.5,99.5]}},
+  /* GATE REPORT 2026-12-27 (69/359 applied/partial, headless, phone PENDING): vis 819->916, tris 132467->173022, spotBuild 16/16, people 5 + near-chibi avatar, parked 4 (bus+3 mobil grouped, bus sign width 34 bug fixed; bus spawn shifted clear of arrival colliders), drive subset mobil 20.1m bus 5.0m, Turun exit 0.000m, blocked spots/nodes none. Gate: PARTIAL, not pass. */
+  sukuh:{bounds:[-104,92,-58,58],
+    backdrop:{palette:[0x2e4a34,0x4a7d5a,0x9fc3b4],seed:331},
+    vehicles:[{at:[-94,18],spawn:[-84,36,0],kind:"bus",label:"Bus Simba Trip",forward:"+x",seat:[6,2.8,0]}]
+      .concat([[-92,-16],[-92,-26],[-80,-34]].map(function(q){
+        return{at:q,kind:"mobil",label:"Mobil",forward:"+x",seat:[1.4,2.2,0]};})),
+    pavilionAt:{skArrival:[-82.5,-4.5],skGate:[-46.5,10.5],
+      skLinggaYoni:[-52.5,-4.5],skCourt1:[-45.5,-18.5],
+      skGate2:[-12.5,-4.5],skCourt2:[-0.5,11.5],skCourt3:[21.5,-4.5],
+      skSudamala:[35.5,-28.5],skGarudeya:[39,24],skPewara:[47.5,6.5],
+      skPyramid:[49.5,-4.5],skSummit:[73.5,-4.5],skView:[25.5,-40.5],
+      skBuilder:[10.5,31.5],skEvents:[-74.5,-20.5],skFinish:[-78.5,11.5]},
+    /* terrace pavilions gy>=3: generic collider only below y3 */
+    extraColliders:function(){return [[21.5,-4.5,4.8],[35.5,-28.5,4.8],
+      [39,24,4.8],[47.5,6.5,4.8],[49.5,-4.5,4.8],[73.5,-4.5,13.2],
+      [25.5,-40.5,4.8],[10.5,31.5,4.8]].map(function(q){
+      return{x:q[0],z:q[1],hw:1.7,hd:1.7,y:q[2],f:q[2]};});}},
+  /* GATE REPORT 2026-12-27 (70/359 applied/partial, headless, phone PENDING): vis 1062->1037, tris 139783->193444, spotBuild 18/18, people 6 + near-chibi avatar, parked 4 (bus+3 mobil grouped, bus sign width 34 bug fixed), drive subset mobil 20.7m bus 3.0m, Turun exit 0.000m, blocked ctSaraswati pre-existing. SOLO BATCH DONE 70/359, sync/deploy point. Gate: PARTIAL, not pass. */
+  cetho:{bounds:[-122,124,-84,62],
+    backdrop:{palette:[0x2e4a34,0x4a7d5a,0x9fc3b4],seed:337},
+    vehicles:[{at:[-110,20],kind:"bus",label:"Bus Simba Trip",forward:"+x",seat:[6,2.8,0]}]
+      .concat([[-108,-16],[-98,32],[-84,34]].map(function(q){
+        return{at:q,kind:"mobil",label:"Mobil",forward:"+x",seat:[1.4,2.2,0]};})),
+    pavilionAt:{ctArrival:[-98.5,-4.5],ctTicket:[-84.5,5.5],
+      ctGate:[-60.5,-4.5],ctCourt:[-44.5,-5.5],ctPetilasan:[-36.5,4.5],
+      ctInscription:[-35.5,-4.5],ctPavement:[-15.5,-4.5],
+      ctSudamala:[7.5,-8.5],ctPendapaLuar:[17.5,-4.5],
+      ctGuardians:[32.5,-4.5],ctPendapaDalam:[50.5,-4.5],
+      ctSabda:[65.5,-4.5],ctKuntobimo:[71.5,-4.5],ctSummit:[76.5,-4.5],
+      ctSaraswati:[89.5,33.5],ctKethek:[89.5,-66.5],ctLawu:[-90.5,-22.5],
+      ctFinish:[-82.5,-18.5]},
+    extraColliders:function(){return [[-15.5,-4.5,3.94],[7.5,-8.5,6],
+      [17.5,-4.5,6],[32.5,-4.5,7.5],[50.5,-4.5,9],[65.5,-4.5,10.5],
+      [71.5,-4.5,10.5],[76.5,-4.5,12],[89.5,33.5,12.88],
+      [89.5,-66.5,9]].map(function(q){
+      return{x:q[0],z:q[1],hw:1.7,hd:1.7,y:q[2],f:q[2]};});}},
   merapi:{
     /* GATE REPORT 2026-12-27 (8/359, headless scan before->after, phone
        check PENDING Fariz): meshes 1395->1426, tris 150812->186963
@@ -1338,15 +1590,23 @@ function apply(placeId){
             Math.min.apply(null,zs)-45,Math.max.apply(null,zs)+45];
   }
 
+  /* bbox/tris caches: findBest + detection recomputed subtree bboxes
+     per candidate (O(n^2)); heavy tours (Silancur 1816 meshes) blocked
+     the main thread for minutes headless and would jank phones. */
+  var bbCache=new WeakMap(),trisCache=new WeakMap();
+  function bboxC(o){var b=bbCache.get(o);if(!b){b=new THREE.Box3().setFromObject(o);bbCache.set(o,b);}return b;}
+  sc.updateMatrixWorld(true);
+  function trisC(o){var t=trisCache.get(o);if(t==null){t=trisOf(o);trisCache.set(o,t);}return t;}
+
   /* ---------- parked vehicles: detect + config (R48/R51) ---------- */
   var vehicles=[];
   function isPerson(o){return o.userData&&o.userData.legL;}
   function wheelMeshes(g){
     var out=[],baseY=0;
-    try{baseY=bboxOf(g).min.y;}catch(e){}
+    try{baseY=bboxC(g).min.y;}catch(e){}
     g.traverse(function(m){
       if(!m.isMesh||!m.geometry||m.geometry.type!=="CylinderGeometry")return;
-      var bb=bboxOf(m),size=new THREE.Vector3();bb.getSize(size);
+      var bb=bboxC(m),size=new THREE.Vector3();bb.getSize(size);
       var ctr=new THREE.Vector3();bb.getCenter(ctr);
       if(size.y>0.45&&size.y<1.5&&Math.min(size.x,size.z)<0.55&&ctr.y-baseY<1.1)out.push(m);
     });
@@ -1365,7 +1625,7 @@ function apply(placeId){
     /* named moving rides (Ibarbo: London Bus/Donut/Dino trains are groups
        at origin with absolute-positioned children: auto-detect read them
        as parked mobil at 0,0, one stuck at 0 m/s) */
-    ["boatMove","boatGroup","donutTrain","londonBus","dinoTrain","carousel","disko","swinger",
+    ["boatMove","boatGroup","minibus","rpJetski","donutTrain","londonBus","dinoTrain","carousel","disko","swinger",
      "crazyRide","parade","ojekMove","bucketGroup","swans","thomas","loopScooter","foxRider"].forEach(function(k){
       var v=tour.extras[k];
       if(v&&v.isObject3D)movingVeh.push(v);});
@@ -1388,7 +1648,7 @@ function apply(placeId){
       cfg.excludeVehiclesAt.forEach(function(q){
         if(Math.hypot(wp0.x-q[0],wp0.z-q[1])<1.2)excl=true;});
       if(excl)return;}
-    var bb;try{bb=bboxOf(o);}catch(e){return;}
+    var bb;try{bb=bboxC(o);}catch(e){return;}
     if(bb.isEmpty())return;
     var size=new THREE.Vector3();bb.getSize(size);
     var ctr=new THREE.Vector3();bb.getCenter(ctr);
@@ -1459,7 +1719,7 @@ function apply(placeId){
       var u3=pa3.userData||{};
       if(u3.legL||u3.kitPerson||u3.backdropLayer)return;
     }
-    var bb3;try{bb3=bboxOf(m);}catch(e){return;}
+    var bb3;try{bb3=bboxC(m);}catch(e){return;}
     if(bb3.isEmpty())return;
     var sz3=new THREE.Vector3();bb3.getSize(sz3);
     if(sz3.x>90&&sz3.z>60)return;
@@ -1506,7 +1766,7 @@ function apply(placeId){
         for(var pa2=o;pa2;pa2=pa2.parent)
           if(pa2.userData&&(pa2.userData.legL||pa2.userData.kitPerson))return;
         if(!o.children||!o.children.length)return;
-        var bb;try{bb=bboxOf(o);}catch(e){return;}
+        var bb;try{bb=bboxC(o);}catch(e){return;}
         if(bb.isEmpty())return;
         /* floating scenery (clouds y~80) is not the built thing at a spot */
         if(!allowHigh&&bb.min.y>tourGround(sp.x,sp.z)+14)return;
@@ -1516,7 +1776,7 @@ function apply(placeId){
         if(axes<2)return;
         var dist=Math.hypot(ctr.x-sp.x,ctr.z-sp.z);
         if(dist>9)return;
-        var tr=trisOf(o);if(tr<minTris)return;
+        var tr=trisC(o);if(tr<minTris)return;
         var score=dist*10+Math.max(size.x,size.z);
         if(score<bestScore){bestScore=score;best=o;}
       });
@@ -1569,13 +1829,27 @@ function apply(placeId){
         tMat(0x8a5a34),0,1.15,0);
       rail.rotation.x=Math.PI/2;rail.castShadow=false;
       sc.add(g);spotGroups.push(g);
-      if(gy2<3)tour.colliders.push({x:pavAt[0],z:pavAt[1],hw:1.7,hd:1.7,y:gy2});
+      if(gy2<3)tour.colliders.push({x:pavAt[0],z:pavAt[1],hw:1.7,hd:1.7,y:gy2,f:gy2});
     }
   });
 
   /* ---------- extra colliders (per-tour, visible solids) ---------- */
   if(cfg.extraColliders){
-    cfg.extraColliders().forEach(function(c){tour.colliders.push(c);});
+    cfg.extraColliders().forEach(function(c){
+      /* skip pavilion collider when the spot tagged its real built
+         thing instead (no pavilion there = invisible wall) */
+      if(cfg.pavilionAt){
+        var skip=false;
+        spots.forEach(function(sp,i){
+          var pa=cfg.pavilionAt[sp.id];
+          if(pa&&Math.abs(c.x-pa[0])<0.01&&Math.abs(c.z-pa[1])<0.01){
+            var g=spotGroups[i],gp=new THREE.Vector3();
+            if(g)g.getWorldPosition(gp);
+            if(!g||Math.hypot(gp.x-pa[0],gp.z-pa[1])>0.6)skip=true;
+          }});
+        if(skip)return;
+      }
+      tour.colliders.push(c);});
   }
 
   /* ---------- R50: layered backdrop depth (>=3 layers/bands) ---------- */
@@ -1859,13 +2133,15 @@ function apply(placeId){
           sa0=Math.abs(Math.sin(v.g.rotation.y));
       var alongX0=(v.forward==="+x"||v.forward==="-x");
       var hl0=alongX0?v.L/2:v.W/2,hd0=alongX0?v.W/2:v.L/2;
-      v.col={x:wp.x,z:wp.z,hw:hl0*ca0+hd0*sa0,hd:hl0*sa0+hd0*ca0,y:wp.y};
+      v.col={x:wp.x,z:wp.z,hw:hl0*ca0+hd0*sa0,hd:hl0*sa0+hd0*ca0,y:wp.y,f:wp.y};
       /* drop the builder's static collider for this vehicle: the dynamic
          one follows it now (otherwise it blocks its own footprint and
          stays behind as a ghost after driving away). Rotated vehicles
          have the long half on hd, so check both axes. */
       tour.colliders=tour.colliders.filter(function(c){
-        return !(Math.abs(c.x-wp.x)<1.2&&Math.abs(c.z-wp.z)<1.2&&
+        /* spawn-shifted vehicle: static collider sits at builder pos,
+           up to ~9 m away, still size-matched (Sam Poo Kong bus) */
+        return !(Math.abs(c.x-wp.x)<9&&Math.abs(c.z-wp.z)<9&&
           ((c.hw>v.L*0.32&&c.hd>0.7&&c.hw<v.L*0.75)||
            (c.hd>v.L*0.32&&c.hw>0.7&&c.hd<v.L*0.75)));
       });
@@ -1965,7 +2241,7 @@ function apply(placeId){
       var hl=alongX?v.L/2:v.W/2,hd=alongX?v.W/2:v.L/2;
       v.col.x=p.x;v.col.z=p.z;
       v.col.hw=hl*ca+hd*sa;v.col.hd=hl*sa+hd*ca;
-      v.col.y=tourGround(p.x,p.z);
+      v.col.y=tourGround(p.x,p.z);v.col.f=v.col.y;
       tour._colGridLen=-1;
     }
     function footprintBlocked(v,nx,nz,nry){

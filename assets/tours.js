@@ -3020,12 +3020,12 @@ function loadTourPlace(placeId){
     tour.built=true;
     /* Skillset v2 rollout (Jogja first, one tour at a time): only tours
        listed here load assets/skillset-runtime.js; all others untouched. */
-    if({borobudur:1,prambanan:1,keraton:1,tamansari:1,malioboro:1,merapi:1,breksi:1,heha:1,obelix:1,seaview:1,pengger:1,mangunan:1,timang:1,jomblang:1,pindul:1,bintang:1,beringharjo:1,ullen:1,bhumi:1,ibarbo:1,suraloka:1,ledok:1,ratuboko:1,candiijo:1,indrayanti:1,drini:1,wediombo:1,sadranan:1,nglambor:1,siung:1,ngobaran:1,srigethuk:1,puncaksegoro:1,kalibiru:1,pulepayung:1,waduksermo:1,kiskendo:1,sonobudoyo:1,vredeburg:1,tamanpintar:1,jogjabay:1,sambisari:1,kalasan:1,sari:1,hehaocean:1,dieng:1,nepal:1,menjer:1}[placeId]){
+    if({borobudur:1,prambanan:1,keraton:1,tamansari:1,malioboro:1,merapi:1,breksi:1,heha:1,obelix:1,seaview:1,pengger:1,mangunan:1,timang:1,jomblang:1,pindul:1,bintang:1,beringharjo:1,ullen:1,bhumi:1,ibarbo:1,suraloka:1,ledok:1,ratuboko:1,candiijo:1,indrayanti:1,drini:1,wediombo:1,sadranan:1,nglambor:1,siung:1,ngobaran:1,srigethuk:1,puncaksegoro:1,kalibiru:1,pulepayung:1,waduksermo:1,kiskendo:1,sonobudoyo:1,vredeburg:1,tamanpintar:1,jogjabay:1,sambisari:1,kalasan:1,sari:1,hehaocean:1,dieng:1,nepal:1,menjer:1,silancur:1,lawangsewu:1,kotalama:1,sampookong:1,dusunsemilir:1,saloka:1,gedongsongo:1,elingbening:1,rawapening:1,ambarawa:1,majt:1,keratonsolo:1,mangkunegaran:1,tjolomadoe:1,zayed:1,pasargede:1,laweyan:1,balekambangsolo:1,sukuh:1,cetho:1}[placeId]){
       tour.extras=tour.extras||{};
       if(window.SimbaSkillset)SimbaSkillset.apply(placeId);
       else{
         var skEl=document.createElement("script");
-        skEl.src="assets/skillset-runtime.js?v=8.105.0-"+placeId;
+        skEl.src="assets/skillset-runtime.js?v=8.107.0-"+placeId;
         skEl.onload=function(){if(window.SimbaSkillset)SimbaSkillset.apply(placeId);};
         document.body.appendChild(skEl);
       }
