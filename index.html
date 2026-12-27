@@ -314,6 +314,8 @@
     #tourQuestBtn{flex:0 0 auto}
     #tourExit{flex:0 0 auto}
     .tour-chip{white-space:nowrap;padding:9px 12px;font-size:12.5px}
+    .tour-title{white-space:normal;overflow:hidden;line-height:1.2}
+    #tourTitleText{display:block;overflow-wrap:anywhere}
     #tourCard{bottom:158px;padding:18px 18px 15px}
     #tourCard h2{font-size:21px}
     #tourTime{top:162px}
@@ -448,7 +450,7 @@
     };
     document.body.appendChild(el);
   }
-  function start(){ load("assets/three.min.js?v=8.78.2-qa",function(){ load("assets/app.js?v=8.78.2-qa",function(){}); }); }
+  function start(){ load("assets/three.min.js?v=8.105.0-central50-skillset",function(){ load("assets/app.js?v=8.105.0-central50-skillset",function(){}); }); }
   if(window.requestAnimationFrame)requestAnimationFrame(function(){setTimeout(start,0);});
   else setTimeout(start,0);
 })();
